@@ -69,7 +69,7 @@ public struct DSScreenTabs<Value: Hashable>: View {
             ForEach(options) { option in
                 let picked = option.value == selection
                 Button {
-                    if sounds && !picked { DSSounds.shared.play(.blip) }
+                    if sounds && !picked { DSSounds.shared.play(.mxMaster3) }
                     selection = option.value
                 } label: {
                     option.title
@@ -251,7 +251,7 @@ public struct DSDrum<Value: Hashable>: View {
     private func pick(_ next: Int) {
         let clamped = min(options.count - 1, max(0, next))
         guard clamped != index, options.indices.contains(clamped) else { return }
-        if sounds { DSSounds.shared.play(.tick) }
+        if sounds { DSSounds.shared.play(.hi75Knob) }
         selection = options[clamped].value
     }
 

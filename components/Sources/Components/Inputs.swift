@@ -311,7 +311,7 @@ struct DSChoiceRow<Control: View, Label: View>: View {
         let metrics = density.metrics
         Button {
             isOn.toggle()
-            if sounds { DSSounds.shared.play(isOn ? .latchDown : .latchUp) }
+            if sounds { DSSounds.shared.play(isOn ? .guitarToggleOn : .guitarToggleOff) }
         } label: {
             HStack(alignment: description == nil ? .center : .top, spacing: trailing ? metrics.stack : metrics.gap) {
                 if !trailing { control.padding(.top, description == nil ? 0 : 1) }
@@ -422,7 +422,7 @@ public struct DSRadioGroup<Value: Hashable>: View {
             ForEach(options) { option in
                 let selected = option.value == selection
                 Button {
-                    if sounds && !selected { DSSounds.shared.play(.tick) }
+                    if sounds && !selected { DSSounds.shared.play(.hi75Knob) }
                     selection = option.value
                 } label: {
                     HStack(alignment: option.description == nil ? .center : .top, spacing: metrics.gap) {
@@ -583,7 +583,7 @@ public struct DSSegmentedControl<Value: Hashable>: View {
             ForEach(options) { option in
                 let selected = option.value == selection
                 Button {
-                    if sounds && !selected { DSSounds.shared.play(.tick) }
+                    if sounds && !selected { DSSounds.shared.play(.hi75Knob) }
                     selection = option.value
                 } label: {
                     HStack(spacing: DSSpace.s2) {

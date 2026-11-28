@@ -305,7 +305,7 @@ public struct DSKnob: View {
     private func set(_ next: Double) {
         let new = snapped(next, range, step: step)
         let ticks = Double(size.ticks - 1)
-        if sounds, (fraction(new, range) * ticks).rounded() != (fraction(value, range) * ticks).rounded() { DSSounds.shared.play(.tick) }
+        if sounds, (fraction(new, range) * ticks).rounded() != (fraction(value, range) * ticks).rounded() { DSSounds.shared.play(.hi75Knob) }
         value = new
     }
 
@@ -479,7 +479,7 @@ public struct DSSlider: View {
 
     private func commit(_ next: Double) {
         let new = snapped(next, range, step: step)
-        if sounds, ticks > 1, tickIndex(new) != tickIndex(value) { DSSounds.shared.play(.tick) }
+        if sounds, ticks > 1, tickIndex(new) != tickIndex(value) { DSSounds.shared.play(.hi75Knob) }
         value = new
     }
 
@@ -712,7 +712,7 @@ public struct DSFader: View {
         let new = snapped(next, range, step: step)
         if sounds, ticks > 1,
            (fraction(new, range) * Double(ticks - 1)).rounded() != (fraction(value, range) * Double(ticks - 1)).rounded() {
-            DSSounds.shared.play(.tick)
+            DSSounds.shared.play(.hi75Knob)
         }
         value = new
     }

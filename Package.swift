@@ -14,7 +14,7 @@ let package = Package(
         .testTarget(name: "IconsTests", dependencies: ["Icons"], path: "icons/tests/IconsTests"),
         .target(name: "Vectors", path: "vectors/Sources/Vectors", resources: [.process("Resources")]),
         .testTarget(name: "VectorsTests", dependencies: ["Vectors"], path: "vectors/tests/VectorsTests"),
-        .target(name: "Sounds", path: "sounds/Sources/Sounds"),
+        .target(name: "Sounds", path: "sounds/Sources/Sounds", resources: [.process("Resources")]),
         .testTarget(name: "SoundsTests", dependencies: ["Sounds"], path: "sounds/tests/SoundsTests"),
         .target(name: "Components", dependencies: ["Icons", "Vectors", "Sounds"], path: "components/Sources/Components", resources: [.copy("Resources/Fonts")]),
         .testTarget(name: "ComponentsTests", dependencies: ["Components"], path: "components/tests/ComponentsTests")

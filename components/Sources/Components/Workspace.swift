@@ -204,7 +204,7 @@ public struct DSDisclosure<Accessories: View, Content: View>: View {
             HStack(spacing: DSSpace.s2) {
                 Button {
                     isExpanded.toggle()
-                    if sounds { DSSounds.shared.play(.tick) }
+                    if sounds { DSSounds.shared.play(.hi75Knob) }
                 } label: {
                     HStack(spacing: DSSpace.s2) {
                         DSIconImage(icon: StrokeIcon.chevronRight, size: metrics.icon - 2)
@@ -260,7 +260,7 @@ private struct DSDisclosureGroupBody: View {
         VStack(alignment: .leading, spacing: 0) {
             Button {
                 configuration.isExpanded.toggle()
-                if sounds { DSSounds.shared.play(.tick) }
+                if sounds { DSSounds.shared.play(.hi75Knob) }
             } label: {
                 HStack(spacing: DSSpace.s2) {
                     DSIconImage(icon: StrokeIcon.chevronRight, size: metrics.icon - 2)
@@ -664,7 +664,7 @@ public struct DSRack<Content: View>: View {
         guard let page else { return }
         let next = min(pages - 1, max(0, page.wrappedValue + delta))
         guard next != page.wrappedValue else { return }
-        if sounds { DSSounds.shared.play(.tick) }
+        if sounds { DSSounds.shared.play(.hi75Knob) }
         page.wrappedValue = next
     }
 

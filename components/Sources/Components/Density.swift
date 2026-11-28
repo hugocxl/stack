@@ -95,7 +95,7 @@ extension EnvironmentValues {
 }
 
 extension View {
-    /// Plays `down` (or `down-primary`) when pressed and `up` when released.
+    /// Plays `uhk-soft` (or `hi75-medium` for primary) press on down and release on up.
     func dsPressSounds(_ pressed: Bool, primary: Bool = false) -> some View {
         modifier(DSPressSounds(pressed: pressed, primary: primary))
     }
@@ -109,7 +109,7 @@ private struct DSPressSounds: ViewModifier {
     func body(content: Content) -> some View {
         content.dsOnChange(of: pressed) { down in
             guard sounds else { return }
-            DSSounds.shared.play(down ? (primary ? .downPrimary : .down) : .up)
+            DSSounds.shared.play(primary ? .hi75Medium : .uhkSoft, variant: down ? .press : .release)
         }
     }
 }

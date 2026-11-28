@@ -17,7 +17,7 @@ The `@hugocxl` stack: six independently published libraries, the `@hugocxl/ai` C
 | [`design-system/`](design-system) | [@hugocxl/design-system](https://hugocxl.github.io/stack/design-system/) | Type, color, spacing, and layout tokens |
 | [`icons/`](icons) | [@hugocxl/icons](https://hugocxl.github.io/stack/icons/) | Rounded icons for web, React, React Native, and Swift |
 | [`vectors/`](vectors) | [@hugocxl/vectors](https://hugocxl.github.io/stack/vectors/) | Isometric line illustrations for web, React, React Native, and Swift |
-| [`sounds/`](sounds) | [@hugocxl/sounds](https://hugocxl.github.io/stack/sounds/) | Synthesized tactile interface sounds |
+| [`sounds/`](sounds) | [@hugocxl/sounds](https://hugocxl.github.io/stack/sounds/) | Multi-sampled tactile interface sounds |
 | [`components/`](components) | [@hugocxl/components](https://hugocxl.github.io/stack/components/) | React and Swift components built on the design system |
 | [`ai/`](ai) | [@hugocxl/ai](https://hugocxl.github.io/stack/) | CLI, skills, and hygiene checks for AI agents |
 

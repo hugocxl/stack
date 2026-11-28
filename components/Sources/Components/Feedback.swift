@@ -184,7 +184,7 @@ struct DSDialogModifier<Panel: View>: ViewModifier {
         }
         .animation(.easeOut(duration: 0.12), value: isPresented)
         .dsOnChange(of: isPresented) { shown in
-            if shown && sounds { DSSounds.shared.play(.open) }
+            if shown && sounds { DSSounds.shared.play(.lockOpen) }
         }
     }
 }
