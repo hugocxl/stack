@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>@hugocxl/stack</title>
-  <meta name="description" content="The @hugocxl stack: a design system, icons, vectors and sounds designed to work as one, and the agent tooling that teaches AI agents to use them together.">
+  <meta name="description" content="The @hugocxl stack: a brand, a design system, icons, vectors and sounds designed to work as one, and the agent tooling that teaches AI agents to use them together.">
   <link rel="canonical" href="https://hugocxl.github.io/stack/">
   <link rel="stylesheet" href="design-system/system/ds.css">
   <link rel="stylesheet" href="site.css">
   <script src="design-system/system/theme.js"></script>
   <script type="module" src="design-system/system/ds.js"></script>
+  <script type="importmap">{ "imports": { "@hugocxl/sounds": "./design-system/node_modules/@hugocxl/sounds/dist/index.js" } }</script>
+  <script type="module" src="design-system/system/sounds.js"></script>
 </head>
 <body class="ds" data-layout="plain">
   <header class="ds-masthead">
@@ -19,10 +21,12 @@
       <a href="icons/">Icons</a>
       <a href="vectors/">Vectors</a>
       <a href="sounds/">Sounds</a>
+      <a href="brand/">Brand</a>
     </nav>
     <a class="ds-wordmark" href="./">@hugocxl/stack</a>
     <a href="#agents">Agents</a>
     <a href="https://github.com/hugocxl/stack">GitHub</a>
+    <button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true">{{icon volume}}{{icon volume-off}}</button>
     <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme">{{icon contrast}}</button>
   </header>
   <main>
@@ -30,11 +34,12 @@
       <h1 class="ds-statement">One stack. Every agent builds it <span class="ds-accent">the same way.</span></h1>
       <ul class="ds-meta">
         <li class="ds-label">4 libraries</li>
+        <li class="ds-label">1 brand</li>
         <li class="ds-label">1 agent toolkit</li>
         <li class="ds-label">MIT license</li>
       </ul>
       <section class="ds-section">
-        <p>The @hugocxl stack is four libraries designed to work as one, and the instructions that teach AI agents to use them together. <span class="ds-muted">Whichever agent you work with (Claude Code, Codex, Cursor, Copilot, Gemini…) and whichever project you start, the result follows the same rules.</span></p>
+        <p>The @hugocxl stack is one brand, four libraries designed to work as one, and the instructions that teach AI agents to use them together. <span class="ds-muted">Whichever agent you work with (Claude Code, Codex, Cursor, Copilot, Gemini…) and whichever project you start, the result follows the same rules.</span></p>
       </section>
       <ul class="ds-grid ds-wide" data-columns="4">
         <li>
@@ -62,6 +67,10 @@
           <p>Makes it feel like something.</p>
         </li>
       </ul>
+      <section class="ds-section" id="brand">
+        <h2>One brand above them</h2>
+        <p><a href="brand/">@hugocxl/brand</a> says who it is all for and how it speaks: engineering first, in the manner of Apple, modern and minimal, about technology and personal growth. <span class="ds-muted">The design system is how the brand looks; icons, vectors and sounds are how it labels, explains and feels. Press anything on this page to hear it.</span></p>
+      </section>
       <section class="ds-section" id="agents">
         <h2>Set up a project for agents</h2>
         <p>Each library ships its own agent skill inside its npm package, so the instructions always match the version a project has installed. <span class="ds-muted">@hugocxl/ai adds what no single library can say: which library covers which need, how colors and sounds pair with the design system, and the rules every project shares.</span></p>
@@ -88,7 +97,7 @@ claude plugin install stack@hugocxl</code></pre><button type="button">Copy</butt
     </article>
   </main>
   <footer class="ds-footer">
-    <ul><li><a href="design-system/">@hugocxl/design-system</a></li><li><a href="icons/">@hugocxl/icons</a></li><li><a href="vectors/">@hugocxl/vectors</a></li><li><a href="sounds/">@hugocxl/sounds</a></li></ul>
+    <ul><li><a href="design-system/">@hugocxl/design-system</a></li><li><a href="icons/">@hugocxl/icons</a></li><li><a href="vectors/">@hugocxl/vectors</a></li><li><a href="sounds/">@hugocxl/sounds</a></li><li><a href="brand/">@hugocxl/brand</a></li></ul>
     <ul><li><a href="https://www.npmjs.com/package/@hugocxl/ai">npm</a></li><li><a href="https://github.com/hugocxl/stack">GitHub</a></li><li><a href="https://github.com/hugocxl">@hugocxl</a></li></ul>
   </footer>
 </body>

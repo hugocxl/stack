@@ -101,7 +101,7 @@ for (const page of pages) {
 assert.deepEqual(missing, [], `Broken links and assets:\n${missing.join("\n")}`);
 
 // ─── 3. Stack navigation ────────────────────────────────────────────────
-const sections = [["Stack", ""], ["Design system", "design-system/"], ["Icons", "icons/"], ["Vectors", "vectors/"], ["Sounds", "sounds/"]];
+const sections = [["Stack", ""], ["Design system", "design-system/"], ["Icons", "icons/"], ["Vectors", "vectors/"], ["Sounds", "sounds/"], ["Brand", "brand/"]];
 const redirect = (doc) => doc.querySelector('meta[http-equiv="refresh"]');
 let navigated = 0;
 for (const page of pages) {

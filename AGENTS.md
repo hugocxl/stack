@@ -1,6 +1,6 @@
 # stack
 
-Monorepo of the `@hugocxl` libraries, Swift package (`hugocxlStack`), `@hugocxl/ai`, and the shared GitHub Actions workflows and script/hook templates used by all `hugocxl/*` repositories.
+Monorepo of the `@hugocxl` brand (`brand/`, `@hugocxl/brand`) and libraries, Swift package (`hugocxlStack`), `@hugocxl/ai`, and the shared GitHub Actions workflows and script/hook templates used by all `hugocxl/*` repositories.
 
 ## Commands
 

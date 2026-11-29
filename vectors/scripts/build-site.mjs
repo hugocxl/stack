@@ -56,6 +56,7 @@ const masthead = `  <header class="ds-masthead">
       <a href="../icons/">Icons</a>
       <a href="../vectors/" aria-current="true">Vectors</a>
       <a href="../sounds/">Sounds</a>
+      <a href="../brand/">Brand</a>
     </nav>
     <a class="ds-wordmark" href="./">@hugocxl/vectors</a>
     <a href="browse.html">Browse</a>

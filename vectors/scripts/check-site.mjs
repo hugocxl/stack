@@ -37,7 +37,7 @@ for (const [name, doc] of docs) {
   assert.ok(doc.querySelector('head script[type=module][src="system/ds.js"]'), `${name}: ds.js`);
   assert.equal(doc.body.firstElementChild.className, 'ds-masthead', `${name}: masthead first`);
   assert.deepEqual([...doc.querySelectorAll('.ds-masthead a')].map(a => a.textContent),
-    ['Stack', 'Design system', 'Icons', 'Vectors', 'Sounds', '@hugocxl/vectors', 'Browse', 'Docs', 'GitHub']);
+    ['Stack', 'Design system', 'Icons', 'Vectors', 'Sounds', 'Brand', '@hugocxl/vectors', 'Browse', 'Docs', 'GitHub']);
   assert.equal(doc.querySelector('.ds-masthead > nav.site-stack [aria-current]')?.textContent, 'Vectors', `${name}: current section`);
   assert.ok(doc.querySelector('.ds-masthead [data-ds-theme]'), `${name}: theme button`);
   assert.deepEqual([...doc.querySelectorAll('.ds-footer a')].map(a => a.textContent),
