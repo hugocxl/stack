@@ -13,7 +13,7 @@ export function releaseVersion(runNumber) {
   if (!/^[1-9]\d*$/.test(String(runNumber)) || !Number.isSafeInteger(Number(runNumber))) {
     throw new Error('A positive, safe GitHub Actions run number is required');
   }
-  return `0.2.${PREVIOUS_RELEASES + Number(runNumber)}`;
+  return `0.3.${PREVIOUS_RELEASES + Number(runNumber)}`;
 }
 
 // Release tags share the monorepo, so each one names its package.

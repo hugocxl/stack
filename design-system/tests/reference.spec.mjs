@@ -73,7 +73,7 @@ for (const layout of ['plain', 'field']) for (const width of [320, 760, 761, 144
     expect(metrics.figureWidth).toBeCloseTo(Math.min(metrics.mainWidth, 1280), 0);
     expect(metrics.readingSize).toBeCloseTo(Math.min(16 + width * 0.0036, 16 * 1.54), 2);
     expect(metrics.lineHeight).toBeCloseTo(typography.reading.lineHeight, 2);
-    expect(metrics.titleSize).toBeCloseTo(metrics.readingSize * 1.4, 1);
+    expect(metrics.titleSize).toBeCloseTo(metrics.readingSize * 1.8, 1);
     expect(metrics.headingSize).toBe(metrics.readingSize);
     expect(metrics.paragraphGap).toBe(px(spacing.paragraph));
     expect(metrics.sectionGap).toBe(px(spacing.section));
@@ -102,7 +102,6 @@ for (const mode of ['light', 'dark']) {
       return Object.fromEntries(names.map(name => [name, style.getPropertyValue('--ds-' + name).trim()]));
     }, Object.keys(colors[mode]));
     expect(tokens).toEqual(colors[mode]);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ds-accent').trim())).toBe(colors.accent);
 
     await expect(page.getByRole('article')).toHaveCSS('font-weight', String(typography.reading.fontWeight));
     await expect(page.locator('.ds-opening > .ds-title h1')).toHaveCSS('font-weight', String(typography.title.fontWeight));
@@ -110,7 +109,8 @@ for (const mode of ['light', 'dark']) {
     await expect(page.locator('#caption')).toHaveCSS('font-size', typography.label.fontSize);
     await expect(page.locator('body > .ds-footer a').first()).toHaveCSS('font-size', typography.mono.fontSize);
     await expect(page.locator('#c-button .ds-button')).toHaveCSS('font-size', typography.control.fontSize);
-    await expect(page.locator('#c-button .ds-button')).toHaveCSS('border-radius', rounded.control);
+    await expect(page.locator('#c-button .ds-button')).toHaveCSS('border-radius', rounded.pill);
+    await expect(page.locator('#c-code .doc-specimen .ds-code')).toHaveCSS('border-radius', rounded.control);
     const button = await page.locator('#c-button .ds-button').evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]);
     const rgb = hex => `rgb(${hex.slice(1).match(/../g).map(pair => parseInt(pair, 16)).join(', ')})`;
     expect(button).toEqual([rgb(colors[mode].canvas), rgb(colors[mode].ink)]);
@@ -118,7 +118,7 @@ for (const mode of ['light', 'dark']) {
     await expect(page.locator('.ds-pager')).toHaveCSS('border-radius', rounded.pill);
     await expect(page.getByRole('button', { name: 'Next figure' })).toHaveCSS('height', spacing.target);
     const loadedFonts = await page.evaluate(() => Array.from(document.fonts).filter(font => font.status === 'loaded').map(font => font.family));
-    expect(loadedFonts).toEqual(expect.arrayContaining(['Geist Sans', 'Geist Mono']));
+    expect(loadedFonts).toEqual(expect.arrayContaining(['Allo', 'Geist Mono']));
 
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -143,7 +143,7 @@ test('the example home page follows its recipe and accent budget', async ({ page
   await expect(example.locator('.ds-accent, .ds-dot')).toHaveCount(2);
   await expect(example.locator('.ds-button')).toHaveCount(0);
   const accent = await example.locator('.ds-accent').evaluate(node => getComputedStyle(node).color);
-  expect(accent).toBe('rgb(206, 119, 85)');
+  expect(accent).toBe('rgb(0, 102, 204)');
 });
 
 test('component listings show the specimen markup', async ({ page }) => {
@@ -266,6 +266,26 @@ test('theme selection persists across visits', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('the sound switch turns every sound off and remembers it', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  const sound = page.locator('body > .ds-masthead .ds-sound');
+  await expect(sound).toHaveAttribute('aria-label', 'Sound');
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await expect(sound.locator('[data-icon=volume]')).toBeVisible();
+  await expect(sound.locator('[data-icon=volume-off]')).toBeHidden();
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await expect(sound.locator('[data-icon=volume-off]')).toBeVisible();
+  await page.reload();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Press and hold' }).click();
+  expect(errors).toEqual([]);
 });
 
 test('the old guide URL forwards to the article', async ({ page }) => {

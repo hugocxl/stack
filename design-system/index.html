@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="The personal design system of @hugocxl, the signature across every project: tokens, layout, thirteen components, page recipes, rules and the agent handoff on one page.">
+  <meta name="description" content="The personal design system of @hugocxl, the signature across every project: Allo type, one blue accent, icons, vectors and sounds, thirteen components, page recipes, rules and the agent handoff on one page.">
   <title>@hugocxl/design-system</title>
-  <link rel="stylesheet" href="system/ds.css?v=3">
-  <link rel="stylesheet" href="preview.css?v=3">
-  <script src="system/theme.js?v=3"></script>
+  <link rel="stylesheet" href="system/ds.css?v=4">
+  <link rel="stylesheet" href="preview.css?v=4">
+  <script src="system/theme.js?v=4"></script>
+  <script type="importmap">{ "imports": { "@hugocxl/sounds": "./node_modules/@hugocxl/sounds/dist/index.js" } }</script>
+  <script type="module" src="system/sounds.js?v=4"></script>
 </head>
 <body class="ds" data-layout="plain" id="top">
   <header class="ds-masthead">
@@ -17,10 +19,12 @@
       <a href="../icons/">Icons</a>
       <a href="../vectors/">Vectors</a>
       <a href="../sounds/">Sounds</a>
+      <a href="../brand/">Brand</a>
     </nav>
     <a class="ds-wordmark" href="./">@hugocxl/design-system</a>
     <a href="DESIGN.md" download>DESIGN.md</a>
     <a href="https://github.com/hugocxl/stack/tree/main/design-system">Source</a>
+    <button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true"><svg class="ds-icon" data-icon="volume" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.28 5.375H4.7411L8.0801 2.036Q8.1431 1.973 8.2172 1.9235Q8.2913 1.874 8.3737 1.8399Q8.456 1.8058 8.5434 1.7884Q8.6309 1.771 8.72 1.771Q8.8091 1.771 8.8966 1.7884Q8.984 1.8058 9.0663 1.8399Q9.1487 1.874 9.2228 1.9235Q9.2969 1.973 9.3599 2.036Q9.4872 2.1633 9.5561 2.3296Q9.625 2.496 9.625 2.676V13.324Q9.625 13.4132 9.6076 13.5006Q9.5902 13.588 9.5561 13.6703Q9.522 13.7527 9.4725 13.8268Q9.423 13.9009 9.3599 13.964Q9.2969 14.027 9.2228 14.0765Q9.1487 14.126 9.0663 14.1601Q8.984 14.1942 8.8966 14.2116Q8.8091 14.229 8.72 14.229Q8.54 14.229 8.3737 14.1601Q8.2074 14.0912 8.0801 13.9639L4.7411 10.625H2.28Q2.1909 10.625 2.1034 10.6076Q2.016 10.5902 1.9337 10.5561Q1.8513 10.522 1.7772 10.4725Q1.7031 10.423 1.6401 10.3599Q1.577 10.2969 1.5275 10.2228Q1.478 10.1487 1.4439 10.0663Q1.4098 9.984 1.3924 9.8966Q1.375 9.8091 1.375 9.72V6.28Q1.375 6.1909 1.3924 6.1034Q1.4098 6.016 1.4439 5.9337Q1.478 5.8513 1.5275 5.7772Q1.577 5.7031 1.6401 5.6401Q1.7031 5.577 1.7772 5.5275Q1.8513 5.478 1.9337 5.4439Q2.016 5.4098 2.1034 5.3924Q2.1909 5.375 2.28 5.375ZM2.625 6.625V9.375H5Q5.1243 9.375 5.2392 9.4226Q5.354 9.4701 5.4419 9.5581L8.375 12.4911V3.5089L5.4419 6.4419Q5.354 6.5298 5.2392 6.5774Q5.1243 6.625 5 6.625ZM12.4773 3.5227Q14.675 5.7204 14.675 8Q14.675 10.2796 12.4773 12.4773Q12.4538 12.5007 12.4282 12.5218Q12.4026 12.5428 12.375 12.5612Q12.3474 12.5797 12.3182 12.5953Q12.2889 12.6109 12.2583 12.6236Q12.2277 12.6363 12.1959 12.6459Q12.1642 12.6556 12.1317 12.662Q12.0992 12.6685 12.0662 12.6717Q12.0332 12.675 12 12.675Q11.9668 12.675 11.9338 12.6717Q11.9008 12.6685 11.8683 12.662Q11.8358 12.6556 11.8041 12.6459Q11.7723 12.6363 11.7417 12.6236Q11.7111 12.6109 11.6818 12.5953Q11.6526 12.5797 11.625 12.5612Q11.5974 12.5428 11.5718 12.5218Q11.5462 12.5007 11.5227 12.4773Q11.4993 12.4538 11.4782 12.4282Q11.4572 12.4026 11.4388 12.375Q11.4203 12.3474 11.4047 12.3182Q11.3891 12.2889 11.3764 12.2583Q11.3637 12.2277 11.3541 12.1959Q11.3444 12.1642 11.338 12.1317Q11.3315 12.0992 11.3283 12.0662Q11.325 12.0332 11.325 12Q11.325 11.9668 11.3283 11.9338Q11.3315 11.9008 11.338 11.8683Q11.3444 11.8358 11.3541 11.8041Q11.3637 11.7723 11.3764 11.7417Q11.3891 11.7111 11.4047 11.6818Q11.4203 11.6526 11.4388 11.625Q11.4572 11.5974 11.4782 11.5718Q11.4993 11.5462 11.5227 11.5227Q13.325 9.7204 13.325 8Q13.325 6.2796 11.5227 4.4773Q11.4993 4.4538 11.4782 4.4282Q11.4572 4.4026 11.4388 4.375Q11.4203 4.3474 11.4047 4.3182Q11.3891 4.2889 11.3764 4.2583Q11.3637 4.2277 11.3541 4.1959Q11.3444 4.1642 11.338 4.1317Q11.3315 4.0992 11.3283 4.0662Q11.325 4.0332 11.325 4Q11.325 3.9668 11.3283 3.9338Q11.3315 3.9008 11.338 3.8683Q11.3444 3.8358 11.3541 3.8041Q11.3637 3.7723 11.3764 3.7417Q11.3891 3.7111 11.4047 3.6818Q11.4203 3.6526 11.4388 3.625Q11.4572 3.5974 11.4782 3.5718Q11.4993 3.5462 11.5227 3.5227Q11.5462 3.4993 11.5718 3.4782Q11.5974 3.4572 11.625 3.4388Q11.6526 3.4203 11.6818 3.4047Q11.7111 3.3891 11.7417 3.3764Q11.7723 3.3637 11.8041 3.3541Q11.8358 3.3444 11.8683 3.338Q11.9008 3.3315 11.9338 3.3283Q11.9668 3.325 12 3.325Q12.0332 3.325 12.0662 3.3283Q12.0992 3.3315 12.1317 3.338Q12.1642 3.3444 12.1959 3.3541Q12.2277 3.3637 12.2583 3.3764Q12.2889 3.3891 12.3182 3.4047Q12.3474 3.4203 12.375 3.4388Q12.4026 3.4572 12.4282 3.4782Q12.4538 3.4993 12.4773 3.5227ZM11.4773 5.5227Q12.675 6.7204 12.675 8Q12.675 9.2796 11.4773 10.4773Q11.4538 10.5007 11.4282 10.5218Q11.4026 10.5428 11.375 10.5612Q11.3474 10.5797 11.3182 10.5953Q11.2889 10.6109 11.2583 10.6236Q11.2277 10.6363 11.1959 10.6459Q11.1642 10.6556 11.1317 10.662Q11.0992 10.6685 11.0662 10.6717Q11.0332 10.675 11 10.675Q10.9668 10.675 10.9338 10.6717Q10.9008 10.6685 10.8683 10.662Q10.8358 10.6556 10.8041 10.6459Q10.7723 10.6363 10.7417 10.6236Q10.7111 10.6109 10.6818 10.5953Q10.6526 10.5797 10.625 10.5612Q10.5974 10.5428 10.5718 10.5218Q10.5462 10.5007 10.5227 10.4773Q10.4993 10.4538 10.4782 10.4282Q10.4572 10.4026 10.4388 10.375Q10.4203 10.3474 10.4047 10.3182Q10.3891 10.2889 10.3764 10.2583Q10.3637 10.2277 10.3541 10.1959Q10.3444 10.1642 10.338 10.1317Q10.3315 10.0992 10.3282 10.0662Q10.325 10.0332 10.325 10Q10.325 9.9668 10.3282 9.9338Q10.3315 9.9008 10.338 9.8683Q10.3444 9.8358 10.3541 9.8041Q10.3637 9.7723 10.3764 9.7417Q10.3891 9.7111 10.4047 9.6818Q10.4203 9.6526 10.4388 9.625Q10.4572 9.5974 10.4782 9.5718Q10.4993 9.5462 10.5227 9.5227Q11.325 8.7204 11.325 8Q11.325 7.2796 10.5227 6.4773Q10.4993 6.4538 10.4782 6.4282Q10.4572 6.4026 10.4388 6.375Q10.4203 6.3474 10.4047 6.3182Q10.3891 6.2889 10.3764 6.2583Q10.3637 6.2277 10.3541 6.1959Q10.3444 6.1642 10.338 6.1317Q10.3315 6.0992 10.3282 6.0662Q10.325 6.0332 10.325 6Q10.325 5.9668 10.3282 5.9338Q10.3315 5.9008 10.338 5.8683Q10.3444 5.8358 10.3541 5.8041Q10.3637 5.7723 10.3764 5.7417Q10.3891 5.7111 10.4047 5.6818Q10.4203 5.6526 10.4388 5.625Q10.4572 5.5974 10.4782 5.5718Q10.4993 5.5462 10.5227 5.5227Q10.5462 5.4993 10.5718 5.4782Q10.5974 5.4572 10.625 5.4388Q10.6526 5.4203 10.6818 5.4047Q10.7111 5.3891 10.7417 5.3764Q10.7723 5.3637 10.8041 5.3541Q10.8358 5.3444 10.8683 5.338Q10.9008 5.3315 10.9338 5.3283Q10.9668 5.325 11 5.325Q11.0332 5.325 11.0662 5.3283Q11.0992 5.3315 11.1317 5.338Q11.1642 5.3444 11.1959 5.3541Q11.2277 5.3637 11.2583 5.3764Q11.2889 5.3891 11.3182 5.4047Q11.3474 5.4203 11.375 5.4388Q11.4026 5.4572 11.4282 5.4782Q11.4538 5.4993 11.4773 5.5227Z" fill="currentColor"/></svg><svg class="ds-icon" data-icon="volume-off" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.28 5.375H4.7411L8.0801 2.036Q8.1431 1.973 8.2172 1.9235Q8.2913 1.874 8.3737 1.8399Q8.456 1.8058 8.5434 1.7884Q8.6309 1.771 8.72 1.771Q8.8091 1.771 8.8966 1.7884Q8.984 1.8058 9.0663 1.8399Q9.1487 1.874 9.2228 1.9235Q9.2969 1.973 9.3599 2.036Q9.4872 2.1633 9.5561 2.3296Q9.625 2.496 9.625 2.676V13.324Q9.625 13.4132 9.6076 13.5006Q9.5902 13.588 9.5561 13.6703Q9.522 13.7527 9.4725 13.8268Q9.423 13.9009 9.3599 13.964Q9.2969 14.027 9.2228 14.0765Q9.1487 14.126 9.0663 14.1601Q8.984 14.1942 8.8966 14.2116Q8.8091 14.229 8.72 14.229Q8.54 14.229 8.3737 14.1601Q8.2074 14.0912 8.0801 13.9639L4.7411 10.625H2.28Q2.1909 10.625 2.1034 10.6076Q2.016 10.5902 1.9337 10.5561Q1.8513 10.522 1.7772 10.4725Q1.7031 10.423 1.6401 10.3599Q1.577 10.2969 1.5275 10.2228Q1.478 10.1487 1.4439 10.0663Q1.4098 9.984 1.3924 9.8966Q1.375 9.8091 1.375 9.72V6.28Q1.375 6.1909 1.3924 6.1034Q1.4098 6.016 1.4439 5.9337Q1.478 5.8513 1.5275 5.7772Q1.577 5.7031 1.6401 5.6401Q1.7031 5.577 1.7772 5.5275Q1.8513 5.478 1.9337 5.4439Q2.016 5.4098 2.1034 5.3924Q2.1909 5.375 2.28 5.375ZM2.625 6.625V9.375H5Q5.1243 9.375 5.2392 9.4226Q5.354 9.4701 5.4419 9.5581L8.375 12.4911V3.5089L5.4419 6.4419Q5.354 6.5298 5.2392 6.5774Q5.1243 6.625 5 6.625ZM11.7773 6.3227 12.5 7.0454 13.2227 6.3227Q13.2462 6.2993 13.2718 6.2782Q13.2974 6.2572 13.325 6.2388Q13.3526 6.2203 13.3818 6.2047Q13.4111 6.1891 13.4417 6.1764Q13.4723 6.1637 13.5041 6.1541Q13.5358 6.1444 13.5683 6.138Q13.6008 6.1315 13.6338 6.1283Q13.6668 6.125 13.7 6.125Q13.7332 6.125 13.7662 6.1283Q13.7992 6.1315 13.8317 6.138Q13.8642 6.1444 13.8959 6.1541Q13.9277 6.1637 13.9583 6.1764Q13.9889 6.1891 14.0182 6.2047Q14.0474 6.2203 14.075 6.2388Q14.1026 6.2572 14.1282 6.2782Q14.1538 6.2993 14.1773 6.3227Q14.2007 6.3462 14.2218 6.3718Q14.2428 6.3974 14.2612 6.425Q14.2797 6.4526 14.2953 6.4818Q14.3109 6.5111 14.3236 6.5417Q14.3363 6.5723 14.3459 6.6041Q14.3556 6.6358 14.362 6.6683Q14.3685 6.7008 14.3717 6.7338Q14.375 6.7668 14.375 6.8Q14.375 6.8332 14.3717 6.8662Q14.3685 6.8992 14.362 6.9317Q14.3556 6.9642 14.3459 6.9959Q14.3363 7.0277 14.3236 7.0583Q14.3109 7.0889 14.2953 7.1182Q14.2797 7.1474 14.2612 7.175Q14.2428 7.2026 14.2218 7.2282Q14.2007 7.2538 14.1773 7.2773L13.4546 8L14.1773 8.7227Q14.2007 8.7462 14.2218 8.7718Q14.2428 8.7974 14.2612 8.825Q14.2797 8.8526 14.2953 8.8818Q14.3109 8.9111 14.3236 8.9417Q14.3363 8.9723 14.3459 9.0041Q14.3556 9.0358 14.362 9.0683Q14.3685 9.1008 14.3717 9.1338Q14.375 9.1668 14.375 9.2Q14.375 9.2332 14.3717 9.2662Q14.3685 9.2992 14.362 9.3317Q14.3556 9.3642 14.3459 9.3959Q14.3363 9.4277 14.3236 9.4583Q14.3109 9.4889 14.2953 9.5182Q14.2797 9.5474 14.2612 9.575Q14.2428 9.6026 14.2218 9.6282Q14.2007 9.6538 14.1773 9.6773Q14.1538 9.7007 14.1282 9.7218Q14.1026 9.7428 14.075 9.7612Q14.0474 9.7797 14.0182 9.7953Q13.9889 9.8109 13.9583 9.8236Q13.9277 9.8363 13.8959 9.8459Q13.8642 9.8556 13.8317 9.862Q13.7992 9.8685 13.7662 9.8717Q13.7332 9.875 13.7 9.875Q13.6668 9.875 13.6338 9.8717Q13.6008 9.8685 13.5683 9.862Q13.5358 9.8556 13.5041 9.8459Q13.4723 9.8363 13.4417 9.8236Q13.4111 9.8109 13.3818 9.7953Q13.3526 9.7797 13.325 9.7612Q13.2974 9.7428 13.2718 9.7218Q13.2462 9.7007 13.2227 9.6773L12.5 8.9546L11.7773 9.6773Q11.7538 9.7007 11.7282 9.7218Q11.7026 9.7428 11.675 9.7612Q11.6474 9.7797 11.6182 9.7953Q11.5889 9.8109 11.5583 9.8236Q11.5277 9.8363 11.4959 9.8459Q11.4642 9.8556 11.4317 9.862Q11.3992 9.8685 11.3662 9.8717Q11.3332 9.875 11.3 9.875Q11.2668 9.875 11.2338 9.8717Q11.2008 9.8685 11.1683 9.862Q11.1358 9.8556 11.1041 9.8459Q11.0723 9.8363 11.0417 9.8236Q11.0111 9.8109 10.9818 9.7953Q10.9526 9.7797 10.925 9.7612Q10.8974 9.7428 10.8718 9.7218Q10.8462 9.7007 10.8227 9.6773Q10.7993 9.6538 10.7782 9.6282Q10.7572 9.6026 10.7388 9.575Q10.7203 9.5474 10.7047 9.5182Q10.6891 9.4889 10.6764 9.4583Q10.6637 9.4277 10.6541 9.3959Q10.6444 9.3642 10.638 9.3317Q10.6315 9.2992 10.6283 9.2662Q10.625 9.2332 10.625 9.2Q10.625 9.1668 10.6283 9.1338Q10.6315 9.1008 10.638 9.0683Q10.6444 9.0358 10.6541 9.0041Q10.6637 8.9723 10.6764 8.9417Q10.6891 8.9111 10.7047 8.8818Q10.7203 8.8526 10.7388 8.825Q10.7572 8.7974 10.7782 8.7718Q10.7993 8.7462 10.8227 8.7227L11.5454 8L10.8227 7.2773Q10.7993 7.2538 10.7782 7.2282Q10.7572 7.2026 10.7388 7.175Q10.7203 7.1474 10.7047 7.1182Q10.6891 7.0889 10.6764 7.0583Q10.6637 7.0277 10.6541 6.9959Q10.6444 6.9642 10.638 6.9317Q10.6315 6.8992 10.6283 6.8662Q10.625 6.8332 10.625 6.8Q10.625 6.7668 10.6283 6.7338Q10.6315 6.7008 10.638 6.6683Q10.6444 6.6358 10.6541 6.6041Q10.6637 6.5723 10.6764 6.5417Q10.6891 6.5111 10.7047 6.4818Q10.7203 6.4526 10.7388 6.425Q10.7572 6.3974 10.7782 6.3718Q10.7993 6.3462 10.8227 6.3227Q10.8462 6.2993 10.8718 6.2782Q10.8974 6.2572 10.925 6.2388Q10.9526 6.2203 10.9818 6.2047Q11.0111 6.1891 11.0417 6.1764Q11.0723 6.1637 11.1041 6.1541Q11.1358 6.1444 11.1683 6.138Q11.2008 6.1315 11.2338 6.1283Q11.2668 6.125 11.3 6.125Q11.3332 6.125 11.3662 6.1283Q11.3992 6.1315 11.4317 6.138Q11.4642 6.1444 11.4959 6.1541Q11.5277 6.1637 11.5583 6.1764Q11.5889 6.1891 11.6182 6.2047Q11.6474 6.2203 11.675 6.2388Q11.7026 6.2572 11.7282 6.2782Q11.7538 6.2993 11.7773 6.3227Z" fill="currentColor"/></svg></button>
     <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"><svg class="ds-icon" data-icon="contrast" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.375 8Q1.375 6.6526 1.8959 5.4211Q2.3988 4.232 3.3154 3.3154Q4.232 2.3988 5.4211 1.8959Q6.6526 1.375 8 1.375Q9.3474 1.375 10.5789 1.8959Q11.768 2.3988 12.6846 3.3154Q13.6012 4.232 14.1041 5.4211Q14.625 6.6526 14.625 8Q14.625 9.3474 14.1041 10.5789Q13.6012 11.768 12.6846 12.6846Q11.768 13.6012 10.5789 14.1041Q9.3474 14.625 8 14.625Q6.6526 14.625 5.4211 14.1041Q4.232 13.6012 3.3154 12.6846Q2.3988 11.768 1.8959 10.5789Q1.375 9.3474 1.375 8ZM2.625 8Q2.625 9.094 3.0471 10.092Q3.4551 11.0565 4.1993 11.8007Q4.9435 12.5449 5.908 12.9529Q6.906 13.375 8 13.375L8 2.625Q6.906 2.625 5.908 3.0471Q4.9435 3.4551 4.1993 4.1993Q3.4551 4.9435 3.0471 5.908Q2.625 6.906 2.625 8Z" fill="currentColor"/></svg></button>
   </header>
   <main>
@@ -30,12 +34,12 @@
         <p>My signature, across every project I make</p>
       </hgroup>
       <ul class="ds-meta">
-        <li class="ds-label"><span class="ds-dot" aria-hidden="true"></span>Version 2.0</li>
-        <li class="ds-label"><time datetime="2026-11-18">18 November 2026</time></li>
+        <li class="ds-label"><span class="ds-dot" aria-hidden="true"></span>Version 3.0</li>
+        <li class="ds-label"><time datetime="2026-11-29">29 November 2026</time></li>
       </ul>
       <section class="ds-section">
-        <p>This is how my projects look and read. Large reading type leads every page, line vectors and rounded icons give it an engineered feel, and one orange accent appears at most twice. <span class="ds-muted">This page is the complete definition: every token, component and rule a person or an agent needs to build a site with the system is here, and nothing outside it is part of the system.</span></p>
-        <p class="ds-muted">Read the <a href="#principles">principles</a>, then <a href="#color">color</a>, <a href="#type">type</a>, <a href="#space">space</a> and <a href="#layout">layout</a>. Build with the <a href="#components">components</a>, <a href="#stack">icons and vectors</a> and <a href="#recipes">page recipes</a>, check the <a href="#rules">rules</a>, and <a href="#agents">brief an agent</a> or <a href="#install">install</a> the files.</p>
+        <p>This is how my projects look, read and sound. Allo carries every page in large, precise type; icons, vectors and sounds from the stack do the explaining; and one blue accent appears at most twice. <span class="ds-muted">This page is the complete definition: every token, component and rule a person or an agent needs to build a site with the system is here, and nothing outside it is part of the system.</span></p>
+        <p class="ds-muted">Read the <a href="#principles">principles</a>, then <a href="#color">color</a>, <a href="#type">type</a>, <a href="#space">space</a> and <a href="#layout">layout</a>. Build with the <a href="#components">components</a>, <a href="#stack">icons, vectors and sounds</a> and <a href="#recipes">page recipes</a>, check the <a href="#rules">rules</a>, and <a href="#agents">brief an agent</a> or <a href="#install">install</a> the files.</p>
       </section>
 
       <figure class="ds-wide" id="opening-figure">
@@ -58,9 +62,9 @@
       <section class="ds-section" id="principles">
         <h2>Principles</h2>
         <ol class="ds-index">
-          <li><span class="ds-label">01</span><div><h3>Text leads</h3><p>Reading type is 21 px at desktop widths and carries the page. Nothing is set larger than the title.</p></div></li>
-          <li><span class="ds-label">02</span><div><h3>Figures explain</h3><p>Vectors from @hugocxl/vectors show the subject, and icons from @hugocxl/icons label actions. Neither is ever decoration.</p></div></li>
-          <li><span class="ds-label">03</span><div><h3>One accent</h3><p>Orange marks at most two things on a page: one phrase in the statement and one status dot. Hues and status colors mark only icons and dots.</p></div></li>
+          <li><span class="ds-label">01</span><div><h3>Text leads</h3><p>Allo at 21 px carries the page, and the title sets the scale at nearly twice that. Nothing is set larger than the title.</p></div></li>
+          <li><span class="ds-label">02</span><div><h3>The stack explains</h3><p>Vectors from @hugocxl/vectors show the subject, icons from @hugocxl/icons label what people can do, and sounds from @hugocxl/sounds confirm what they did. None of them is ever decoration.</p></div></li>
+          <li><span class="ds-label">03</span><div><h3>One accent</h3><p>Blue marks at most two things on a page: one phrase in the statement and one status dot, plus the focus ring. Hues and status colors mark only icons and dots.</p></div></li>
           <li><span class="ds-label">04</span><div><h3>Closed vocabulary</h3><p>Pages use the thirteen components below in a recipe’s order. Anything else is a proposal, not part of the system.</p></div></li>
           <li><span class="ds-label">05</span><div><h3>Every rule is checkable</h3><p>Each value is a token, and each token is checked in a browser test.</p></div></li>
         </ol>
@@ -68,23 +72,23 @@
 
       <section class="ds-section" id="color">
         <h2>Color</h2>
-        <p>The paper and the orange come from Superlogical. The ink and greys are neutral, with no tint. <span class="ds-muted">Muted text is dark enough for supporting copy to meet WCAG AA. Superlogical’s lighter grey survives as <code>faint</code>, for placeholders only.</span></p>
+        <p>Apple’s neutral greys and one system blue. The canvas is the cool off-white of a product page, and dark mode is true black. <span class="ds-muted">Muted text is dark enough for supporting copy to meet WCAG AA. <code>faint</code> is for placeholders only.</span></p>
         <div class="ds-table-scroll" tabindex="0">
           <table class="ds-table doc-palette">
             <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>canvas</code></th><td><span class="doc-chip" style="background:#f5f5f4"></span><code>#f5f5f4</code></td><td><span class="doc-chip" style="background:#111111"></span><code>#111111</code></td><td>Page background</td></tr>
-              <tr><th scope="row"><code>ink</code></th><td><span class="doc-chip" style="background:#171717"></span><code>#171717</code></td><td><span class="doc-chip" style="background:#ededed"></span><code>#ededed</code></td><td>Text, filled button</td></tr>
-              <tr><th scope="row"><code>muted</code></th><td><span class="doc-chip" style="background:#6e6e6e"></span><code>#6e6e6e</code></td><td><span class="doc-chip" style="background:#7d7d7d"></span><code>#7d7d7d</code></td><td>Byline, headings, labels, supporting text</td></tr>
-              <tr><th scope="row"><code>faint</code></th><td><span class="doc-chip" style="background:#b3b3b3"></span><code>#b3b3b3</code></td><td><span class="doc-chip" style="background:#737373"></span><code>#737373</code></td><td>Placeholder text only</td></tr>
-              <tr><th scope="row"><code>rule</code></th><td><span class="doc-chip" style="background:#1717171f"></span><code>#1717171f</code></td><td><span class="doc-chip" style="background:#ededed24"></span><code>#ededed24</code></td><td>Hairlines, borders</td></tr>
-              <tr><th scope="row"><code>surface</code></th><td><span class="doc-chip" style="background:#ebebea"></span><code>#ebebea</code></td><td><span class="doc-chip" style="background:#1c1c1c"></span><code>#1c1c1c</code></td><td>Media and code backgrounds</td></tr>
-              <tr><th scope="row"><code>accent</code></th><td><span class="doc-chip" style="background:#fe9369"></span><code>#fe9369</code></td><td><span class="doc-chip" style="background:#fe9369"></span><code>#fe9369</code></td><td>Status dot</td></tr>
-              <tr><th scope="row"><code>accent-text</code></th><td><span class="doc-chip" style="background:#ce7755"></span><code>#ce7755</code></td><td><span class="doc-chip" style="background:#fe9369"></span><code>#fe9369</code></td><td>One phrase at title size</td></tr>
+              <tr><th scope="row"><code>canvas</code></th><td><span class="doc-chip" style="background:#f5f5f7"></span><code>#f5f5f7</code></td><td><span class="doc-chip" style="background:#000000"></span><code>#000000</code></td><td>Page background</td></tr>
+              <tr><th scope="row"><code>ink</code></th><td><span class="doc-chip" style="background:#1d1d1f"></span><code>#1d1d1f</code></td><td><span class="doc-chip" style="background:#f5f5f7"></span><code>#f5f5f7</code></td><td>Text, filled button</td></tr>
+              <tr><th scope="row"><code>muted</code></th><td><span class="doc-chip" style="background:#6e6e73"></span><code>#6e6e73</code></td><td><span class="doc-chip" style="background:#86868b"></span><code>#86868b</code></td><td>Byline, headings, labels, supporting text</td></tr>
+              <tr><th scope="row"><code>faint</code></th><td><span class="doc-chip" style="background:#aeaeb2"></span><code>#aeaeb2</code></td><td><span class="doc-chip" style="background:#636366"></span><code>#636366</code></td><td>Placeholder text only</td></tr>
+              <tr><th scope="row"><code>rule</code></th><td><span class="doc-chip" style="background:#1d1d1f1f"></span><code>#1d1d1f1f</code></td><td><span class="doc-chip" style="background:#f5f5f724"></span><code>#f5f5f724</code></td><td>Hairlines, borders</td></tr>
+              <tr><th scope="row"><code>surface</code></th><td><span class="doc-chip" style="background:#e8e8ed"></span><code>#e8e8ed</code></td><td><span class="doc-chip" style="background:#1c1c1e"></span><code>#1c1c1e</code></td><td>Media and code backgrounds</td></tr>
+              <tr><th scope="row"><code>accent</code></th><td><span class="doc-chip" style="background:#0071e3"></span><code>#0071e3</code></td><td><span class="doc-chip" style="background:#0a84ff"></span><code>#0a84ff</code></td><td>Status dot, focus ring</td></tr>
+              <tr><th scope="row"><code>accent-text</code></th><td><span class="doc-chip" style="background:#0066cc"></span><code>#0066cc</code></td><td><span class="doc-chip" style="background:#2997ff"></span><code>#2997ff</code></td><td>One phrase in the statement</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Use the accent at most twice per page: once as <code>.ds-accent</code> on the last two or three words of the statement, and once as the <code>.ds-dot</code> before a status label. <span class="ds-muted">On paper the orange reaches 3:1 only at title size, so it never colors body text, links, buttons, backgrounds or rules.</span></p>
+        <p>Use the accent at most twice per page: once as <code>.ds-accent</code> on the last two or three words of the statement, and once as the <code>.ds-dot</code> before a status label. <span class="ds-muted">The keyboard focus ring is blue too, as on Apple platforms, and does not count. The accent never colors body text, links, buttons, backgrounds or rules.</span></p>
 
         <h3 class="doc-rule-head" id="hues">Hues</h3>
         <p>Eleven hues color marks: colored icons and status dots, never text or fills. They take after the <a href="https://diffs.com/icons">diffs.com icon palette</a>. <span class="ds-muted">The dark values are the reference’s own, with violet and purple lifted for contrast. The light values are deeper versions of the same hues. Each one reaches 3:1 on the canvas and the surface in its theme.</span></p>
@@ -118,7 +122,7 @@
               <tr><th scope="row"><code>warning</code></th><td><code>yellow</code></td><td><span class="doc-chip" style="background:#a08005"></span><code>#a08005</code></td><td><span class="doc-chip" style="background:#ceab3c"></span><code>#ceab3c</code></td><td>Needs attention soon</td></tr>
               <tr><th scope="row"><code>error</code></th><td><code>red</code></td><td><span class="doc-chip" style="background:#c43d3d"></span><code>#c43d3d</code></td><td><span class="doc-chip" style="background:#c43d3d"></span><code>#c43d3d</code></td><td>Failed, down, invalid</td></tr>
               <tr><th scope="row"><code>info</code></th><td><code>blue</code></td><td><span class="doc-chip" style="background:#3f83ce"></span><code>#3f83ce</code></td><td><span class="doc-chip" style="background:#3f83ce"></span><code>#3f83ce</code></td><td>Scheduled, planned</td></tr>
-              <tr><th scope="row"><code>neutral</code></th><td><code>muted</code></td><td><span class="doc-chip" style="background:#6e6e6e"></span><code>#6e6e6e</code></td><td><span class="doc-chip" style="background:#7d7d7d"></span><code>#7d7d7d</code></td><td>Draft, paused, archived</td></tr>
+              <tr><th scope="row"><code>neutral</code></th><td><code>muted</code></td><td><span class="doc-chip" style="background:#6e6e73"></span><code>#6e6e73</code></td><td><span class="doc-chip" style="background:#86868b"></span><code>#86868b</code></td><td>Draft, paused, archived</td></tr>
             </tbody>
           </table>
         </div>
@@ -148,12 +152,12 @@
 
       <section class="ds-section" id="type">
         <h2>Type</h2>
-        <p>Geist Sans for everything people read and Geist Mono for labels, dates and code. Both are bundled. <span class="ds-muted">There are six styles and three weights: 300 for reading, 400 for headings and controls, 500 for the title and emphasis. The wordmark alone uses 600.</span></p>
+        <p><a href="https://allo.joshpuckett.me">Allo</a> for everything people read and Geist Mono for labels, dates and code. Both are bundled. <span class="ds-muted">Allo is drawn from Inter, with its roundness fixed at 25 so it stays engineered with a little warmth, and its optical size follows the type size like SF Pro’s. There are six styles and three weights: 400 for reading, 500 for headings and controls, 600 for the title and emphasis. The wordmark alone uses 700.</span></p>
         <ol class="ds-index doc-type">
-          <li><span class="ds-label">Title</span><div><p class="ds-title">Public testing is beginning</p><p class="ds-label">1.4 × reading · 500 · 1.15 · −0.02em</p></div></li>
-          <li><span class="ds-label">Reading</span><div><p>Text leads the composition, and figures follow it.</p><p class="ds-label">min(1rem + 0.36vw, 1.54rem) · 300 · 1.3 · −0.01em</p></div></li>
-          <li><span class="ds-label">Heading</span><div><p class="ds-muted">What is available</p><p class="ds-label">Reading size · 400 · muted</p></div></li>
-          <li><span class="ds-label">Small</span><div><p class="doc-small">Captions for grid items and table cells.</p><p class="ds-label">0.8 × reading · 300 · 1.4</p></div></li>
+          <li><span class="ds-label">Title</span><div><p class="ds-title">Public testing is beginning</p><p class="ds-label">1.8 × reading · 600 · 1.08 · −0.028em</p></div></li>
+          <li><span class="ds-label">Reading</span><div><p>Text leads the composition, and figures follow it.</p><p class="ds-label">min(1rem + 0.36vw, 1.54rem) · 400 · 1.4 · −0.011em</p></div></li>
+          <li><span class="ds-label">Heading</span><div><p class="ds-muted">What is available</p><p class="ds-label">Reading size · 500 · muted</p></div></li>
+          <li><span class="ds-label">Small</span><div><p class="doc-small">Captions for grid items and table cells.</p><p class="ds-label">0.8 × reading · 400 · 1.4</p></div></li>
           <li><span class="ds-label">Label</span><div><p class="ds-label">5 October 2026</p><p class="ds-label">Mono 13px · 400 · 0.08em · uppercase</p></div></li>
           <li><span class="ds-label">Mono</span><div><p class="doc-mono">Press kit</p><p class="ds-label">Mono 15px · 400 · footer links</p></div></li>
         </ol>
@@ -179,7 +183,7 @@
             </tbody>
           </table>
         </div>
-        <p class="ds-muted">Radii are 6px for controls and code, 12px for media and the field, and a full pill for the pager. Every interactive target is at least 44px. Nothing has a shadow.</p>
+        <p class="ds-muted">Radii are 10px for code and tables, 20px for media and the field, and a full pill for the button, the pager and the icon buttons. Every interactive target is at least 44px. Nothing has a shadow.</p>
       </section>
 
       <section class="ds-section" id="layout">
@@ -207,12 +211,13 @@
 
         <div class="doc-component" id="c-masthead" data-wide>
           <h3><code>masthead</code></h3>
-          <p class="ds-muted">Wordmark, up to three text links, and the theme button. It is always the first element in the body.</p>
+          <p class="ds-muted">Wordmark, up to three text links, the sound switch and the theme button. It is always the first element in the body.</p>
           <div class="doc-specimen" data-component="masthead">
             <header class="ds-masthead">
               <a class="ds-wordmark" href="/">Fieldwork</a>
               <a href="/changelog">Changelog</a>
               <a href="/docs">Docs</a>
+              <button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true"><svg class="ds-icon" data-icon="volume" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.28 5.375H4.7411L8.0801 2.036Q8.1431 1.973 8.2172 1.9235Q8.2913 1.874 8.3737 1.8399Q8.456 1.8058 8.5434 1.7884Q8.6309 1.771 8.72 1.771Q8.8091 1.771 8.8966 1.7884Q8.984 1.8058 9.0663 1.8399Q9.1487 1.874 9.2228 1.9235Q9.2969 1.973 9.3599 2.036Q9.4872 2.1633 9.5561 2.3296Q9.625 2.496 9.625 2.676V13.324Q9.625 13.4132 9.6076 13.5006Q9.5902 13.588 9.5561 13.6703Q9.522 13.7527 9.4725 13.8268Q9.423 13.9009 9.3599 13.964Q9.2969 14.027 9.2228 14.0765Q9.1487 14.126 9.0663 14.1601Q8.984 14.1942 8.8966 14.2116Q8.8091 14.229 8.72 14.229Q8.54 14.229 8.3737 14.1601Q8.2074 14.0912 8.0801 13.9639L4.7411 10.625H2.28Q2.1909 10.625 2.1034 10.6076Q2.016 10.5902 1.9337 10.5561Q1.8513 10.522 1.7772 10.4725Q1.7031 10.423 1.6401 10.3599Q1.577 10.2969 1.5275 10.2228Q1.478 10.1487 1.4439 10.0663Q1.4098 9.984 1.3924 9.8966Q1.375 9.8091 1.375 9.72V6.28Q1.375 6.1909 1.3924 6.1034Q1.4098 6.016 1.4439 5.9337Q1.478 5.8513 1.5275 5.7772Q1.577 5.7031 1.6401 5.6401Q1.7031 5.577 1.7772 5.5275Q1.8513 5.478 1.9337 5.4439Q2.016 5.4098 2.1034 5.3924Q2.1909 5.375 2.28 5.375ZM2.625 6.625V9.375H5Q5.1243 9.375 5.2392 9.4226Q5.354 9.4701 5.4419 9.5581L8.375 12.4911V3.5089L5.4419 6.4419Q5.354 6.5298 5.2392 6.5774Q5.1243 6.625 5 6.625ZM12.4773 3.5227Q14.675 5.7204 14.675 8Q14.675 10.2796 12.4773 12.4773Q12.4538 12.5007 12.4282 12.5218Q12.4026 12.5428 12.375 12.5612Q12.3474 12.5797 12.3182 12.5953Q12.2889 12.6109 12.2583 12.6236Q12.2277 12.6363 12.1959 12.6459Q12.1642 12.6556 12.1317 12.662Q12.0992 12.6685 12.0662 12.6717Q12.0332 12.675 12 12.675Q11.9668 12.675 11.9338 12.6717Q11.9008 12.6685 11.8683 12.662Q11.8358 12.6556 11.8041 12.6459Q11.7723 12.6363 11.7417 12.6236Q11.7111 12.6109 11.6818 12.5953Q11.6526 12.5797 11.625 12.5612Q11.5974 12.5428 11.5718 12.5218Q11.5462 12.5007 11.5227 12.4773Q11.4993 12.4538 11.4782 12.4282Q11.4572 12.4026 11.4388 12.375Q11.4203 12.3474 11.4047 12.3182Q11.3891 12.2889 11.3764 12.2583Q11.3637 12.2277 11.3541 12.1959Q11.3444 12.1642 11.338 12.1317Q11.3315 12.0992 11.3283 12.0662Q11.325 12.0332 11.325 12Q11.325 11.9668 11.3283 11.9338Q11.3315 11.9008 11.338 11.8683Q11.3444 11.8358 11.3541 11.8041Q11.3637 11.7723 11.3764 11.7417Q11.3891 11.7111 11.4047 11.6818Q11.4203 11.6526 11.4388 11.625Q11.4572 11.5974 11.4782 11.5718Q11.4993 11.5462 11.5227 11.5227Q13.325 9.7204 13.325 8Q13.325 6.2796 11.5227 4.4773Q11.4993 4.4538 11.4782 4.4282Q11.4572 4.4026 11.4388 4.375Q11.4203 4.3474 11.4047 4.3182Q11.3891 4.2889 11.3764 4.2583Q11.3637 4.2277 11.3541 4.1959Q11.3444 4.1642 11.338 4.1317Q11.3315 4.0992 11.3283 4.0662Q11.325 4.0332 11.325 4Q11.325 3.9668 11.3283 3.9338Q11.3315 3.9008 11.338 3.8683Q11.3444 3.8358 11.3541 3.8041Q11.3637 3.7723 11.3764 3.7417Q11.3891 3.7111 11.4047 3.6818Q11.4203 3.6526 11.4388 3.625Q11.4572 3.5974 11.4782 3.5718Q11.4993 3.5462 11.5227 3.5227Q11.5462 3.4993 11.5718 3.4782Q11.5974 3.4572 11.625 3.4388Q11.6526 3.4203 11.6818 3.4047Q11.7111 3.3891 11.7417 3.3764Q11.7723 3.3637 11.8041 3.3541Q11.8358 3.3444 11.8683 3.338Q11.9008 3.3315 11.9338 3.3283Q11.9668 3.325 12 3.325Q12.0332 3.325 12.0662 3.3283Q12.0992 3.3315 12.1317 3.338Q12.1642 3.3444 12.1959 3.3541Q12.2277 3.3637 12.2583 3.3764Q12.2889 3.3891 12.3182 3.4047Q12.3474 3.4203 12.375 3.4388Q12.4026 3.4572 12.4282 3.4782Q12.4538 3.4993 12.4773 3.5227ZM11.4773 5.5227Q12.675 6.7204 12.675 8Q12.675 9.2796 11.4773 10.4773Q11.4538 10.5007 11.4282 10.5218Q11.4026 10.5428 11.375 10.5612Q11.3474 10.5797 11.3182 10.5953Q11.2889 10.6109 11.2583 10.6236Q11.2277 10.6363 11.1959 10.6459Q11.1642 10.6556 11.1317 10.662Q11.0992 10.6685 11.0662 10.6717Q11.0332 10.675 11 10.675Q10.9668 10.675 10.9338 10.6717Q10.9008 10.6685 10.8683 10.662Q10.8358 10.6556 10.8041 10.6459Q10.7723 10.6363 10.7417 10.6236Q10.7111 10.6109 10.6818 10.5953Q10.6526 10.5797 10.625 10.5612Q10.5974 10.5428 10.5718 10.5218Q10.5462 10.5007 10.5227 10.4773Q10.4993 10.4538 10.4782 10.4282Q10.4572 10.4026 10.4388 10.375Q10.4203 10.3474 10.4047 10.3182Q10.3891 10.2889 10.3764 10.2583Q10.3637 10.2277 10.3541 10.1959Q10.3444 10.1642 10.338 10.1317Q10.3315 10.0992 10.3282 10.0662Q10.325 10.0332 10.325 10Q10.325 9.9668 10.3282 9.9338Q10.3315 9.9008 10.338 9.8683Q10.3444 9.8358 10.3541 9.8041Q10.3637 9.7723 10.3764 9.7417Q10.3891 9.7111 10.4047 9.6818Q10.4203 9.6526 10.4388 9.625Q10.4572 9.5974 10.4782 9.5718Q10.4993 9.5462 10.5227 9.5227Q11.325 8.7204 11.325 8Q11.325 7.2796 10.5227 6.4773Q10.4993 6.4538 10.4782 6.4282Q10.4572 6.4026 10.4388 6.375Q10.4203 6.3474 10.4047 6.3182Q10.3891 6.2889 10.3764 6.2583Q10.3637 6.2277 10.3541 6.1959Q10.3444 6.1642 10.338 6.1317Q10.3315 6.0992 10.3282 6.0662Q10.325 6.0332 10.325 6Q10.325 5.9668 10.3282 5.9338Q10.3315 5.9008 10.338 5.8683Q10.3444 5.8358 10.3541 5.8041Q10.3637 5.7723 10.3764 5.7417Q10.3891 5.7111 10.4047 5.6818Q10.4203 5.6526 10.4388 5.625Q10.4572 5.5974 10.4782 5.5718Q10.4993 5.5462 10.5227 5.5227Q10.5462 5.4993 10.5718 5.4782Q10.5974 5.4572 10.625 5.4388Q10.6526 5.4203 10.6818 5.4047Q10.7111 5.3891 10.7417 5.3764Q10.7723 5.3637 10.8041 5.3541Q10.8358 5.3444 10.8683 5.338Q10.9008 5.3315 10.9338 5.3283Q10.9668 5.325 11 5.325Q11.0332 5.325 11.0662 5.3283Q11.0992 5.3315 11.1317 5.338Q11.1642 5.3444 11.1959 5.3541Q11.2277 5.3637 11.2583 5.3764Q11.2889 5.3891 11.3182 5.4047Q11.3474 5.4203 11.375 5.4388Q11.4026 5.4572 11.4282 5.4782Q11.4538 5.4993 11.4773 5.5227Z" fill="currentColor"/></svg><svg class="ds-icon" data-icon="volume-off" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.28 5.375H4.7411L8.0801 2.036Q8.1431 1.973 8.2172 1.9235Q8.2913 1.874 8.3737 1.8399Q8.456 1.8058 8.5434 1.7884Q8.6309 1.771 8.72 1.771Q8.8091 1.771 8.8966 1.7884Q8.984 1.8058 9.0663 1.8399Q9.1487 1.874 9.2228 1.9235Q9.2969 1.973 9.3599 2.036Q9.4872 2.1633 9.5561 2.3296Q9.625 2.496 9.625 2.676V13.324Q9.625 13.4132 9.6076 13.5006Q9.5902 13.588 9.5561 13.6703Q9.522 13.7527 9.4725 13.8268Q9.423 13.9009 9.3599 13.964Q9.2969 14.027 9.2228 14.0765Q9.1487 14.126 9.0663 14.1601Q8.984 14.1942 8.8966 14.2116Q8.8091 14.229 8.72 14.229Q8.54 14.229 8.3737 14.1601Q8.2074 14.0912 8.0801 13.9639L4.7411 10.625H2.28Q2.1909 10.625 2.1034 10.6076Q2.016 10.5902 1.9337 10.5561Q1.8513 10.522 1.7772 10.4725Q1.7031 10.423 1.6401 10.3599Q1.577 10.2969 1.5275 10.2228Q1.478 10.1487 1.4439 10.0663Q1.4098 9.984 1.3924 9.8966Q1.375 9.8091 1.375 9.72V6.28Q1.375 6.1909 1.3924 6.1034Q1.4098 6.016 1.4439 5.9337Q1.478 5.8513 1.5275 5.7772Q1.577 5.7031 1.6401 5.6401Q1.7031 5.577 1.7772 5.5275Q1.8513 5.478 1.9337 5.4439Q2.016 5.4098 2.1034 5.3924Q2.1909 5.375 2.28 5.375ZM2.625 6.625V9.375H5Q5.1243 9.375 5.2392 9.4226Q5.354 9.4701 5.4419 9.5581L8.375 12.4911V3.5089L5.4419 6.4419Q5.354 6.5298 5.2392 6.5774Q5.1243 6.625 5 6.625ZM11.7773 6.3227 12.5 7.0454 13.2227 6.3227Q13.2462 6.2993 13.2718 6.2782Q13.2974 6.2572 13.325 6.2388Q13.3526 6.2203 13.3818 6.2047Q13.4111 6.1891 13.4417 6.1764Q13.4723 6.1637 13.5041 6.1541Q13.5358 6.1444 13.5683 6.138Q13.6008 6.1315 13.6338 6.1283Q13.6668 6.125 13.7 6.125Q13.7332 6.125 13.7662 6.1283Q13.7992 6.1315 13.8317 6.138Q13.8642 6.1444 13.8959 6.1541Q13.9277 6.1637 13.9583 6.1764Q13.9889 6.1891 14.0182 6.2047Q14.0474 6.2203 14.075 6.2388Q14.1026 6.2572 14.1282 6.2782Q14.1538 6.2993 14.1773 6.3227Q14.2007 6.3462 14.2218 6.3718Q14.2428 6.3974 14.2612 6.425Q14.2797 6.4526 14.2953 6.4818Q14.3109 6.5111 14.3236 6.5417Q14.3363 6.5723 14.3459 6.6041Q14.3556 6.6358 14.362 6.6683Q14.3685 6.7008 14.3717 6.7338Q14.375 6.7668 14.375 6.8Q14.375 6.8332 14.3717 6.8662Q14.3685 6.8992 14.362 6.9317Q14.3556 6.9642 14.3459 6.9959Q14.3363 7.0277 14.3236 7.0583Q14.3109 7.0889 14.2953 7.1182Q14.2797 7.1474 14.2612 7.175Q14.2428 7.2026 14.2218 7.2282Q14.2007 7.2538 14.1773 7.2773L13.4546 8L14.1773 8.7227Q14.2007 8.7462 14.2218 8.7718Q14.2428 8.7974 14.2612 8.825Q14.2797 8.8526 14.2953 8.8818Q14.3109 8.9111 14.3236 8.9417Q14.3363 8.9723 14.3459 9.0041Q14.3556 9.0358 14.362 9.0683Q14.3685 9.1008 14.3717 9.1338Q14.375 9.1668 14.375 9.2Q14.375 9.2332 14.3717 9.2662Q14.3685 9.2992 14.362 9.3317Q14.3556 9.3642 14.3459 9.3959Q14.3363 9.4277 14.3236 9.4583Q14.3109 9.4889 14.2953 9.5182Q14.2797 9.5474 14.2612 9.575Q14.2428 9.6026 14.2218 9.6282Q14.2007 9.6538 14.1773 9.6773Q14.1538 9.7007 14.1282 9.7218Q14.1026 9.7428 14.075 9.7612Q14.0474 9.7797 14.0182 9.7953Q13.9889 9.8109 13.9583 9.8236Q13.9277 9.8363 13.8959 9.8459Q13.8642 9.8556 13.8317 9.862Q13.7992 9.8685 13.7662 9.8717Q13.7332 9.875 13.7 9.875Q13.6668 9.875 13.6338 9.8717Q13.6008 9.8685 13.5683 9.862Q13.5358 9.8556 13.5041 9.8459Q13.4723 9.8363 13.4417 9.8236Q13.4111 9.8109 13.3818 9.7953Q13.3526 9.7797 13.325 9.7612Q13.2974 9.7428 13.2718 9.7218Q13.2462 9.7007 13.2227 9.6773L12.5 8.9546L11.7773 9.6773Q11.7538 9.7007 11.7282 9.7218Q11.7026 9.7428 11.675 9.7612Q11.6474 9.7797 11.6182 9.7953Q11.5889 9.8109 11.5583 9.8236Q11.5277 9.8363 11.4959 9.8459Q11.4642 9.8556 11.4317 9.862Q11.3992 9.8685 11.3662 9.8717Q11.3332 9.875 11.3 9.875Q11.2668 9.875 11.2338 9.8717Q11.2008 9.8685 11.1683 9.862Q11.1358 9.8556 11.1041 9.8459Q11.0723 9.8363 11.0417 9.8236Q11.0111 9.8109 10.9818 9.7953Q10.9526 9.7797 10.925 9.7612Q10.8974 9.7428 10.8718 9.7218Q10.8462 9.7007 10.8227 9.6773Q10.7993 9.6538 10.7782 9.6282Q10.7572 9.6026 10.7388 9.575Q10.7203 9.5474 10.7047 9.5182Q10.6891 9.4889 10.6764 9.4583Q10.6637 9.4277 10.6541 9.3959Q10.6444 9.3642 10.638 9.3317Q10.6315 9.2992 10.6283 9.2662Q10.625 9.2332 10.625 9.2Q10.625 9.1668 10.6283 9.1338Q10.6315 9.1008 10.638 9.0683Q10.6444 9.0358 10.6541 9.0041Q10.6637 8.9723 10.6764 8.9417Q10.6891 8.9111 10.7047 8.8818Q10.7203 8.8526 10.7388 8.825Q10.7572 8.7974 10.7782 8.7718Q10.7993 8.7462 10.8227 8.7227L11.5454 8L10.8227 7.2773Q10.7993 7.2538 10.7782 7.2282Q10.7572 7.2026 10.7388 7.175Q10.7203 7.1474 10.7047 7.1182Q10.6891 7.0889 10.6764 7.0583Q10.6637 7.0277 10.6541 6.9959Q10.6444 6.9642 10.638 6.9317Q10.6315 6.8992 10.6283 6.8662Q10.625 6.8332 10.625 6.8Q10.625 6.7668 10.6283 6.7338Q10.6315 6.7008 10.638 6.6683Q10.6444 6.6358 10.6541 6.6041Q10.6637 6.5723 10.6764 6.5417Q10.6891 6.5111 10.7047 6.4818Q10.7203 6.4526 10.7388 6.425Q10.7572 6.3974 10.7782 6.3718Q10.7993 6.3462 10.8227 6.3227Q10.8462 6.2993 10.8718 6.2782Q10.8974 6.2572 10.925 6.2388Q10.9526 6.2203 10.9818 6.2047Q11.0111 6.1891 11.0417 6.1764Q11.0723 6.1637 11.1041 6.1541Q11.1358 6.1444 11.1683 6.138Q11.2008 6.1315 11.2338 6.1283Q11.2668 6.125 11.3 6.125Q11.3332 6.125 11.3662 6.1283Q11.3992 6.1315 11.4317 6.138Q11.4642 6.1444 11.4959 6.1541Q11.5277 6.1637 11.5583 6.1764Q11.5889 6.1891 11.6182 6.2047Q11.6474 6.2203 11.675 6.2388Q11.7026 6.2572 11.7282 6.2782Q11.7538 6.2993 11.7773 6.3227Z" fill="currentColor"/></svg></button>
               <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"><svg class="ds-icon" data-icon="contrast" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.375 8Q1.375 6.6526 1.8959 5.4211Q2.3988 4.232 3.3154 3.3154Q4.232 2.3988 5.4211 1.8959Q6.6526 1.375 8 1.375Q9.3474 1.375 10.5789 1.8959Q11.768 2.3988 12.6846 3.3154Q13.6012 4.232 14.1041 5.4211Q14.625 6.6526 14.625 8Q14.625 9.3474 14.1041 10.5789Q13.6012 11.768 12.6846 12.6846Q11.768 13.6012 10.5789 14.1041Q9.3474 14.625 8 14.625Q6.6526 14.625 5.4211 14.1041Q4.232 13.6012 3.3154 12.6846Q2.3988 11.768 1.8959 10.5789Q1.375 9.3474 1.375 8ZM2.625 8Q2.625 9.094 3.0471 10.092Q3.4551 11.0565 4.1993 11.8007Q4.9435 12.5449 5.908 12.9529Q6.906 13.375 8 13.375L8 2.625Q6.906 2.625 5.908 3.0471Q4.9435 3.4551 4.1993 4.1993Q3.4551 4.9435 3.0471 5.908Q2.625 6.906 2.625 8Z" fill="currentColor"/></svg></button>
             </header>
           </div>
@@ -327,7 +332,7 @@
 
         <div class="doc-component" id="c-button">
           <h3><code>button</code></h3>
-          <p class="ds-muted">The one filled action on a page. Use an anchor for navigation and a button for an action. Every other action is an underlined text link.</p>
+          <p class="ds-muted">The one filled action on a page, a pill in ink. Use an anchor for navigation and a button for an action. Every other action is an underlined text link.</p>
           <div class="doc-specimen" data-component="button">
             <a class="ds-button" href="/download">Download for macOS</a>
           </div>
@@ -370,9 +375,9 @@
       </section>
 
       <section class="ds-section" id="stack">
-        <h2>Icons and vectors</h2>
-        <p>Pages draw with two companion libraries and nothing else. <a href="https://hugocxl.github.io/stack/icons/">@hugocxl/icons</a> label actions, and <a href="https://hugocxl.github.io/stack/vectors/">@hugocxl/vectors</a> illustrate ideas. <span class="ds-muted">Both draw in the color of the text around them, so they follow the theme and leave the accent alone. No other icon set, illustration, emoji or symbol character may stand in for them.</span></p>
-        <div class="ds-code"><pre tabindex="0"><code>npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors</code></pre><button type="button">Copy</button></div>
+        <h2>Icons, vectors and sounds</h2>
+        <p>The system is half of the signature; the other half is three companion libraries, and nothing else. <a href="https://hugocxl.github.io/stack/icons/">@hugocxl/icons</a> label what people can do, <a href="https://hugocxl.github.io/stack/vectors/">@hugocxl/vectors</a> illustrate what you mean, and <a href="https://hugocxl.github.io/stack/sounds/">@hugocxl/sounds</a> confirm what the hand did. <span class="ds-muted">Icons and vectors draw in the color of the text around them, so they follow the theme and leave the accent alone. No other icon set, illustration, emoji, symbol character or interface sound may stand in for them.</span></p>
+        <div class="ds-code"><pre tabindex="0"><code>npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors @hugocxl/sounds</code></pre><button type="button">Copy</button></div>
 
         <h3 class="doc-rule-head">@hugocxl/icons</h3>
         <p>Use the Stroke style. An icon either goes before the words of a link, the button or a meta label, or it is the whole content of an icon button with an <code>aria-label</code>. <span class="ds-muted">Give the SVG <code>class="ds-icon"</code> and <code>data-icon</code> with its name. It takes the size and color of its text and keeps a small gap before the words.</span></p>
@@ -395,6 +400,7 @@ import { BookOpenIcon } from '@hugocxl/icons/react/stroke';
             <thead><tr><th scope="col">Place</th><th scope="col">Icon</th></tr></thead>
             <tbody>
               <tr><th scope="row">Theme button</th><td><code>contrast</code></td></tr>
+              <tr><th scope="row">Sound switch</th><td><code>volume</code> while on, <code>volume-off</code> while off</td></tr>
               <tr><th scope="row">Pager</th><td><code>arrow-left</code>, <code>arrow-right</code></td></tr>
               <tr><th scope="row">Form submit</th><td><code>corner-down-left</code> to send, <code>arrow-right</code> to go</td></tr>
               <tr><th scope="row">Search</th><td><code>search</code></td></tr>
@@ -403,7 +409,7 @@ import { BookOpenIcon } from '@hugocxl/icons/react/stroke';
           </table>
         </div>
         <ul>
-          <li>One icon per element. Before words it never replaces a word; alone it needs an <code>aria-label</code>.</li>
+          <li>One icon per element. Before words it never replaces a word; alone it needs an <code>aria-label</code>. The sound switch holds both of its icons and shows the one for its state.</li>
           <li>Use icons in links, the button, meta labels and icon buttons, plus <a href="#colored-icons">colored icons</a> in index labels and table cells. Keep them out of headings, the statement, body sentences and the footer.</li>
           <li>Hide icons from assistive technology with <code>aria-hidden="true"</code>. The React components do this unless they receive an <code>aria-label</code>.</li>
           <li>Never color an icon with the accent, and never draw arrows, ◐ or other symbols as text instead.</li>
@@ -452,6 +458,36 @@ import { ModularDesignVector } from '@hugocxl/vectors/react/modular-design';
           <li>Use screenshots as <code>&lt;img&gt;</code> only when the subject is the product itself.</li>
           <li>Never crop a vector, color it with the accent or place it on the field.</li>
           <li>Use the <code>field</code> layout only on a personal home page.</li>
+        </ul>
+
+        <h3 class="doc-rule-head" id="sounds">@hugocxl/sounds</h3>
+        <p>Every control of the system sounds like the thing it is. <code>system/sounds.js</code> plays real, multi-sampled recordings from @hugocxl/sounds: a key going down on <code>pointerdown</code> and coming back up on <code>pointerup</code>, a switch for the theme, a tone for the result of a form. <span class="ds-muted">Press anything on this page to hear it. The speaker in the masthead turns sound off, and the choice is kept.</span></p>
+        <div class="doc-stack-example" id="sound-example">
+          <p><button class="ds-button" type="button">Press and hold</button></p>
+        </div>
+        <div class="ds-table-scroll" tabindex="0">
+          <table class="ds-table">
+            <thead><tr><th scope="col">Control</th><th scope="col">Sound</th><th scope="col">When</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>button</code></th><td><code>hi75-medium</code></td><td>Press and release</td></tr>
+              <tr><th scope="row">Copy, form submit</th><td><code>uhk-soft</code></td><td>Press and release</td></tr>
+              <tr><th scope="row">Pager, tabs</th><td><code>hi75-knob</code></td><td>Press and release</td></tr>
+              <tr><th scope="row">Theme, sound switch</th><td><code>guitar-toggle-on</code>, <code>guitar-toggle-off</code></td><td>The new state, on click</td></tr>
+              <tr><th scope="row">Form feedback</th><td><code>tonal-on</code>, <code>synth-on</code>, <code>tonal-off</code></td><td><code>data-status</code> becomes success, warning or error</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-code"><pre tabindex="0"><code>&lt;!-- Another recording for one element, or none --&gt;
+&lt;button class="ds-button" type="button" data-sound="camera-latch"&gt;Capture&lt;/button&gt;
+&lt;a class="ds-button" href="/download" data-sound="none"&gt;Download&lt;/a&gt;
+
+// With a bundler
+import "@hugocxl/design-system/sounds.js";</code></pre><button type="button">Copy</button></div>
+        <ul>
+          <li>Sound confirms what the hand did: a press, a switch, a result. Never hover, scroll, page load or anything people did not do.</li>
+          <li>Sound never carries information alone. Every state is also shown and written.</li>
+          <li>Links that navigate stay silent; the page that opens is the confirmation.</li>
+          <li>Use <code>data-sound</code> only to pick a recording that fits the object better, the same one everywhere it appears.</li>
         </ul>
       </section>
 
@@ -518,7 +554,7 @@ import { ModularDesignVector } from '@hugocxl/vectors/react/modular-design';
         <p>These hold on every page. A result that breaks one is wrong, whatever else it gets right.</p>
         <h3 class="doc-rule-head">Always</h3>
         <ul>
-          <li>Load <code>system/ds.css</code>, <code>system/theme.js</code> in the head and <code>system/ds.js</code> as a module.</li>
+          <li>Load <code>system/ds.css</code> and <code>system/theme.js</code> in the head, and <code>system/ds.js</code> and <code>system/sounds.js</code> as modules.</li>
           <li>Set <code>class="ds"</code> and <code>data-layout</code> on the body, as the recipe specifies.</li>
           <li>Follow the recipe’s component order. Copy component markup exactly and change only text, links, vector and icon names and IDs.</li>
           <li>Write in sentence case. Keep the title to one line and the statement to one sentence.</li>
@@ -529,10 +565,10 @@ import { ModularDesignVector } from '@hugocxl/vectors/react/modular-design';
         <h3 class="doc-rule-head">Never</h3>
         <ul>
           <li>Never add a class, color, font, size, weight, radius or spacing value that is not a token.</li>
-          <li>Never use the accent more than twice, on body text, links, buttons, backgrounds or rules.</li>
+          <li>Never use the accent more than twice (the focus ring aside), or on body text, links, buttons, backgrounds or rules.</li>
           <li>Never use a hue or status color on anything but an icon or a dot, or let color alone say what something is or what state it is in.</li>
-          <li>Never set text larger than the title or bolder than 500 (the wordmark is the exception).</li>
-          <li>Never use shadows, gradients, emoji, stock photography, symbol characters as icons, or icons and illustrations from outside @hugocxl/icons and @hugocxl/vectors.</li>
+          <li>Never set text larger than the title or bolder than 600 (the wordmark is the exception).</li>
+          <li>Never use shadows, gradients, emoji, stock photography, symbol characters as icons, icons and illustrations from outside @hugocxl/icons and @hugocxl/vectors, or interface sounds from outside @hugocxl/sounds.</li>
           <li>Never place two filled buttons on one page.</li>
           <li>Never center text other than the column itself, and never justify it.</li>
           <li>Never invent copy, links, numbers, quotes or logos the brief does not supply.</li>
@@ -561,12 +597,14 @@ import { ModularDesignVector } from '@hugocxl/vectors/react/modular-design';
 
       <section class="ds-section" id="install">
         <h2>Install</h2>
-        <p>Install the package, or copy its <code>system/</code> folder into the site. <span class="ds-muted">Fonts, the field texture and the theme script travel together, with ready-made entries for Tailwind, CSS, Sass and JavaScript. Install @hugocxl/icons and @hugocxl/vectors beside it.</span></p>
-        <div class="ds-code"><pre tabindex="0"><code>npm install @hugocxl/design-system</code></pre><button type="button">Copy</button></div>
-        <p>Serve the folder with the site and add these lines. <span class="ds-muted">With a bundler, import <code>@hugocxl/design-system/ds.css</code>, <code>/theme.js</code> and <code>/ds.js</code> instead.</span></p>
+        <p>Install the package, or copy its <code>system/</code> folder into the site. <span class="ds-muted">Fonts, the field texture, the theme script and the sound runtime travel together, with ready-made entries for Tailwind, CSS, Sass and JavaScript. Install @hugocxl/icons, @hugocxl/vectors and @hugocxl/sounds beside it.</span></p>
+        <div class="ds-code"><pre tabindex="0"><code>npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors @hugocxl/sounds</code></pre><button type="button">Copy</button></div>
+        <p>Serve the folder with the site and add these lines. <span class="ds-muted">The import map points <code>@hugocxl/sounds</code> at its installed copy. With a bundler, import <code>@hugocxl/design-system/ds.css</code>, <code>/theme.js</code>, <code>/ds.js</code> and <code>/sounds.js</code> instead.</span></p>
         <div class="ds-code"><pre tabindex="0"><code>&lt;link rel="stylesheet" href="system/ds.css"&gt;
 &lt;script src="system/theme.js"&gt;&lt;/script&gt;
-&lt;script type="module" src="system/ds.js"&gt;&lt;/script&gt;</code></pre><button type="button">Copy</button></div>
+&lt;script type="module" src="system/ds.js"&gt;&lt;/script&gt;
+&lt;script type="importmap"&gt;{ "imports": { "@hugocxl/sounds": "/node_modules/@hugocxl/sounds/dist/index.js" } }&lt;/script&gt;
+&lt;script type="module" src="system/sounds.js"&gt;&lt;/script&gt;</code></pre><button type="button">Copy</button></div>
         <p><strong>Use it in any project.</strong> The package also ships the tokens on their own, generated from the stylesheet so they never drift. <span class="ds-muted">Pick the entry that fits the project. Every value is a <code>--ds-*</code> custom property, so light and dark keep working.</span></p>
         <div class="ds-table-scroll" tabindex="0">
           <table class="ds-table">
@@ -599,15 +637,15 @@ module.exports = {
 
 // JavaScript
 import { tokens } from "@hugocxl/design-system/tokens";
-tokens.color.dark.canvas; // "#111111"</code></pre><button type="button">Copy</button></div>
+tokens.color.dark.canvas; // "#000000"</code></pre><button type="button">Copy</button></div>
         <p class="ds-muted">Before shipping, complete the main task with a keyboard and check reflow at 320px, text zoom at 200%, reduced motion and both themes.</p>
       </section>
     </article>
   </main>
   <footer class="ds-footer">
-    <ul><li><a href="https://hugocxl.github.io/stack/icons/">@hugocxl/icons</a></li><li><a href="https://hugocxl.github.io/stack/vectors/">@hugocxl/vectors</a></li><li><a href="./">@hugocxl/design-system</a></li></ul>
+    <ul><li><a href="https://hugocxl.github.io/stack/icons/">@hugocxl/icons</a></li><li><a href="https://hugocxl.github.io/stack/vectors/">@hugocxl/vectors</a></li><li><a href="https://hugocxl.github.io/stack/sounds/">@hugocxl/sounds</a></li><li><a href="https://hugocxl.github.io/stack/brand/">@hugocxl/brand</a></li></ul>
     <ul><li><a href="DESIGN.md" download>DESIGN.md</a></li><li><a href="system/plan.schema.json">Schema</a></li><li><a href="https://github.com/hugocxl/stack/tree/main/design-system">GitHub</a></li></ul>
   </footer>
-  <script type="module" src="preview.js?v=3"></script>
+  <script type="module" src="preview.js?v=4"></script>
 </body>
 </html>

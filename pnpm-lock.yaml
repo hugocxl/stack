@@ -244,6 +244,9 @@ importers:
       '@hugocxl/icons':
         specifier: 0.2.0
         version: 0.2.0(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
+      '@hugocxl/sounds':
+        specifier: 0.1.14
+        version: 0.1.14
       '@hugocxl/vectors':
         specifier: 0.1.0
         version: 0.1.0(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
@@ -780,6 +783,9 @@ packages:
         optional: true
       react-native-svg:
         optional: true
+
+  '@hugocxl/sounds@0.1.14':
+    resolution: {integrity: sha512-+3p5KRO/6xmFbaJoD01CZ+XRxdLm1XYVnoB3LVoYzqlLlcnxLIB/zX++J7uPDz7rQV5lH7mGpoSAAcWZzI5/1Q==}
 
   '@hugocxl/sounds@0.1.3':
     resolution: {integrity: sha512-WkdaxWh5i9niAytWUwYQRogz5dUDWTGSjYyuAhtMrS5WzQ0i2D2/gAg8TTJfC6BmJGbuW+ZzgIH3kRmA+hvWzw==}
@@ -2683,6 +2689,8 @@ snapshots:
       react: 19.3.1
       react-native: 0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1)
       react-native-svg: 15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
+
+  '@hugocxl/sounds@0.1.14': {}
 
   '@hugocxl/sounds@0.1.3': {}
 

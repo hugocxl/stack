@@ -13,7 +13,7 @@ for (const specimen of document.querySelectorAll('.doc-specimen')) {
   const listing = document.createElement('div');
   listing.className = 'ds-code';
   listing.innerHTML = '<pre tabindex="0"><code></code></pre><button type="button">Copy</button>';
-  listing.querySelector('code').textContent = dedent(elide(specimen.innerHTML));
+  listing.querySelector('code').textContent = dedent(elide(specimen.innerHTML)).replace(/ (data-ds-[a-z]+)=""/g, ' $1');
   specimen.after(listing);
 }
 for (const form of document.querySelectorAll('.doc-specimen form, .doc-example form')) {

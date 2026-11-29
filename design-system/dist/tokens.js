@@ -2,14 +2,14 @@
 export const tokens = {
   "color": {
     "light": {
-      "canvas": "#f5f5f4",
-      "ink": "#171717",
-      "muted": "#6e6e6e",
-      "faint": "#b3b3b3",
-      "rule": "#1717171f",
-      "surface": "#ebebea",
-      "accent": "#fe9369",
-      "accent-text": "#ce7755",
+      "canvas": "#f5f5f7",
+      "ink": "#1d1d1f",
+      "muted": "#6e6e73",
+      "faint": "#aeaeb2",
+      "rule": "#1d1d1f1f",
+      "surface": "#e8e8ed",
+      "accent": "#0071e3",
+      "accent-text": "#0066cc",
       "red": "#c43d3d",
       "orange": "#bb702f",
       "yellow": "#a08005",
@@ -25,17 +25,17 @@ export const tokens = {
       "warning": "#a08005",
       "error": "#c43d3d",
       "info": "#3f83ce",
-      "neutral": "#6e6e6e"
+      "neutral": "#6e6e73"
     },
     "dark": {
-      "canvas": "#111111",
-      "ink": "#ededed",
-      "muted": "#7d7d7d",
-      "faint": "#737373",
-      "rule": "#ededed24",
-      "surface": "#1c1c1c",
-      "accent": "#fe9369",
-      "accent-text": "#fe9369",
+      "canvas": "#000000",
+      "ink": "#f5f5f7",
+      "muted": "#86868b",
+      "faint": "#636366",
+      "rule": "#f5f5f724",
+      "surface": "#1c1c1e",
+      "accent": "#0a84ff",
+      "accent-text": "#2997ff",
       "red": "#c43d3d",
       "orange": "#c77b3b",
       "yellow": "#ceab3c",
@@ -51,16 +51,16 @@ export const tokens = {
       "warning": "#ceab3c",
       "error": "#c43d3d",
       "info": "#3f83ce",
-      "neutral": "#7d7d7d"
+      "neutral": "#86868b"
     }
   },
   "font": {
-    "sans": "\"Geist Sans\", Helvetica, Arial, sans-serif",
+    "sans": "\"Allo\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif",
     "mono": "\"Geist Mono\", ui-monospace, Menlo, monospace"
   },
   "size": {
     "reading": "min(calc(1rem + .36vw), 1.54rem)",
-    "title": "calc(var(--ds-size-reading) * 1.4)",
+    "title": "calc(var(--ds-size-reading) * 1.8)",
     "small": "calc(var(--ds-size-reading) * .8)",
     "control": "1rem",
     "mono": ".9375rem",
@@ -79,8 +79,8 @@ export const tokens = {
     "10": "8rem"
   },
   "radius": {
-    "control": "6px",
-    "media": "12px",
+    "control": "10px",
+    "media": "20px",
     "pill": "999px"
   },
   "layout": {
@@ -89,7 +89,7 @@ export const tokens = {
     "wide": "80rem"
   },
   "motion": {
-    "ease": "120ms ease-out"
+    "ease": "160ms cubic-bezier(.25, .1, .25, 1)"
   }
 };
 export default tokens;

@@ -55,7 +55,7 @@ export declare const tokens: {
     }
   },
   "font": {
-    "sans": stringGeist Sans\", Helvetica, Arial, sans-serif",
+    "sans": stringAllo\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif",
     "mono": stringGeist Mono\", ui-monospace, Menlo, monospace"
   },
   "size": {

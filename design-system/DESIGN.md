@@ -1,18 +1,18 @@
 ---
 version: alpha
 name: Design system
-description: The personal design system of @hugocxl, the signature shared by every @hugocxl project. Large reading type, vectors and icons from the @hugocxl stack, mono labels and one scarce orange accent.
+description: The personal design system of @hugocxl, the signature shared by every @hugocxl project. Large reading type in Allo, icons, vectors and sounds from the @hugocxl stack, mono labels and one scarce blue accent, after Apple.
 colors:
-  primary: "#171717"
-  accent: "#fe9369"
+  primary: "#1d1d1f"
   light:
-    canvas: "#f5f5f4"
-    ink: "#171717"
-    muted: "#6e6e6e"
-    faint: "#b3b3b3"
-    rule: "#1717171f"
-    surface: "#ebebea"
-    accent-text: "#ce7755"
+    canvas: "#f5f5f7"
+    ink: "#1d1d1f"
+    muted: "#6e6e73"
+    faint: "#aeaeb2"
+    rule: "#1d1d1f1f"
+    surface: "#e8e8ed"
+    accent: "#0071e3"
+    accent-text: "#0066cc"
     red: "#c43d3d"
     orange: "#bb702f"
     yellow: "#a08005"
@@ -28,15 +28,16 @@ colors:
     warning: "#a08005"
     error: "#c43d3d"
     info: "#3f83ce"
-    neutral: "#6e6e6e"
+    neutral: "#6e6e73"
   dark:
-    canvas: "#111111"
-    ink: "#ededed"
-    muted: "#7d7d7d"
-    faint: "#737373"
-    rule: "#ededed24"
-    surface: "#1c1c1c"
-    accent-text: "#fe9369"
+    canvas: "#000000"
+    ink: "#f5f5f7"
+    muted: "#86868b"
+    faint: "#636366"
+    rule: "#f5f5f724"
+    surface: "#1c1c1e"
+    accent: "#0a84ff"
+    accent-text: "#2997ff"
     red: "#c43d3d"
     orange: "#c77b3b"
     yellow: "#ceab3c"
@@ -52,31 +53,31 @@ colors:
     warning: "#ceab3c"
     error: "#c43d3d"
     info: "#3f83ce"
-    neutral: "#7d7d7d"
+    neutral: "#86868b"
 typography:
   title:
-    fontFamily: Geist Sans
-    fontWeight: 500
-    lineHeight: 1.15
-    letterSpacing: -0.02em
+    fontFamily: Allo
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: -0.028em
   reading:
-    fontFamily: Geist Sans
-    fontWeight: 300
-    lineHeight: 1.3
-    letterSpacing: -0.01em
-  heading:
-    fontFamily: Geist Sans
+    fontFamily: Allo
     fontWeight: 400
-    lineHeight: 1.3
-    letterSpacing: -0.01em
+    lineHeight: 1.4
+    letterSpacing: -0.011em
+  heading:
+    fontFamily: Allo
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: -0.011em
   small:
-    fontFamily: Geist Sans
-    fontWeight: 300
+    fontFamily: Allo
+    fontWeight: 400
     lineHeight: 1.4
   control:
-    fontFamily: Geist Sans
+    fontFamily: Allo
     fontSize: 16px
-    fontWeight: 400
+    fontWeight: 500
     letterSpacing: -0.01em
   label:
     fontFamily: Geist Mono
@@ -90,13 +91,13 @@ typography:
     fontWeight: 400
     lineHeight: 1.4
   wordmark:
-    fontFamily: Geist Sans
+    fontFamily: Allo
     fontSize: 18px
-    fontWeight: 600
-    letterSpacing: -0.055em
+    fontWeight: 700
+    letterSpacing: -0.04em
 rounded:
-  control: 6px
-  media: 12px
+  control: 10px
+  media: 20px
   pill: 999px
 spacing:
   space-1: 4px
@@ -120,14 +121,14 @@ components:
     backgroundColor: "{colors.light.ink}"
     textColor: "{colors.light.canvas}"
     typography: "{typography.control}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     height: "{spacing.target}"
     padding: "{spacing.space-5}"
   button-dark:
     backgroundColor: "{colors.dark.ink}"
     textColor: "{colors.dark.canvas}"
     typography: "{typography.control}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
   media:
     backgroundColor: "{colors.light.surface}"
     rounded: "{rounded.media}"
@@ -146,7 +147,10 @@ components:
     textColor: "{colors.dark.muted}"
     typography: "{typography.label}"
   status-dot:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.light.accent}"
+    rounded: "{rounded.pill}"
+  status-dot-dark:
+    backgroundColor: "{colors.dark.accent}"
     rounded: "{rounded.pill}"
   status-dot-success:
     backgroundColor: "{colors.light.success}"
@@ -179,7 +183,9 @@ components:
 ---
 ## Overview
 
-This is the personal design system of @hugocxl: the signature shared by every @hugocxl project, so each one reads as part of the same body of work. Large reading type leads every page. Line vectors from `@hugocxl/vectors`, icons from `@hugocxl/icons` and monospaced labels make it feel engineered, and a single orange accent appears at most twice per page. The visual reference is Superlogical: its paper and orange, its 21 px reading size, its centered or left-aligned column with a textured field, and its mono footer.
+This is the personal design system of @hugocxl: the signature shared by every @hugocxl project, so each one reads as part of the same body of work. The brand behind it, engineering, technology and personal growth told in a modern, minimal voice, is defined in [`@hugocxl/brand`](https://hugocxl.github.io/stack/brand/); this file is how that brand looks, reads and sounds.
+
+Large reading type in Allo leads every page. Three companion libraries carry the rest, and they are as much the signature as the type: icons from `@hugocxl/icons` label what people can do, line vectors from `@hugocxl/vectors` illustrate the idea, and recordings from `@hugocxl/sounds` confirm what the hand did. Monospaced labels make it feel engineered, and one blue accent appears at most twice per page. The visual reference is Apple's own product pages: neutral greys, a cool off-white canvas and true black, one system blue, generous display type with tight tracking, pill buttons and soft large radii, with Superlogical's 21 px reading column and mono footer kept underneath.
 
 This file and [index.html](index.html) define the system completely. Anything not described here is not part of the system. When you build a page:
 
@@ -187,7 +193,7 @@ This file and [index.html](index.html) define the system completely. Anything no
 2. For each block, copy the component markup from [Components](#components) exactly. Change only text, links, vector and icon names and IDs.
 3. Check the result against [Do's and Don'ts](#dos-and-donts).
 
-Files: `system/ds.css` (all styles), `system/theme.js` (theme, loaded in the head), `system/ds.js` (copy buttons, loaded as a module), `system/fonts/`, `system/images/gray-folds.png` (field texture) and `system/plan.schema.json` (page plan schema). They ship together in the npm package `@hugocxl/design-system`. The package also ships the tokens alone for other stacks, generated from `system/ds.css`: `@hugocxl/design-system/tailwind` (Tailwind v4), `/tailwind-preset` (Tailwind v3), `/tokens.css` and `/fonts.css` (plain CSS), `pkg:@hugocxl/design-system/scss` (Sass) and `/tokens` or `/tokens.json` (JavaScript). In Tailwind, use the token utilities (`bg-canvas`, `text-ink`, `text-reading`, `p-space-5`, `rounded-media`, `max-w-measure`) and never Tailwind's default palette, sizes or radii. Figures come from [`@hugocxl/vectors`](#vectors) and icons from [`@hugocxl/icons`](#icons); no other artwork is part of the system.
+Files: `system/ds.css` (all styles), `system/theme.js` (theme, loaded in the head), `system/ds.js` (copy buttons, loaded as a module), `system/sounds.js` (the sound of every control, loaded as a module; see [Sound](#sounds)), `system/fonts/`, `system/images/gray-folds.png` (field texture) and `system/plan.schema.json` (page plan schema). They ship together in the npm package `@hugocxl/design-system`. The package also ships the tokens alone for other stacks, generated from `system/ds.css`: `@hugocxl/design-system/tailwind` (Tailwind v4), `/tailwind-preset` (Tailwind v3), `/tokens.css` and `/fonts.css` (plain CSS), `pkg:@hugocxl/design-system/scss` (Sass) and `/tokens` or `/tokens.json` (JavaScript). In Tailwind, use the token utilities (`bg-canvas`, `text-ink`, `text-reading`, `p-space-5`, `rounded-media`, `max-w-measure`) and never Tailwind's default palette, sizes or radii. Figures come from [`@hugocxl/vectors`](#vectors), icons from [`@hugocxl/icons`](#icons) and sounds from [`@hugocxl/sounds`](#sounds); no other artwork or audio is part of the system.
 
 ```html
 <!doctype html>
@@ -199,6 +205,8 @@ Files: `system/ds.css` (all styles), `system/theme.js` (theme, loaded in the hea
   <link rel="stylesheet" href="system/ds.css">
   <script src="system/theme.js"></script>
   <script type="module" src="system/ds.js"></script>
+  <script type="importmap">{ "imports": { "@hugocxl/sounds": "/node_modules/@hugocxl/sounds/dist/index.js" } }</script>
+  <script type="module" src="system/sounds.js"></script>
 </head>
 <body class="ds" data-layout="plain">
   <!-- masthead -->
@@ -214,22 +222,22 @@ Files: `system/ds.css` (all styles), `system/theme.js` (theme, loaded in the hea
 
 ## Colors
 
-The paper and orange come from Superlogical, and the greys are neutral. Use colors only through these roles. The CSS custom property is `--ds-<role>`, and each one switches with `data-theme` on `<html>`.
+Apple's neutral greys and one system blue. Use colors only through these roles. The CSS custom property is `--ds-<role>`, and each one switches with `data-theme` on `<html>`.
 
 | Role | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `canvas` | `#f5f5f4` | `#111111` | Page background |
-| `ink` | `#171717` | `#ededed` | Text and the filled button |
-| `muted` | `#6e6e6e` | `#7d7d7d` | Byline, section headings, labels, supporting sentences |
-| `faint` | `#b3b3b3` | `#737373` | Placeholder text only |
-| `rule` | `#1717171f` | `#ededed24` | Hairlines and borders |
-| `surface` | `#ebebea` | `#1c1c1c` | Figure media and code backgrounds |
-| `accent` | `#fe9369` | `#fe9369` | The status dot (`.ds-dot`) |
-| `accent-text` | `#ce7755` | `#fe9369` | One phrase at title size (`.ds-accent`) |
+| `canvas` | `#f5f5f7` | `#000000` | Page background |
+| `ink` | `#1d1d1f` | `#f5f5f7` | Text and the filled button |
+| `muted` | `#6e6e73` | `#86868b` | Byline, section headings, labels, supporting sentences |
+| `faint` | `#aeaeb2` | `#636366` | Placeholder text only |
+| `rule` | `#1d1d1f1f` | `#f5f5f724` | Hairlines and borders |
+| `surface` | `#e8e8ed` | `#1c1c1e` | Figure media and code backgrounds |
+| `accent` | `#0071e3` | `#0a84ff` | The status dot (`.ds-dot`) and the focus ring |
+| `accent-text` | `#0066cc` | `#2997ff` | One phrase in the statement (`.ds-accent`) |
 
-The system keeps Superlogical's warm paper and orange but uses neutral greys instead of its green-tinted ink and muted tones. Superlogical's muted grey `#b3b3b3` fails WCAG AA for text, so it survives only as the light `faint` for placeholders, and `muted` is set to reach 4.5:1. The orange reaches 3:1 on paper only at title size, which is why `accent-text` exists and is used only there.
+The greys are Apple's: a cool off-white canvas, near-black ink, and true black in dark mode. `muted` reaches 4.5:1 on the canvas, and `faint` is for placeholders only because it does not. The blue is Apple's system blue; `accent-text` is the deeper link blue, which reaches 4.5:1 on the canvas at any size.
 
-**Accent budget:** at most two accent elements per page. That is one `.ds-accent` phrase of two or three words at the end of the `statement`, and one `.ds-dot` before a status label in `meta`. The accent never colors body text, links, buttons, backgrounds, rules or figures.
+**Accent budget:** at most two accent elements per page. That is one `.ds-accent` phrase of two or three words at the end of the `statement`, and one `.ds-dot` before a status label in `meta`. The keyboard focus ring is also the accent, as on Apple platforms, and does not count. The accent never colors body text, links, buttons, backgrounds, rules or figures.
 
 ### Hues
 
@@ -253,7 +261,7 @@ Grey is not a hue: an uncolored icon takes the text color, and `neutral` covers 
 
 - Hues color marks only: an icon (`.ds-icon`) or a dot (`.ds-dot`). Never text, links, buttons, backgrounds, rules, figures or vectors.
 - A hue names a kind of thing, the same one everywhere: a language, a tool, a file type or a brand. Never pick a hue for decoration or variety.
-- The hues are not the accent. `orange` is a file-type color, and it never replaces `accent`. Hues do not count toward the accent budget.
+- The hues are not the accent. `blue` is a file-type and `info` color, and it never replaces `accent`. Hues do not count toward the accent budget.
 
 ### Status
 
@@ -265,7 +273,7 @@ Five roles give a hue a meaning. Each is an alias, `--ds-<role>`, so it follows 
 | `warning` | `yellow` | `#a08005` | `#ceab3c` | Needs attention soon but still works |
 | `error` | `red` | `#c43d3d` | `#c43d3d` | Failed, down, invalid, blocked |
 | `info` | `blue` | `#3f83ce` | `#3f83ce` | Scheduled, planned, worth knowing |
-| `neutral` | `muted` | `#6e6e6e` | `#7d7d7d` | Inactive: draft, paused, archived |
+| `neutral` | `muted` | `#6e6e73` | `#86868b` | Inactive: draft, paused, archived |
 
 Set `data-status` on a `.ds-dot`, a `.ds-icon` or the form's `.ds-feedback` and it takes the role's color. A `.ds-dot` without `data-status` stays the accent.
 
@@ -285,17 +293,17 @@ Set `data-status` on a `.ds-dot`, a `.ds-icon` or the form's `.ds-feedback` and 
 
 ## Typography
 
-Geist Sans for everything people read and Geist Mono for labels, dates and code. Both are bundled as variable WOFF2 files. Use three weights: 300 for reading, 400 for headings and controls, and 500 for the title and `<strong>`. The wordmark alone uses 600.
+[Allo](https://allo.joshpuckett.me) for everything people read and Geist Mono for labels, dates and code. Both are bundled as variable WOFF2 files under the SIL Open Font License. Allo is drawn from Inter; the system fixes its roundness at 25, a hint of warmth on an engineered face, and keeps its weight and optical size variable, so display sizes tighten automatically the way SF Pro Display does. Allo has no monospace, so Geist Mono plays the part SF Mono plays for Apple. Use three weights: 400 for reading, 500 for headings and controls, and 600 for the title and `<strong>`. The wordmark alone uses 700.
 
 | Style | Size | Weight | Line height | Tracking | Use |
 | --- | --- | --- | --- | --- | --- |
-| title | `1.4 × reading` (≈ 29.7px at 1440) | 500 | 1.15 | −0.02em | `title`, `statement`. The largest text on any page. |
-| reading | `min(1rem + 0.36vw, 1.54rem)` (≈ 21.2px at 1440) | 300 | 1.3 | −0.01em | Body text |
-| heading | reading | 400, muted | 1.3 | −0.01em | Section `h2`, item `h3` (in ink) |
-| small | `0.8 × reading` | 300 | 1.4 | −0.01em | Grid item text, table cells |
-| label | 13px mono, uppercase | 400 | 1.5 | 0.08em | Dates, versions, figure captions, table headings |
+| title | `1.8 × reading` (≈ 38px at 1440) | 600 | 1.08 | −0.028em | `title`, `statement`. The largest text on any page. |
+| reading | `min(1rem + 0.36vw, 1.54rem)` (≈ 21.2px at 1440) | 400 | 1.4 | −0.011em | Body text |
+| heading | reading | 500, muted | 1.4 | −0.011em | Section `h2`, item `h3` (in ink) |
+| small | `0.8 × reading` | 400 | 1.4 | −0.011em | Grid item text, table cells |
+| label | 13px mono, uppercase, tabular | 400 | 1.5 | 0.08em | Dates, versions, figure captions, table headings |
 | mono | 15px mono | 400 | 1.4 | 0 | Footer links |
-| control | 16px | 400 | 1 | −0.01em | Button text |
+| control | 16px | 500 | 1 | −0.01em | Button text |
 
 Supporting sentences follow the main thought in the same paragraph, wrapped in `<span class="ds-muted">`. Write in sentence case.
 
@@ -378,7 +386,7 @@ A product window is one canvas divided into panes, like an instrument panel.
 | Selected row | `surface` behind, words and icon in `ink` |
 | Open pane, toggle on | The cap stays pressed into its well, words and icon in `ink` |
 | Pressed | The cap sinks: no rest shadow, the inner shadow |
-| Focus | 2px `ink` outline with a 3px offset |
+| Focus | 2px `accent` outline with a 3px offset |
 | Disabled | 40% opacity |
 | Destructive action | words in `error` on a hairline button; never the filled button |
 
@@ -426,7 +434,7 @@ Items people read by kind at a glance, such as clips in a timeline, tracks or ch
 
 ### Sound
 
-Product interfaces may confirm direct actions with [`@hugocxl/sounds`](https://hugocxl.github.io/stack/sounds/): `down` and `up` for a press, `latch-down` and `latch-up` for a toggle, `tick` for a detent, segment or disclosure, `open` for a dialog, and `success`, `warning` or `error` for the result of an action. Sound never carries information alone, never plays for hover or anything people did not do, and people can always turn it off.
+Product interfaces use the same roles as pages (see [Sound](#sounds)) and add the rest of the [`@hugocxl/sounds`](https://hugocxl.github.io/stack/sounds/) pairings: `guitar-toggle-on` and `guitar-toggle-off` for a switch or checkbox, `hi75-knob` for a detent, segment, tab or slider step, `lock-open` and `lock-closed` for a dialog, menu or popover, and `tonal-on`, `synth-on` or `tonal-off` for the result of an action. Sound never carries information alone, never plays for hover or anything people did not do, and people can always turn it off.
 
 ## Elevation & Depth
 
@@ -455,7 +463,7 @@ Layout is flat: group content with space and `rule` hairlines, never with cards.
 
 ## Shapes
 
-Radii: 6px for the button, code blocks and table edges, 12px for media and the field, and a pill for the pager. Hairlines are 1px `rule`. Interactive targets are at least 44 × 44px. Focus is a 2px `ink` outline with a 3px offset.
+Radii: 10px for code blocks and table edges, 20px for media and the field, and a pill for the button, the pager and icon buttons, as on Apple's pages. Hairlines are 1px `rule`. Interactive targets are at least 44 × 44px. Focus is a 2px `accent` outline with a 3px offset.
 
 ## Components
 
@@ -463,7 +471,7 @@ These thirteen components make up the whole vocabulary. Each markup block below 
 
 ### `masthead`
 
-Wordmark, up to three text links, and the theme button with the `contrast` icon. It is the first element in the body.
+Wordmark, up to three text links, the sound switch with the `volume` and `volume-off` icons, and the theme button with the `contrast` icon. It is the first element in the body. Leave out the sound switch only on a page that does not load `system/sounds.js`.
 
 <!-- specimen:masthead -->
 ```html
@@ -471,6 +479,7 @@ Wordmark, up to three text links, and the theme button with the `contrast` icon.
   <a class="ds-wordmark" href="/">Fieldwork</a>
   <a href="/changelog">Changelog</a>
   <a href="/docs">Docs</a>
+  <button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true"><svg class="ds-icon" data-icon="volume" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg><svg class="ds-icon" data-icon="volume-off" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></button>
   <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"><svg class="ds-icon" data-icon="contrast" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></button>
 </header>
 ```
@@ -602,7 +611,7 @@ Comparisons and specifications. Column headings use `scope="col"` and row headin
 
 ### `button`
 
-The single filled action on a page. Use `<a>` for navigation and `<button type="button">` for an in-place action. Every other action is an underlined text link.
+The single filled action on a page, a pill in ink. Use `<a>` for navigation and `<button type="button">` for an in-place action. Every other action is an underlined text link.
 
 <!-- specimen:button -->
 ```html
@@ -662,12 +671,12 @@ Mono links at both ends with a hairline between them. It is the last element in 
 ```
 <!-- /specimen -->
 
-## Icons and vectors
+## Icons, vectors and sounds
 
-Pages draw with two companion libraries and nothing else. [`@hugocxl/icons`](https://hugocxl.github.io/stack/icons/) label actions and [`@hugocxl/vectors`](https://hugocxl.github.io/stack/vectors/) illustrate ideas. Both draw in `currentColor`, so they follow the theme and never touch the accent. Only an icon may take a color, from the [hues](#hues) or the [status roles](#status). No other icon set, illustration, emoji or symbol character may stand in for them.
+The system is half of the signature; the other half is three companion libraries, and nothing else. [`@hugocxl/icons`](https://hugocxl.github.io/stack/icons/) label what people can do, [`@hugocxl/vectors`](https://hugocxl.github.io/stack/vectors/) illustrate what you mean and [`@hugocxl/sounds`](https://hugocxl.github.io/stack/sounds/) confirm what the hand did. A page without them is not finished: every home page has at least one figure, every action an icon where the table below names one, and every control its sound. Icons and vectors draw in `currentColor`, so they follow the theme and never touch the accent. Only an icon may take a color, from the [hues](#hues) or the [status roles](#status). No other icon set, illustration, emoji, symbol character or interface sound may stand in for them.
 
 ```sh
-npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors
+npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors @hugocxl/sounds
 ```
 
 In the markup above, `<!-- paths from @hugocxl/icons -->` and `<!-- paths from @hugocxl/vectors -->` mark where the SVG's own content goes. Copy it from the package: the JavaScript export of each name is the SVG as a string, and the React components render it directly.
@@ -695,12 +704,13 @@ import { BookOpenIcon } from '@hugocxl/icons/react/stroke';
 | Place | Icon |
 | --- | --- |
 | Theme button | `contrast` |
+| Sound switch | `volume` while on, `volume-off` while off |
 | Pager | `arrow-left`, `arrow-right` |
 | Form submit | `corner-down-left` to send, `arrow-right` to go |
 | Search | `search` |
 | External link | `arrow-up-right` |
 
-- One icon per element. Before words it never replaces a word; alone it needs an `aria-label`.
+- One icon per element. Before words it never replaces a word; alone it needs an `aria-label`. The sound switch holds both of its icons and shows the one for its state.
 - Only in links, the button, meta labels and icon buttons, plus [colored icons](#colored-icons) in index labels and table cells. Never in headings, the statement, body sentences or the footer.
 - Icons carry `aria-hidden="true"`. The React components add it unless they receive an `aria-label`.
 - Never in the accent color, and never draw arrows, ◐ or other symbols as text instead.
@@ -749,11 +759,35 @@ import { ModularDesignVector } from '@hugocxl/vectors/react/modular-design';
 - Never crop a vector, color it with the accent or place it on the field.
 - Use the `field` layout only on a personal home page.
 
+### Sounds
+
+Every control of the system sounds like the thing it is. `system/sounds.js` plays real, multi-sampled recordings from `@hugocxl/sounds`: the press on `pointerdown` and the release on `pointerup`, so a held button sounds held. It needs `@hugocxl/sounds` to resolve, from a bundler (`import "@hugocxl/design-system/sounds.js"`) or the import map in the page head above.
+
+| Control | Sound | When |
+| --- | --- | --- |
+| `button` | `hi75-medium` | Press and release |
+| Copy, form submit | `uhk-soft` | Press and release |
+| Pager, tabs | `hi75-knob` | Press and release |
+| Theme switch, sound switch | `guitar-toggle-on`, `guitar-toggle-off` | The new state, on click |
+| Form feedback | `tonal-on`, `synth-on`, `tonal-off` | `data-status` becomes `success`, `warning` or `error` |
+
+```html
+<!-- Another recording for one element, or none -->
+<button class="ds-button" type="button" data-sound="camera-latch">Capture</button>
+<a class="ds-button" href="/download" data-sound="none">Download</a>
+```
+
+- Sound confirms what the hand did: a press, a switch, a result. Never hover, scroll, page load, timers or anything people did not do.
+- Sound never carries information alone. Every state is also shown and written.
+- Links that navigate stay silent; the page that opens is the confirmation.
+- The masthead's sound switch (`[data-ds-sound]`) turns every sound off, and the choice is kept in `localStorage` under `ds-sound`.
+- Use `data-sound` only to pick a recording that fits the object better, with the same one everywhere that object appears, and only names from the `@hugocxl/sounds` catalog.
+
 ## Do's and Don'ts
 
 ### Always
 
-- Load `system/ds.css` and `system/theme.js` in the head and `system/ds.js` as a module.
+- Load `system/ds.css` and `system/theme.js` in the head, and `system/ds.js` and `system/sounds.js` as modules.
 - Set `class="ds"` and the recipe's `data-layout` on the body.
 - Follow the recipe's component order. Copy component markup exactly and change only text, links, vector and icon names and IDs.
 - Write in sentence case. Keep the title to one line and the statement to one sentence.
@@ -764,10 +798,10 @@ import { ModularDesignVector } from '@hugocxl/vectors/react/modular-design';
 ### Never
 
 - Never add a class, color, font, size, weight, radius or spacing value that is not a token.
-- Never use the accent more than twice, or on body text, links, buttons, backgrounds, rules or figures. In a product interface, the live mark of an instrument is the one addition.
+- Never use the accent more than twice, or on body text, links, buttons, backgrounds, rules or figures. The focus ring, and in a product interface the live mark of an instrument, are the only additions.
 - Never use a hue or status color on anything but an icon, a dot or a data mark, or let color alone say what something is or what state it is in.
-- Never set text larger than the title or bolder than 500 (the wordmark is the exception).
-- Never use shadows or gradients outside the material: a cap's rest shadow and highlight, a well's inner shadow, or the lift under dialogs and menus. Never use emoji, stock photography, symbol characters as icons, or icons and illustrations from outside `@hugocxl/icons` and `@hugocxl/vectors`. Icons use the Stroke style.
+- Never set text larger than the title or bolder than 600 (the wordmark is the exception).
+- Never use shadows or gradients outside the material: a cap's rest shadow and highlight, a well's inner shadow, or the lift under dialogs and menus. Never use emoji, stock photography, symbol characters as icons, icons and illustrations from outside `@hugocxl/icons` and `@hugocxl/vectors`, or interface sounds from outside `@hugocxl/sounds`. Icons use the Stroke style.
 - Never place two filled buttons on one page.
 - Never center or justify text. Only the column itself is centered.
 - Never invent copy, links, numbers, quotes or logos the brief does not supply. If a required input is missing, ask for it.

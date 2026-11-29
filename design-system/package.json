@@ -1,12 +1,13 @@
 {
   "name": "@hugocxl/design-system",
-  "version": "0.2.0",
-  "description": "The personal design system of @hugocxl: the signature across every project.",
+  "version": "0.3.0",
+  "description": "The personal design system of @hugocxl: Apple-grade type in Allo, @hugocxl icons, vectors and sounds, one blue accent.",
   "type": "module",
   "files": [
     "system/ds.css",
     "system/ds.js",
     "system/theme.js",
+    "system/sounds.js",
     "system/plan.schema.json",
     "system/figures",
     "system/fonts",
@@ -22,6 +23,7 @@
     "./ds.css": "./system/ds.css",
     "./theme.js": "./system/theme.js",
     "./ds.js": "./system/ds.js",
+    "./sounds.js": "./system/sounds.js",
     "./css": "./dist/tokens.css",
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css",
@@ -58,10 +60,19 @@
     "build": "node scripts/build-exports.mjs",
     "prepack": "node scripts/build-exports.mjs --check"
   },
+  "peerDependencies": {
+    "@hugocxl/sounds": "^0.1.14"
+  },
+  "peerDependenciesMeta": {
+    "@hugocxl/sounds": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
     "@google/design.md": "0.4.0",
     "@hugocxl/icons": "0.2.0",
+    "@hugocxl/sounds": "0.1.14",
     "@hugocxl/vectors": "0.1.0",
     "@playwright/test": "1.65.1",
     "yaml": "2.9.1"

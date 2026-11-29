@@ -5,9 +5,10 @@ description: Use @hugocxl/design-system for the look of every @hugocxl website, 
 
 # @hugocxl/design-system
 
-The signature shared by every @hugocxl project: large reading type in Geist, quiet line
-vectors, rounded Stroke icons, monospaced labels and one scarce orange accent. Flat, light and
-dark, accessible by default.
+The signature shared by every @hugocxl project, after Apple: large reading type in Allo, quiet
+line vectors, rounded Stroke icons, real tactile sounds, monospaced labels and one scarce blue
+accent. Flat, light and dark, accessible by default. The brand it expresses (voice, naming,
+values) is in `@hugocxl/brand`.
 
 ## Read the definition first
 
@@ -39,12 +40,12 @@ input is missing, ask for it.
 ## Install
 
 ```sh
-npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors
+npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors @hugocxl/sounds
 ```
 
 | Stack | Use |
 | --- | --- |
-| Static HTML (the reference) | Serve `system/` from the package. Load `system/ds.css` and `system/theme.js` in the head and `system/ds.js` as a module. Body: `class="ds"` and the recipe's `data-layout`. |
+| Static HTML (the reference) | Serve `system/` from the package. Load `system/ds.css` and `system/theme.js` in the head, and `system/ds.js` and `system/sounds.js` (with an import map for `@hugocxl/sounds`) as modules. Body: `class="ds"` and the recipe's `data-layout`. |
 | Tailwind v4 | `@import "@hugocxl/design-system/tailwind";` |
 | Tailwind v3 | `presets: [require('@hugocxl/design-system/tailwind-preset')]` |
 | Plain CSS | `@hugocxl/design-system/fonts.css` and `@hugocxl/design-system/tokens.css` (custom properties `--ds-<role>`) |
@@ -64,18 +65,21 @@ The full list is in DESIGN.md under "Do's and Don'ts". The ones agents break mos
 
 - **Tokens only.** No color, font, size, weight, radius or spacing value that is not a token.
   No hex values in components.
-- **Accent at most twice per page:** the status dot (`.ds-dot`) and one phrase at title size
-  (`.ds-accent`). Never on body text, links, buttons, backgrounds, rules, icons or figures.
+- **Accent at most twice per page:** the status dot (`.ds-dot`) and one phrase in the statement
+  (`.ds-accent`); the focus ring is the only other blue. Never on body text, links, buttons,
+  backgrounds, rules, icons or figures.
 - **Hue and status colors only on icons and dots**, and the words beside them always say what
   the color means.
-- **Nothing larger than the title**, nothing bolder than 500. Sentence case. Left-aligned text;
+- **Nothing larger than the title**, nothing bolder than 600. Sentence case. Left-aligned text;
   only the column is centered.
 - **Flat.** No shadows, gradients, blur, emoji or stock imagery.
 - **One filled button per page.**
 - **Icons** use the Stroke style, sit only in links, the button, meta labels and icon buttons,
   and never replace words.
 - **Figures** are vectors from `@hugocxl/vectors` in `figure-wide` or `figure-grid`, chosen for
-  their meaning and named in the caption.
+  their meaning and named in the caption. Every home page has at least one.
+- **Sounds** come from `system/sounds.js` and `@hugocxl/sounds` only: every control plays its
+  role's recording, the masthead has the sound switch, and nothing plays for hover or page load.
 - **Accessible:** every icon button has an `aria-label`, every field a visible label, every
   image `alt` text, and every vector keeps its `title`.
 
