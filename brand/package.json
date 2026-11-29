@@ -1,0 +1,40 @@
+{
+  "name": "@hugocxl/brand",
+  "version": "0.1.0",
+  "description": "The personal brand of @hugocxl: positioning, pillars, voice, naming, wordmark, imagery and sound, for people and agents.",
+  "keywords": [
+    "brand",
+    "brand guidelines",
+    "voice and tone",
+    "agent skills",
+    "AGENTS.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./BRAND.md",
+    "./BRAND.md": "./BRAND.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "BRAND.md",
+    "skills",
+    "LICENSE",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "Hugo Corta (https://hugocxl.me)",
+  "homepage": "https://hugocxl.github.io/stack/brand/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hugocxl/stack.git",
+    "directory": "brand"
+  },
+  "bugs": "https://github.com/hugocxl/stack/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "pack:check": "npm pack --dry-run --json | node -e \"const [p]=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(p.files.map(f=>f.path).join('\\n'))\""
+  }
+}

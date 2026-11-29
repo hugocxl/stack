@@ -1,5 +1,6 @@
 packages:
   - ai
+  - brand
   - design-system
   - icons
   - icons/packages/*
