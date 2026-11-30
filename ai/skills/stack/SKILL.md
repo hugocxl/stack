@@ -53,12 +53,12 @@ ships inside its npm package, so it always matches the installed version.
 
   | Design-system element | Sound |
   | --- | --- |
-  | `button` (the one filled button) | `down-primary` on press, `up` on release |
-  | Other buttons and icon buttons | `down`, then `up` |
-  | Theme switch and other toggles | `latch-down` on, `latch-up` off |
-  | Pager, tabs, segmented controls | `tick` |
-  | Menu, popover or dialog opening | `open` |
-  | `form` result | `success`, `warning` or `error` when the result is known |
+  | `button` (the one filled button) | `hi75-medium` on press and release |
+  | Copy and form submit buttons | `uhk-soft` on press and release |
+  | Pager, tabs, segmented controls | `hi75-knob` on press and release |
+  | Theme and sound switches, other toggles | `guitar-toggle-on` on, `guitar-toggle-off` off |
+  | Menu, popover or dialog opening and closing | `lock-open`, `lock-closed` |
+  | `form` result | `tonal-on` (success), `synth-on` (warning) or `tonal-off` (error) |
 
   Links that navigate make no sound. Sounds are optional: give people a setting to turn them off.
 
