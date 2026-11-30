@@ -1,3 +1,4 @@
+import CoreText
 import Foundation
 import SwiftUI
 import XCTest
@@ -10,21 +11,46 @@ final class ComponentsTests: XCTestCase {
 
     func testFontsRegister() throws {
         XCTAssertTrue(DSFonts.register())
-        for name in ["Geist-Light", "Geist-Regular", "Geist-Medium", "GeistMono-Regular"] {
-            #if canImport(UIKit)
-            XCTAssertNotNil(UIFont(name: name, size: 17), name)
-            #elseif canImport(AppKit)
-            XCTAssertNotNil(NSFont(name: name, size: 17), name)
-            #endif
+        #if canImport(UIKit)
+        XCTAssertEqual(UIFont(name: DSFonts.postScriptName, size: 17)?.familyName, DSFonts.familyName)
+        #elseif canImport(AppKit)
+        XCTAssertEqual(NSFont(name: DSFonts.postScriptName, size: 17)?.familyName, DSFonts.familyName)
+        #endif
+    }
+
+    /// Allo is variable with no named instances, so each style sets its weight on the wght axis.
+    func testStylesUseAlloAtTheirWeights() {
+        let wght = 0x7767_6874
+        let weights: [DSTextVariant: CGFloat] = [.reading: 400, .small: 400, .label: 400, .code: 400, .control: 500, .heading: 600, .title: 600]
+        for variant in DSTextVariant.allCases {
+            XCTAssertEqual(variant.weight, weights[variant], variant.rawValue)
+            let font = DSFonts.ctFont(size: variant.size, weight: variant.weight)
+            XCTAssertEqual(CTFontCopyFamilyName(font) as String, DSFonts.familyName, variant.rawValue)
+            let variation = CTFontCopyVariation(font) as? [Int: Double] ?? [:]
+            XCTAssertEqual(variation[wght] ?? 400, Double(variant.weight), variant.rawValue)
         }
+        let wordmark = DSFonts.ctFont(size: 17, weight: 700)
+        XCTAssertEqual((CTFontCopyVariation(wordmark) as? [Int: Double])?[wght], 700)
+    }
+
+    /// Labels are sentence case without tracking; there is no monospace style any more.
+    @available(*, deprecated)
+    func testLabelsAreSentenceCaseAndMonoIsCode() {
+        XCTAssertEqual(DSTextVariant.label.tracking(.regular), 0)
+        XCTAssertEqual(DSTextVariant.mono, .code)
+        XCTAssertFalse(DSTextVariant.allCases.map(\.rawValue).contains("mono"))
     }
 
     func testTokensDecode() {
-        XCTAssertEqual(DSColorTokens.canvas.light, 0xF5F5F4FF)
-        XCTAssertEqual(DSColorTokens.ink.dark, 0xEDEDEDFF)
+        XCTAssertEqual(DSColorTokens.canvas.light, 0xF8F8F8FF)
+        XCTAssertEqual(DSColorTokens.ink.dark, 0xFFFFFFFF)
+        XCTAssertEqual(DSColorTokens.accent.light, 0xF31A7CFF)
+        XCTAssertEqual(DSColorTokens.action.light, 0x151515FF)
+        XCTAssertEqual(DSColorTokens.onAction.light, 0xFFFFFFFF)
         XCTAssertEqual(DSSpace.s5, 20)
-        XCTAssertEqual(DSRadius.control, 6)
-        XCTAssertEqual(DSLayout.target, 44)
+        XCTAssertEqual(DSRadius.control, 8)
+        XCTAssertEqual(DSRadius.media, 12)
+        XCTAssertEqual(DSLayout.target, 40)
     }
 
     /// Compact keeps every ratio and role and only steps sizes down.
@@ -35,13 +61,13 @@ final class ComponentsTests: XCTestCase {
         XCTAssertEqual(DSTextVariant.label.size(.compact), 13, "one size: labels read at the reading size")
         XCTAssertEqual(DSTextVariant.small.size(.compact), DSTextVariant.reading.size(.compact))
         XCTAssertEqual(DSTextVariant.reading.size, DSTextVariant.reading.size(.regular))
-        XCTAssertEqual(DSDensity.regular.metrics.target, DSLayout.target)
+        XCTAssertEqual(DSDensity.regular.metrics.target, 44)
         XCTAssertEqual(DSDensity.compact.metrics.target, 28)
         for variant in DSTextVariant.allCases {
             XCTAssertLessThanOrEqual(variant.size(.compact), variant.size(.regular), variant.rawValue)
             XCTAssertLessThanOrEqual(variant.size(.compact), DSTextVariant.title.size(.compact), "nothing is larger than the title")
         }
-        XCTAssertEqual(DSTextVariant.label.tracking(.compact), 13 * 0.1, accuracy: 0.0001)
+        XCTAssertEqual(DSTextVariant.label.tracking(.compact), 0)
         let sizes = Set(DSTextVariant.allCases.filter { $0 != .title }.map { $0.size(.compact) })
         XCTAssertEqual(sizes.count, 1, "every style but the title is the reading size")
     }

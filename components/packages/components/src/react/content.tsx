@@ -45,7 +45,7 @@ export type MetaProps = Omit<ComponentPropsWithoutRef<"ul">, "children"> & {
   items: ReactNode[];
 };
 
-/** One to three mono labels under the title. */
+/** One to three muted labels under the title. */
 export function Meta({ items, className, ...props }: MetaProps) {
   return (
     <ul {...props} className={cx("dsc-meta", className)}>
@@ -85,7 +85,7 @@ export type CodeBlockProps = Omit<ComponentPropsWithoutRef<"div">, "children"> &
   copyable?: boolean;
 };
 
-/** Code or commands in mono on the surface, with a copy button. */
+/** Code or commands on the surface, in Allo with tabular figures, with a copy button. */
 export function CodeBlock({ code, label, copyable = true, className, ...props }: CodeBlockProps) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);

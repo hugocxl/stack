@@ -17,8 +17,8 @@
   },
   "devDependencies": {
     "@hugocxl/components": "workspace:*",
-    "@hugocxl/design-system": "^0.2.14",
-    "@hugocxl/icons": "^0.2.36",
+    "@hugocxl/design-system": "^0.3.20",
+    "@hugocxl/icons": "^0.2.41",
     "@hugocxl/vectors": "^0.1.19",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

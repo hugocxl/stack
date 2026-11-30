@@ -391,7 +391,7 @@ export type ReadoutProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   selected?: boolean;
 };
 
-/** One setting read at a distance: a mono label over a large value. */
+/** One setting read at a distance: a label over a large value in tabular figures. */
 export function Readout({ label, value, unit, dim, live, onPress, selected, className, ...props }: ReadoutProps) {
   const content = (
     <>

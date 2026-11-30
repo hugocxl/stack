@@ -17,9 +17,10 @@ public struct DSMetrics: Sendable, Hashable {
 
     /// The one height of every single-line control: buttons, icon buttons, selects, fields,
     /// search fields, menu triggers, segmented controls, slider tracks and the rows of switches,
-    /// checkboxes and radios. 44pt, or 28pt on a pointer-driven desktop tool. Controls are exactly
+    /// checkboxes and radios. 44pt, the regular target of the design system's density table
+    /// (web pages use the 40px `DSLayout.target`), or 28pt on a pointer-driven desktop tool. Controls are exactly
     /// this tall, never taller, so a row of mixed controls lines up.
-    public var control: CGFloat { density == .regular ? DSLayout.target : 28 }
+    public var control: CGFloat { density == .regular ? 44 : 28 }
     /// The smallest interactive target: the control height.
     public var target: CGFloat { control }
     /// The one spacing unit: every padding, margin and gap in the system. 16pt, or 12pt compact.

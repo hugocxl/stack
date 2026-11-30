@@ -2,9 +2,9 @@
   "name": "table",
   "title": "Table",
   "group": "content",
-  "summary": "Rows and columns of data on hairlines, with mono headings and tabular figures.",
+  "summary": "Rows and columns of data on hairlines, with muted headings and tabular figures.",
   "use": ["For data people compare across columns: plans, specs, limits."],
-  "anatomy": ["Mono column headings", "Row headers in ink", "Cells", "Hairlines between rows"],
+  "anatomy": ["Muted column headings", "Row headers in ink", "Cells", "Hairlines between rows"],
   "options": [
     { "name": "columns", "values": ["text"], "default": null, "description": "Column headings." },
     { "name": "rows", "values": ["cells"], "default": null, "description": "The first cell is the row header." }

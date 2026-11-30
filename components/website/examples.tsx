@@ -232,7 +232,7 @@ export const examples: Record<string, RecipeExamples> = {
       struct FieldworkApp: App {
           var body: some Scene {
               WindowGroup {
-                  ContentView().dsTheme() // registers Geist, sets ink and the reading type
+                  ContentView().dsTheme() // registers Allo, sets ink and the reading type
               }
           }
       }
@@ -248,7 +248,7 @@ export const examples: Record<string, RecipeExamples> = {
             <Text>Reading type carries every page. <Muted>Supporting sentences follow in muted.</Muted></Text>
             <Text variant="small" tone="muted">Small supporting text.</Text>
             <Text variant="label">Label · 5 October 2026</Text>
-            <Text variant="mono">npm install @hugocxl/components</Text>
+            <Text variant="code">npm install @hugocxl/components</Text>
           </>
         ),
         react: code`
@@ -256,7 +256,7 @@ export const examples: Record<string, RecipeExamples> = {
           <Text>Reading type carries every page. <Muted>Supporting sentences follow in muted.</Muted></Text>
           <Text variant="small" tone="muted">Small supporting text.</Text>
           <Text variant="label">Label · 5 October 2026</Text>
-          <Text variant="mono">npm install @hugocxl/components</Text>
+          <Text variant="code">npm install @hugocxl/components</Text>
         `,
       },
     ],
@@ -265,7 +265,7 @@ export const examples: Record<string, RecipeExamples> = {
       DSText("Reading type carries every screen.")
       DSText("Small supporting text, in muted.", variant: .small, tone: .muted)
       DSText("Label · 5 October 2026", variant: .label)
-      DSText("npm install @hugocxl/components", variant: .mono)
+      DSText("npm install @hugocxl/components", variant: .code)
     `,
   },
   button: {

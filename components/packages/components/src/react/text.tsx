@@ -1,7 +1,12 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import { cx } from "./utils.js";
 
-export type TextVariant = "reading" | "heading" | "title" | "small" | "label" | "mono";
+/**
+ * The system's type styles, all in Allo. `code` sets code in Allo with tabular, slashed figures:
+ * the design system has no monospace face. `mono` is the name `code` had before design system
+ * 0.3 and renders the same; prefer `code`.
+ */
+export type TextVariant = "reading" | "heading" | "title" | "small" | "label" | "code" | "mono";
 export type TextTone = "ink" | "muted" | "accent";
 
 const defaultElement: Record<TextVariant, ElementType> = {
@@ -10,7 +15,8 @@ const defaultElement: Record<TextVariant, ElementType> = {
   title: "h1",
   small: "p",
   label: "span",
-  mono: "span",
+  code: "code",
+  mono: "code",
 };
 
 export type TextProps = Omit<ComponentPropsWithoutRef<"p">, "color"> & {

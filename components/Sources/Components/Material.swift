@@ -68,7 +68,7 @@ struct DSInset<S: InsettableShape>: ViewModifier {
     }
 }
 
-/// The lift under a dialog or a menu: canvas, a hairline and a long soft shadow.
+/// The lift under a dialog or a menu: the elevated role, a hairline and a long soft shadow.
 struct DSLift<S: InsettableShape>: ViewModifier {
     let shape: S
     @Environment(\.colorScheme) private var scheme
@@ -76,7 +76,7 @@ struct DSLift<S: InsettableShape>: ViewModifier {
     func body(content: Content) -> some View {
         let light = DSLighting(scheme)
         content
-            .background(shape.fill(DSColor.canvas).shadow(color: light.lift, radius: 24, x: 0, y: 12))
+            .background(shape.fill(DSColor.elevated).shadow(color: light.lift, radius: 24, x: 0, y: 12))
             .overlay(shape.strokeBorder(DSColor.rule, lineWidth: 1))
     }
 }

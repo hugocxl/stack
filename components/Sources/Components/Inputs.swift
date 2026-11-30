@@ -226,14 +226,14 @@ public struct DSCheckboxToggleStyle: ToggleStyle {
             let radius = density == .regular ? DSRadius.control : DSSpace.s1
             DSChoiceRow(isOn: configuration.$isOn, description: description, trailing: false) {
                 ZStack {
-                    // Off, a well; on, a raised ink cap.
+                    // Off, a well; on, a raised cap in the action role.
                     if configuration.isOn {
-                        Color.clear.dsRaised(RoundedRectangle(cornerRadius: radius), fill: DSColor.ink)
+                        Color.clear.dsRaised(RoundedRectangle(cornerRadius: radius), fill: DSColor.action)
                     } else {
                         Color.clear.dsInset(RoundedRectangle(cornerRadius: radius))
                     }
                     if configuration.isOn {
-                        DSIconImage(icon: StrokeIcon.check, size: side - 6).foregroundColor(DSColor.canvas)
+                        DSIconImage(icon: StrokeIcon.check, size: side - 6).foregroundColor(DSColor.onAction)
                     }
                 }
                 .frame(width: side, height: side)

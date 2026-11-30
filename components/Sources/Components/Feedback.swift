@@ -30,7 +30,7 @@ public enum DSTone: String, CaseIterable, Sendable {
 /// A dot or the status icon.
 public enum DSStatusMark: String, CaseIterable, Sendable { case dot, icon }
 
-/// label is mono uppercase; text follows the surrounding type.
+/// label is a muted label in sentence case; text follows the surrounding type.
 public enum DSStatusAppearance: String, CaseIterable, Sendable { case label, text }
 
 /// Names a state with words and a mark in the state's color.
@@ -87,7 +87,7 @@ public struct DSNotice<Action: View>: View {
         HStack(alignment: .top, spacing: DSSpace.s3) {
             DSIconImage(icon: tone.icon ?? .circleInfo).foregroundColor(tone.color).padding(.top, 2)
             VStack(alignment: .leading, spacing: DSSpace.s1) {
-                Text(title).font(DSTextVariant.small.font(density).weight(.regular)).foregroundColor(DSColor.ink)
+                Text(title).font(DSTextVariant.small.font(density)).foregroundColor(DSColor.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 if let message { DSText(message, variant: .small, tone: .muted) }
                 action.padding(.top, DSSpace.s2).padding(.leading, -DSSpace.s3)

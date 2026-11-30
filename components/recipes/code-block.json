@@ -2,7 +2,7 @@
   "name": "code-block",
   "title": "Code block",
   "group": "content",
-  "summary": "Code or commands in mono on the surface, with a copy button.",
+  "summary": "Code or commands on the surface, in Allo with tabular, slashed figures, with a copy button.",
   "use": ["For anything people paste: install commands, snippets, configuration."],
   "anatomy": ["Surface", "Optional file name label", "Code", "Copy button"],
   "options": [
@@ -10,7 +10,7 @@
     { "name": "label", "values": ["text"], "default": null, "description": "A file name or language." }
   ],
   "states": ["default", "copied"],
-  "tokens": ["surface", "radius-control", "mono", "size-label", "space-4", "space-5"],
+  "tokens": ["surface", "edge", "radius-media", "sans", "size-code", "size-small", "space-4", "space-5"],
   "rules": ["No syntax colors."],
   "accessibility": ["The code scrolls sideways and is focusable; the copy result is announced."],
   "platforms": { "react": "CodeBlock", "swift": "DSCodeBlock" }

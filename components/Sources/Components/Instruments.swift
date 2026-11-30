@@ -15,7 +15,7 @@ private func fraction(_ value: Double, _ range: ClosedRange<Double>) -> Double {
     range.upperBound == range.lowerBound ? 0 : (clamped(value, range) - range.lowerBound) / (range.upperBound - range.lowerBound)
 }
 
-/// The mono label and reading above a meter or slider.
+/// The label and reading above a meter or slider.
 struct DSInstrumentHeader<Reading: View>: View {
     let label: String?
     let reading: Reading
@@ -37,15 +37,14 @@ extension DSInstrumentHeader where Reading == DSInstrumentReading {
     }
 }
 
-/// The value of an instrument in mono, upper case and tabular.
+/// The value of an instrument, in tabular figures.
 struct DSInstrumentReading: View {
     let text: String?
     @Environment(\.dsDensity) private var density
 
     var body: some View {
         if let text {
-            let size = DSTextVariant.label.size(density)
-            Text(text).font(DSFont.of(.label, density)).tracking(size * 0.02).monospacedDigit().foregroundColor(DSColor.ink)
+            Text(text).font(DSFont.of(.label, density)).monospacedDigit().foregroundColor(DSColor.ink)
         }
     }
 }
@@ -389,7 +388,7 @@ public struct DSKnob: View {
     }
 
     @ViewBuilder private var readingView: some View {
-        let font = density == .regular ? DSFont.mono : DSFont.of(.mono, .compact)
+        let font = DSFont.code(density)
         if typing {
             TextField("", text: $input)
                 .textFieldStyle(.plain)
@@ -904,7 +903,7 @@ extension EnvironmentValues {
     }
 }
 
-/// One setting read at a distance: a mono label over a large value.
+/// One setting read at a distance: a label over a large value in tabular figures.
 public struct DSReadout: View {
     let label: String
     let value: String
@@ -946,8 +945,8 @@ public struct DSReadout: View {
             }
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(value)
-                    .font(.custom("GeistMono-Regular", size: DSTextVariant.title.size(density), relativeTo: .title2))
-                    .tracking(DSTextVariant.title.size(density) * -0.03)
+                    .font(DSFont.figure(density))
+                    .tracking(DSTextVariant.title.tracking(density))
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)

@@ -53,7 +53,7 @@ public struct DSButtonStyle: ButtonStyle {
 
         private var foreground: Color {
             if destructive { return DSColor.error }
-            return effectiveVariant == .primary ? DSColor.canvas : DSColor.ink
+            return effectiveVariant == .primary ? DSColor.onAction : DSColor.ink
         }
 
         /// Primary and secondary are raised caps that sink when pressed; ghost is flat until
@@ -62,7 +62,7 @@ public struct DSButtonStyle: ButtonStyle {
             let shape = RoundedRectangle(cornerRadius: DSRadius.control)
             switch effectiveVariant {
             case .primary:
-                Color.clear.dsRaised(shape, fill: DSColor.ink, pressed: configuration.isPressed)
+                Color.clear.dsRaised(shape, fill: DSColor.action, pressed: configuration.isPressed)
             case .secondary:
                 Color.clear.dsRaised(shape, pressed: configuration.isPressed)
             case .ghost:

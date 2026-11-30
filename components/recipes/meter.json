@@ -8,8 +8,8 @@
     "Not for task progress; that is a progress bar."
   ],
   "anatomy": [
-    "Label (mono)",
-    "Reading (mono, tabular)",
+    "Label (muted)",
+    "Reading (tabular figures)",
     "Segments: lit to the value, unlit on the rule"
   ],
   "options": [
@@ -69,7 +69,7 @@
     "rule",
     "muted",
     "ink",
-    "mono",
+    "sans",
     "size-label",
     "space-2",
     "space-3"

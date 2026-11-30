@@ -10,7 +10,7 @@
 .site-captures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-3); margin-top: var(--ds-space-4) }
 .site-captures figure { margin: 0 }
 .site-captures img { display: block; width: 100%; height: auto; border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-media) }
-.site-captures figcaption { margin-top: var(--ds-space-2); font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ds-muted) }
+.site-captures figcaption { margin-top: var(--ds-space-2); font: 400 var(--ds-size-label)/1.4 var(--ds-sans); font-variant-numeric: tabular-nums; color: var(--ds-muted) }
 @container (max-width: 30rem) { .site-captures { grid-template-columns: minmax(0, 1fr) } }
 .site-tokens { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-3); margin: 0; padding: 0; list-style: none }
 .site-tokens code { font-size: var(--ds-size-label) }
@@ -22,9 +22,9 @@
 
 /* Home: every component in a card, numbered like a spec sheet. */
 .site-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; gap: var(--ds-space-4) }
-.site-card { display: flex; flex-direction: column; min-width: 0; min-height: 15rem; padding: var(--ds-space-4) var(--ds-space-5) var(--ds-space-5); border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-media) }
+.site-card { display: flex; flex-direction: column; min-width: 0; min-height: 15rem; padding: var(--ds-space-4) var(--ds-space-5) var(--ds-space-5); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
 .site-card[data-span="2"] { grid-column: span 2 }
-.site-card-head { display: flex; align-items: center; gap: var(--ds-space-3); min-height: var(--ds-target); margin-top: calc(-1 * var(--ds-space-2)); font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ds-muted); text-decoration: none }
+.site-card-head { display: flex; align-items: center; gap: var(--ds-space-3); min-height: var(--ds-target); margin-top: calc(-1 * var(--ds-space-2)); font: 400 var(--ds-size-label)/1.4 var(--ds-sans); font-variant-numeric: tabular-nums; color: var(--ds-muted); text-decoration: none }
 .site-card-head::after { content: ""; flex: 1; height: 1px; background: var(--ds-rule) }
 .site-card-head:hover { color: var(--ds-ink) }
 .site-card-number { color: var(--ds-accent-text) }

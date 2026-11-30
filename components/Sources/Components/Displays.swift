@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Displays: what an instrument shows, as opposed to what you touch. A screen is an always-dark
-// LCD whose type and marks are lit in the accent; a data table is a light well of mono rows.
+// LCD whose type and marks are lit in the accent; a data table is a light well of rows in tabular figures.
 
 /// The colors of a screen. It stays dark in both themes, like hardware.
 public enum DSScreenTokens {
@@ -74,8 +74,6 @@ public struct DSScreenTabs<Value: Hashable>: View {
                 } label: {
                     option.title
                         .font(DSFont.of(.label, density))
-                        .tracking(DSTextVariant.label.tracking(density))
-                        .textCase(.uppercase)
                         .dsLit(picked)
                         .frame(height: density.metrics.control)
                         .contentShape(Rectangle())
@@ -93,7 +91,7 @@ public struct DSScreenTabs<Value: Hashable>: View {
     }
 }
 
-/// One live value on a screen: a dim mono label over a lit mono figure.
+/// One live value on a screen: a dim label over a lit figure in tabular figures.
 public struct DSScreenReadout: View {
     let label: Text
     let value: String
@@ -108,11 +106,10 @@ public struct DSScreenReadout: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: DSSpace.s1) {
-            label.font(DSFont.of(.label, density)).tracking(DSTextVariant.label.tracking(density))
-                .textCase(.uppercase).dsLit(false)
+            label.font(DSFont.of(.label, density)).dsLit(false)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(value)
-                    .font(.custom("GeistMono-Regular", size: DSTextVariant.title.size(density), relativeTo: .title2))
+                    .font(DSFont.figure(density))
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
@@ -161,7 +158,7 @@ public struct DSScreenBars: View {
 
 // MARK: - Data table
 
-/// Rows people scan in a light well: a mono header over a dashed rule, mono cells, and the
+/// Rows people scan in a light well: a header over a dashed rule, cells in tabular figures, and the
 /// active row lit in the accent between two dashes, like a cursor on a hardware list.
 public struct DSDataTable: View {
     let columns: [Text]
@@ -185,8 +182,7 @@ public struct DSDataTable: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: DSSpace.s3) {
                 ForEach(Array(columns.enumerated()), id: \.offset) { index, column in
-                    column.font(DSFont.of(.label, density)).tracking(DSTextVariant.label.tracking(density))
-                        .textCase(.uppercase).foregroundColor(DSColor.muted)
+                    column.font(DSFont.of(.label, density)).foregroundColor(DSColor.muted)
                         .frame(maxWidth: .infinity, alignment: index == columns.count - 1 && columns.count > 2 ? .trailing : .leading)
                 }
             }
@@ -199,7 +195,7 @@ public struct DSDataTable: View {
                 let isActive = index == active
                 let line = HStack(spacing: DSSpace.s3) {
                     ForEach(Array(row.enumerated()), id: \.offset) { cell, value in
-                        Text(value).font(DSFont.of(.mono, density)).lineLimit(1)
+                        Text(value).font(DSFont.of(.code, density)).monospacedDigit().lineLimit(1)
                             .frame(maxWidth: .infinity, alignment: cell == row.count - 1 && row.count > 2 ? .trailing : .leading)
                     }
                 }
@@ -256,7 +252,7 @@ public struct DSDrum<Value: Hashable>: View {
     }
 
     public var body: some View {
-        let row = density == .regular ? DSLayout.target * 0.7 : 20
+        let row = density == .regular ? density.metrics.control * 0.7 : 20
         let half = visible / 2
         let markWidth: CGFloat = density == .regular ? 24 : 16
         VStack(spacing: 0) {
@@ -267,7 +263,7 @@ public struct DSDrum<Value: Hashable>: View {
                         let picked = offset == 0
                         Button { pick(position) } label: {
                             options[position].title
-                                .font(picked ? DSFont.of(.mono, density).weight(.regular) : DSFont.of(.mono, density))
+                                .font(DSFont.of(.code, density)).monospacedDigit()
                                 .foregroundColor(picked ? DSColor.accentText : DSColor.muted)
                                 .opacity(picked ? 1 : max(0.25, 1 - Double(abs(offset)) * 0.35))
                                 .scaleEffect(picked ? 1 : 1 - CGFloat(abs(offset)) * 0.06)

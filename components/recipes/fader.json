@@ -4,7 +4,7 @@
   "group": "instruments",
   "summary": "An upright fader, as on a console: an inset groove filled with ink from the bottom and a raised cap with the accent line.",
   "use": ["For levels people ride: input, output, mix, volume. Side by side in a bank."],
-  "anatomy": ["Reading (mono)", "Optional level meter", "Groove (inset) filled with ink", "Cap (raised) with the accent line", "Ruler", "Label (mono)"],
+  "anatomy": ["Reading (tabular figures)", "Optional level meter", "Groove (inset) filled with ink", "Cap (raised) with the accent line", "Ruler", "Label (muted)"],
   "options": [
     { "name": "value", "values": ["min–max"], "default": null, "description": "The current value." },
     { "name": "level", "values": ["0–1"], "default": null, "description": "A live level on a vertical meter beside the groove." },

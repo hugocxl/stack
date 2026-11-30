@@ -15,7 +15,7 @@ pnpm add @hugocxl/components
 ```
 
 ```tsx
-import "@hugocxl/components/styles.css"; // Geist, the tokens and the components
+import "@hugocxl/components/styles.css"; // Allo, the tokens and the components
 import { Button, TextField, Notice } from "@hugocxl/components/react";
 import { ArrowRightIcon } from "@hugocxl/icons/react/arrow-right";
 

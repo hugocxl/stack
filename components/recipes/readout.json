@@ -2,13 +2,13 @@
   "name": "readout",
   "title": "Readout",
   "group": "instruments",
-  "summary": "One setting read at a distance: a mono label over a large value with its unit.",
+  "summary": "One setting read at a distance: a label over a large value in tabular figures with its unit.",
   "use": [
     "For the settings that define a state: lens 24 mm, mode AUTO, ISO 250, tempo 128.0.",
     "Group them in a grid of hairline cells; tap one to change it."
   ],
   "anatomy": [
-    "Label (mono)",
+    "Label (muted)",
     "Value (large, tabular)",
     "Optional unit (small, raised)",
     "Optional live dot (accent)"
@@ -67,7 +67,7 @@
     "faint",
     "muted",
     "accent",
-    "mono",
+    "sans",
     "size-title",
     "size-label",
     "space-1",

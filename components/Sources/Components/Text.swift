@@ -22,7 +22,7 @@ public struct DSText: View {
 
     @_disfavoredOverload
     public init(_ string: String, variant: DSTextVariant = .reading, tone: DSTextTone? = nil) {
-        self.content = Text(verbatim: variant == .label ? string.uppercased() : string)
+        self.content = Text(verbatim: string)
         self.variant = variant
         self.tone = tone
     }
@@ -46,7 +46,6 @@ public struct DSText: View {
             .tracking(variant.tracking(density))
             .lineSpacing(variant.lineSpacing(density))
             .foregroundColor((tone ?? (variant == .label ? .muted : .ink)).color)
-            .textCase(variant == .label ? .uppercase : nil)
             .fixedSize(horizontal: false, vertical: true)
     }
 }

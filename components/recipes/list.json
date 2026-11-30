@@ -2,9 +2,9 @@
   "name": "list",
   "title": "List",
   "group": "content",
-  "summary": "Rows between hairlines, each with an optional mono label, a title, a sentence and a trailing detail.",
+  "summary": "Rows between hairlines, each with an optional label, a title, a sentence and a trailing detail.",
   "use": ["For changelogs, plans, settings, search results and anything people scan."],
-  "anatomy": ["Hairlines", "Optional label column (mono)", "Title", "Optional sentence (muted)", "Optional trailing detail or chevron"],
+  "anatomy": ["Hairlines", "Optional label column (muted)", "Title", "Optional sentence (muted)", "Optional trailing detail or chevron"],
   "options": [
     { "name": "items", "values": ["label, title, description, trailing, href"], "default": null, "description": "A row with an href or an action is one target." }
   ],

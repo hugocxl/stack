@@ -1,12 +1,12 @@
 import SwiftUI
 
 // Components for product interfaces: tools people work in, made of panes on one canvas. They
-// follow the same rules as pages: flat, hairlines instead of boxes, mono labels, ink as the only
+// follow the same rules as pages: flat, hairlines instead of boxes, labels in Allo, ink as the only
 // emphasis. Set `.dsDensity(.compact)` at the root of a desktop tool.
 
 // MARK: - Pane
 
-/// A pane's name: an optional muted icon, the mono label and an optional subtitle.
+/// A pane's name: an optional muted icon, the label and an optional subtitle.
 public struct DSPaneTitle: View {
     let title: Text
     let icon: (any IconResource)?
@@ -905,7 +905,7 @@ extension DSGridHeader where Accessories == EmptyView {
     }
 }
 
-/// A cell: an optional mono label top-left, then its content one unit below. In a grid the grid
+/// A cell: an optional label top-left, then its content one unit below. In a grid the grid
 /// draws its padding and hairlines; on its own it draws them itself.
 public struct DSCell<Accessories: View, Content: View>: View {
     let title: Text?

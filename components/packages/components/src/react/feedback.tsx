@@ -25,7 +25,7 @@ export type StatusProps = ComponentPropsWithoutRef<"span"> & {
   tone?: StatusTone;
   /** A dot, or the status icon (success, warning, error and info only). */
   mark?: "dot" | "icon";
-  /** label is mono uppercase; text follows the surrounding type. */
+  /** label is a muted label in sentence case; text follows the surrounding type. */
   appearance?: "label" | "text";
 };
 

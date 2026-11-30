@@ -7,7 +7,7 @@
     "For a value on a continuous or finely stepped range: volume, exposure, opacity, tempo."
   ],
   "anatomy": [
-    "Label and reading (mono)",
+    "Label and reading (tabular figures)",
     "Track (rule) filled in ink",
     "Pointer (accent line)",
     "Ruler: minor ticks, major ticks with optional numbers"
@@ -92,8 +92,8 @@
     "ink",
     "faint",
     "accent",
-    "mono",
-    "size-mono",
+    "sans",
+    "size-code",
     "size-label",
     "target"
   ],

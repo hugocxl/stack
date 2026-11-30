@@ -8,7 +8,7 @@
   "options": [
     { "name": "tone", "values": ["accent", "success", "warning", "error", "info", "neutral"], "default": "accent", "description": "accent only for the page's own status, such as Beta or New." },
     { "name": "mark", "values": ["dot", "icon"], "default": "dot", "description": "icon uses circle-check, triangle-alert, circle-x and circle-info." },
-    { "name": "appearance", "values": ["label", "text"], "default": "label", "description": "label is mono uppercase; text follows the surrounding type." }
+    { "name": "appearance", "values": ["label", "text"], "default": "label", "description": "label is a muted label in sentence case; text follows the surrounding type." }
   ],
   "states": [],
   "tokens": ["accent", "success", "warning", "error", "info", "neutral", "size-label"],

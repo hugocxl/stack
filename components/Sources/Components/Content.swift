@@ -46,7 +46,7 @@ public struct DSStatement: View {
     }
 }
 
-/// One to three mono labels under the title: status, version, date.
+/// One to three labels under the title: status, version, date.
 public struct DSMeta: View {
     /// A status label (with its dot) or plain text.
     public enum Item: Hashable, Sendable {
@@ -109,7 +109,7 @@ public struct DSDivider: View {
     }
 }
 
-/// Code or commands in mono on the surface, with a copy button.
+/// Code or commands in Allo with tabular figures on the surface, with a copy button.
 public struct DSCodeBlock: View {
     let code: String
     let label: String?
@@ -148,7 +148,7 @@ public struct DSCodeBlock: View {
     }
 
     private var codeText: some View {
-        Text(code).font(DSFont.code).lineSpacing(13 * 0.4).foregroundColor(DSColor.ink)
+        Text(code).font(DSFont.code).monospacedDigit().lineSpacing(DSTextVariant.code.lineSpacing).foregroundColor(DSColor.ink)
             .fixedSize(horizontal: true, vertical: true)
             .padding(.vertical, DSSpace.s4)
             .padding(.leading, DSSpace.s5)
@@ -357,7 +357,7 @@ public struct DSFigureGrid: View {
     }
 }
 
-/// A specification list, as on a product sheet: a mono label beside its value, one fact per row,
+/// A specification list, as on a product sheet: a muted label beside its value, one fact per row,
 /// between hairlines. For details people check, not settings they change.
 public struct DSSpecList: View {
     public struct Item: Identifiable {
@@ -387,8 +387,6 @@ public struct DSSpecList: View {
                 HStack(alignment: .firstTextBaseline, spacing: density.metrics.gap) {
                     item.label
                         .font(DSFont.of(.label, density))
-                        .tracking(DSTextVariant.label.tracking(density))
-                        .textCase(.uppercase)
                         .foregroundColor(DSColor.muted)
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)

@@ -2,7 +2,7 @@
 // @hugocxl/design-system package the workspace installs (never the workspace copy).
 //
 //   Sources/Components/Tokens.swift        colors, spacing, radii and sizes
-//   Sources/Components/Resources/Fonts/    Geist Sans and Geist Mono
+//   Sources/Components/Resources/Fonts/    Allo, the system's one face (variable weight and optical size)
 //
 // Usage: node scripts/sync-swift.mjs [--check]
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -71,7 +71,7 @@ public enum DSLayout {
 
 const outputs = [[join(root, "Sources/Components/Tokens.swift"), swift]];
 const fontsOut = join(root, "Sources/Components/Resources/Fonts");
-const fonts = ["Geist-Variable.woff2", "GeistMono-Variable.woff2", "Geist-LICENSE.txt"];
+const fonts = ["Allo-Variable.woff2", "Allo-LICENSE.txt"];
 
 let stale = [];
 for (const [path, content] of outputs) {

@@ -39,7 +39,7 @@ public enum DSGallery {
             DSText("Reading type carries every screen.")
             DSText("Small supporting text, in muted.", variant: .small, tone: .muted)
             DSText("Label · 5 October 2026", variant: .label)
-            DSText("npm install @hugocxl/components", variant: .mono)
+            DSText("npm install @hugocxl/components", variant: .code)
         case "density":
             HStack(alignment: .top, spacing: DSSpace.s6) {
                 VStack(alignment: .leading, spacing: DSSpace.s3) {

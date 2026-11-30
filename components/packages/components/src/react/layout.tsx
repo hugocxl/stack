@@ -33,7 +33,7 @@ export type MastheadProps = Omit<ComponentPropsWithoutRef<"header">, "children">
   href?: string;
   /** Up to three. */
   links?: NavLink[];
-  /** A row of mono links above the wordmark, such as the other sites of a family. */
+  /** A row of muted links above the wordmark, such as the other sites of a family. */
   nav?: { label: string; links: NavLink[] };
   /** Defaults to true. */
   themeToggle?: boolean;
@@ -75,7 +75,7 @@ export type FooterProps = Omit<ComponentPropsWithoutRef<"footer">, "children"> &
   secondary?: NavLink[];
 };
 
-/** Two groups of mono links on either side of a hairline. */
+/** Two groups of muted links on either side of a hairline. */
 export function Footer({ links, secondary = [], className, ...props }: FooterProps) {
   const group = (items: NavLink[]) => (
     <ul>

@@ -10,7 +10,7 @@
     { "name": "visible", "values": ["3", "5"], "default": "5", "description": "Rows on show." }
   ],
   "states": ["default", "dragging", "focus", "disabled"],
-  "tokens": ["surface", "accent", "accent-text", "muted", "size-mono", "radius-media"],
+  "tokens": ["surface", "accent", "accent-text", "muted", "size-code", "radius-media"],
   "rules": ["Only for ordered options; use a select for an unordered list.", "The marks and the picked option are the only accent."],
   "accessibility": ["Adjustable with the arrow keys; the picked option is announced."],
   "platforms": { "react": null, "swift": "DSDrum" }

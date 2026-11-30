@@ -10,8 +10,8 @@
     "Ring of ticks over 270°, lit up to the value",
     "Flat disc with a hairline",
     "Indicator dot (accent)",
-    "Reading (mono)",
-    "Label (mono)"
+    "Reading (tabular figures)",
+    "Label (muted)"
   ],
   "options": [
     {
@@ -97,8 +97,8 @@
     "ink",
     "faint",
     "accent",
-    "mono",
-    "size-mono",
+    "sans",
+    "size-code",
     "size-label",
     "target"
   ],

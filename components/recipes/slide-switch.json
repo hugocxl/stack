@@ -7,10 +7,10 @@
     "For a mode that changes how something works, set once and left: output, quality, input source."
   ],
   "anatomy": [
-    "Label (mono)",
+    "Label (muted)",
     "Track (ink)",
     "Flat thumb",
-    "Stops: a tick and a mono label each; the picked one in ink with an accent dash"
+    "Stops: a tick and a label each; the picked one in ink with an accent dash"
   ],
   "options": [
     {
@@ -51,12 +51,12 @@
     "rule",
     "muted",
     "accent",
-    "mono",
+    "sans",
     "size-label",
     "target"
   ],
   "rules": [
-    "One or two short words per position, uppercased by the label style.",
+    "One or two short words per position, in sentence case.",
     "For views of the same content use a segmented control instead.",
     "An inset groove under a raised thumb that carries the accent line."
   ],
