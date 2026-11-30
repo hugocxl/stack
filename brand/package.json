@@ -34,7 +34,7 @@
     "access": "public"
   },
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/brand.test.mjs",
     "pack:check": "npm pack --dry-run --json | node -e \"const [p]=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(p.files.map(f=>f.path).join('\\n'))\""
   }
 }
