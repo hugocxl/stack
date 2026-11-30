@@ -1,103 +1,132 @@
 ---
 version: alpha
 name: Design system
-description: The personal design system of @hugocxl, the signature shared by every @hugocxl project. Large reading type in Allo, icons, vectors and sounds from the @hugocxl stack, mono labels and one scarce blue accent, after Apple.
+description: The personal design system of @hugocxl, the signature shared by every @hugocxl project, after Luma, value for value. Luma's palette and nav bar, Allo for every word with no monospace, hairline cards, 8px buttons, cranberry as the one accent, and icons, vectors and sounds from the @hugocxl stack.
 colors:
-  primary: "#1d1d1f"
+  primary: "#151515"
   light:
-    canvas: "#f5f5f7"
-    ink: "#1d1d1f"
-    muted: "#6e6e73"
-    faint: "#aeaeb2"
-    rule: "#1d1d1f1f"
-    surface: "#e8e8ed"
-    accent: "#0071e3"
-    accent-text: "#0066cc"
-    red: "#c43d3d"
-    orange: "#bb702f"
-    yellow: "#a08005"
-    green: "#419445"
-    teal: "#378f99"
-    sky: "#388cb0"
-    blue: "#3f83ce"
-    violet: "#633cc7"
-    purple: "#993ab8"
-    pink: "#c23b62"
-    brown: "#8f6d53"
-    success: "#419445"
-    warning: "#a08005"
-    error: "#c43d3d"
-    info: "#3f83ce"
-    neutral: "#6e6e73"
+    canvas: "#f8f8f8"
+    ink: "#151515"
+    muted: "#151515a3"
+    faint: "#1515155c"
+    rule: "#15151514"
+    surface: "#ffffffcc"
+    edge: "#ffffff"
+    accent: "#f31a7c"
+    accent-text: "#d5176d"
+    action: "#151515"
+    on-action: "#ffffff"
+    material: "#f8f8f8cc"
+    elevated: "#ffffff"
+    red: "#ed2b32"
+    orange: "#d96326"
+    yellow: "#926b18"
+    green: "#35a527"
+    blue: "#146aeb"
+    purple: "#682fff"
+    barney: "#ab46dd"
+    cranberry: "#f31a7c"
+    teal: "#35a527"
+    sky: "#146aeb"
+    violet: "#682fff"
+    pink: "#f31a7c"
+    brown: "#d96326"
+    success: "#35a527"
+    warning: "#926b18"
+    error: "#ed2b32"
+    info: "#146aeb"
+    neutral: "#151515a3"
   dark:
-    canvas: "#000000"
-    ink: "#f5f5f7"
-    muted: "#86868b"
-    faint: "#636366"
-    rule: "#f5f5f724"
-    surface: "#1c1c1e"
-    accent: "#0a84ff"
-    accent-text: "#2997ff"
-    red: "#c43d3d"
-    orange: "#c77b3b"
-    yellow: "#ceab3c"
-    green: "#4b9d4e"
-    teal: "#4da3ad"
-    sky: "#4c9fc3"
-    blue: "#3f83ce"
-    violet: "#7350dc"
-    purple: "#9e3fbd"
-    pink: "#c23b62"
-    brown: "#8f6d53"
-    success: "#4b9d4e"
-    warning: "#ceab3c"
-    error: "#c43d3d"
-    info: "#3f83ce"
-    neutral: "#86868b"
+    canvas: "#151515"
+    ink: "#ffffff"
+    muted: "#ffffffc9"
+    faint: "#ffffff80"
+    rule: "#ffffff14"
+    surface: "#ffffff0a"
+    edge: "#ffffff0a"
+    accent: "#f31a7c"
+    accent-text: "#f6539d"
+    action: "#ffffff"
+    on-action: "#151515"
+    material: "#151515cc"
+    elevated: "#232323"
+    red: "#f9524e"
+    orange: "#f98346"
+    yellow: "#edb541"
+    green: "#54c546"
+    blue: "#287eff"
+    purple: "#7b49ff"
+    barney: "#c350fd"
+    cranberry: "#f6539d"
+    teal: "#54c546"
+    sky: "#287eff"
+    violet: "#7b49ff"
+    pink: "#f6539d"
+    brown: "#f98346"
+    success: "#54c546"
+    warning: "#edb541"
+    error: "#f9524e"
+    info: "#287eff"
+    neutral: "#ffffffc9"
 typography:
-  title:
+  display:
     fontFamily: Allo
     fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: -0.028em
-  reading:
+    lineHeight: 1.05
+    letterSpacing: -0.025em
+  title:
     fontFamily: Allo
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: -0.011em
-  heading:
-    fontFamily: Allo
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: -0.011em
-  small:
-    fontFamily: Allo
-    fontWeight: 400
-    lineHeight: 1.4
-  control:
-    fontFamily: Allo
-    fontSize: 16px
-    fontWeight: 500
-    letterSpacing: -0.01em
-  label:
-    fontFamily: Geist Mono
-    fontSize: 13px
-    fontWeight: 400
-    lineHeight: 1.5
-    letterSpacing: 0.08em
-  mono:
-    fontFamily: Geist Mono
-    fontSize: 15px
-    fontWeight: 400
-    lineHeight: 1.4
-  wordmark:
+    fontSize: 32px
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: -0.02em
+  lead:
     fontFamily: Allo
     fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.45
+  reading:
+    fontFamily: Allo
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+  heading:
+    fontFamily: Allo
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: -0.01em
+  small:
+    fontFamily: Allo
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.45
+  control:
+    fontFamily: Allo
+    fontSize: 15px
+    fontWeight: 500
+  nav:
+    fontFamily: Allo
+    fontSize: 14px
+    fontWeight: 500
+  label:
+    fontFamily: Allo
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.4
+  code:
+    fontFamily: Allo
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.6
+  wordmark:
+    fontFamily: Allo
+    fontSize: 16px
     fontWeight: 700
-    letterSpacing: -0.04em
+    letterSpacing: -0.03em
 rounded:
-  control: 10px
-  media: 20px
+  control: 8px
+  media: 12px
   pill: 999px
 spacing:
   space-1: 4px
@@ -110,25 +139,25 @@ spacing:
   space-8: 56px
   space-9: 80px
   space-10: 128px
-  paragraph: 20px
-  section: 40px
-  figure: 56px
-  target: 44px
-  measure: 30em
-  wide: 80rem
+  paragraph: 16px
+  section: 56px
+  figure: 40px
+  target: 40px
+  measure: 40rem
+  wide: 51.25rem
 components:
   button:
-    backgroundColor: "{colors.light.ink}"
-    textColor: "{colors.light.canvas}"
+    backgroundColor: "{colors.light.action}"
+    textColor: "{colors.light.on-action}"
     typography: "{typography.control}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
     height: "{spacing.target}"
-    padding: "{spacing.space-5}"
+    padding: "{spacing.space-4}"
   button-dark:
-    backgroundColor: "{colors.dark.ink}"
-    textColor: "{colors.dark.canvas}"
+    backgroundColor: "{colors.dark.action}"
+    textColor: "{colors.dark.on-action}"
     typography: "{typography.control}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.control}"
   media:
     backgroundColor: "{colors.light.surface}"
     rounded: "{rounded.media}"
@@ -138,8 +167,8 @@ components:
   code:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.ink}"
-    typography: "{typography.mono}"
-    rounded: "{rounded.control}"
+    typography: "{typography.code}"
+    rounded: "{rounded.media}"
   label:
     textColor: "{colors.light.muted}"
     typography: "{typography.label}"
@@ -164,12 +193,46 @@ components:
   status-dot-info:
     backgroundColor: "{colors.light.info}"
     rounded: "{rounded.pill}"
-  statement-accent:
+  hero-accent:
     textColor: "{colors.light.accent-text}"
-    typography: "{typography.title}"
-  statement-accent-dark:
+    typography: "{typography.display}"
+  hero-accent-dark:
     textColor: "{colors.dark.accent-text}"
-    typography: "{typography.title}"
+    typography: "{typography.display}"
+  page:
+    backgroundColor: "{colors.light.canvas}"
+    textColor: "{colors.light.ink}"
+    typography: "{typography.reading}"
+  page-dark:
+    backgroundColor: "{colors.dark.canvas}"
+    textColor: "{colors.dark.ink}"
+    typography: "{typography.reading}"
+  hero-eyebrow:
+    typography: "{typography.lead}"
+  bar:
+    backgroundColor: "{colors.light.material}"
+    textColor: "{colors.light.muted}"
+    typography: "{typography.nav}"
+  bar-dark:
+    backgroundColor: "{colors.dark.material}"
+    textColor: "{colors.dark.muted}"
+    typography: "{typography.nav}"
+  menu:
+    backgroundColor: "{colors.light.elevated}"
+    rounded: "{rounded.media}"
+  menu-dark:
+    backgroundColor: "{colors.dark.elevated}"
+    rounded: "{rounded.media}"
+  tile:
+    backgroundColor: "{colors.light.surface}"
+    rounded: "{rounded.media}"
+  card-edge:
+    backgroundColor: "{colors.light.edge}"
+  card-edge-dark:
+    backgroundColor: "{colors.dark.edge}"
+  tile-dark:
+    backgroundColor: "{colors.dark.surface}"
+    rounded: "{rounded.media}"
   hairline:
     backgroundColor: "{colors.light.rule}"
   hairline-dark:
@@ -185,7 +248,7 @@ components:
 
 This is the personal design system of @hugocxl: the signature shared by every @hugocxl project, so each one reads as part of the same body of work. The brand behind it, engineering, technology and personal growth told in a modern, minimal voice, is defined in [`@hugocxl/brand`](https://hugocxl.github.io/stack/brand/); this file is how that brand looks, reads and sounds.
 
-Large reading type in Allo leads every page. Three companion libraries carry the rest, and they are as much the signature as the type: icons from `@hugocxl/icons` label what people can do, line vectors from `@hugocxl/vectors` illustrate the idea, and recordings from `@hugocxl/sounds` confirm what the hand did. Monospaced labels make it feel engineered, and one blue accent appears at most twice per page. The visual reference is Apple's own product pages: neutral greys, a cool off-white canvas and true black, one system blue, generous display type with tight tracking, pill buttons and soft large radii, with Superlogical's 21 px reading column and mono footer kept underneath.
+The reference is [Luma](https://luma.com)'s design system, and its palette and nav bar are Luma's value for value. Pages sit on Luma's `#f8f8f8` (`#151515` in dark mode) with a soft glow of the accent at the top. Luma's 52px nav bar holds the wordmark, the navigation and one page link. Titles are 32px semibold, body text is 16px, and everything else is 14–15px, all in Allo: the system has no monospace face. Content lives in Luma's cards: white at 80% (white at 4% in dark mode) with a hairline edge and 12px corners. Buttons have 8px corners, an inverted primary and a translucent secondary with an arrow. Greys are the ink at Luma's strengths, so every tone belongs to the same family. Luma's brand cranberry is the one accent, and it points at things: a hero phrase, a status, an annotation on a figure, the focus. It never decorates and never means "clickable". Three companion libraries are as much the signature as the type: icons from `@hugocxl/icons` label what people can do, line vectors from `@hugocxl/vectors` illustrate the idea, and recordings from `@hugocxl/sounds` confirm what the hand did.
 
 This file and [index.html](index.html) define the system completely. Anything not described here is not part of the system. When you build a page:
 
@@ -212,7 +275,7 @@ Files: `system/ds.css` (all styles), `system/theme.js` (theme, loaded in the hea
   <!-- masthead -->
   <main>
     <article class="ds-column ds-opening">
-      <!-- title, meta, sections, figures, form … in recipe order -->
+      <!-- hero or title, meta, sections, figures, form … in recipe order -->
     </article>
   </main>
   <!-- footer -->
@@ -222,46 +285,50 @@ Files: `system/ds.css` (all styles), `system/theme.js` (theme, loaded in the hea
 
 ## Colors
 
-Apple's neutral greys and one system blue. Use colors only through these roles. The CSS custom property is `--ds-<role>`, and each one switches with `data-theme` on `<html>`.
+Luma's palette, value for value: the same neutrals, the same strengths of ink, the same card colors, its color scales and its brand cranberry. Use colors only through these roles. The CSS custom property is `--ds-<role>`, and each one switches with `data-theme` on `<html>`.
 
-| Role | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `canvas` | `#f5f5f7` | `#000000` | Page background |
-| `ink` | `#1d1d1f` | `#f5f5f7` | Text and the filled button |
-| `muted` | `#6e6e73` | `#86868b` | Byline, section headings, labels, supporting sentences |
-| `faint` | `#aeaeb2` | `#636366` | Placeholder text only |
-| `rule` | `#1d1d1f1f` | `#f5f5f724` | Hairlines and borders |
-| `surface` | `#e8e8ed` | `#1c1c1e` | Figure media and code backgrounds |
-| `accent` | `#0071e3` | `#0a84ff` | The status dot (`.ds-dot`) and the focus ring |
-| `accent-text` | `#0066cc` | `#2997ff` | One phrase in the statement (`.ds-accent`) |
+| Role | Light | Dark | Luma | Use |
+| --- | --- | --- | --- | --- |
+| `canvas` | `#f8f8f8` | `#151515` | gray-10 / black | Page background, under a soft accent glow at the top |
+| `ink` | `#151515` | `#ffffff` | primary color | Text, the primary button |
+| `muted` | `#151515a3` | `#ffffffc9` | secondary color (64% / 79%) | Bylines, labels, nav links, subheads, supporting sentences |
+| `faint` | `#1515155c` | `#ffffff80` | tertiary color (36% / 50%) | Placeholder text only |
+| `rule` | `#15151514` | `#ffffff14` | opacity-8 | Hairlines, the secondary button's wash |
+| `surface` | `#ffffffcc` | `#ffffff0a` | card background | Cards: tiles, figures, code, fields |
+| `edge` | `#ffffff` | `#ffffff0a` | card border | The edge of a card |
+| `accent` | `#f31a7c` | `#f31a7c` | cranberry 50 | The status dot (`.ds-dot`), annotation leaders, the focus ring, a focused field, the page glow |
+| `accent-text` | `#d5176d` | `#f6539d` | cranberry 60 / 40 | One hero phrase (`.ds-accent`) and annotations (`.ds-note`) |
+| `action` | `#151515` | `#ffffff` | primary button | The primary button |
+| `on-action` | `#ffffff` | `#151515` | primary button text | Words on the primary button |
+| `material` | `#f8f8f8cc` | `#151515cc` | thick translucent page | The fixed nav bar, blurred over the page |
+| `elevated` | `#ffffff` | `#232323` | elevated background | Menus |
 
-The greys are Apple's: a cool off-white canvas, near-black ink, and true black in dark mode. `muted` reaches 4.5:1 on the canvas, and `faint` is for placeholders only because it does not. The blue is Apple's system blue; `accent-text` is the deeper link blue, which reaches 4.5:1 on the canvas at any size.
+Every value is one of Luma's. Two follow from accessibility, and both are still Luma steps: text in the accent uses cranberry 60 in light mode, because cranberry 50 reaches only 3.8:1 there, and the nav links use Luma's secondary grey rather than its 36% tertiary, which reaches only 2.3:1 in light mode. `muted` reaches 4.5:1 on the page and on cards in both themes; `faint` is for placeholders only.
 
-**Accent budget:** at most two accent elements per page. That is one `.ds-accent` phrase of two or three words at the end of the `statement`, and one `.ds-dot` before a status label in `meta`. The keyboard focus ring is also the accent, as on Apple platforms, and does not count. The accent never colors body text, links, buttons, backgrounds, rules or figures.
+**Cranberry points at things.** The accent marks what the author wants you to look at, and nothing else: one `.ds-accent` phrase of two or three words at the end of the hero headline, one `.ds-dot` before a status label in `meta`, annotations on figures (`.ds-note`), the keyboard focus ring and a faint glow at the top of the page. It never means "clickable": links and both buttons are ink. Never color body text, headings, backgrounds, rules or figures with it, and use at most three annotations per figure.
 
 ### Hues
 
-Eleven hues color marks: [colored icons](#colored-icons) and status dots. They take after the [diffs.com icon palette](https://diffs.com/icons). The dark values are the reference's own, with violet and purple lifted to reach contrast. The light values are deepened along the same hue. Every hue reaches 3:1, the WCAG minimum for non-text marks, on both `canvas` and `surface` in its theme. The CSS custom property is `--ds-<hue>`.
+Eight hues color marks: [colored icons](#colored-icons) and status dots. They are Luma's own color scales, at step 50 in light mode and 40 in dark mode, as Luma uses them. Where step 50 misses 3:1, the WCAG minimum for non-text marks, on the light page or cards, the next step of the same scale that reaches it is used: orange 60, yellow 80 and green 60. The CSS custom property is `--ds-<hue>`.
 
 | Hue | Light | Dark | For example |
 | --- | --- | --- | --- |
-| `red` | `#c43d3d` | `#c43d3d` | npm, Ruby, YAML, errors |
-| `orange` | `#bb702f` | `#c77b3b` | HTML, Rust, Swift, RSS |
-| `yellow` | `#a08005` | `#ceab3c` | JavaScript, folders, archives, warnings |
-| `green` | `#419445` | `#4b9d4e` | Shell, tables, Vue, success |
-| `teal` | `#378f99` | `#4da3ad` | Prettier, formatters |
-| `sky` | `#388cb0` | `#4c9fc3` | Go, React, servers, layers |
-| `blue` | `#3f83ce` | `#3f83ce` | TypeScript, C, Docker, code, information |
-| `violet` | `#633cc7` | `#7350dc` | CSS, ESLint, Bootstrap, WebAssembly |
-| `purple` | `#993ab8` | `#9e3fbd` | Vite, Astro, fonts, MCP |
-| `pink` | `#c23b62` | `#c23b62` | GraphQL, Sass, images |
-| `brown` | `#8f6d53` | `#8f6d53` | Bun |
+| `red` | `#ed2b32` | `#f9524e` | npm, Ruby, YAML, errors |
+| `orange` | `#d96326` | `#f98346` | HTML, Rust, Swift, RSS |
+| `yellow` | `#926b18` | `#edb541` | JavaScript, folders, archives, warnings |
+| `green` | `#35a527` | `#54c546` | Shell, tables, Vue, success |
+| `blue` | `#146aeb` | `#287eff` | TypeScript, Go, React, Docker, information |
+| `purple` | `#682fff` | `#7b49ff` | CSS, ESLint, WebAssembly |
+| `barney` | `#ab46dd` | `#c350fd` | Vite, Astro, fonts, MCP |
+| `cranberry` | `#f31a7c` | `#f6539d` | GraphQL, Sass, images |
+
+The earlier hue names still resolve, so icons colored before keep a color: `teal` is green, `sky` is blue, `violet` is purple, `pink` is cranberry and `brown` is orange. Use the eight names in new work.
 
 Grey is not a hue: an uncolored icon takes the text color, and `neutral` covers the grey status.
 
 - Hues color marks only: an icon (`.ds-icon`) or a dot (`.ds-dot`). Never text, links, buttons, backgrounds, rules, figures or vectors.
 - A hue names a kind of thing, the same one everywhere: a language, a tool, a file type or a brand. Never pick a hue for decoration or variety.
-- The hues are not the accent. `blue` is a file-type and `info` color, and it never replaces `accent`. Hues do not count toward the accent budget.
+- The hues are not the accent. `blue` is a file-type and `info` color, and it never replaces `accent`.
 
 ### Status
 
@@ -269,11 +336,11 @@ Five roles give a hue a meaning. Each is an alias, `--ds-<role>`, so it follows 
 
 | Role | Hue | Light | Dark | Means |
 | --- | --- | --- | --- | --- |
-| `success` | `green` | `#419445` | `#4b9d4e` | Done, live, passing, confirmed |
-| `warning` | `yellow` | `#a08005` | `#ceab3c` | Needs attention soon but still works |
-| `error` | `red` | `#c43d3d` | `#c43d3d` | Failed, down, invalid, blocked |
-| `info` | `blue` | `#3f83ce` | `#3f83ce` | Scheduled, planned, worth knowing |
-| `neutral` | `muted` | `#6e6e73` | `#86868b` | Inactive: draft, paused, archived |
+| `success` | `green` | `#35a527` | `#54c546` | Done, live, passing, confirmed |
+| `warning` | `yellow` | `#926b18` | `#edb541` | Needs attention soon but still works |
+| `error` | `red` | `#ed2b32` | `#f9524e` | Failed, down, invalid, blocked |
+| `info` | `blue` | `#146aeb` | `#287eff` | Scheduled, planned, worth knowing |
+| `neutral` | `muted` | `#151515a3` | `#ffffffc9` | Inactive: draft, paused, archived |
 
 Set `data-status` on a `.ds-dot`, a `.ds-icon` or the form's `.ds-feedback` and it takes the role's color. A `.ds-dot` without `data-status` stays the accent.
 
@@ -293,17 +360,20 @@ Set `data-status` on a `.ds-dot`, a `.ds-icon` or the form's `.ds-feedback` and 
 
 ## Typography
 
-[Allo](https://allo.joshpuckett.me) for everything people read and Geist Mono for labels, dates and code. Both are bundled as variable WOFF2 files under the SIL Open Font License. Allo is drawn from Inter; the system fixes its roundness at 25, a hint of warmth on an engineered face, and keeps its weight and optical size variable, so display sizes tighten automatically the way SF Pro Display does. Allo has no monospace, so Geist Mono plays the part SF Mono plays for Apple. Use three weights: 400 for reading, 500 for headings and controls, and 600 for the title and `<strong>`. The wordmark alone uses 700.
+[Allo](https://allo.joshpuckett.me) for every word, code included: the system has no monospace face. It is bundled as a variable WOFF2 file under the SIL Open Font License. Allo is drawn from Inter, the face Luma falls back to; the system fixes its roundness at 25 and keeps its weight and optical size variable. Code is set in Allo with tabular, slashed figures so columns of numbers still line up. Sizes are Luma's, fixed rather than fluid. Use three weights: 400 for reading and labels, 500 for controls, navigation and the eyebrow, and 600 for the display, titles, headings, card titles and `<strong>`. The wordmark alone uses 700.
 
 | Style | Size | Weight | Line height | Tracking | Use |
 | --- | --- | --- | --- | --- | --- |
-| title | `1.8 × reading` (≈ 38px at 1440) | 600 | 1.08 | −0.028em | `title`, `statement`. The largest text on any page. |
-| reading | `min(1rem + 0.36vw, 1.54rem)` (≈ 21.2px at 1440) | 400 | 1.4 | −0.011em | Body text |
-| heading | reading | 500, muted | 1.4 | −0.011em | Section `h2`, item `h3` (in ink) |
-| small | `0.8 × reading` | 400 | 1.4 | −0.011em | Grid item text, table cells |
-| label | 13px mono, uppercase, tabular | 400 | 1.5 | 0.08em | Dates, versions, figure captions, table headings |
-| mono | 15px mono | 400 | 1.4 | 0 | Footer links |
-| control | 16px | 500 | 1 | −0.01em | Button text |
+| display | `clamp(2.25rem, 1.5rem + 3vw, 3.5rem)` (36–56px) | 600 | 1.05 | −0.025em | The hero headline only. The largest text on any page. |
+| title | 32px | 600 | 1.15 | −0.02em | `title`, like Luma's "Calendars" |
+| lead | 18px | 400, muted | 1.45 | 0 | The byline, the hero's eyebrow (500) and subhead |
+| heading | 20px | 600 | 1.3 | −0.01em | Section `h2`, like Luma's "My Calendars"; item `h3` at reading size, 600 |
+| reading | 16px | 400 | 1.5 | 0 | Body text |
+| small | 14px | 400 | 1.45 | 0 | Card text, table cells, help, feedback, annotations |
+| control | 15px | 500 | 1 | 0 | Buttons |
+| nav | 14px | 500 | — | 0 | Nav bar links |
+| label | 14px, tabular figures | 400, muted | 1.4 | 0 | Dates, versions, figure captions, table headings, the footer |
+| code | 14px, tabular and slashed figures | 400 | 1.6 | 0 | Code blocks and inline code |
 
 Supporting sentences follow the main thought in the same paragraph, wrapped in `<span class="ds-muted">`. Write in sentence case.
 
@@ -311,33 +381,33 @@ Supporting sentences follow the main thought in the same paragraph, wrapped in `
 
 Set the layout with `data-layout` on `<body class="ds">`. There are two layouts:
 
-- **`plain`** is the default for every page, home included. The column is centered, and wide figures are centered on the column. Nothing sits beside the content.
-- **`field`** is an optional signature for a personal home page, such as hugocxl.me, and nowhere else. The column aligns to the left gutter and a fixed textured panel fills the right side at `clamp(30vw, 100vw − 2 × gutter − 47.6rem, 40vw)`, inset 12px with a 12px radius. At 760px and below the field becomes a 12px strip. Never use it on product, library or documentation sites.
+- **`plain`** is the default for every page, home included. The column is centered, and the hero, wide figures and tiles are centered on it. Nothing sits beside the content.
+- **`field`** is an optional signature for a personal home page, such as hugocxl.me, and nowhere else. The column and the hero align to the left gutter and a fixed textured panel fills the right side at `clamp(30vw, 100vw − 2 × gutter − 47.6rem, 40vw)`, inset 12px with the media radius. At 760px and below the field becomes a 12px strip. Never use it on product, library or documentation sites.
 
-The column (`.ds-column`) is 30em of reading type, about 65 characters. `.ds-wide` elements (figures and grids) extend to `min(main width, 80rem)`. The gutter is `clamp(1.25rem, 4.5vw, 4rem)`. The opening padding is `clamp(80px, 8vw, 128px)`.
+The column (`.ds-column`) is 40rem (640px). The hero shares the column's left edge. Wide figures and tiles (`.ds-wide`) extend to `min(main width, 51.25rem)`, Luma's 820px content width. The nav bar is 52px tall and runs 16px from the window's edges. The gutter is `clamp(1rem, 4vw, 2rem)`. The opening padding is `clamp(40px, 6vw, 80px)`.
 
 Use only these ten spacing steps:
 
 | Token | Value | Role |
 | --- | --- | --- |
 | `space-1` | 4px | — |
-| `space-2` | 8px | List items, label gaps, item title to text |
-| `space-3` | 12px | Caption offset, table cell padding |
-| `space-4` | 16px | Section heading to text |
-| `space-5` | 20px | Between paragraphs |
-| `space-6` | 32px | Title to meta, masthead top, grid gutter |
-| `space-7` | 40px | Between sections, form top |
-| `space-8` | 56px | Around wide figures, meta to lead |
+| `space-2` | 8px | List items, label gaps, title to byline, button gaps |
+| `space-3` | 12px | Table cell padding, gaps between buttons |
+| `space-4` | 16px | Between paragraphs, between tiles, section heading to text |
+| `space-5` | 20px | Card padding, title to meta |
+| `space-6` | 32px | Hero to actions |
+| `space-7` | 40px | Around wide figures, meta to lead, form top |
+| `space-8` | 56px | Between sections, hero to its figure |
 | `space-9` | 80px | Above the footer |
-| `space-10` | 128px | Largest opening |
+| `space-10` | 128px | — |
 
 ### Page recipes
 
-A recipe fixes the layout and the component order. `?` means optional, `+` one or more, `*` zero or more and `|` one of. The first `section` after `title`, `statement` or `meta` has no heading and acts as the lead. Leave out an optional component when the brief has no content for it.
+A recipe fixes the layout and the component order. `?` means optional, `+` one or more, `*` zero or more and `|` one of. The first `section` after `title` or `meta` has no heading and acts as the lead. Leave out an optional component when the brief has no content for it.
 
 | Recipe | Layout | Sequence |
 | --- | --- | --- |
-| `home` | plain (field on a personal site) | `masthead statement meta? section (figure-wide \| figure-grid) section* (button \| form)? footer` |
+| `home` | plain (field on a personal site) | `masthead hero (figure-wide \| figure-grid) (section \| figure-wide \| figure-grid)* form? footer` |
 | `article` | plain | `masthead title meta section figure-wide? section+ form? footer` |
 | `docs` | plain | `masthead title meta? section (section \| figure-wide)* footer` |
 | `changelog` | plain | `masthead title section? index footer` |
@@ -356,10 +426,10 @@ Two densities set the same system at two sizes. Never mix them in one window.
 
 | Density | Reading | Small | Label | Title | Control | Target | For |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| regular | 17pt (21px web) | 0.8× | 13px mono | 1.4× | 16 | 44 | Pages, documents and touch screens |
-| compact | 13pt | 11pt | 10pt mono | 17pt | 13 | 28 | Pointer-driven desktop tools |
+| regular | 17pt (16px web) | 0.8× | 13px | 1.4× | 16 | 44 | Pages, documents and touch screens |
+| compact | 13pt | 11pt | 10pt | 17pt | 13 | 28 | Pointer-driven desktop tools |
 
-**One text size.** Product interfaces set everything at the reading size: body, controls, field values, property labels, help, mono labels and figures. Styles differ by face, weight, case and tone, never by size. Two exceptions, each with a reason: the title, once per screen, and display figures read at a distance on a screen or a readout. A smaller or larger size anywhere else needs the same kind of reason, written down.
+**One text size.** Product interfaces set everything at the reading size: body, controls, field values, property labels, help, labels and figures. Styles differ by face, weight, case and tone, never by size. Two exceptions, each with a reason: the title, once per screen, and display figures read at a distance on a screen or a readout. A smaller or larger size anywhere else needs the same kind of reason, written down.
 
 **One spacing unit.** A product interface is laid out on one unit: `space-4` (16pt) regular, `space-3` (12pt) compact. Every padding, margin and gap between elements is the unit: a cell's padding, the gap between a label and its control, between controls in a row, between a title and its tools. Rows and sections add nothing between them; they meet on a hairline. Smaller steps live only inside a component, such as the gap between an icon and its words.
 
@@ -370,9 +440,9 @@ Two densities set the same system at two sizes. Never mix them in one window.
 A product window is one canvas divided into panes, like an instrument panel.
 
 - **Panes** fill the window edge to edge. They have no corners, no fill of their own, no gap and no shadow. One `rule` hairline divides neighbours.
-- **Cartesian grid.** Everything inside a pane is split by a grid of bordered cells, like a camera's settings screen. Hairlines run edge to edge between rows and columns and meet the pane's edges. Each cell is padded by the unit and carries its mono label top-left, with its content one unit below. A cell takes the whole row unless it spans fewer columns; the last cell of a row stretches to its end, so every row is whole. No gutters: spacing lives inside cells.
+- **Cartesian grid.** Everything inside a pane is split by a grid of bordered cells, like a camera's settings screen. Hairlines run edge to edge between rows and columns and meet the pane's edges. Each cell is padded by the unit and carries its label top-left, with its content one unit below. A cell takes the whole row unless it spans fewer columns; the last cell of a row stretches to its end, so every row is whole. No gutters: spacing lives inside cells.
 - **Section.** Every group of settings is the same section: a three-column grid whose first row is the header cell (the name in ink, its reset and power tools at the trailing end), then one cell per parameter. Knobs take one column each, three to a row; selects, fields, key grids, switches and notes take the row. A sub-group is a label cell across the row. Sections follow one another with no space between them. The same section serves inspectors, settings and dialogs: never invent a different one.
-- **Pane header**: an optional muted icon, the pane's name as a mono `label`, and its tools at the trailing end, over a hairline. A pane's name is never a title.
+- **Pane header**: an optional muted icon, the pane's name as a `label`, and its tools at the trailing end, over a hairline. A pane's name is never a title.
 - **Toolbar**: one row above the workspace with leading, centered and trailing groups of ghost icon buttons, divided by short hairlines, over a hairline. The window's one filled button lives here or in a dialog.
 - **Inspector**: a stack of sections. A property row in a grid becomes a cell, its label top-left and its control below. Controls hide their own label; the cell names them.
 - **Empty pane**: a vector from `@hugocxl/vectors`, a heading, one muted sentence and the action that fills it, left aligned.
@@ -413,7 +483,7 @@ Instruments come from hardware and audio plugins:
 What an instrument shows is drawn apart from what you touch.
 
 - **Screen**: an LCD. Dark glass in a well, in both themes, with its type and marks lit in the accent. Labels are dim, values lit. Mode tabs run along its top, the picked one lit. Levels over time are columns of LED segments. Screens show live readouts, levels and status, never forms.
-- **Data table**: a light well of mono rows under a mono header and a dashed rule. The row the instrument is on (playing, rendering, focused) is lit in the accent between two dashes, like a cursor.
+- **Data table**: a light well of rows in tabular figures under a header and a dashed rule. The row the instrument is on (playing, rendering, focused) is lit in the accent between two dashes, like a cursor.
 - **Drum**: a select for an ordered list, like a hardware roller. A short column of options fades away from the picked one, which is lit between two accent marks. Drag, scroll or click a neighbour to turn it.
 - **LEDs**: a hardware selector may show a dot under each position, lit under the picked one.
 
@@ -424,9 +494,9 @@ On a screen, in a data table and on a drum, the accent is the light of the displ
 Product sheets and the quieter parts of an app take after a printed product catalogue:
 
 - **Space first.** Let a section breathe: `space-8` between sections, one idea each, the figure or product on `surface` with nothing else around it.
-- **Eyebrows.** A section may open with a mono uppercase label, an icon before it, spaced at 0.1em, above a one-line title.
-- **Specifications.** Facts people check are a spec list: a mono uppercase label in `muted` beside its value, one fact per row, between hairlines. Never a paragraph of figures.
-- **Features.** Two to four features read across in a row: an icon, a mono uppercase name, one muted sentence.
+- **Eyebrows.** A section may open with a short `muted` label, an icon before it, spaced at 0.1em, above a one-line title.
+- **Specifications.** Facts people check are a spec list: a `muted` label beside its value, one fact per row, between hairlines. Never a paragraph of figures.
+- **Features.** Two to four features read across in a row: an icon, a short name in 600, one muted sentence.
 
 ### Data marks
 
@@ -438,7 +508,7 @@ Product interfaces use the same roles as pages (see [Sound](#sounds)) and add th
 
 ## Elevation & Depth
 
-Layout is flat: group content with space and `rule` hairlines, never with cards. Controls are quietly physical, after minimal audio plugins: a pale chassis, controls drawn in hairlines and ink that sit a hair above it, and almost no colour.
+Pages are flat, after Luma: group content with space, `rule` hairlines and cards (the `surface` with a 1px `rule` edge and the media radius), never with shadows. The only gradient is the page glow: the accent at 9% fading from the top of the canvas. Only the fixed nav bar is translucent and blurred. Controls are quietly physical, after minimal audio plugins: a pale chassis, controls drawn in hairlines and ink that sit a hair above it, and almost no colour.
 
 ### Material
 
@@ -463,7 +533,7 @@ Layout is flat: group content with space and `rule` hairlines, never with cards.
 
 ## Shapes
 
-Radii: 10px for code blocks and table edges, 20px for media and the field, and a pill for the button, the pager and icon buttons, as on Apple's pages. Hairlines are 1px `rule`. Interactive targets are at least 44 × 44px. Focus is a 2px `accent` outline with a 3px offset.
+Radii, as in Luma: 8px for buttons, fields and the copy button, 12px for cards (figures, tiles, code) and the field, and a full circle for icon buttons and the pager. Hairlines are 1px `rule`. Interactive targets are at least 40 × 40px. Focus is a 2px `accent` outline with a 2px offset.
 
 ## Components
 
@@ -471,14 +541,28 @@ These thirteen components make up the whole vocabulary. Each markup block below 
 
 ### `masthead`
 
-Wordmark, up to three text links, the sound switch with the `volume` and `volume-off` icons, and the theme button with the `contrast` icon. It is the first element in the body. Leave out the sound switch only on a page that does not load `system/sounds.js`.
+Luma's nav bar, fixed at the top: 52px tall, 16px from the window's edges, on `material` (Luma's thick translucent page color) with a 20px blur, so the page reads through it as it scrolls under. A `rule` hairline appears under it once the page has scrolled; `system/ds.js` sets `data-scrolled`. The wordmark goes home. Then a `nav` of up to three items right after it, each an icon from `@hugocxl/icons` before its words, 14px medium in `muted`, `ink` on hover and when current (`aria-current="page"`). More items never line up in the bar: they go in a **menu**, a `<details class="ds-menu">` whose summary reads like an item with `chevron-down` after its words, and whose panel is an `elevated` card with the lift shadow, listing each link as an icon tile, a name and one line. At the end of the bar: one page link in `ink` (where Luma has "Create Event"), the sound switch with the `volume` and `volume-off` icons and the theme button with the `contrast` icon, both quiet 32px icons in `muted`. It is the first element in the body. Leave out the sound switch only on a page that does not load `system/sounds.js`. There is no second bar: like Luma's pages, a page names itself with its `title`.
+
+```html
+<details class="ds-menu">
+  <summary><svg class="ds-icon" data-icon="blocks" …></svg>Libraries<svg class="ds-icon" data-icon="chevron-down" …></svg></summary>
+  <div class="ds-menu-panel">
+    <a href="/icons/"><svg class="ds-icon" data-icon="shapes" …></svg><strong>Icons</strong><small>Label what people can do</small></a>
+  </div>
+</details>
+```
+
+`system/ds.js` closes an open menu on a click outside it and on Escape.
 
 <!-- specimen:masthead -->
 ```html
 <header class="ds-masthead">
   <a class="ds-wordmark" href="/">Fieldwork</a>
-  <a href="/changelog">Changelog</a>
-  <a href="/docs">Docs</a>
+  <nav aria-label="Main">
+    <a href="/changelog"><svg class="ds-icon" data-icon="calendar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg>Changelog</a>
+    <a href="/docs"><svg class="ds-icon" data-icon="book-open" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg>Docs</a>
+  </nav>
+  <a href="/download">Download</a>
   <button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true"><svg class="ds-icon" data-icon="volume" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg><svg class="ds-icon" data-icon="volume-off" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></button>
   <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"><svg class="ds-icon" data-icon="contrast" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></button>
 </header>
@@ -498,19 +582,24 @@ The page name in ink with a muted byline. Use it on every recipe except home. Th
 ```
 <!-- /specimen -->
 
-### `statement`
+### `hero`
 
-Home only: one sentence at title size, ending with an optional accent phrase of two or three words.
+Home only, after Luma's landing page: on the column's left edge, the product name as a muted eyebrow, one headline sentence at display size (optionally ending with an accent phrase of two or three words), one muted subhead sentence, then the primary button and a secondary button (`.ds-more`) with the `arrow-right` icon after its words.
 
-<!-- specimen:statement -->
+<!-- specimen:hero -->
 ```html
-<h1 class="ds-statement">Field notes for teams that ship <span class="ds-accent">every day.</span></h1>
+<section class="ds-hero">
+  <p class="ds-eyebrow">Fieldwork</p>
+  <h1>Field notes for teams that ship <span class="ds-accent">every day.</span></h1>
+  <p>Every deploy becomes a note your team reads in a minute.</p>
+  <p class="ds-actions"><a class="ds-button" href="/download">Download for macOS</a><a class="ds-more" href="/docs">View the docs<svg class="ds-icon" data-icon="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></a></p>
+</section>
 ```
 <!-- /specimen -->
 
 ### `meta`
 
-One to three mono labels: status, version, date. Only a status label takes `.ds-dot`, and it comes first. The page's own status (Beta, New) uses the accent dot. A state from [Status](#status) sets `data-status` on the dot, as in `<span class="ds-dot" data-status="success" aria-hidden="true"></span>Operational`. Dates use `<time datetime>`.
+One to three small grey labels: status, version, date. Only a status label takes `.ds-dot`, and it comes first. The page's own status (Beta, New) uses the accent dot. A state from [Status](#status) sets `data-status` on the dot, as in `<span class="ds-dot" data-status="success" aria-hidden="true"></span>Operational`. Dates use `<time datetime>`.
 
 <!-- specimen:meta -->
 ```html
@@ -537,12 +626,14 @@ A muted `h2` followed by paragraphs, lists, `code` or `table`. The lead section 
 
 ### `figure-wide`
 
-One [vector](#vectors) or, for a product screenshot, an `<img>` on the surface at 3:2, with a caption that reads `Fig. NN / Name`. A vector keeps its `title`; an image needs `alt`. Add the pager, with `arrow-left` and `arrow-right` icons, only when the figure cycles.
+A card: one [vector](#vectors) or, for a product screenshot, an `<img>` on the surface at 3:2 with a hairline edge and 12px corners, and a caption that reads `Fig. NN / Name`. A vector keeps its `title`; an image needs `alt`. Add the pager, with `arrow-left` and `arrow-right` icons, only when the figure cycles.
+
+**Annotations.** Up to three `.ds-note` spans inside `.ds-media` point at details, in the accent with a leader line. Place each with `--x` and `--y` (percentages of the canvas, the leader's start) and `data-side="left"` to put the words before the leader. Keep each to a few words. Annotations hide below 34rem, so they never carry the only copy of a fact.
 
 <!-- specimen:figure-wide -->
 ```html
 <figure class="ds-wide">
-  <div class="ds-media"><svg class="ds-vector" data-vector="how-it-works" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><title>How it works</title><!-- paths from @hugocxl/vectors --></svg></div>
+  <div class="ds-media"><svg class="ds-vector" data-vector="how-it-works" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><title>How it works</title><!-- paths from @hugocxl/vectors --></svg><span class="ds-note" style="--x: 66%; --y: 22%">Every deploy, one note</span><span class="ds-note" data-side="left" style="--x: 30%; --y: 74%">Written from the diff</span></div>
   <figcaption class="ds-caption"><span class="ds-label">Fig. 01 / How it works</span></figcaption>
 </figure>
 ```
@@ -611,7 +702,7 @@ Comparisons and specifications. Column headings use `scope="col"` and row headin
 
 ### `button`
 
-The single filled action on a page, a pill in ink. Use `<a>` for navigation and `<button type="button">` for an in-place action. Every other action is an underlined text link.
+Luma's buttons. The primary button is the single filled action on a page: inverted, `action` with words in `on-action`, 8px corners and 15px medium words. Use `<a>` for navigation and `<button type="button">` for an in-place action. The secondary button beside it, `<a class="ds-more">`, is a wash of `rule` with `muted` words and the `arrow-right` icon after them, like Luma's "View all →". Every other action is a link.
 
 <!-- specimen:button -->
 ```html
@@ -621,12 +712,12 @@ The single filled action on a page, a pill in ink. Use `<a>` for navigation and 
 
 ### `form`
 
-A visible label, an underlined input with an icon submit button (`corner-down-left` to send or `arrow-right` to go, with an `aria-label`), optional help text and a live feedback line.
+A visible 14px label, Luma's field (the surface with a `rule` edge and 8px corners that turns `accent` while focused) with an icon submit button (`corner-down-left` to send or `arrow-right` to go, with an `aria-label`), optional help text and a live feedback line.
 
 | State | Result |
 | --- | --- |
 | Idle | Placeholder in `faint`, feedback empty |
-| Invalid submit | Value kept, `aria-invalid="true"` on the input (a wavy `error` underline), `data-status="error"` on the feedback, the fix written in the feedback line |
+| Invalid submit | Value kept, `aria-invalid="true"` on the input (an `error` border and a wavy `error` underline), `data-status="error"` on the feedback, the fix written in the feedback line |
 | Editing after an error | `aria-invalid` and `data-status` removed, feedback cleared |
 | Pending | Submit disabled, no `data-status`, feedback reads “Sending…” |
 | Success | `data-status="success"` on the feedback, which confirms in one sentence. Focus stays on the input. |
@@ -660,7 +751,7 @@ A command or snippet on the surface with a Copy button. `system/ds.js` handles t
 
 ### `footer`
 
-Mono links at both ends with a hairline between them. It is the last element in the body, after `</main>`.
+Like Luma's footer: a hairline, then small `muted` words at both ends. It is the last element in the body, after `</main>`. On @hugocxl's own sites the footer is generic and identical everywhere: `© <year> Hugo Corta` at the start, `GitHub` and `npm` at the end. It never lists projects or pages; the masthead does that.
 
 <!-- specimen:footer -->
 ```html
@@ -704,13 +795,15 @@ import { BookOpenIcon } from '@hugocxl/icons/react/stroke';
 | Place | Icon |
 | --- | --- |
 | Theme button | `contrast` |
+| Nav bar items | One icon before the words of each item; `chevron-down` after the words of a menu's summary |
 | Sound switch | `volume` while on, `volume-off` while off |
 | Pager | `arrow-left`, `arrow-right` |
 | Form submit | `corner-down-left` to send, `arrow-right` to go |
 | Search | `search` |
 | External link | `arrow-up-right` |
+| Secondary button (`.ds-more`) | `arrow-right`, after the words |
 
-- One icon per element. Before words it never replaces a word; alone it needs an `aria-label`. The sound switch holds both of its icons and shows the one for its state.
+- One icon per element. Before words it never replaces a word (only `.ds-more` puts its arrow after them); alone it needs an `aria-label`. The sound switch holds both of its icons and shows the one for its state.
 - Only in links, the button, meta labels and icon buttons, plus [colored icons](#colored-icons) in index labels and table cells. Never in headings, the statement, body sentences or the footer.
 - Icons carry `aria-hidden="true"`. The React components add it unless they receive an `aria-label`.
 - Never in the accent color, and never draw arrows, ◐ or other symbols as text instead.
@@ -738,7 +831,7 @@ Colored icons can use the Duotone style, whose second layer is the same color at
 
 ### Vectors
 
-Every figure is a vector from `@hugocxl/vectors`. It fills `figure-wide` and each `figure-grid` item, drawn in ink on the surface at its own 4:3 proportions. Inline the SVG, replace its root `xmlns` attribute with `class="ds-vector"` and `data-vector` with its name, and remove its `color` attribute.
+Every figure is a vector from `@hugocxl/vectors`. It fills `figure-wide` and each `figure-grid` item, drawn in ink at its own 4:3 proportions. Inline the SVG, replace its root `xmlns` attribute with `class="ds-vector"` and `data-vector` with its name, and remove its `color` attribute.
 
 ```html
 <figure class="ds-wide">
@@ -791,17 +884,17 @@ Every control of the system sounds like the thing it is. `system/sounds.js` play
 - Set `class="ds"` and the recipe's `data-layout` on the body.
 - Follow the recipe's component order. Copy component markup exactly and change only text, links, vector and icon names and IDs.
 - Write in sentence case. Keep the title to one line and the statement to one sentence.
-- Put supporting sentences in `.ds-muted`, inline after the main thought. Text on `surface` is always `ink`, because muted falls below 4.5:1 there.
+- Put supporting sentences in `.ds-muted`, inline after the main thought.
 - Keep every vector's `title`, give every icon button an `aria-label`, every image `alt` text and every field a visible label.
 - Check the page at 320, 760, 761 and 1440px wide in both themes.
 
 ### Never
 
 - Never add a class, color, font, size, weight, radius or spacing value that is not a token.
-- Never use the accent more than twice, or on body text, links, buttons, backgrounds, rules or figures. The focus ring, and in a product interface the live mark of an instrument, are the only additions.
+- Never use the accent outside its places (one hero phrase, one status dot, annotations, the focus ring), and never to mean "clickable". In a product interface the live mark of an instrument is the only addition.
 - Never use a hue or status color on anything but an icon, a dot or a data mark, or let color alone say what something is or what state it is in.
-- Never set text larger than the title or bolder than 600 (the wordmark is the exception).
-- Never use shadows or gradients outside the material: a cap's rest shadow and highlight, a well's inner shadow, or the lift under dialogs and menus. Never use emoji, stock photography, symbol characters as icons, icons and illustrations from outside `@hugocxl/icons` and `@hugocxl/vectors`, or interface sounds from outside `@hugocxl/sounds`. Icons use the Stroke style.
+- Never set text larger than the title outside the hero, or bolder than 600 (the wordmark is the exception).
+- Never use blur or translucency outside the fixed nav bar. Never use gradients other than the page glow, or shadows outside the material: a cap's rest shadow and highlight, a well's inner shadow, or the lift under dialogs and menus (`--ds-lift`). Never use emoji, stock photography, symbol characters as icons, icons and illustrations from outside `@hugocxl/icons` and `@hugocxl/vectors`, or interface sounds from outside `@hugocxl/sounds`. Icons use the Stroke style.
 - Never place two filled buttons on one page.
 - Never center or justify text. Only the column itself is centered.
 - Never invent copy, links, numbers, quotes or logos the brief does not supply. If a required input is missing, ask for it.

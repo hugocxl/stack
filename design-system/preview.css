@@ -1,6 +1,6 @@
 /* Styles for this reference page only. Sites built with the system do not load this file. */
 .doc-component { margin-top: var(--ds-space-8) }
-.doc-component > h3 code { font-size: var(--ds-size-label); letter-spacing: .08em; text-transform: uppercase }
+.doc-component > h3 code { font: 600 var(--ds-size-reading)/1.3 var(--ds-sans) }
 .doc-component > p { margin-top: var(--ds-space-2) }
 
 .doc-specimen {
@@ -9,17 +9,16 @@
   padding: var(--ds-space-6);
   border: 1px solid var(--ds-rule);
   border-radius: var(--ds-radius-media) var(--ds-radius-media) 0 0;
+  background: var(--ds-surface);
 }
 .doc-specimen::before {
   content: "Specimen / " attr(data-component);
   display: block;
   margin: calc(-1 * var(--ds-space-4)) 0 var(--ds-space-5) calc(-1 * var(--ds-space-4));
-  font: 400 var(--ds-size-label)/1.5 var(--ds-mono);
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font: 400 var(--ds-size-label)/1.4 var(--ds-sans);
   color: var(--ds-muted);
 }
-.doc-specimen + .ds-code { border-radius: 0 0 var(--ds-radius-control) var(--ds-radius-control) }
+.doc-specimen + .ds-code { border-top: 0; border-radius: 0 0 var(--ds-radius-media) var(--ds-radius-media) }
 .doc-specimen :where(.ds-masthead, .ds-meta, .ds-section, .ds-form) { margin-top: 0; padding-top: 0 }
 .doc-specimen .ds-footer { margin-top: 0; padding-bottom: 0 }
 .doc-specimen .ds-wide { margin-block: 0 }
@@ -32,7 +31,7 @@
 .doc-type > li > div > .ds-label { margin-top: var(--ds-space-2) }
 .doc-type > li > div > p:first-child { color: var(--ds-ink) }
 .doc-small { font-size: var(--ds-size-small); line-height: 1.4 }
-.doc-mono { font: 400 var(--ds-size-mono)/1.4 var(--ds-mono); letter-spacing: 0 }
+.doc-code { font: 400 var(--ds-size-code)/1.6 var(--ds-sans); font-variant-numeric: tabular-nums slashed-zero }
 .doc-recipes td code { white-space: normal; word-spacing: .2em }
 .doc-rule-head { margin-top: var(--ds-space-6); margin-bottom: var(--ds-space-3); font-weight: 400 }
 
@@ -43,7 +42,7 @@
   margin-block: var(--ds-space-5);
   border: 1px solid var(--ds-rule);
   border-radius: var(--ds-radius-control);
-  font: 400 .6875rem/1 var(--ds-mono);
+  font: 500 .6875rem/1 var(--ds-sans);
   letter-spacing: .06em;
   color: var(--ds-muted);
 }
@@ -66,10 +65,10 @@
 .doc-example-page .ds-opening { padding-top: var(--ds-space-9) }
 .doc-stack-example { margin-block: var(--ds-space-5) }
 
-/* ─── Stack navigation ───────────────────────────────────────────────── */
-/* The sections of hugocxl.github.io/stack/ as a row of labels above the wordmark,
-   the same on every site of the stack. The current section is in ink. */
-.ds-masthead { flex-wrap: wrap; row-gap: 0 }
-.site-stack { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 0 var(--ds-space-5) }
-.site-stack a[aria-current] { color: var(--ds-ink) }
-@media (max-width: 480px) { .site-stack { column-gap: var(--ds-space-3) } }
+
+/* Type specimens and the example page set styles outside their components. */
+.doc-display { font-size: var(--ds-size-display); font-weight: 600; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance }
+.doc-example .doc-display { max-width: 14em; margin-top: var(--ds-space-2) }
+.doc-example .doc-display + p { max-width: 32em; margin-top: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-lead); line-height: 1.45 }
+.doc-lead { color: var(--ds-muted); font-size: var(--ds-size-lead); line-height: 1.45 }
+.doc-heading { font-size: var(--ds-size-heading); font-weight: 600; line-height: 1.3; letter-spacing: -.01em }

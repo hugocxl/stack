@@ -5,37 +5,44 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@font-face {
-  font-family: "Geist Mono";
-  src: url("fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
 
 /* ─── Tokens ─────────────────────────────────────────────────────────── */
 :root {
-  /* Palette: Apple's neutral greys and one system blue. Muted meets WCAG AA. */
-  --ds-canvas: #f5f5f7;
-  --ds-ink: #1d1d1f;
-  --ds-muted: #6e6e73;
-  --ds-faint: #aeaeb2;
-  --ds-rule: #1d1d1f1f;
-  --ds-surface: #e8e8ed;
-  --ds-accent: #0071e3;
-  --ds-accent-text: #0066cc;
+  /* Palette: Luma's, value for value. Its pale page and white cards, ink #151515 whose greys are
+     its own strengths (64% secondary, 36% tertiary, 8% hairlines), and its brand cranberry as the
+     one accent. Where a Luma step misses WCAG, the next step of the same Luma scale is used. */
+  --ds-canvas: #f8f8f8;
+  --ds-ink: #151515;
+  --ds-muted: #151515a3;
+  --ds-faint: #1515155c;
+  --ds-rule: #15151514;
+  --ds-surface: #ffffffcc;
+  --ds-edge: #ffffff;
+  --ds-accent: #f31a7c;
+  --ds-accent-text: #d5176d;
+  --ds-action: #151515;
+  --ds-on-action: #ffffff;
+  /* Luma's thick translucent page color, under the fixed bar, and its elevated color, under menus. */
+  --ds-material: #f8f8f8cc;
+  --ds-elevated: #ffffff;
+  --ds-lift: 0 12px 24px #0000001a;
 
-  /* Hues: marks only (colored icons and status dots), never text or fills. Each reaches 3:1 on canvas and surface. */
-  --ds-red: #c43d3d;
-  --ds-orange: #bb702f;
-  --ds-yellow: #a08005;
-  --ds-green: #419445;
-  --ds-teal: #378f99;
-  --ds-sky: #388cb0;
-  --ds-blue: #3f83ce;
-  --ds-violet: #633cc7;
-  --ds-purple: #993ab8;
-  --ds-pink: #c23b62;
-  --ds-brown: #8f6d53;
+  /* Hues: Luma's color scales, for marks only (colored icons and status dots), never text or
+     fills. Each reaches 3:1 on canvas and cards. */
+  --ds-red: #ed2b32;
+  --ds-orange: #d96326;
+  --ds-yellow: #926b18;
+  --ds-green: #35a527;
+  --ds-blue: #146aeb;
+  --ds-purple: #682fff;
+  --ds-barney: #ab46dd;
+  --ds-cranberry: #f31a7c;
+  /* Earlier hue names, kept so existing icon colors still resolve, mapped to the nearest Luma hue. */
+  --ds-teal: var(--ds-green);
+  --ds-sky: var(--ds-blue);
+  --ds-violet: var(--ds-purple);
+  --ds-pink: var(--ds-cranberry);
+  --ds-brown: var(--ds-orange);
 
   /* Status roles: what a hue means. Always paired with words. */
   --ds-success: var(--ds-green);
@@ -44,15 +51,19 @@
   --ds-info: var(--ds-blue);
   --ds-neutral: var(--ds-muted);
 
+  /* One family: Allo for every word, code included. There is no monospace face. */
   --ds-sans: "Allo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --ds-mono: "Geist Mono", ui-monospace, Menlo, monospace;
 
-  --ds-size-reading: min(calc(1rem + .36vw), 1.54rem);
-  --ds-size-title: calc(var(--ds-size-reading) * 1.8);
-  --ds-size-small: calc(var(--ds-size-reading) * .8);
-  --ds-size-control: 1rem;
-  --ds-size-mono: .9375rem;
-  --ds-size-label: .8125rem;
+  --ds-size-reading: 1rem;
+  --ds-size-display: clamp(2.25rem, calc(1.5rem + 3vw), 3.5rem);
+  --ds-size-title: 2rem;
+  --ds-size-heading: 1.25rem;
+  --ds-size-lead: 1.125rem;
+  --ds-size-small: .875rem;
+  --ds-size-control: .9375rem;
+  --ds-size-nav: .875rem;
+  --ds-size-code: .875rem;
+  --ds-size-label: .875rem;
 
   --ds-space-1: .25rem;
   --ds-space-2: .5rem;
@@ -65,48 +76,55 @@
   --ds-space-9: 5rem;
   --ds-space-10: 8rem;
 
-  --ds-radius-control: 10px;
-  --ds-radius-media: 20px;
+  --ds-radius-control: 8px;
+  --ds-radius-media: 12px;
   --ds-radius-pill: 999px;
-  --ds-target: 44px;
-  --ds-measure: 30em;
-  --ds-wide: 80rem;
+  --ds-target: 40px;
+  --ds-bar: 3.25rem;
+  --ds-measure: 40rem;
+  --ds-wide: 51.25rem;
   --ds-ease: 160ms cubic-bezier(.25, .1, .25, 1);
-
 
   accent-color: var(--ds-accent);
   color-scheme: light;
 }
 :root[data-theme=dark] {
-  --ds-canvas: #000000;
-  --ds-ink: #f5f5f7;
-  --ds-muted: #86868b;
-  --ds-faint: #636366;
-  --ds-rule: #f5f5f724;
-  --ds-surface: #1c1c1e;
-  --ds-accent: #0a84ff;
-  --ds-accent-text: #2997ff;
-  --ds-orange: #c77b3b;
-  --ds-yellow: #ceab3c;
-  --ds-green: #4b9d4e;
-  --ds-teal: #4da3ad;
-  --ds-sky: #4c9fc3;
-  --ds-violet: #7350dc;
-  --ds-purple: #9e3fbd;
+  --ds-canvas: #151515;
+  --ds-ink: #ffffff;
+  --ds-muted: #ffffffc9;
+  --ds-faint: #ffffff80;
+  --ds-rule: #ffffff14;
+  --ds-surface: #ffffff0a;
+  --ds-edge: #ffffff0a;
+  --ds-accent-text: #f6539d;
+  --ds-action: #ffffff;
+  --ds-on-action: #151515;
+  --ds-material: #151515cc;
+  --ds-elevated: #232323;
+  --ds-lift: 0 12px 24px #00000073;
+  --ds-red: #f9524e;
+  --ds-orange: #f98346;
+  --ds-yellow: #edb541;
+  --ds-green: #54c546;
+  --ds-blue: #287eff;
+  --ds-purple: #7b49ff;
+  --ds-barney: #c350fd;
+  --ds-cranberry: #f6539d;
   color-scheme: dark;
 }
 
 /* ─── Shell and layout ───────────────────────────────────────────────── */
+/* Luma's page: a soft glow of the accent at the top of the canvas, fading into it. */
 .ds {
-  --ds-gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --ds-gutter: clamp(1rem, 4vw, 2rem);
   --ds-field: 0px;
   box-sizing: border-box;
   margin: 0;
   padding: 0 calc(var(--ds-field) + var(--ds-gutter)) 0 var(--ds-gutter);
   color: var(--ds-ink);
-  background: var(--ds-canvas);
-  font: 400 var(--ds-size-reading)/1.4 var(--ds-sans);
-  letter-spacing: -.011em;
+  background: radial-gradient(ellipse 120% 26rem at 50% 0, color-mix(in srgb, var(--ds-accent) 9%, transparent), transparent) no-repeat, var(--ds-canvas);
+  font: 400 var(--ds-size-reading)/1.5 var(--ds-sans);
+  letter-spacing: 0;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
@@ -125,10 +143,10 @@
 }
 .ds-column { max-width: var(--ds-measure); margin-inline: auto }
 .ds[data-layout=field] .ds-column { margin-inline: 0 }
-.ds-opening { padding-top: clamp(var(--ds-space-9), 8vw, var(--ds-space-10)) }
+.ds-opening { padding-top: clamp(var(--ds-space-7), 6vw, var(--ds-space-9)) }
 .ds-wide {
   width: min(100cqw, var(--ds-wide));
-  margin-block: var(--ds-space-8);
+  margin-block: var(--ds-space-7);
   margin-inline: calc((100% - min(100cqw, var(--ds-wide))) / 2);
 }
 .ds[data-layout=field] .ds-wide { margin-inline: 0 }
@@ -139,31 +157,42 @@
 
 /* ─── Text ───────────────────────────────────────────────────────────── */
 .ds :where(h1, h2, h3) { font: inherit; letter-spacing: inherit }
-.ds :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) + :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) { margin-top: var(--ds-space-5) }
+.ds :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) + :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) { margin-top: var(--ds-space-4) }
 .ds p { text-wrap: pretty }
 .ds-section :where(ul:not([class]), ol:not([class])) { padding-left: 1.2em }
 .ds-section :where(ul:not([class]), ol:not([class])) > li + li { margin-top: var(--ds-space-2) }
 .ds strong { font-weight: 600 }
-.ds a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .2em }
+/* Links read as the text around them, underlined. The accent never means "clickable". */
+.ds a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: .2em }
 .ds a:hover { text-decoration-color: currentColor }
-.ds :where(code, kbd, samp) { font-family: var(--ds-mono); font-size: .85em; font-weight: 400; letter-spacing: 0 }
-.ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px }
+.ds :where(code, kbd, samp) { font: 500 .9375em/inherit var(--ds-sans); font-variant-numeric: tabular-nums slashed-zero }
+.ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px }
 .ds-muted { color: var(--ds-muted) }
 .ds-accent { color: var(--ds-accent-text) }
 .ds-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
 
-.ds-title { font-size: var(--ds-size-title); font-weight: 600; line-height: 1.08; letter-spacing: -.028em; text-wrap: balance }
+/* Luma's page title: large, semibold, tight; the byline under it in muted. */
+.ds-title { font-size: var(--ds-size-title); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
 .ds-title > * { display: block }
-.ds-title > :not(:first-child) { color: var(--ds-muted) }
-.ds-statement { font-size: var(--ds-size-title); font-weight: 600; line-height: 1.08; letter-spacing: -.028em; text-wrap: balance }
+.ds-title > :not(:first-child) { margin-top: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 400; line-height: 1.4; letter-spacing: 0 }
 
-.ds-section { margin-top: var(--ds-space-7); scroll-margin-top: var(--ds-space-6) }
-.ds-section > h2 { margin-bottom: var(--ds-space-4); color: var(--ds-muted); font-weight: 500 }
-.ds-section h3 { font-weight: 500 }
+/* The hero: Luma's landing. On the column's left edge, like everything else: the product name,
+   one display headline, a subhead in muted and the actions. */
+.ds-eyebrow { color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 500; line-height: 1.3 }
+.ds-hero h1 { max-width: 14em; margin-top: var(--ds-space-2); font-size: var(--ds-size-display); font-weight: 600; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance }
+.ds-hero h1 + p { max-width: 32em; margin-top: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-lead); line-height: 1.45; text-wrap: pretty }
+.ds-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-top: var(--ds-space-6) }
+.ds-hero + * { margin-top: var(--ds-space-8) }
 
-.ds-label { font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ds-muted); font-variant-numeric: tabular-nums }
-.ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-5); margin-top: var(--ds-space-6); list-style: none; padding: 0 }
-.ds-meta + * { margin-top: var(--ds-space-8) }
+/* Sections: Luma's section heading, semibold ink, then the content. */
+.ds-section { margin-top: var(--ds-space-8); scroll-margin-top: var(--ds-space-6) }
+.ds-section > h2 { margin-bottom: var(--ds-space-4); font-size: var(--ds-size-heading); font-weight: 600; line-height: 1.3; letter-spacing: -.01em }
+.ds-section h3 { font-weight: 600 }
+
+/* Labels: Luma's small grey line for dates, versions and captions, with tabular figures. */
+.ds-label { font: 400 var(--ds-size-label)/1.4 var(--ds-sans); letter-spacing: 0; color: var(--ds-muted); font-variant-numeric: tabular-nums }
+.ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-4); margin-top: var(--ds-space-5); list-style: none; padding: 0 }
+.ds-meta + * { margin-top: var(--ds-space-7) }
 .ds-dot, .ds-feedback[data-status]::before { display: inline-block; width: .5rem; height: .5rem; margin-right: var(--ds-space-2); border-radius: 50%; background: var(--ds-status, var(--ds-accent)); vertical-align: .05em }
 .ds-feedback[data-status]::before { content: "" }
 
@@ -175,92 +204,180 @@
 [data-status=neutral] { --ds-status: var(--ds-neutral) }
 
 /* ─── Masthead and footer ────────────────────────────────────────────── */
-.ds-masthead { display: flex; align-items: center; gap: var(--ds-space-5); padding-top: var(--ds-space-6); font-size: var(--ds-size-small) }
-.ds-masthead a { display: inline-flex; align-items: center; min-height: var(--ds-target); text-decoration: none }
-.ds-masthead a:hover { text-decoration: underline }
-.ds-wordmark { margin-right: auto; font-size: 1.125rem; font-weight: 700; letter-spacing: -.04em }
-.ds-masthead .ds-wordmark:hover { text-decoration: none }
-@media (max-width: 480px) { .ds-masthead { flex-wrap: wrap; gap: 0 var(--ds-space-3) } .ds-wordmark { flex-basis: 100% } }
-.ds-theme, .ds-sound { flex: none; width: var(--ds-target); height: var(--ds-target); border: 1px solid var(--ds-rule); border-radius: 50%; color: inherit; background: transparent; font: inherit; cursor: pointer }
+/* Luma's nav bar, fixed: 52px, 16px from the window's edges, on Luma's translucent page color
+   that blurs what scrolls under it. A hairline appears once the page has scrolled (ds.js sets
+   data-scrolled). The wordmark goes home; up to three items follow, each an icon before its
+   words; more go in a menu. At the end, one page link and the sound and theme switches. */
+.ds-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0 var(--ds-space-5);
+  min-height: var(--ds-bar);
+  margin-inline: calc(-1 * var(--ds-gutter));
+  padding-inline: var(--ds-space-4);
+  border-bottom: 1px solid transparent;
+  background: var(--ds-material);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  font-size: var(--ds-size-nav);
+  font-weight: 500;
+}
+.ds-masthead[data-scrolled] { border-bottom-color: var(--ds-rule) }
+.ds-masthead a, .ds-menu > summary { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-muted); text-decoration: none; white-space: nowrap; cursor: pointer }
+.ds-masthead a:hover, .ds-masthead a[aria-current], .ds-menu > summary:hover, .ds-menu[open] > summary, .ds-menu:has([aria-current]) > summary { color: var(--ds-ink) }
+.ds-masthead nav { display: flex; align-items: center; gap: 0 var(--ds-space-5); margin-left: var(--ds-space-4); margin-right: auto }
+.ds-masthead nav .ds-icon { width: 1.125em; height: 1.125em; margin-inline-end: .375rem; vertical-align: -.2em }
+.ds .ds-wordmark { color: var(--ds-ink); font-size: 1rem; font-weight: 700; letter-spacing: -.03em }
+.ds-masthead > .ds-wordmark:has(+ :not(nav)) { margin-right: auto }
+.ds-masthead > nav ~ a:not(.ds-wordmark) { color: var(--ds-ink) }
+@media (max-width: 760px) {
+  .ds-masthead { flex-wrap: wrap }
+  .ds-masthead nav { order: 3; flex-basis: 100%; margin-left: 0 }
+  .ds-masthead > .ds-wordmark { margin-right: auto }
+}
+/* On a phone, like Luma's, the items show only their icons; their words stay for screen readers. */
+@media (max-width: 480px) {
+  .ds-masthead nav > :is(a, .ds-menu > summary), .ds-masthead nav > .ds-menu > summary { font-size: 0 }
+  .ds-masthead nav > a > .ds-icon, .ds-masthead nav > .ds-menu > summary > .ds-icon:first-child { width: 1.25rem; height: 1.25rem; margin: 0 }
+  .ds-masthead nav > .ds-menu > summary > .ds-icon:last-child { width: .75rem; height: .75rem }
+  .ds-masthead nav { gap: 0 var(--ds-space-6) }
+}
+.ds-theme, .ds-sound { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline: calc(-1 * var(--ds-space-3)); border: 0; border-radius: 50%; color: var(--ds-muted); background: transparent; font: inherit; font-size: 1.125rem; cursor: pointer }
+.ds-theme:hover, .ds-sound:hover { color: var(--ds-ink) }
+
+/* The menu: the bar's overflow, after Luma's dropdowns. A summary like any bar item with a
+   chevron after it, opening an elevated card of links, each an icon tile, a name and one line. */
+.ds-menu { position: relative }
+.ds-menu > summary { list-style: none }
+.ds-menu > summary::-webkit-details-marker { display: none }
+.ds-menu > summary > .ds-icon:last-child { width: .875em; height: .875em; margin: 0 0 0 .25rem; transition: rotate var(--ds-ease) }
+.ds-menu[open] > summary > .ds-icon:last-child { rotate: 180deg }
+.ds-menu-panel {
+  position: absolute;
+  top: calc(100% + var(--ds-space-1));
+  left: calc(-1 * var(--ds-space-3));
+  z-index: 11;
+  display: grid;
+  gap: var(--ds-space-1);
+  width: max-content;
+  min-width: 17rem;
+  padding: var(--ds-space-2);
+  border: 1px solid var(--ds-rule);
+  border-radius: var(--ds-radius-media);
+  background: var(--ds-elevated);
+  box-shadow: var(--ds-lift);
+}
+.ds-menu-panel a { display: grid; grid-template-columns: 2.25rem auto; align-items: center; gap: 0 var(--ds-space-3); padding: var(--ds-space-2); border-radius: var(--ds-radius-control); color: var(--ds-ink); white-space: normal }
+.ds-menu-panel a:hover, .ds-menu-panel a[aria-current] { background: var(--ds-rule) }
+.ds-menu-panel .ds-icon { grid-row: span 2; display: block; box-sizing: content-box; width: 1.125rem; height: 1.125rem; margin: 0; padding: .5625rem; border-radius: var(--ds-radius-control); background: var(--ds-rule); color: var(--ds-ink) }
+.ds-menu-panel strong { font-weight: 500 }
+.ds-menu-panel small { color: var(--ds-muted); font-size: .8125rem; font-weight: 400; line-height: 1.35 }
 
 /* The sound switch shows the speaker while sound is on and the muted speaker while it is off. */
 .ds-sound[aria-pressed=false] > [data-icon=volume], .ds-sound:not([aria-pressed=false]) > [data-icon=volume-off] { display: none }
 
-.ds-footer { display: flex; align-items: center; gap: var(--ds-space-5); margin-top: var(--ds-space-9); padding-bottom: var(--ds-space-7); font: 400 var(--ds-size-mono)/1.4 var(--ds-mono); letter-spacing: 0 }
-.ds-footer::before { content: ""; order: 1; flex: 1; min-width: var(--ds-space-6); border-top: 1px solid var(--ds-rule) }
+/* Luma's footer: a hairline, then small grey words at both ends. */
+.ds-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-2) var(--ds-space-5); margin-top: var(--ds-space-9); padding-block: var(--ds-space-5) var(--ds-space-7); border-top: 1px solid var(--ds-rule); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-sans) }
 .ds-footer ul { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-5); margin: 0; padding: 0; list-style: none }
-.ds-footer ul:last-child { order: 2 }
 .ds-footer li + li { margin-top: 0 }
-.ds-footer a { text-decoration: none }
-.ds-footer a:hover { text-decoration: underline }
+.ds-footer a { color: var(--ds-muted); text-decoration: none }
+.ds-footer a:hover { color: var(--ds-ink) }
 
-/* ─── Figures (vectors from @hugocxl/vectors) ────────────────────────────────────────────────────────── */
-.ds-media { display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+/* ─── Cards ──────────────────────────────────────────────────────────── */
+/* Luma's card: the surface with a hairline edge and a 12px radius. Figures, tiles and code all
+   sit on one. */
+.ds-media { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
 .ds-media > img { width: 100%; height: 100%; object-fit: cover }
-.ds-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); min-height: var(--ds-target); margin-top: var(--ds-space-3) }
+/* An annotation: a short note in the accent with a leader line, placed on the figure at --x and
+   --y (percentages of the card). It points at a detail; it never carries the only copy of a fact. */
+.ds-note {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  max-width: 16em;
+  color: var(--ds-accent-text);
+  font: 500 var(--ds-size-small)/1.25 var(--ds-sans);
+}
+.ds-note::before { content: ""; flex: none; width: var(--ds-space-6); border-top: 1px solid var(--ds-accent) }
+.ds-note[data-side=left] { flex-direction: row-reverse; translate: -100% 0 }
+@container (max-width: 34rem) { .ds-note { display: none } }
+.ds-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); min-height: var(--ds-target); margin-top: var(--ds-space-2) }
 
-.ds-grid { display: grid; grid-template-columns: repeat(var(--ds-cols, 3), minmax(0, 1fr)); list-style: none; padding: 0 }
+/* Tiles: Luma's grid of cards, one idea each. */
+.ds-grid { display: grid; grid-template-columns: repeat(var(--ds-cols, 3), minmax(0, 1fr)); gap: var(--ds-space-4); list-style: none; padding: 0 }
 .ds-grid[data-columns="2"] { --ds-cols: 2 }
 .ds-grid[data-columns="4"] { --ds-cols: 4 }
-.ds-grid > li { display: flex; flex-direction: column; padding: 0 var(--ds-space-6) }
-.ds-grid > li:first-child { padding-left: 0 }
-.ds-grid > li:last-child { padding-right: 0 }
-.ds-grid > li + li { border-left: 1px solid var(--ds-rule) }
-.ds-grid h3 { margin-top: auto; font-weight: 500 }
-.ds-grid p { margin-top: var(--ds-space-2); font-size: var(--ds-size-small); line-height: 1.4; color: var(--ds-muted) }
+.ds-grid > li { display: flex; flex-direction: column; padding: var(--ds-space-5); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.ds-grid h3 { margin-top: auto; font-weight: 600; line-height: 1.3 }
+.ds-grid h3 a { color: var(--ds-ink); text-decoration: none }
+.ds-grid h3 a:hover { text-decoration: underline }
+.ds-grid p { margin-top: var(--ds-space-1); font-size: var(--ds-size-small); line-height: 1.45; color: var(--ds-muted) }
 @container (max-width: 34rem) {
-  .ds-grid { grid-template-columns: minmax(0, 1fr) }
-  .ds-grid > li { padding: var(--ds-space-5) 0 }
-  .ds-grid > li + li { border-left: 0; border-top: 1px solid var(--ds-rule) }
+  .ds-grid { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-3) }
 }
 
 /* ─── Index list and table ───────────────────────────────────────────── */
+/* Luma's event list: the date in grey above or beside the title, rows on hairlines. */
 .ds-index { list-style: none; padding: 0; border-bottom: 1px solid var(--ds-rule) }
-.ds-index > li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--ds-space-2) var(--ds-space-5); padding-block: var(--ds-space-5); border-top: 1px solid var(--ds-rule) }
-.ds-index .ds-label { padding-top: .35em }
-.ds-index h3 { font-weight: 500 }
-.ds-index p { margin-top: var(--ds-space-2); color: var(--ds-muted) }
+.ds-index > li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--ds-space-1) var(--ds-space-5); padding-block: var(--ds-space-4); border-top: 1px solid var(--ds-rule) }
+.ds-index .ds-label { padding-top: .15em }
+.ds-index h3 { font-weight: 600 }
+.ds-index p { margin-top: var(--ds-space-1); color: var(--ds-muted) }
 @container (max-width: 30rem) { .ds-index > li { grid-template-columns: minmax(0, 1fr) } }
 
 .ds-table { width: 100%; border-collapse: collapse; font-size: var(--ds-size-small); font-variant-numeric: tabular-nums }
-.ds-table th { font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ds-muted); text-align: left }
+.ds-table th { font: 500 var(--ds-size-label)/1.4 var(--ds-sans); color: var(--ds-muted); text-align: left }
 .ds-table :where(th, td) { padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-3) 0; border-bottom: 1px solid var(--ds-rule); vertical-align: top }
-.ds-table tbody th { font: inherit; letter-spacing: inherit; text-transform: none; color: var(--ds-ink) }
+.ds-table tbody th { font: inherit; color: var(--ds-ink) }
 .ds-table-scroll { overflow-x: auto }
 
 /* ─── Controls ───────────────────────────────────────────────────────── */
-.ds-button { display: inline-flex; align-items: center; gap: var(--ds-space-3); min-height: var(--ds-target); padding: 0 var(--ds-space-5); border: 0; border-radius: var(--ds-radius-pill); color: var(--ds-canvas); background: var(--ds-ink); font: 500 var(--ds-size-control)/1 var(--ds-sans); letter-spacing: -.01em; text-decoration: none; cursor: pointer }
-.ds a.ds-button { color: var(--ds-canvas); text-decoration: none }
-.ds-button:hover { opacity: .84 }
+/* Luma's buttons: 8px corners, 15px medium words. The primary one is inverted (ink); the
+   secondary one (.ds-more) is an 8% wash of ink with grey words and an arrow after them. */
+.ds-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2); min-height: var(--ds-target); padding: 0 var(--ds-space-4); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-on-action); background: var(--ds-action); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none; cursor: pointer }
+.ds a.ds-button { color: var(--ds-on-action); text-decoration: none }
+.ds-button:hover { opacity: .86 }
+.ds .ds-more { display: inline-flex; align-items: center; min-height: var(--ds-target); padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none }
+.ds .ds-more:hover { color: var(--ds-ink) }
+.ds-more > .ds-icon { order: 1; width: .9em; height: .9em; margin: 0 0 0 var(--ds-space-2) }
 
+/* Luma's field: a card-colored box with a hairline edge that turns to the accent while focused. */
 .ds-form { margin-top: var(--ds-space-7) }
-.ds-form label { display: block }
-.ds-input { display: flex; align-items: center; max-width: 20em; margin-top: var(--ds-space-4); border-bottom: 1px solid var(--ds-rule) }
-.ds-input:hover, .ds-input:focus-within { border-color: color-mix(in srgb, var(--ds-ink) 40%, transparent) }
+.ds-form label { display: block; font-size: var(--ds-size-small); font-weight: 500 }
+.ds-input { display: flex; align-items: center; max-width: 24em; margin-top: var(--ds-space-2); padding-left: var(--ds-space-3); border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-control); background: var(--ds-surface) }
+.ds-input:hover { border-color: var(--ds-faint) }
+.ds-input:focus-within { border-color: var(--ds-accent) }
+.ds-input:has(input[aria-invalid=true]) { border-color: var(--ds-error) }
 .ds-input input { flex: 1; min-width: 0; min-height: var(--ds-target); padding: 0; border: 0; border-radius: 0; color: inherit; background: transparent; font: inherit; letter-spacing: inherit; appearance: none }
 .ds-input input::placeholder { color: var(--ds-faint) }
 .ds-input input:focus-visible { outline: none }
-.ds-input:has(input:focus-visible) { outline: 2px solid var(--ds-ink); outline-offset: 3px }
+.ds-input:has(input:focus-visible) { outline: 2px solid var(--ds-accent); outline-offset: 2px }
 .ds-input input[aria-invalid=true] { text-decoration: underline wavy var(--ds-error) 1px; text-underline-offset: .25em }
-.ds-input button { flex: none; width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; color: var(--ds-muted); background: transparent; font: inherit; cursor: pointer }
+.ds-input button { flex: none; width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: transparent; font: inherit; cursor: pointer }
 .ds-input button:hover { color: var(--ds-ink) }
-.ds-help { margin-top: var(--ds-space-5); color: var(--ds-muted) }
-.ds-feedback { display: block; margin-top: var(--ds-space-3); font-size: var(--ds-size-small) }
+.ds-help { margin-top: var(--ds-space-3); color: var(--ds-muted); font-size: var(--ds-size-small) }
+.ds-feedback { display: block; margin-top: var(--ds-space-2); font-size: var(--ds-size-small) }
 .ds-feedback:empty { display: none }
 
-.ds-code { position: relative; border-radius: var(--ds-radius-control); background: var(--ds-surface) }
-.ds-code pre { padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; font: 400 .8125rem/1.6 var(--ds-mono); letter-spacing: 0 }
-.ds-code pre code { font-size: inherit }
-.ds-code button { position: absolute; top: 0; right: 0; min-width: var(--ds-target); min-height: var(--ds-target); padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-ink); background: var(--ds-surface); font: 400 var(--ds-size-label)/1 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer }
-.ds-code button:hover { text-decoration: underline }
+.ds-code { position: relative; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.ds-code pre { padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; font: 400 var(--ds-size-code)/1.6 var(--ds-sans); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
+.ds-code pre code { font: inherit }
+.ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-small)/1 var(--ds-sans); cursor: pointer }
+.ds-code button:hover { color: var(--ds-ink) }
 
-.ds-pager { display: inline-flex; padding: 2px; border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-pill); background: var(--ds-canvas) }
-.ds-pager button { width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; border-radius: 50%; color: inherit; background: transparent; font: 400 1.1rem/1 var(--ds-sans); cursor: pointer }
-.ds-pager button:hover { background: var(--ds-surface) }
+.ds-pager { display: inline-flex; gap: var(--ds-space-2); border-radius: var(--ds-radius-pill) }
+.ds-pager button { width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; border-radius: 50%; color: var(--ds-muted); background: var(--ds-rule); font: 400 1.1rem/1 var(--ds-sans); cursor: pointer }
+.ds-pager button:hover { color: var(--ds-ink) }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ds-button, .ds-pager button, .ds-input { transition: transform var(--ds-ease), background-color var(--ds-ease), border-color var(--ds-ease), opacity var(--ds-ease) }
-  .ds-button:active, .ds-pager button:active { transform: scale(.96) }
+  .ds-button, .ds-more, .ds-pager button, .ds-input, .ds-theme, .ds-sound { transition: transform var(--ds-ease), color var(--ds-ease), background-color var(--ds-ease), border-color var(--ds-ease), opacity var(--ds-ease) }
+  .ds-button:active, .ds-more:active, .ds-pager button:active, .ds-theme:active, .ds-sound:active { transform: scale(.97) }
 }
 
 /* Icons from @hugocxl/icons (Stroke): before the words of a link, button or label, or alone in an icon button. */
@@ -284,4 +401,4 @@
 .ds-vector { display: block; color: var(--ds-ink) }
 .ds-vector[hidden] { display: none }
 .ds-media > .ds-vector { width: auto; height: 82%; max-width: 92%; aspect-ratio: 4 / 3 }
-.ds-grid .ds-vector { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-block: var(--ds-space-5) }
+.ds-grid .ds-vector { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-block: var(--ds-space-3) var(--ds-space-4) }

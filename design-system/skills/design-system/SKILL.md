@@ -5,9 +5,10 @@ description: Use @hugocxl/design-system for the look of every @hugocxl website, 
 
 # @hugocxl/design-system
 
-The signature shared by every @hugocxl project, after Apple: large reading type in Allo, quiet
-line vectors, rounded Stroke icons, real tactile sounds, monospaced labels and one scarce blue
-accent. Flat, light and dark, accessible by default. The brand it expresses (voice, naming,
+The signature shared by every @hugocxl project, after Luma's design system: a pale canvas with a
+soft accent glow, a plain top bar, compact Allo type, hairline cards with 12px corners, 8px
+buttons (inverted primary, translucent secondary with an arrow), Luma's palette value for value with cranberry as the one accent, Allo for every word (no monospace), quiet line
+vectors, rounded Stroke icons and real tactile sounds. Light and true-black dark, accessible by default. The brand it expresses (voice, naming,
 values) is in `@hugocxl/brand`.
 
 ## Read the definition first
@@ -65,14 +66,16 @@ The full list is in DESIGN.md under "Do's and Don'ts". The ones agents break mos
 
 - **Tokens only.** No color, font, size, weight, radius or spacing value that is not a token.
   No hex values in components.
-- **Accent at most twice per page:** the status dot (`.ds-dot`) and one phrase in the statement
-  (`.ds-accent`); the focus ring is the only other blue. Never on body text, links, buttons,
-  backgrounds, rules, icons or figures.
+- **Cranberry points at things:** one hero phrase (`.ds-accent`), one status dot, up to three
+  figure annotations (`.ds-note`), the focus ring and the page glow. It never means
+  "clickable": links, the primary button and the secondary button (`.ds-more`) are ink. Never on body text, headings, backgrounds, rules,
+  icons or figures.
 - **Hue and status colors only on icons and dots**, and the words beside them always say what
   the color means.
-- **Nothing larger than the title**, nothing bolder than 600. Sentence case. Left-aligned text;
-  only the column is centered.
-- **Flat.** No shadows, gradients, blur, emoji or stock imagery.
+- **Display size only in the hero**, nothing else larger than the title, nothing bolder than
+  600. Sentence case. Left-aligned text; only the column is centered.
+- **Flat with cards.** Group with space, hairlines and cards (`surface`, a `rule` edge, 12px
+  corners). No blur, shadows, emoji or stock imagery; the only gradient is the page glow.
 - **One filled button per page.**
 - **Icons** use the Stroke style, sit only in links, the button, meta labels and icon buttons,
   and never replace words.
@@ -92,7 +95,7 @@ markup and classes from DESIGN.md wherever one fits instead of inventing a new o
 
 For a tool people work in (an editor, a console, an inspector), follow **Product interfaces**
 in DESIGN.md: compact density (13pt reading, 28pt targets), one canvas divided into panes by
-hairlines with no corners or gaps, mono labels on pane headers, selection and on states on
+hairlines with no corners or gaps, labels on pane headers, selection and on states on
 `surface` in `ink`, the accent only on an instrument's live mark, hues on data marks only, and
 optional @hugocxl/sounds. Controls follow **Material** in DESIGN.md, after minimal audio plugins:
 caps people touch sit a hair above the chassis (a hairline and one soft shadow), wells that hold
@@ -104,7 +107,7 @@ interfaces use one text size, the reading size; only the title and display figur
 
 - The page follows its recipe's component order, and every component's markup matches DESIGN.md.
 - No value outside the tokens, no Tailwind default palette or scale.
-- The accent appears at most twice; no shadow, gradient or emoji.
+- The accent only in its places (hero phrase, status dot, annotations, focus); no shadow, gradient or emoji.
 - Icons come from `@hugocxl/icons` (Stroke) and figures from `@hugocxl/vectors`.
 - The page works at 320, 760, 761 and 1440 px in light and dark.
 

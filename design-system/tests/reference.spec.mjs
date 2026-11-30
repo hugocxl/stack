@@ -8,6 +8,17 @@ const design = read('DESIGN.md');
 const { colors, typography, spacing, rounded } = parse(design.split('---')[1]);
 const schema = JSON.parse(read('system/plan.schema.json'));
 const px = value => parseFloat(value);
+// Token colors may carry alpha (#rrggbbaa), as Luma's do; computed styles report them as rgba().
+const rgb = hex => {
+  const [r, g, b, a] = hex.slice(1).match(/../g).map(pair => parseInt(pair, 16));
+  return a === undefined ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${Math.round(a / 255 * 100) / 100})`;
+};
+// A translucent color as it shows over a ground.
+const over = (hex, ground) => {
+  const [r, g, b, a = 255] = hex.slice(1).match(/../g).map(pair => parseInt(pair, 16));
+  const base = ground.slice(1, 7).match(/../g).map(pair => parseInt(pair, 16));
+  return '#' + [r, g, b].map((c, i) => Math.round(c * a / 255 + base[i] * (1 - a / 255)).toString(16).padStart(2, '0')).join('');
+};
 
 test('the opening paragraph links to every section of the article', async ({ page }) => {
   await page.goto('/');
@@ -51,7 +62,7 @@ for (const layout of ['plain', 'field']) for (const width of [320, 760, 761, 144
         mainWidth: main.width,
         columnLeft: column.left,
         columnWidth: column.width,
-        measure: parseFloat(style.fontSize) * 30,
+        measure: 640,
         figureLeft: figure.left,
         figureWidth: figure.width,
         readingSize: parseFloat(style.fontSize),
@@ -66,18 +77,18 @@ for (const layout of ['plain', 'field']) for (const width of [320, 760, 761, 144
 
     expect(metrics.scrollWidth).toBe(width);
     const columnWidth = Math.min(metrics.measure, metrics.mainWidth);
-    const figureWidth = Math.min(metrics.mainWidth, 1280);
+    const figureWidth = Math.min(metrics.mainWidth, 820);
     expect(metrics.columnWidth).toBeCloseTo(columnWidth, 0);
     expect(metrics.columnLeft).toBeCloseTo(metrics.mainLeft + (layout === 'plain' ? (metrics.mainWidth - columnWidth) / 2 : 0), 0);
     expect(metrics.figureLeft).toBeCloseTo(metrics.mainLeft + (layout === 'plain' ? (metrics.mainWidth - figureWidth) / 2 : 0), 0);
-    expect(metrics.figureWidth).toBeCloseTo(Math.min(metrics.mainWidth, 1280), 0);
-    expect(metrics.readingSize).toBeCloseTo(Math.min(16 + width * 0.0036, 16 * 1.54), 2);
+    expect(metrics.figureWidth).toBeCloseTo(Math.min(metrics.mainWidth, 820), 0);
+    expect(metrics.readingSize).toBe(px(typography.reading.fontSize));
     expect(metrics.lineHeight).toBeCloseTo(typography.reading.lineHeight, 2);
-    expect(metrics.titleSize).toBeCloseTo(metrics.readingSize * 1.8, 1);
-    expect(metrics.headingSize).toBe(metrics.readingSize);
+    expect(metrics.titleSize).toBe(px(typography.title.fontSize));
+    expect(metrics.headingSize).toBe(px(typography.heading.fontSize));
     expect(metrics.paragraphGap).toBe(px(spacing.paragraph));
     expect(metrics.sectionGap).toBe(px(spacing.section));
-    const gutter = Math.min(Math.max(20, width * 0.045), 64);
+    const gutter = Math.min(Math.max(16, width * 0.04), 32);
     const field = width <= 760 ? 20 : Math.min(Math.max(width * 0.3, width - 2 * gutter - 47.6 * 16), width * 0.4);
     if (layout === 'field') expect(metrics.fieldWidth).toBeCloseTo(width <= 760 ? 12 : field - 12, 0);
     else expect(Number.isNaN(metrics.fieldWidth) || metrics.fieldWidth === 0).toBe(true);
@@ -107,18 +118,17 @@ for (const mode of ['light', 'dark']) {
     await expect(page.locator('.ds-opening > .ds-title h1')).toHaveCSS('font-weight', String(typography.title.fontWeight));
     await expect(page.locator('#principles > h2')).toHaveCSS('font-weight', String(typography.heading.fontWeight));
     await expect(page.locator('#caption')).toHaveCSS('font-size', typography.label.fontSize);
-    await expect(page.locator('body > .ds-footer a').first()).toHaveCSS('font-size', typography.mono.fontSize);
+    await expect(page.locator('body > .ds-footer a').first()).toHaveCSS('font-size', typography.label.fontSize);
     await expect(page.locator('#c-button .ds-button')).toHaveCSS('font-size', typography.control.fontSize);
-    await expect(page.locator('#c-button .ds-button')).toHaveCSS('border-radius', rounded.pill);
-    await expect(page.locator('#c-code .doc-specimen .ds-code')).toHaveCSS('border-radius', rounded.control);
+    await expect(page.locator('#c-button .ds-button')).toHaveCSS('border-radius', rounded.control);
+    await expect(page.locator('#c-code .doc-specimen .ds-code')).toHaveCSS('border-radius', rounded.media);
     const button = await page.locator('#c-button .ds-button').evaluate(node => [getComputedStyle(node).color, getComputedStyle(node).backgroundColor]);
-    const rgb = hex => `rgb(${hex.slice(1).match(/../g).map(pair => parseInt(pair, 16)).join(', ')})`;
-    expect(button).toEqual([rgb(colors[mode].canvas), rgb(colors[mode].ink)]);
+    expect(button).toEqual([rgb(colors[mode]['on-action']), rgb(colors[mode].action)]);
     await expect(page.locator('#opening-figure .ds-media')).toHaveCSS('border-radius', rounded.media);
     await expect(page.locator('.ds-pager')).toHaveCSS('border-radius', rounded.pill);
     await expect(page.getByRole('button', { name: 'Next figure' })).toHaveCSS('height', spacing.target);
     const loadedFonts = await page.evaluate(() => Array.from(document.fonts).filter(font => font.status === 'loaded').map(font => font.family));
-    expect(loadedFonts).toEqual(expect.arrayContaining(['Allo', 'Geist Mono']));
+    expect([...new Set(loadedFonts)]).toEqual(['Allo']);
 
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -133,17 +143,18 @@ test('the example home page follows its recipe and accent budget', async ({ page
   const example = page.locator('.doc-example-page');
   const sequence = await example.evaluate(root => {
     const names = {
-      'ds-masthead': 'masthead', 'ds-statement': 'statement', 'ds-meta': 'meta', 'ds-section': 'section',
+      'ds-masthead': 'masthead', 'ds-hero': 'hero', 'ds-meta': 'meta', 'ds-section': 'section',
       'ds-grid': 'figure-grid', 'ds-form': 'form', 'ds-footer': 'footer', 'ds-button': 'button',
     };
     const blocks = [root.querySelector('.ds-masthead'), ...root.querySelector('.ds-column').children, root.querySelector('.ds-footer')];
     return blocks.map(block => names[[...block.classList].find(name => names[name])]);
   });
-  expect(sequence.join(' ')).toMatch(/^masthead statement( meta)? section (figure-wide|figure-grid)( section)*( button| form)? footer$/);
-  await expect(example.locator('.ds-accent, .ds-dot')).toHaveCount(2);
-  await expect(example.locator('.ds-button')).toHaveCount(0);
+  expect(sequence.join(' ')).toMatch(/^masthead hero (figure-wide|figure-grid)( section| figure-wide| figure-grid)*( form)? footer$/);
+  expect(await example.locator('.ds-accent, .ds-dot').count()).toBeLessThanOrEqual(2);
+  await expect(example.locator('.ds-button')).toHaveCount(1);
+  await expect(example.locator('.ds-hero')).toHaveCSS('text-align', 'start');
   const accent = await example.locator('.ds-accent').evaluate(node => getComputedStyle(node).color);
-  expect(accent).toBe('rgb(0, 102, 204)');
+  expect(accent).toBe(rgb(colors.light['accent-text']));
 });
 
 test('component listings show the specimen markup', async ({ page }) => {
@@ -177,18 +188,18 @@ test('icons and vectors draw in the text color at their documented sizes', async
 });
 
 test('hues and status colors reach 3:1 and color only their marks', async ({ page }) => {
-  const hues = ['red', 'orange', 'yellow', 'green', 'teal', 'sky', 'blue', 'violet', 'purple', 'pink', 'brown'];
+  const hues = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'barney', 'cranberry'];
   const roles = { success: 'green', warning: 'yellow', error: 'red', info: 'blue', neutral: 'muted' };
   const luminance = hex => {
     const [r, g, b] = hex.slice(1, 7).match(/../g).map(pair => parseInt(pair, 16) / 255).map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
   const contrast = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05) };
-  const rgb = hex => `rgb(${hex.slice(1).match(/../g).map(pair => parseInt(pair, 16)).join(', ')})`;
   await page.goto('/');
   for (const mode of ['light', 'dark']) {
     const palette = colors[mode];
-    for (const hue of hues) for (const ground of ['canvas', 'surface']) expect(contrast(palette[hue], palette[ground]), `${mode} ${hue} on ${ground}`).toBeGreaterThanOrEqual(3);
+    const grounds = { canvas: palette.canvas, surface: over(palette.surface, palette.canvas) };
+    for (const hue of hues) for (const [ground, color] of Object.entries(grounds)) expect(contrast(palette[hue], color), `${mode} ${hue} on ${ground}`).toBeGreaterThanOrEqual(3);
     for (const [role, hue] of Object.entries(roles)) expect(palette[role], `${mode} ${role}`).toBe(palette[hue]);
 
     await page.evaluate(theme => { document.documentElement.dataset.theme = theme }, mode);
@@ -286,6 +297,22 @@ test('the sound switch turns every sound off and remembers it', async ({ page })
   await expect(sound).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Press and hold' }).click();
   expect(errors).toEqual([]);
+});
+
+test('figure annotations sit on the canvas in the accent', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate(theme => { document.documentElement.dataset.theme = theme }, theme);
+    const notes = await page.locator('#vector-example .ds-note').evaluateAll(nodes => nodes.map(node => {
+      const box = node.getBoundingClientRect(), canvas = node.closest('.ds-media').getBoundingClientRect();
+      return { color: getComputedStyle(node).color, inside: box.left >= canvas.left && box.right <= canvas.right && box.top >= canvas.top && box.bottom <= canvas.bottom };
+    }));
+    expect(notes).toHaveLength(2);
+    for (const note of notes) expect(note).toEqual({ color: rgb(colors[theme]['accent-text']), inside: true });
+  }
+  await page.setViewportSize({ width: 320, height: 900 });
+  await expect(page.locator('#vector-example .ds-note').first()).toBeHidden();
 });
 
 test('the old guide URL forwards to the article', async ({ page }) => {

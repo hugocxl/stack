@@ -13,17 +13,24 @@ module.exports = {
         "faint": "var(--ds-faint)",
         "rule": "var(--ds-rule)",
         "surface": "var(--ds-surface)",
+        "edge": "var(--ds-edge)",
         "accent": "var(--ds-accent)",
         "accent-text": "var(--ds-accent-text)",
+        "action": "var(--ds-action)",
+        "on-action": "var(--ds-on-action)",
+        "material": "var(--ds-material)",
+        "elevated": "var(--ds-elevated)",
         "red": "var(--ds-red)",
         "orange": "var(--ds-orange)",
         "yellow": "var(--ds-yellow)",
         "green": "var(--ds-green)",
+        "blue": "var(--ds-blue)",
+        "purple": "var(--ds-purple)",
+        "barney": "var(--ds-barney)",
+        "cranberry": "var(--ds-cranberry)",
         "teal": "var(--ds-teal)",
         "sky": "var(--ds-sky)",
-        "blue": "var(--ds-blue)",
         "violet": "var(--ds-violet)",
-        "purple": "var(--ds-purple)",
         "pink": "var(--ds-pink)",
         "brown": "var(--ds-brown)",
         "success": "var(--ds-success)",
@@ -35,17 +42,18 @@ module.exports = {
       "fontFamily": {
         "sans": [
           "var(--ds-sans)"
-        ],
-        "mono": [
-          "var(--ds-mono)"
         ]
       },
       "fontSize": {
         "reading": "var(--ds-size-reading)",
+        "display": "var(--ds-size-display)",
         "title": "var(--ds-size-title)",
+        "heading": "var(--ds-size-heading)",
+        "lead": "var(--ds-size-lead)",
         "small": "var(--ds-size-small)",
         "control": "var(--ds-size-control)",
-        "mono": "var(--ds-size-mono)",
+        "nav": "var(--ds-size-nav)",
+        "code": "var(--ds-size-code)",
         "label": "var(--ds-size-label)"
       },
       "spacing": {

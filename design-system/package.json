@@ -1,7 +1,7 @@
 {
   "name": "@hugocxl/design-system",
   "version": "0.3.0",
-  "description": "The personal design system of @hugocxl: Apple-grade type in Allo, @hugocxl icons, vectors and sounds, one blue accent.",
+  "description": "The personal design system of @hugocxl: Luma's palette and nav bar, Allo for every word, @hugocxl icons, vectors and sounds, one cranberry accent.",
   "type": "module",
   "files": [
     "system/ds.css",
@@ -71,7 +71,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
     "@google/design.md": "0.4.0",
-    "@hugocxl/icons": "0.2.0",
+    "@hugocxl/icons": "0.2.41",
     "@hugocxl/sounds": "0.1.14",
     "@hugocxl/vectors": "0.1.0",
     "@playwright/test": "1.65.1",

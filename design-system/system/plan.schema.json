@@ -35,10 +35,10 @@
       "type": "object",
       "required": ["component"],
       "properties": {
-        "component": { "enum": ["masthead", "title", "statement", "meta", "section", "figure-wide", "figure-grid", "index", "table", "button", "form", "code", "footer"] }
+        "component": { "enum": ["masthead", "title", "hero", "meta", "section", "figure-wide", "figure-grid", "index", "table", "button", "form", "code", "footer"] }
       },
       "oneOf": [
-        { "$ref": "#/$defs/masthead" }, { "$ref": "#/$defs/title" }, { "$ref": "#/$defs/statement" },
+        { "$ref": "#/$defs/masthead" }, { "$ref": "#/$defs/title" }, { "$ref": "#/$defs/hero" },
         { "$ref": "#/$defs/meta" }, { "$ref": "#/$defs/section" }, { "$ref": "#/$defs/figure-wide" },
         { "$ref": "#/$defs/figure-grid" }, { "$ref": "#/$defs/index" }, { "$ref": "#/$defs/table" },
         { "$ref": "#/$defs/button" }, { "$ref": "#/$defs/form" }, { "$ref": "#/$defs/code" },
@@ -50,7 +50,8 @@
       "properties": {
         "component": { "const": "masthead" },
         "wordmark": { "$ref": "#/$defs/text" },
-        "links": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/link" } }
+        "links": { "type": "array", "maxItems": 6, "items": { "$ref": "#/$defs/link" } },
+        "action": { "$ref": "#/$defs/link", "description": "One page link at the end of the bar, where Luma has 'Create Event'." }
       }
     },
     "title": {
@@ -61,12 +62,16 @@
         "byline": { "type": "string", "maxLength": 80 }
       }
     },
-    "statement": {
-      "type": "object", "required": ["component", "text"], "additionalProperties": false,
+    "hero": {
+      "type": "object", "required": ["component", "eyebrow", "text", "action"], "additionalProperties": false,
       "properties": {
-        "component": { "const": "statement" },
-        "text": { "type": "string", "minLength": 1, "maxLength": 90 },
-        "accent": { "type": "string", "maxLength": 30, "description": "Two or three words appended after 'text' in the accent color." }
+        "component": { "const": "hero" },
+        "eyebrow": { "type": "string", "minLength": 1, "maxLength": 30, "description": "The product name." },
+        "text": { "type": "string", "minLength": 1, "maxLength": 70, "description": "The headline, one sentence." },
+        "accent": { "type": "string", "maxLength": 30, "description": "Two or three words appended after 'text' in the accent color." },
+        "subhead": { "type": "string", "maxLength": 120 },
+        "action": { "$ref": "#/$defs/link", "description": "The filled button." },
+        "more": { "$ref": "#/$defs/link", "description": "The 'Learn more' link, with a chevron after its words." }
       }
     },
     "meta": {
