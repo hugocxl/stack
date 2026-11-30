@@ -552,7 +552,7 @@ Luma's nav bar, fixed at the top: 52px tall, 16px from the window's edges, on `m
 </details>
 ```
 
-`system/ds.js` closes an open menu on a click outside it and on Escape.
+`system/ds.js` closes an open menu on a click outside it and on Escape. Below 640px the items show only their icons (their words stay for screen readers), and below 400px the page link steps out, so the bar always stays one row.
 
 <!-- specimen:masthead -->
 ```html

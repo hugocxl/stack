@@ -233,17 +233,19 @@
 .ds .ds-wordmark { color: var(--ds-ink); font-size: 1rem; font-weight: 700; letter-spacing: -.03em }
 .ds-masthead > .ds-wordmark:has(+ :not(nav)) { margin-right: auto }
 .ds-masthead > nav ~ a:not(.ds-wordmark) { color: var(--ds-ink) }
-@media (max-width: 760px) {
-  .ds-masthead { flex-wrap: wrap }
-  .ds-masthead nav { order: 3; flex-basis: 100%; margin-left: 0 }
-  .ds-masthead > .ds-wordmark { margin-right: auto }
-}
-/* On a phone, like Luma's, the items show only their icons; their words stay for screen readers. */
-@media (max-width: 480px) {
-  .ds-masthead nav > :is(a, .ds-menu > summary), .ds-masthead nav > .ds-menu > summary { font-size: 0 }
+/* On narrow screens, like Luma's, the bar stays one row: items show only their icons (their words
+   stay for screen readers), and on a phone the page link steps out. */
+@media (max-width: 640px) {
+  .ds-masthead nav { gap: 0 var(--ds-space-5); margin-left: var(--ds-space-2) }
+  .ds-masthead nav > a, .ds-masthead nav > .ds-menu > summary { font-size: 0 }
   .ds-masthead nav > a > .ds-icon, .ds-masthead nav > .ds-menu > summary > .ds-icon:first-child { width: 1.25rem; height: 1.25rem; margin: 0 }
   .ds-masthead nav > .ds-menu > summary > .ds-icon:last-child { width: .75rem; height: .75rem }
-  .ds-masthead nav { gap: 0 var(--ds-space-6) }
+}
+@media (max-width: 400px) {
+  .ds-masthead { gap: 0 var(--ds-space-3); padding-inline: var(--ds-space-3) }
+  .ds-masthead nav { gap: 0 var(--ds-space-4) }
+  .ds-masthead > nav ~ a:not(.ds-wordmark) { display: none }
+  .ds-menu-panel { position: fixed; top: calc(var(--ds-bar) - var(--ds-space-1)); left: var(--ds-space-3); right: var(--ds-space-3); width: auto; min-width: 0 }
 }
 .ds-theme, .ds-sound { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline: calc(-1 * var(--ds-space-3)); border: 0; border-radius: 50%; color: var(--ds-muted); background: transparent; font: inherit; font-size: 1.125rem; cursor: pointer }
 .ds-theme:hover, .ds-sound:hover { color: var(--ds-ink) }
