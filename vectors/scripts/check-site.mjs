@@ -36,9 +36,9 @@ for (const [name, doc] of docs) {
   assert.ok(doc.querySelector('head script[src="system/theme.js"]:not([type])'), `${name}: theme.js`);
   assert.ok(doc.querySelector('head script[type=module][src="system/ds.js"]'), `${name}: ds.js`);
   assert.equal(doc.body.firstElementChild.className, 'ds-masthead', `${name}: masthead first`);
-  assert.deepEqual([...doc.querySelectorAll('.ds-masthead a')].map(a => a.textContent),
-    ['Stack', 'Design system', 'Icons', 'Vectors', 'Sounds', 'Brand', '@hugocxl/vectors', 'Browse', 'Docs', 'GitHub']);
-  assert.equal(doc.querySelector('.ds-masthead > nav.site-stack [aria-current]')?.textContent, 'Vectors', `${name}: current section`);
+  assert.deepEqual([...doc.querySelectorAll('.ds-masthead a')].map(a => a.getAttribute('href')),
+    ['../', '../design-system/', '../brand/', '../icons/', '../vectors/', '../sounds/', 'browse.html', 'docs.html', 'https://github.com/hugocxl/stack/tree/main/vectors'], `${name}: masthead`);
+  assert.equal(doc.querySelector('.ds-masthead [aria-current]')?.getAttribute('href'), '../vectors/', `${name}: current section`);
   assert.ok(doc.querySelector('.ds-masthead [data-ds-theme]'), `${name}: theme button`);
   assert.deepEqual([...doc.querySelectorAll('.ds-footer a')].map(a => a.textContent),
     ['GitHub', 'npm'], `${name}: footer`);
@@ -83,7 +83,7 @@ for (const [name, doc] of docs) {
     if (!/^https?:/.test(path)) assert.ok(existsSync(`_site/${path}`), `${name}: missing asset ${path}`);
   }
 }
-for (const asset of ['system/fonts/Geist-Variable.woff2', 'system/fonts/GeistMono-Variable.woff2', 'system/images/gray-folds.png']) {
+for (const asset of ['system/fonts/Allo-Variable.woff2', 'system/images/gray-folds.png']) {
   assert.ok(existsSync(`_site/${asset}`), `missing ${asset}`);
 }
 

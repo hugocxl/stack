@@ -41,7 +41,7 @@ const icons = new Map();
 for (const file of ['index.html', 'browse.html', 'docs.html']) {
   for (const [, name] of read(`website/${file}`).matchAll(/{{icon ([\w-]+)}}/g)) icons.set(name, null);
 }
-icons.set('contrast', null);
+for (const name of ['contrast', 'chevron-down', 'swatch-palette', 'fingerprint', 'shapes', 'pen-tool', 'audio-lines', 'layout-grid', 'book-open']) icons.set(name, null);
 for (const name of icons.keys()) {
   const svg = Object.values(await import(`@hugocxl/icons/js/stroke/${name}`))[0];
   const inner = svg.trim().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').split('\n').map(line => line.trim()).join('');
@@ -50,17 +50,21 @@ for (const name of icons.keys()) {
 const icon = name => icons.get(name);
 
 const masthead = `  <header class="ds-masthead">
-    <nav class="ds-label site-stack" aria-label="The @hugocxl stack">
-      <a href="../">Stack</a>
-      <a href="../design-system/">Design system</a>
-      <a href="../icons/">Icons</a>
-      <a href="../vectors/" aria-current="true">Vectors</a>
-      <a href="../sounds/">Sounds</a>
-      <a href="../brand/">Brand</a>
+    <a class="ds-wordmark" href="../">@hugocxl</a>
+    <nav class="site-stack" aria-label="The @hugocxl stack">
+      <details class="ds-menu">
+        <summary>${icon('pen-tool')}Vectors${icon('chevron-down')}</summary>
+        <div class="ds-menu-panel">
+          <a href="../design-system/">${icon('swatch-palette')}<strong>Design system</strong><small>Type, color, space and components</small></a>
+          <a href="../brand/">${icon('fingerprint')}<strong>Brand</strong><small>Voice, naming and the rules</small></a>
+          <a href="../icons/">${icon('shapes')}<strong>Icons</strong><small>Label what people can do</small></a>
+          <a href="../vectors/" aria-current="page">${icon('pen-tool')}<strong>Vectors</strong><small>Illustrate what you mean</small></a>
+          <a href="../sounds/">${icon('audio-lines')}<strong>Sounds</strong><small>Confirm what the hand did</small></a>
+        </div>
+      </details>
+      <a href="browse.html">${icon('layout-grid')}Browse</a>
+      <a href="docs.html">${icon('book-open')}Docs</a>
     </nav>
-    <a class="ds-wordmark" href="./">@hugocxl/vectors</a>
-    <a href="browse.html">Browse</a>
-    <a href="docs.html">Docs</a>
     <a href="${repo}">GitHub</a>
     <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme">${icon('contrast')}</button>
   </header>`;
