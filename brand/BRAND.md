@@ -83,14 +83,15 @@ The wordmark is the name set in type; there is no logo symbol.
 - **Package** wordmarks keep the full name: `@hugocxl/design-system`.
 - **Never** color it with the accent or a hue, outline it, add a gradient or shadow, put it on a photo, or pair it with an emoji or a symbol.
 - **Clear space** around it is at least the height of its capitals.
+- **Footer:** the same generic footer on every site: `© <year> Hugo Corta` at the start, `GitHub` and `npm` at the end. It never lists projects or pages; navigation belongs in the masthead.
 - An app icon, where a platform requires one, is drawn from `@hugocxl/vectors` line work in `ink` on `canvas`, not from a separate logo.
 
 ## Visual identity
 
 The look is the design system; in brand terms it is three ideas:
 
-1. **Type leads.** Allo, an Inter-derived face set at roundness 25, carries every page; Geist Mono labels the facts. Large reading size, tight display titles.
-2. **Neutral and one blue.** Apple's greys, true black in dark mode, and one system blue used at most twice per page.
+1. **Type leads.** Allo, an Inter-derived face set at roundness 25, carries every word, code included; there is no monospace. Compact sizes, semibold titles.
+2. **Luma's palette, and one cranberry.** Luma's colors value for value: its pale canvas and cards, greys that are the ink at Luma's strengths, and its brand cranberry as the one accent, which only points at things: a phrase, a status, an annotation.
 3. **The stack does the explaining.** Icons label, vectors illustrate, sounds confirm. They are central, never decoration: a page without a figure, an action without its icon, or a control without its sound is unfinished.
 
 ## Imagery
@@ -124,7 +125,7 @@ Sound is part of the identity, the way a keyboard's feel is part of a laptop.
 Before anything ships under the brand:
 
 - [ ] It says one thing, in plain words, with a number where a claim is made.
-- [ ] It uses the design system unchanged, with Allo and one blue accent at most twice.
+- [ ] It uses the design system unchanged, with Allo and the cranberry accent only where it points at something.
 - [ ] Every figure is a vector, every labelled action has its icon, every control has its sound and sound can be turned off.
 - [ ] No hype words, exclamation marks, emoji, stock or generated imagery.
 - [ ] The source, license and limits are a click away.

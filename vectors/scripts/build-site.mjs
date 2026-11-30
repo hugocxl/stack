@@ -65,8 +65,8 @@ const masthead = `  <header class="ds-masthead">
     <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme">${icon('contrast')}</button>
   </header>`;
 const footer = `  <footer class="ds-footer">
-    <ul><li><a href="https://hugocxl.github.io/stack/icons/">@hugocxl/icons</a></li><li><a href="${site}">@hugocxl/vectors</a></li><li><a href="https://hugocxl.github.io/stack/design-system/">@hugocxl/design-system</a></li></ul>
-    <ul><li><a href="https://www.npmjs.com/package/@hugocxl/vectors">npm</a></li><li><a href="${source}/LICENSE">License</a></li><li><a href="https://github.com/hugocxl">@hugocxl</a></li></ul>
+    <ul><li>© 2026 Hugo Corta</li></ul>
+    <ul><li><a href="https://github.com/hugocxl">GitHub</a></li><li><a href="https://www.npmjs.com/~hugocxl">npm</a></li></ul>
   </footer>`;
 const head = (title, description, file) => `  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">

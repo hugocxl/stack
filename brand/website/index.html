@@ -15,17 +15,20 @@
 </head>
 <body class="ds" data-layout="plain">
   <header class="ds-masthead">
-    <nav class="ds-label site-stack" aria-label="The @hugocxl stack">
-      <a href="../">Stack</a>
-      <a href="../design-system/">Design system</a>
-      <a href="../icons/">Icons</a>
-      <a href="../vectors/">Vectors</a>
-      <a href="../sounds/">Sounds</a>
-      <a href="../brand/" aria-current="true">Brand</a>
+    <a class="ds-wordmark" href="../">@hugocxl</a>
+    <nav class="site-stack" aria-label="The @hugocxl stack">
+      <a href="../design-system/">{{icon swatch-palette}}Design system</a>
+      <a href="../brand/" aria-current="page">{{icon fingerprint}}Brand</a>
+      <details class="ds-menu">
+        <summary>{{icon blocks}}Libraries{{icon chevron-down}}</summary>
+        <div class="ds-menu-panel">
+          <a href="../icons/">{{icon shapes}}<strong>Icons</strong><small>Label what people can do</small></a>
+          <a href="../vectors/">{{icon pen-tool}}<strong>Vectors</strong><small>Illustrate what you mean</small></a>
+          <a href="../sounds/">{{icon audio-lines}}<strong>Sounds</strong><small>Confirm what the hand did</small></a>
+        </div>
+      </details>
     </nav>
-    <a class="ds-wordmark" href="./">@hugocxl/brand</a>
     <a href="BRAND.md" download>BRAND.md</a>
-    <a href="https://github.com/hugocxl/stack/tree/main/brand">GitHub</a>
     <button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true">{{icon volume}}{{icon volume-off}}</button>
     <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme">{{icon contrast}}</button>
   </header>
@@ -104,8 +107,8 @@
     </article>
   </main>
   <footer class="ds-footer">
-    <ul><li><a href="../design-system/">@hugocxl/design-system</a></li><li><a href="../sounds/">@hugocxl/sounds</a></li></ul>
-    <ul><li><a href="BRAND.md" download>BRAND.md</a></li><li><a href="https://github.com/hugocxl/stack/tree/main/brand">GitHub</a></li></ul>
+    <ul><li>© 2026 Hugo Corta</li></ul>
+    <ul><li><a href="https://github.com/hugocxl">GitHub</a></li><li><a href="https://www.npmjs.com/~hugocxl">npm</a></li></ul>
   </footer>
 </body>
 </html>

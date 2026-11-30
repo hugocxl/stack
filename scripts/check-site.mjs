@@ -110,16 +110,17 @@ for (const page of pages) {
   // sections add when they move onto the components.
   if (redirect(doc) || page.startsWith("design-system/system/") || page.startsWith("components/")) continue;
   const section = page.includes("/") ? page.split("/")[0] + "/" : "";
-  const nav = doc.querySelector("body > .ds-masthead > nav.site-stack:first-child");
-  assert.ok(nav, `${page}: no stack navigation first in the masthead`);
+  const nav = doc.querySelector("body > .ds-masthead > nav.site-stack");
+  assert.ok(nav, `${page}: no stack navigation in the masthead`);
+  // Every section is one click away from the masthead: in the nav, in its menu, or (the stack home)
+  // through the wordmark. Pages built from the published design system still list all six in a row.
   const pageUrl = new URL(page, base);
-  const entries = [...nav.querySelectorAll("a")].map((a) => [a.textContent.trim(), target(new URL(a.getAttribute("href"), pageUrl))]);
-  assert.deepEqual(entries, sections.map(([label, path]) => [label, `${path}index.html`]), `${page}: stack navigation`);
-  assert.deepEqual(
-    [...nav.querySelectorAll("[aria-current]")].map((a) => a.textContent.trim()),
-    [sections.find(([, path]) => path === section)[0]],
-    `${page}: current section`,
-  );
+  const masthead = nav.parentElement;
+  const links = [...masthead.querySelectorAll(":scope > .ds-wordmark, nav.site-stack a")];
+  const reached = new Set(links.map((a) => target(new URL(a.getAttribute("href"), pageUrl))));
+  assert.deepEqual([...reached].filter((path) => sections.some(([, p]) => `${p}index.html` === path)).sort(), sections.map(([, path]) => `${path}index.html`).sort(), `${page}: stack navigation`);
+  const current = links.filter((a) => a.hasAttribute("aria-current")).map((a) => target(new URL(a.getAttribute("href"), pageUrl)));
+  assert.deepEqual([...new Set(current)], [`${section}index.html`], `${page}: current section`);
   navigated++;
 }
 

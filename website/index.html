@@ -15,31 +15,30 @@
 </head>
 <body class="ds" data-layout="plain">
   <header class="ds-masthead">
-    <nav class="ds-label site-stack" aria-label="The @hugocxl stack">
-      <a href="./" aria-current="page">Stack</a>
-      <a href="design-system/">Design system</a>
-      <a href="icons/">Icons</a>
-      <a href="vectors/">Vectors</a>
-      <a href="sounds/">Sounds</a>
-      <a href="brand/">Brand</a>
+    <a class="ds-wordmark" href="./" aria-current="page">@hugocxl</a>
+    <nav class="site-stack" aria-label="The @hugocxl stack">
+      <a href="design-system/">{{icon swatch-palette}}Design system</a>
+      <a href="brand/">{{icon fingerprint}}Brand</a>
+      <details class="ds-menu">
+        <summary>{{icon blocks}}Libraries{{icon chevron-down}}</summary>
+        <div class="ds-menu-panel">
+          <a href="icons/">{{icon shapes}}<strong>Icons</strong><small>Label what people can do</small></a>
+          <a href="vectors/">{{icon pen-tool}}<strong>Vectors</strong><small>Illustrate what you mean</small></a>
+          <a href="sounds/">{{icon audio-lines}}<strong>Sounds</strong><small>Confirm what the hand did</small></a>
+        </div>
+      </details>
     </nav>
-    <a class="ds-wordmark" href="./">@hugocxl/stack</a>
-    <a href="#agents">Agents</a>
     <a href="https://github.com/hugocxl/stack">GitHub</a>
     <button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true">{{icon volume}}{{icon volume-off}}</button>
     <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme">{{icon contrast}}</button>
   </header>
   <main>
     <article class="ds-column ds-opening">
-      <h1 class="ds-statement">One stack. Every agent builds it <span class="ds-accent">the same way.</span></h1>
-      <ul class="ds-meta">
-        <li class="ds-label">4 libraries</li>
-        <li class="ds-label">1 brand</li>
-        <li class="ds-label">1 agent toolkit</li>
-        <li class="ds-label">MIT license</li>
-      </ul>
-      <section class="ds-section">
-        <p>The @hugocxl stack is one brand, four libraries designed to work as one, and the instructions that teach AI agents to use them together. <span class="ds-muted">Whichever agent you work with (Claude Code, Codex, Cursor, Copilot, Gemini…) and whichever project you start, the result follows the same rules.</span></p>
+      <section class="ds-hero">
+        <p class="ds-eyebrow">@hugocxl/stack</p>
+        <h1>One stack. Every agent builds it <span class="ds-accent">the same way.</span></h1>
+        <p>One brand and four libraries designed to work as one, with the instructions that teach any agent to use them together.</p>
+        <p class="ds-actions"><a class="ds-button" href="design-system/">Start with the design system</a><a class="ds-more" href="#agents">Set up your agents{{icon arrow-right}}</a></p>
       </section>
       <ul class="ds-grid ds-wide" data-columns="4">
         <li>
@@ -93,12 +92,11 @@ claude plugin install stack@hugocxl</code></pre><button type="button">Copy</butt
         <h2>Free and open source</h2>
         <p>All of it lives in <a href="https://github.com/hugocxl/stack">one repository</a> and is free to use under the MIT license. <span class="ds-muted">Each library keeps its own docs and releases, linked from the navigation at the top of every page.</span></p>
       </section>
-      <a class="ds-button" href="design-system/">{{icon book-open}}Start with the design system</a>
     </article>
   </main>
   <footer class="ds-footer">
-    <ul><li><a href="design-system/">@hugocxl/design-system</a></li><li><a href="icons/">@hugocxl/icons</a></li><li><a href="vectors/">@hugocxl/vectors</a></li><li><a href="sounds/">@hugocxl/sounds</a></li><li><a href="brand/">@hugocxl/brand</a></li></ul>
-    <ul><li><a href="https://www.npmjs.com/package/@hugocxl/ai">npm</a></li><li><a href="https://github.com/hugocxl/stack">GitHub</a></li><li><a href="https://github.com/hugocxl">@hugocxl</a></li></ul>
+    <ul><li>© 2026 Hugo Corta</li></ul>
+    <ul><li><a href="https://github.com/hugocxl">GitHub</a></li><li><a href="https://www.npmjs.com/~hugocxl">npm</a></li></ul>
   </footer>
 </body>
 </html>

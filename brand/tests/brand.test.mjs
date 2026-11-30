@@ -49,8 +49,10 @@ test('the skill and the package ship what they point to', () => {
 });
 
 test('the website follows the stack: navigation, sound switch and only stack artwork', () => {
-  const nav = [...site.match(/<nav class="ds-label site-stack"[\s\S]*?<\/nav>/)[0].matchAll(/>([^<]+)<\/a>/g)].map(match => match[1]);
-  assert.deepEqual(nav, ['Stack', 'Design system', 'Icons', 'Vectors', 'Sounds', 'Brand']);
+  const masthead = site.match(/<header class="ds-masthead">[\s\S]*?<\/header>/)[0];
+  const hrefs = [...masthead.matchAll(/<a[^>]* href="([^"]+)"/g)].map(match => match[1]);
+  for (const section of ['../', '../design-system/', '../icons/', '../vectors/', '../sounds/', '../brand/']) assert.ok(hrefs.includes(section), `the masthead reaches ${section}`);
+  assert.match(masthead, /<a href="..\/brand\/" aria-current="page">\{\{icon fingerprint\}\}Brand<\/a>/);
   assert.match(site, /<button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true">\{\{icon volume\}\}\{\{icon volume-off\}\}<\/button>/);
   assert.match(site, /<script type="module" src="\.\.\/design-system\/system\/sounds\.js"><\/script>/);
   assert.doesNotMatch(site.replace(/\{\{(icon|vector) [\w-]+\}\}/g, ''), /<svg|<img/);
