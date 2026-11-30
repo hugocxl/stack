@@ -212,7 +212,17 @@
 .dsc-title { margin: 0; font-size: var(--ds-size-title); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
 .dsc-title > * { display: block; margin: 0; font: inherit }
 .dsc-title > :not(:first-child) { margin-top: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 400; line-height: 1.4; letter-spacing: 0 }
-.dsc-statement { margin: 0; font-size: var(--ds-size-title); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
+/* The hero opens a home page on the column's left edge: the product name, one display headline,
+   a muted subhead and the actions. */
+.dsc-eyebrow { margin: 0; color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 500; line-height: 1.3 }
+.dsc-hero-headline { max-width: 14em; margin: 0; font-size: var(--ds-size-display); font-weight: 600; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance }
+.dsc-eyebrow + .dsc-hero-headline { margin-top: var(--ds-space-2) }
+.dsc-hero-subhead { max-width: 32em; margin-top: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-lead); line-height: 1.45; text-wrap: pretty }
+.dsc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-top: var(--ds-space-6) }
+.dsc-hero + * { margin-top: var(--ds-space-8) }
+.dsc-more { display: inline-flex; align-items: center; min-height: var(--ds-target); padding: 0 var(--ds-space-4); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none; cursor: pointer }
+.dsc-more:hover { color: var(--ds-ink) }
+.dsc-more > .dsc-icon { width: .9em; height: .9em; margin: 0 0 0 var(--ds-space-2) }
 
 .dsc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-4); margin: var(--ds-space-5) 0 0; padding: 0; list-style: none; font: 400 var(--ds-size-label)/1.4 var(--ds-sans); font-variant-numeric: tabular-nums; color: var(--ds-muted) }
 
@@ -282,7 +292,7 @@
 
 /* ─── Layout ─────────────────────────────────────────────────────────── */
 .dsc-page {
-  --dsc-gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --dsc-gutter: clamp(1rem, 4vw, 2rem);
   --dsc-field: 0px;
   min-height: 100vh; min-height: 100dvh;
   padding: 0 calc(var(--dsc-field) + var(--dsc-gutter)) 0 var(--dsc-gutter);
@@ -299,27 +309,74 @@
 }
 .dsc-column { max-width: var(--ds-measure); margin-inline: auto }
 .dsc-page[data-layout=field] .dsc-column { margin-inline: 0 }
-.dsc-opening { padding-top: clamp(var(--ds-space-9), 8vw, var(--ds-space-10)) }
+.dsc-opening { padding-top: clamp(var(--ds-space-7), 6vw, var(--ds-space-9)) }
 .dsc-wide { width: min(100cqw, var(--ds-wide)); margin-block: var(--ds-space-8); margin-inline: calc((100% - min(100cqw, var(--ds-wide))) / 2) }
 .dsc-page[data-layout=field] .dsc-wide { margin-inline: 0 }
 
-.dsc-masthead { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--ds-space-5); padding-top: var(--ds-space-6); font-size: var(--ds-size-small) }
-.dsc-masthead > a { display: inline-flex; align-items: center; min-height: var(--ds-target); color: inherit; text-decoration: none }
-.dsc-masthead > a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
-.dsc-masthead > .dsc-wordmark { margin-right: auto; font-size: var(--ds-size-reading); font-weight: 700; letter-spacing: -.03em }
-.dsc-masthead > .dsc-wordmark:hover { text-decoration: none }
-.dsc-masthead-nav { display: flex; flex-wrap: wrap; gap: 0 var(--ds-space-4); flex-basis: 100%; font: 500 var(--ds-size-nav)/1.4 var(--ds-sans); color: var(--ds-muted) }
-.dsc-masthead-nav a { display: inline-flex; align-items: center; min-height: var(--ds-space-6); color: inherit; text-decoration: none }
-.dsc-masthead-nav a:hover, .dsc-masthead-nav a[aria-current=page] { color: var(--ds-ink) }
-@media (max-width: 480px) { .dsc-masthead { gap: 0 var(--ds-space-3) } .dsc-masthead > .dsc-wordmark { flex-basis: 100% } }
+/* The fixed nav bar, after Luma's: on the material that blurs what scrolls under it, with a
+   hairline once the page has scrolled (the Masthead sets data-scrolled). The wordmark goes home;
+   up to three items follow, each an icon before its words, and more go in a menu. At the end,
+   one page link in ink and the sound and theme switches. */
+.dsc-masthead {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 0 var(--ds-space-5);
+  min-height: var(--ds-bar);
+  margin-inline: calc(-1 * var(--dsc-gutter, 0px)); padding-inline: var(--ds-space-4);
+  border-bottom: 1px solid transparent;
+  background: var(--ds-material);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  font-size: var(--ds-size-nav); font-weight: 500;
+}
+.dsc-masthead[data-scrolled] { border-bottom-color: var(--ds-rule) }
+.dsc-masthead a, .dsc-menu > summary { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-muted); text-decoration: none; white-space: nowrap; cursor: pointer }
+.dsc-masthead a:hover, .dsc-masthead a[aria-current], .dsc-menu > summary:hover, .dsc-menu[open] > summary, .dsc-menu:has([aria-current]) > summary { color: var(--ds-ink) }
+.dsc-masthead > .dsc-wordmark { color: var(--ds-ink); font-size: var(--ds-size-reading); font-weight: 700; letter-spacing: -.03em }
+.dsc-masthead > .dsc-wordmark:not(:has(+ nav)) { margin-right: auto }
+.dsc-masthead > nav { display: flex; align-items: center; gap: 0 var(--ds-space-5); margin-left: var(--ds-space-4); margin-right: auto }
+.dsc-masthead > nav .dsc-icon { width: 1.125em; height: 1.125em; margin-inline-end: .375rem; vertical-align: -.2em }
+.dsc-masthead > .dsc-masthead-link { color: var(--ds-ink) }
+.dsc-masthead > .dsc-masthead-link > .dsc-icon { margin-inline-end: .375rem }
+.dsc-masthead-switch, .dsc-masthead > .dsc-icon-button.dsc-masthead-switch { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline: calc(-1 * var(--ds-space-3)); padding: 0; border: 0; border-radius: 50%; color: var(--ds-muted); background: transparent; font: inherit; font-size: 1.125rem; cursor: pointer }
+.dsc-masthead-switch:hover, .dsc-masthead > .dsc-icon-button.dsc-masthead-switch:hover { color: var(--ds-ink); background: transparent }
+@media (max-width: 640px) {
+  .dsc-masthead > nav { margin-left: var(--ds-space-2) }
+  .dsc-masthead > nav > a, .dsc-masthead > nav > .dsc-menu > summary { font-size: 0 }
+  .dsc-masthead > nav > a > .dsc-icon, .dsc-masthead > nav > .dsc-menu > summary > .dsc-icon:first-child { width: 1.25rem; height: 1.25rem; margin: 0 }
+  .dsc-masthead > nav > .dsc-menu > summary > .dsc-icon:last-child { width: .75rem; height: .75rem }
+}
+@media (max-width: 400px) {
+  .dsc-masthead { gap: 0 var(--ds-space-3); padding-inline: var(--ds-space-3) }
+  .dsc-masthead > nav { gap: 0 var(--ds-space-4) }
+  .dsc-masthead > .dsc-masthead-link { display: none }
+  .dsc-menu-panel { position: fixed; top: calc(var(--ds-bar) - var(--ds-space-1)); left: var(--ds-space-3); right: var(--ds-space-3); width: auto; min-width: 0 }
+}
 
-.dsc-footer { display: flex; align-items: center; gap: var(--ds-space-5); margin-top: var(--ds-space-9); padding-bottom: var(--ds-space-7); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-sans); letter-spacing: 0 }
-.dsc-footer::before { content: ""; order: 1; flex: 1; min-width: var(--ds-space-6); border-top: 1px solid var(--ds-rule) }
+/* The menu: a summary like any bar item with a chevron after it, opening an elevated card of
+   links, each an icon tile, a name and one line. */
+.dsc-menu { position: relative }
+.dsc-menu > summary { list-style: none }
+.dsc-menu > summary::-webkit-details-marker { display: none }
+.dsc-masthead > nav .dsc-menu > summary > .dsc-icon:last-child { width: .875em; height: .875em; margin: 0 0 0 .25rem }
+.dsc-menu[open] > summary > .dsc-icon:last-child { rotate: 180deg }
+.dsc-menu-panel {
+  position: absolute; top: calc(100% + var(--ds-space-1)); left: calc(-1 * var(--ds-space-3)); z-index: 11;
+  display: grid; gap: var(--ds-space-1);
+  width: max-content; min-width: 17rem; padding: var(--ds-space-2);
+  border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-media);
+  background: var(--ds-elevated); box-shadow: var(--ds-lift);
+}
+.dsc-masthead .dsc-menu-panel a { display: grid; grid-template-columns: 2.25rem auto; align-items: center; gap: 0 var(--ds-space-3); padding: var(--ds-space-2); border-radius: var(--ds-radius-control); color: var(--ds-ink); white-space: normal }
+.dsc-masthead .dsc-menu-panel a:hover, .dsc-masthead .dsc-menu-panel a[aria-current] { background: var(--ds-rule) }
+.dsc-masthead .dsc-menu-panel .dsc-icon { grid-row: span 2; display: block; box-sizing: content-box; width: 1.125rem; height: 1.125rem; margin: 0; padding: .5625rem; border-radius: var(--ds-radius-control); background: var(--ds-rule); color: var(--ds-ink) }
+.dsc-menu-panel strong { font-weight: 500 }
+.dsc-menu-panel small { color: var(--ds-muted); font-size: var(--ds-size-small); font-weight: 400; line-height: 1.35 }
+@media (prefers-reduced-motion: no-preference) { .dsc-menu > summary > .dsc-icon:last-child { transition: rotate var(--ds-ease) } }
+
+/* The footer, after Luma's: a hairline, then small muted words at both ends. */
+.dsc-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-2) var(--ds-space-5); margin-top: var(--ds-space-9); padding-block: var(--ds-space-5) var(--ds-space-7); border-top: 1px solid var(--ds-rule); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-sans) }
 .dsc-footer ul { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-5); margin: 0; padding: 0; list-style: none }
-.dsc-footer ul:last-child { order: 2 }
-.dsc-footer a { color: inherit; text-decoration: none }
+.dsc-footer a { color: var(--ds-muted); text-decoration: none }
 .dsc-footer a:hover { color: var(--ds-ink) }
-@media (max-width: 560px) { .dsc-footer { flex-wrap: wrap } .dsc-footer::before { flex-basis: 100%; order: 0 } .dsc-footer ul:last-child { order: 2 } }
 
 /* ─── Instruments ────────────────────────────────────────────────────── */
 /* Flat and thin: hairlines, tabular figures and the accent only on the indicator. */

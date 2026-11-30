@@ -26,7 +26,87 @@ public struct DSTitle: View {
     }
 }
 
-/// One sentence at title size that opens a home or welcome screen.
+/// An action of the hero: its words and what it does.
+public struct DSHeroAction {
+    let title: String
+    let action: () -> Void
+
+    public init(_ title: String, action: @escaping () -> Void) {
+        self.title = title
+        self.action = action
+    }
+}
+
+/// The hero's headline: one sentence at display size, ending with an optional accent phrase.
+struct DSHeroHeadline: View {
+    let sentence: String
+    let accent: String?
+    @Environment(\.dsDensity) private var density
+
+    var body: some View {
+        let size = DSFont.displaySize(density)
+        var text = Text(sentence).foregroundColor(DSColor.ink)
+        if let accent { text = text + Text(" ") + Text(accent).foregroundColor(DSColor.accentText) }
+        return text
+            .font(DSFont.display(density))
+            .tracking(size * -0.025)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// Opens a home or welcome screen, on the leading edge: the product name as a muted eyebrow,
+/// one headline at display size (optionally ending with an accent phrase), one muted subhead,
+/// then the primary button and a secondary button with an arrow after its words.
+public struct DSHero: View {
+    let headline: String
+    let accent: String?
+    let eyebrow: String?
+    let subhead: String?
+    let primary: DSHeroAction?
+    let secondary: DSHeroAction?
+    @Environment(\.dsDensity) private var density
+
+    public init(_ headline: String, accent: String? = nil, eyebrow: String? = nil, subhead: String? = nil, primary: DSHeroAction? = nil, secondary: DSHeroAction? = nil) {
+        self.headline = headline
+        self.accent = accent
+        self.eyebrow = eyebrow
+        self.subhead = subhead
+        self.primary = primary
+        self.secondary = secondary
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if let eyebrow {
+                Text(eyebrow).font(DSFont.of(.control, density)).foregroundColor(DSColor.muted)
+                    .padding(.bottom, DSSpace.s2)
+            }
+            DSHeroHeadline(sentence: headline, accent: accent)
+            if let subhead { DSText(subhead, tone: .muted).padding(.top, DSSpace.s4) }
+            if primary != nil || secondary != nil {
+                HStack(spacing: DSSpace.s3) {
+                    if let primary { DSButton(primary.title, action: primary.action) }
+                    if let secondary {
+                        Button(action: secondary.action) {
+                            HStack(spacing: DSSpace.s2) {
+                                Text(secondary.title)
+                                DSIconImage(icon: StrokeIcon.arrowRight, size: density.metrics.icon - 2)
+                            }
+                        }
+                        .buttonStyle(.ds(.secondary))
+                    }
+                }
+                .padding(.top, DSSpace.s6)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The statement became the hero in design system 0.3. This draws the hero's headline alone.
+@available(*, deprecated, message: "The statement became the hero in design system 0.3; use DSHero.")
 public struct DSStatement: View {
     let sentence: String
     let accent: String?
@@ -37,12 +117,7 @@ public struct DSStatement: View {
     }
 
     public var body: some View {
-        var text = Text(sentence).ds(.title)
-        if let accent { text = text + Text(" ") + Text(accent).ds(.title, tone: .accent) }
-        return text
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityAddTraits(.isHeader)
+        DSHeroHeadline(sentence: sentence, accent: accent)
     }
 }
 

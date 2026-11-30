@@ -3,7 +3,7 @@
   "title": "Meta",
   "group": "content",
   "summary": "One to three muted labels under the title: status, version, date.",
-  "use": ["Under a title or statement."],
+  "use": ["Under a title or hero."],
   "anatomy": ["Labels, the status one first"],
   "options": [
     { "name": "items", "values": ["text or status"], "default": null, "description": "One to three." }

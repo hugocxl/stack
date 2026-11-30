@@ -11,6 +11,7 @@ import {
   Figure,
   FigureGrid,
   Footer,
+  Hero,
   IconButton,
   Knob,
   Link,
@@ -29,7 +30,6 @@ import {
   Select,
   SlideSwitch,
   Slider,
-  Statement,
   Status,
   Switch,
   Table,
@@ -40,7 +40,9 @@ import {
 } from "@hugocxl/components/react";
 import { ArrowLeftIcon } from "@hugocxl/icons/react/arrow-left";
 import { ArrowRightIcon } from "@hugocxl/icons/react/arrow-right";
+import { BlocksIcon } from "@hugocxl/icons/react/blocks";
 import { BookOpenIcon } from "@hugocxl/icons/react/book-open";
+import { CalendarIcon } from "@hugocxl/icons/react/calendar";
 import { CloseIcon } from "@hugocxl/icons/react/close";
 import { CodeIcon } from "@hugocxl/icons/react/code";
 import { EllipsisIcon } from "@hugocxl/icons/react/ellipsis";
@@ -920,15 +922,45 @@ export const examples: Record<string, RecipeExamples> = {
     ],
     swift: code`DSTitle("Public testing is beginning", byline: "Fieldwork team")`,
   },
-  statement: {
+  hero: {
     examples: [
       {
-        title: "With the accent",
-        render: () => <Statement accent="every day.">Field notes for teams that ship</Statement>,
-        react: code`<Statement accent="every day.">Field notes for teams that ship</Statement>`,
+        title: "Eyebrow, headline, subhead and actions",
+        fill: true,
+        render: () => (
+          <Hero
+            eyebrow="Fieldwork"
+            accent="every day."
+            subhead="Every deploy becomes a note your team reads in a minute."
+            primary={{ label: "Download for macOS", href: "#/hero" }}
+            secondary={{ label: "View the docs", href: "#/hero" }}
+          >
+            Field notes for teams that ship
+          </Hero>
+        ),
+        react: code`
+          <Hero
+            eyebrow="Fieldwork"
+            accent="every day."
+            subhead="Every deploy becomes a note your team reads in a minute."
+            primary={{ label: "Download for macOS", href: "/download" }}
+            secondary={{ label: "View the docs", href: "/docs" }}
+          >
+            Field notes for teams that ship
+          </Hero>
+        `,
       },
     ],
-    swift: code`DSStatement("Field notes for teams that ship", accent: "every day.")`,
+    swift: code`
+      DSHero(
+          "Field notes for teams that ship",
+          accent: "every day.",
+          eyebrow: "Fieldwork",
+          subhead: "Every deploy becomes a note your team reads in a minute.",
+          primary: DSHeroAction("Download") { download() },
+          secondary: DSHeroAction("View the docs") { openDocs() }
+      )
+    `,
   },
   meta: {
     examples: [
@@ -1153,10 +1185,10 @@ export const examples: Record<string, RecipeExamples> = {
         render: () => <Text tone="muted">This page is a Page: masthead, the reading column and the footer.</Text>,
         react: code`
           <Page
-            masthead={<Masthead wordmark="Fieldwork" links={[{ label: "Docs", href: "/docs" }]} />}
-            footer={<Footer links={[{ label: "Docs", href: "/docs" }]} secondary={[{ label: "GitHub", href: "…" }]} />}
+            masthead={<Masthead wordmark="Fieldwork" links={[{ label: "Docs", href: "/docs", icon: <BookOpenIcon /> }]} />}
+            footer={<Footer links={[{ label: "© 2026 Fieldwork" }]} secondary={[{ label: "GitHub", href: "…" }]} />}
           >
-            <Statement accent="every day.">Field notes for teams that ship</Statement>
+            <Hero eyebrow="Fieldwork" accent="every day.">Field notes for teams that ship</Hero>
             <Section>…</Section>
           </Page>
         `,
@@ -1164,7 +1196,7 @@ export const examples: Record<string, RecipeExamples> = {
     ],
     swift: code`
       DSPage {
-          DSStatement("Field notes for teams that ship", accent: "every day.")
+          DSHero("Field notes for teams that ship", accent: "every day.", eyebrow: "Fieldwork")
           DSMeta([.status("Beta", .accent), .text("5 October 2026")])
           DSSection { DSText("…") }
       }
@@ -1173,31 +1205,77 @@ export const examples: Record<string, RecipeExamples> = {
   masthead: {
     examples: [
       {
-        title: "Wordmark, links and the theme toggle",
+        title: "Items, a menu, a page link and the theme switch",
         fill: true,
-        render: () => <Masthead style={{ paddingTop: 0, width: "100%" }} wordmark="Fieldwork" href="#/" links={[{ label: "Changelog", href: "#/" }, { label: "Docs", href: "#/" }]} />,
+        render: () => (
+          <Masthead
+            style={{ position: "relative", margin: 0, width: "100%" }}
+            wordmark="Fieldwork"
+            href="#/masthead"
+            links={[{ label: "Docs", href: "#/masthead", icon: <BookOpenIcon />, current: true }]}
+            menu={{
+              label: "More",
+              icon: <BlocksIcon />,
+              items: [{ label: "Changelog", href: "#/masthead", icon: <CalendarIcon />, description: "What shipped, newest first" }],
+            }}
+            pageLink={{ label: "Download", href: "#/masthead" }}
+          />
+        ),
         react: code`
-          <Masthead wordmark="Fieldwork" href="/" links={[
-            { label: "Changelog", href: "/changelog" },
-            { label: "Docs", href: "/docs" },
-          ]} />
+          <Masthead
+            wordmark="Fieldwork"
+            href="/"
+            links={[{ label: "Docs", href: "/docs", icon: <BookOpenIcon />, current: true }]}
+            menu={{
+              label: "More",
+              icon: <BlocksIcon />,
+              items: [{ label: "Changelog", href: "/changelog", icon: <CalendarIcon />, description: "What shipped, newest first" }],
+            }}
+            pageLink={{ label: "Download", href: "/download" }}
+          />
         `,
       },
     ],
+    swift: code`
+      @State private var appearance = DSAppearance.system
+
+      DSMasthead(
+          "Fieldwork",
+          home: { route = .home },
+          items: [DSNavItem("Docs", icon: StrokeIcon.bookOpen, current: true) { route = .docs }],
+          menu: DSNavMenu("More", icon: StrokeIcon.blocks, items: [
+              DSNavItem("Changelog", icon: StrokeIcon.calendar, detail: "What shipped, newest first", destination: changelogURL),
+          ]),
+          appearance: $appearance,
+          scrolled: scrolled
+      )
+    `,
   },
   footer: {
     examples: [
       {
-        title: "Two groups of links",
+        title: "Words at both ends",
         fill: true,
-        render: () => <Footer style={{ margin: 0, padding: 0, width: "100%" }} links={[{ label: "Docs", href: "#/" }, { label: "Changelog", href: "#/" }]} secondary={[{ label: "npm", href: "#/" }, { label: "GitHub", href: "#/" }]} />,
+        render: () => (
+          <Footer
+            style={{ margin: 0, paddingBottom: 0, width: "100%" }}
+            links={[{ label: "© 2026 Fieldwork" }]}
+            secondary={[{ label: "GitHub", href: "#/footer" }, { label: "npm", href: "#/footer" }]}
+          />
+        ),
         react: code`
           <Footer
-            links={[{ label: "Docs", href: "/docs" }, { label: "Changelog", href: "/changelog" }]}
-            secondary={[{ label: "npm", href: "…" }, { label: "GitHub", href: "…" }]} />
+            links={[{ label: "© 2026 Fieldwork" }]}
+            secondary={[{ label: "GitHub", href: "https://github.com/…" }, { label: "npm", href: "https://www.npmjs.com/…" }]} />
         `,
       },
     ],
+    swift: code`
+      DSFooter(
+          [DSFooterItem("© 2026 Fieldwork")],
+          trailing: [DSFooterItem("GitHub", destination: githubURL), DSFooterItem("npm", destination: npmURL)]
+      )
+    `,
   },
   density: {
     examples: [],

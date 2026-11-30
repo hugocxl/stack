@@ -20,9 +20,11 @@ export type {
 } from "./inputs.js";
 export { Status, Notice, Dialog, Progress } from "./feedback.js";
 export type { StatusProps, StatusTone, NoticeProps, DialogProps, ProgressProps } from "./feedback.js";
-export { Title, Statement, Meta, Section, Divider, CodeBlock, List, Table, Figure, FigureGrid } from "./content.js";
+export { Title, Hero, Statement, Meta, Section, Divider, CodeBlock, List, Table, Figure, FigureGrid } from "./content.js";
 export type {
   TitleProps,
+  HeroProps,
+  HeroAction,
   StatementProps,
   MetaProps,
   SectionProps,
@@ -36,7 +38,7 @@ export type {
   FigureGridItem,
 } from "./content.js";
 export { Page, Masthead, Footer } from "./layout.js";
-export type { PageProps, MastheadProps, FooterProps, NavLink } from "./layout.js";
+export type { PageProps, MastheadProps, FooterProps, FooterItem, NavLink, MenuLink, NavMenu, SoundSwitch } from "./layout.js";
 export { cx } from "./utils.js";
 export { Meter, Knob, Slider, SlideSwitch, Readout, ReadoutGrid } from "./instruments.js";
 export type { MeterProps, KnobProps, SliderProps, SliderMark, SlideSwitchProps, SlideSwitchOption, ReadoutProps, ReadoutGridProps } from "./instruments.js";

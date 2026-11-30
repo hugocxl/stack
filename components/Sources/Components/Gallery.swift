@@ -10,8 +10,8 @@ public enum DSGallery {
         "text-field", "search-field", "checkbox", "switch", "radio-group", "select", "segmented-control", "drum", "property-row",
         "meter", "knob", "slider", "fader", "slide-switch", "readout", "rack",
         "status", "notice", "dialog", "progress", "empty-state", "screen",
-        "title", "statement", "meta", "section", "divider", "code-block", "list", "data-table", "spec-list", "row", "disclosure", "data-mark", "figure", "figure-grid",
-        "page", "pane", "toolbar", "grid",
+        "title", "hero", "meta", "section", "divider", "code-block", "list", "data-table", "spec-list", "row", "disclosure", "data-mark", "figure", "figure-grid",
+        "page", "masthead", "footer", "pane", "toolbar", "grid",
     ]
 
     /// The specimen for one recipe, on the canvas.
@@ -255,8 +255,15 @@ public enum DSGallery {
             DSProgress(label: "Preparing the export")
         case "title":
             DSTitle("Public testing is beginning", byline: "Fieldwork team")
-        case "statement":
-            DSStatement("Field notes for teams that ship", accent: "every day.")
+        case "hero":
+            DSHero(
+                "Field notes for teams that ship",
+                accent: "every day.",
+                eyebrow: "Fieldwork",
+                subhead: "Every deploy becomes a note your team reads in a minute.",
+                primary: DSHeroAction("Download") {},
+                secondary: DSHeroAction("View the docs") {}
+            )
         case "meta":
             DSMeta([.status("Beta", .accent), .text("Version 0.4"), .text("5 October 2026")])
         case "section":
@@ -284,13 +291,29 @@ public enum DSGallery {
             ])
         case "page":
             VStack(alignment: .leading, spacing: 0) {
-                DSStatement("Field notes for teams that ship", accent: "every day.")
+                DSHero("Field notes for teams that ship", accent: "every day.", eyebrow: "Fieldwork")
                 DSMeta([.status("Beta", .accent), .text("5 October 2026")])
                 DSSection {
                     DSText("A screen is the canvas, a 20pt gutter and the reading column.")
                 }
                 DSButton("Get started", fullWidth: true) {}.padding(.top, DSSpace.s7)
             }
+        case "masthead":
+            DSMasthead(
+                "Fieldwork",
+                items: [DSNavItem("Docs", icon: StrokeIcon.bookOpen, current: true) {}],
+                menu: DSNavMenu("More", icon: StrokeIcon.blocks, items: [
+                    DSNavItem("Changelog", icon: StrokeIcon.calendar, detail: "What shipped, newest first") {},
+                ]),
+                appearance: .constant(.system),
+                scrolled: true
+            )
+            .padding(.horizontal, -DSSpace.s6)
+        case "footer":
+            DSFooter(
+                [DSFooterItem("© 2026 Fieldwork")],
+                trailing: [DSFooterItem("GitHub", destination: URL(string: "https://github.com")!), DSFooterItem("npm", destination: URL(string: "https://www.npmjs.com")!)]
+            )
         case "pane":
             DSPane("Inspector", icon: StrokeIcon.sliders, accessories: {
                 DSIconButton(StrokeIcon.refreshCcw, label: "Reset", variant: .ghost) {}

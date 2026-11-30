@@ -275,6 +275,15 @@ public enum DSFont {
         DSFonts.font(size: DSTextVariant.title.size(density), weight: DSTextVariant.reading.weight, relativeTo: .title2)
     }
 
+    /// The hero's headline, the one text larger than the title: Allo at 600, 1.5× the title
+    /// (36pt, the web's smallest display size, or 25.5pt compact). Home and welcome screens only.
+    public static func display(_ density: DSDensity) -> Font {
+        DSFonts.font(size: displaySize(density), weight: DSTextVariant.title.weight, relativeTo: .largeTitle)
+    }
+
+    /// The display size at a density, in points.
+    public static func displaySize(_ density: DSDensity) -> CGFloat { DSTextVariant.title.size(density) * 1.5 }
+
     /// A style at a density.
     public static func of(_ variant: DSTextVariant, _ density: DSDensity) -> Font { variant.font(density) }
 }

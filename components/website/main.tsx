@@ -8,6 +8,7 @@ import {
   Checkbox,
   CodeBlock,
   Footer,
+  Hero,
   List,
   Masthead,
   Meta,
@@ -18,7 +19,6 @@ import {
   Section,
   SegmentedControl,
   Select,
-  Statement,
   Status,
   Switch,
   Table,
@@ -29,6 +29,12 @@ import {
 import recipes from "@hugocxl/components/recipes.json";
 import { ArrowLeftIcon } from "@hugocxl/icons/react/arrow-left";
 import { ArrowRightIcon } from "@hugocxl/icons/react/arrow-right";
+import { AudioLinesIcon } from "@hugocxl/icons/react/audio-lines";
+import { BlocksIcon } from "@hugocxl/icons/react/blocks";
+import { FingerprintIcon } from "@hugocxl/icons/react/fingerprint";
+import { PenToolIcon } from "@hugocxl/icons/react/pen-tool";
+import { ShapesIcon } from "@hugocxl/icons/react/shapes";
+import { SwatchPaletteIcon } from "@hugocxl/icons/react/swatch-palette";
 import { examples } from "./examples.js";
 
 type Recipe = {
@@ -74,7 +80,7 @@ function useRoute() {
 }
 
 // Cards that need the room of two columns; the rest fill one.
-const wideCards = new Set(["meter", "slider", "readout", "list", "table", "figure", "figure-grid", "code-block", "masthead", "footer", "notice", "progress", "knob"]);
+const wideCards = new Set(["hero", "meter", "slider", "readout", "list", "table", "figure", "figure-grid", "code-block", "masthead", "footer", "notice", "progress", "knob"]);
 
 function Card({ recipe, number }: { recipe: Recipe; number: number }) {
   const entry = examples[recipe.name];
@@ -97,7 +103,15 @@ function Card({ recipe, number }: { recipe: Recipe; number: number }) {
 function Home() {
   return (
     <>
-      <Statement accent="every platform.">One recipe per component, built for</Statement>
+      <Hero
+        eyebrow="@hugocxl/components"
+        accent="every platform."
+        subhead="React and SwiftUI build the same recipe with the design system's tokens."
+        primary={{ label: "Open the examples", href: "#/examples" }}
+        secondary={{ label: "Install", onClick: () => document.getElementById("install")?.scrollIntoView({ behavior: "smooth" }) }}
+      >
+        One recipe per component, built for
+      </Hero>
       <Meta items={[<Status key="s">Preview</Status>, `${all.length} components`, "React · Swift"]} />
       <Section>
         <p>
@@ -363,36 +377,30 @@ function App() {
     <Page
       masthead={
         <Masthead
-          wordmark="@hugocxl/components"
-          href="#/"
-          nav={{
-            label: "The @hugocxl stack",
-            links: [
-              { label: "Stack", href: "../" },
-              { label: "Design system", href: "../design-system/" },
-              { label: "Components", href: "./", current: true },
-              { label: "Icons", href: "../icons/" },
-              { label: "Vectors", href: "../vectors/" },
-              { label: "Sounds", href: "../sounds/" },
+          wordmark="@hugocxl"
+          href="../"
+          links={[
+            { label: "Design system", href: "../design-system/", icon: <SwatchPaletteIcon /> },
+            { label: "Brand", href: "../brand/", icon: <FingerprintIcon /> },
+          ]}
+          menu={{
+            label: "Libraries",
+            icon: <BlocksIcon />,
+            items: [
+              { label: "Icons", href: "../icons/", icon: <ShapesIcon />, description: "Label what people can do" },
+              { label: "Vectors", href: "../vectors/", icon: <PenToolIcon />, description: "Illustrate what you mean" },
+              { label: "Sounds", href: "../sounds/", icon: <AudioLinesIcon />, description: "Confirm what the hand did" },
             ],
           }}
-          links={[
-            { label: "Components", href: "#/", current: route === "" },
-            { label: "Examples", href: "#/examples", current: route === "examples" },
-            { label: "GitHub", href: "https://github.com/hugocxl/stack/tree/main/components" },
-          ]}
+          pageLink={{ label: "GitHub", href: "https://github.com/hugocxl/stack/tree/main/components" }}
         />
       }
       footer={
         <Footer
-          links={[
-            { label: "@hugocxl/design-system", href: "../design-system/" },
-            { label: "@hugocxl/icons", href: "../icons/" },
-            { label: "@hugocxl/vectors", href: "../vectors/" },
-          ]}
+          links={[{ label: "© 2026 Hugo Corta" }]}
           secondary={[
-            { label: "npm", href: "https://www.npmjs.com/package/@hugocxl/components" },
-            { label: "GitHub", href: "https://github.com/hugocxl/stack" },
+            { label: "GitHub", href: "https://github.com/hugocxl" },
+            { label: "npm", href: "https://www.npmjs.com/~hugocxl" },
           ]}
         />
       }

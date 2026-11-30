@@ -1,0 +1,99 @@
+{
+  "name": "hero",
+  "title": "Hero",
+  "group": "content",
+  "summary": "Opens a home page: the product name, one display headline with an optional accent phrase, a muted subhead and two actions.",
+  "use": [
+    "Home pages and welcome screens only, in place of a title.",
+    "Followed by a wide figure or a figure grid on a home page."
+  ],
+  "anatomy": [
+    "Eyebrow: the product name, muted",
+    "Headline: one sentence at display size",
+    "Optional accent phrase of two or three words at the end of the headline",
+    "Subhead: one muted sentence",
+    "Actions: the primary button, then a secondary button with arrow-right after its words"
+  ],
+  "options": [
+    {
+      "name": "eyebrow",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "The product name."
+    },
+    {
+      "name": "headline",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "Required. One sentence."
+    },
+    {
+      "name": "accent",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "The last two or three words, in the accent."
+    },
+    {
+      "name": "subhead",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "One supporting sentence, muted."
+    },
+    {
+      "name": "primary",
+      "values": [
+        "label, href or action"
+      ],
+      "default": null,
+      "description": "The page's one filled button."
+    },
+    {
+      "name": "secondary",
+      "values": [
+        "label, href or action"
+      ],
+      "default": null,
+      "description": "A wash of rule with muted words and arrow-right after them."
+    }
+  ],
+  "states": [],
+  "tokens": [
+    "size-display",
+    "size-lead",
+    "size-control",
+    "ink",
+    "muted",
+    "accent-text",
+    "action",
+    "on-action",
+    "rule",
+    "radius-control",
+    "target",
+    "space-2",
+    "space-4",
+    "space-6",
+    "space-8"
+  ],
+  "rules": [
+    "Left aligned on the column, like everything else; never centered.",
+    "The headline is the largest text on any page, and the only text at display size.",
+    "One accent phrase per page, at the end of the headline.",
+    "The primary button here is the page's one filled button."
+  ],
+  "accessibility": [
+    "The headline is the page's first level heading.",
+    "Both actions are at least the target size."
+  ],
+  "platforms": {
+    "react": "Hero",
+    "swift": "DSHero"
+  }
+}

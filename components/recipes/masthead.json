@@ -2,16 +2,108 @@
   "name": "masthead",
   "title": "Masthead",
   "group": "layout",
-  "summary": "The wordmark, up to three links and the theme toggle, at the top of every web page.",
-  "use": ["First thing on every web page."],
-  "anatomy": ["Wordmark", "Up to three links", "Theme toggle"],
-  "options": [
-    { "name": "wordmark", "values": ["text"], "default": null, "description": "The project name." },
-    { "name": "links", "values": ["label, href"], "default": null, "description": "Up to three." }
+  "summary": "The fixed nav bar: the wordmark, up to three items with an icon before their words, a menu for more, one page link and the sound and theme switches.",
+  "use": [
+    "First thing on every web page and on site-like screens.",
+    "Apps with the platform's own navigation leave it out."
   ],
-  "states": [],
-  "tokens": ["size-small", "target", "space-5", "space-6"],
-  "rules": ["Apps use the platform's navigation bar instead."],
-  "accessibility": ["A banner landmark."],
-  "platforms": { "react": "Masthead", "swift": null }
+  "anatomy": [
+    "Wordmark (home)",
+    "Up to three items, each an icon before its words",
+    "Optional menu: an item with chevron-down after its words, opening an elevated card of links, each an icon tile, a name and one line",
+    "Optional page link at the end, in ink",
+    "Optional sound switch (volume, volume-off)",
+    "Theme switch (contrast)"
+  ],
+  "options": [
+    {
+      "name": "wordmark",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "The project name; it goes home."
+    },
+    {
+      "name": "links",
+      "values": [
+        "label, href, icon"
+      ],
+      "default": null,
+      "description": "Up to three items."
+    },
+    {
+      "name": "menu",
+      "values": [
+        "label, icon, items"
+      ],
+      "default": null,
+      "description": "More items, each with a name and one line."
+    },
+    {
+      "name": "pageLink",
+      "values": [
+        "label, href"
+      ],
+      "default": null,
+      "description": "One page link at the end, such as Download or GitHub."
+    },
+    {
+      "name": "sound",
+      "values": [
+        "on, onChange"
+      ],
+      "default": null,
+      "description": "Only where the site plays @hugocxl/sounds."
+    },
+    {
+      "name": "themeToggle",
+      "values": [
+        true,
+        false
+      ],
+      "default": true,
+      "description": "The theme switch."
+    }
+  ],
+  "states": [
+    "default",
+    "scrolled",
+    "menu open",
+    "current item"
+  ],
+  "tokens": [
+    "material",
+    "rule",
+    "ink",
+    "muted",
+    "elevated",
+    "lift",
+    "bar",
+    "target",
+    "size-nav",
+    "radius-control",
+    "radius-media",
+    "space-1",
+    "space-2",
+    "space-3",
+    "space-4",
+    "space-5"
+  ],
+  "rules": [
+    "Sticky at the top on the material, blurred on the web; a hairline appears once the page has scrolled.",
+    "Never more than three items in the bar; more go in the menu.",
+    "Items are muted and turn ink on hover and when current; the page link is ink.",
+    "One bar only: a page names itself with its title or hero.",
+    "Below 640px items show only their icons; below 400px the page link steps out."
+  ],
+  "accessibility": [
+    "A banner landmark with a nav labelled Main.",
+    "The current item has aria-current=page.",
+    "The menu closes on Escape and on a click outside it; icon-only switches have labels."
+  ],
+  "platforms": {
+    "react": "Masthead",
+    "swift": "DSMasthead"
+  }
 }

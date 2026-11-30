@@ -60,7 +60,12 @@ test("progress exposes its value", () => {
 
 test("content components", () => {
   assert.match(html(h(C.Title, { byline: "Team" }, "Name")), /<hgroup class="dsc-title"><h1>Name<\/h1><p>Team<\/p><\/hgroup>/);
-  assert.match(html(h(C.Statement, { accent: "every day." }, "Ship")), /<span class="dsc-accent">every day.<\/span>/);
+  const hero = html(h(C.Hero, { eyebrow: "Fieldwork", accent: "every day.", subhead: "Notes.", primary: { label: "Download", href: "/download" }, secondary: { label: "Docs", href: "/docs" } }, "Ship"));
+  assert.match(hero, /<section class="dsc-hero"><p class="dsc-eyebrow">Fieldwork<\/p><h1 class="dsc-hero-headline">Ship <span class="dsc-accent">every day.<\/span><\/h1>/);
+  assert.match(hero, /<a class="dsc-button" data-variant="primary" href="\/download">Download<\/a>/);
+  assert.match(hero, /<a class="dsc-more" href="\/docs">Docs<svg[^>]*class="dsc-icon"/);
+  // The statement is a deprecated alias that draws the hero's headline.
+  assert.match(html(h(C.Statement, { accent: "every day." }, "Ship")), /<h1 class="dsc-hero-headline">Ship <span class="dsc-accent">every day.<\/span><\/h1>/);
   assert.match(html(h(C.Section, { heading: "About" }, "x")), /<section class="dsc-section"><h2>About<\/h2>/);
   const table = html(h(C.Table, { columns: [{ label: "A" }, { label: "B" }], rows: [["r", "1"]] }));
   assert.match(table, /<th scope="row"[^>]*>r<\/th>/);
@@ -76,6 +81,29 @@ test("page shell", () => {
   assert.match(markup, /class="dsc-page" data-layout="plain"/);
   assert.match(markup, /<main><article class="dsc-column dsc-opening">content<\/article><\/main>/);
   assert.match(markup, /aria-label="Switch theme"/);
+});
+
+test("masthead and footer follow the design system's nav bar and footer", () => {
+  const icon = h("svg");
+  const masthead = html(
+    h(C.Masthead, {
+      wordmark: "@hugocxl",
+      href: "../",
+      links: [{ label: "Brand", href: "../brand/", icon, current: true }],
+      menu: { label: "Libraries", icon, items: [{ label: "Icons", href: "../icons/", icon, description: "Label what people can do" }] },
+      pageLink: { label: "GitHub", href: "https://github.com/hugocxl" },
+      sound: { on: false, onChange() {} },
+    }),
+  );
+  assert.match(masthead, /^<header class="dsc-masthead"><a class="dsc-wordmark" href="..\/">@hugocxl<\/a><nav aria-label="Main">/);
+  assert.match(masthead, /<a href="..\/brand\/" aria-current="page"><svg class="dsc-icon"><\/svg>Brand<\/a>/);
+  assert.match(masthead, /<details class="dsc-menu"><summary><svg class="dsc-icon"><\/svg>Libraries<svg[^>]*class="dsc-icon"/);
+  assert.match(masthead, /<div class="dsc-menu-panel"><a href="..\/icons\/"><svg class="dsc-icon"><\/svg><strong>Icons<\/strong><small>Label what people can do<\/small><\/a>/);
+  assert.match(masthead, /<\/nav><a class="dsc-masthead-link" href="https:\/\/github.com\/hugocxl">GitHub<\/a>/);
+  assert.match(masthead, /aria-label="Sound" aria-pressed="false"/);
+  assert.match(masthead, /aria-label="Switch theme"/);
+  const footer = html(h(C.Footer, { links: [{ label: "© 2026 Hugo Corta" }], secondary: [{ label: "npm", href: "https://www.npmjs.com/~hugocxl" }] }));
+  assert.equal(footer, '<footer class="dsc-footer"><ul><li>© 2026 Hugo Corta</li></ul><ul><li><a href="https://www.npmjs.com/~hugocxl">npm</a></li></ul></footer>');
 });
 
 test("instruments expose their values", () => {

@@ -89,6 +89,16 @@ final class ComponentsTests: XCTestCase {
         XCTAssertEqual(DSDensity.regular.metrics.unit, 16)
     }
 
+    /// The bar holds at most three items; more go in its menu. The statement still compiles as
+    /// a deprecated alias of the hero's headline.
+    @MainActor @available(*, deprecated)
+    func testMastheadHoldsThreeItemsAndStatementStillCompiles() {
+        let items = (1...4).map { DSNavItem("Item \($0)") {} }
+        XCTAssertEqual(DSMasthead("Fieldwork", items: items).items.count, 3)
+        _ = DSStatement("Field notes for teams that ship", accent: "every day.").body
+        XCTAssertGreaterThan(DSFont.displaySize(.regular), DSTextVariant.title.size(.regular), "the hero's headline is the one text larger than the title")
+    }
+
     func testOptionsAcceptLocalizedAndVerbatimLabels() {
         let localized = DSOption("a", label: "Day")
         let verbatim = DSOption("b", label: String("Week"))

@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type MouseEventHandler, type ReactNode } from "react";
 import { ArrowLeftIcon } from "@hugocxl/icons/react/arrow-left";
 import { ArrowRightIcon } from "@hugocxl/icons/react/arrow-right";
 import { ChevronRightIcon } from "@hugocxl/icons/react/chevron-right";
-import { IconButton } from "./actions.js";
+import { Button, IconButton } from "./actions.js";
 import { cx, flag } from "./utils.js";
 
 export type TitleProps = Omit<ComponentPropsWithoutRef<"hgroup">, "children"> & {
@@ -20,15 +20,27 @@ export function Title({ children, byline, className, ...props }: TitleProps) {
   );
 }
 
-export type StatementProps = ComponentPropsWithoutRef<"h1"> & {
-  /** The last two or three words, in the accent. */
+/** An action of the hero: a link when it has an href, a button otherwise. */
+export type HeroAction = { label: ReactNode; href?: string; onClick?: MouseEventHandler<HTMLElement> };
+
+export type HeroProps = Omit<ComponentPropsWithoutRef<"section">, "children"> & {
+  /** The product name, muted, above the headline. */
+  eyebrow?: ReactNode;
+  /** One headline sentence at display size. */
+  children: ReactNode;
+  /** The last two or three words of the headline, in the accent. */
   accent?: ReactNode;
+  /** One muted subhead sentence. */
+  subhead?: ReactNode;
+  /** The primary button. */
+  primary?: HeroAction;
+  /** The secondary button, with an arrow after its words. */
+  secondary?: HeroAction;
 };
 
-/** One sentence at title size that opens a home page. */
-export function Statement({ children, accent, className, ...props }: StatementProps) {
+function Headline({ children, accent, className, ...props }: ComponentPropsWithoutRef<"h1"> & { accent?: ReactNode }) {
   return (
-    <h1 {...props} className={cx("dsc-statement", className)}>
+    <h1 {...props} className={cx("dsc-hero-headline", className)}>
       {children}
       {accent && (
         <>
@@ -38,6 +50,52 @@ export function Statement({ children, accent, className, ...props }: StatementPr
       )}
     </h1>
   );
+}
+
+/**
+ * Opens a home page, on the column's left edge: the product name as a muted eyebrow, one
+ * headline at display size, one muted subhead, then the primary and the secondary button.
+ */
+export function Hero({ eyebrow, children, accent, subhead, primary, secondary, className, ...props }: HeroProps) {
+  return (
+    <section {...props} className={cx("dsc-hero", className)}>
+      {eyebrow && <p className="dsc-eyebrow">{eyebrow}</p>}
+      <Headline accent={accent}>{children}</Headline>
+      {subhead && <p className="dsc-hero-subhead">{subhead}</p>}
+      {(primary || secondary) && (
+        <p className="dsc-actions">
+          {primary && (
+            <Button href={primary.href} onClick={primary.onClick}>
+              {primary.label}
+            </Button>
+          )}
+          {secondary &&
+            (secondary.href !== undefined ? (
+              <a className="dsc-more" href={secondary.href} onClick={secondary.onClick}>
+                {secondary.label}
+                <ArrowRightIcon className="dsc-icon" />
+              </a>
+            ) : (
+              <button type="button" className="dsc-more" onClick={secondary.onClick}>
+                {secondary.label}
+                <ArrowRightIcon className="dsc-icon" />
+              </button>
+            ))}
+        </p>
+      )}
+    </section>
+  );
+}
+
+/** @deprecated Use `Hero`. */
+export type StatementProps = ComponentPropsWithoutRef<"h1"> & {
+  /** The last two or three words, in the accent. */
+  accent?: ReactNode;
+};
+
+/** @deprecated The statement became the hero in design system 0.3. This renders the hero's headline alone; use `Hero`. */
+export function Statement(props: StatementProps) {
+  return <Headline {...props} />;
 }
 
 export type MetaProps = Omit<ComponentPropsWithoutRef<"ul">, "children"> & {

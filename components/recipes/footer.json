@@ -2,16 +2,55 @@
   "name": "footer",
   "title": "Footer",
   "group": "layout",
-  "summary": "Two groups of muted links on either side of a hairline, at the end of every web page.",
-  "use": ["Last thing on every web page."],
-  "anatomy": ["First group of links", "Hairline", "Second group of links"],
+  "summary": "A hairline, then small muted words at both ends, at the end of every web page.",
+  "use": [
+    "Last thing on every web page and site-like screen.",
+    "On @hugocxl's own sites: “© 2026 Hugo Corta” at the start, GitHub and npm at the end."
+  ],
+  "anatomy": [
+    "Hairline",
+    "Words at the start, such as the copyright",
+    "Links at the end"
+  ],
   "options": [
-    { "name": "links", "values": ["label, href"], "default": null, "description": "The project's own pages." },
-    { "name": "secondary", "values": ["label, href"], "default": null, "description": "Elsewhere: npm, GitHub, the author." }
+    {
+      "name": "links",
+      "values": [
+        "label, href?"
+      ],
+      "default": null,
+      "description": "The start: words or links."
+    },
+    {
+      "name": "secondary",
+      "values": [
+        "label, href?"
+      ],
+      "default": null,
+      "description": "The end: GitHub, npm."
+    }
   ],
   "states": [],
-  "tokens": ["sans", "size-label", "muted", "rule", "space-5", "space-7", "space-9"],
-  "rules": ["Apps leave it out."],
-  "accessibility": ["A contentinfo landmark."],
-  "platforms": { "react": "Footer", "swift": null }
+  "tokens": [
+    "sans",
+    "size-label",
+    "muted",
+    "ink",
+    "rule",
+    "space-2",
+    "space-5",
+    "space-7",
+    "space-9"
+  ],
+  "rules": [
+    "Never a list of projects or pages; the masthead does that.",
+    "Links are muted and turn ink on hover."
+  ],
+  "accessibility": [
+    "A contentinfo landmark."
+  ],
+  "platforms": {
+    "react": "Footer",
+    "swift": "DSFooter"
+  }
 }
