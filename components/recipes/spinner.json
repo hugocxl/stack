@@ -1,0 +1,50 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "group": "feedback",
+  "summary": "Says that something is working when its length is unknown: a hairline ring with an ink arc.",
+  "use": [
+    "Use inside a button or beside a line of text for short waits.",
+    "Use Progress when the length is known."
+  ],
+  "anatomy": [
+    "Hairline ring",
+    "Ink arc that turns"
+  ],
+  "options": [
+    {
+      "name": "label",
+      "values": [
+        "string"
+      ],
+      "default": "Loading",
+      "description": "What is loading."
+    },
+    {
+      "name": "size",
+      "values": [
+        "small",
+        "regular"
+      ],
+      "default": "regular",
+      "description": "16 or 20px."
+    }
+  ],
+  "states": [
+    "working"
+  ],
+  "tokens": [
+    "rule",
+    "ink"
+  ],
+  "rules": [
+    "Ink, never the accent."
+  ],
+  "accessibility": [
+    "role=status with a label."
+  ],
+  "platforms": {
+    "react": "Spinner",
+    "swift": null
+  }
+}

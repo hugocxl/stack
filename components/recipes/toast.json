@@ -1,0 +1,72 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "group": "feedback",
+  "summary": "A short message about something that just happened, on an elevated card that leaves by itself.",
+  "use": [
+    "Use to confirm an action that happened away from where people look, with Undo where it helps.",
+    "Use Notice for messages that must stay."
+  ],
+  "anatomy": [
+    "Elevated card with the lift",
+    "Status icon",
+    "Title and one muted line",
+    "Optional ghost action and dismiss button"
+  ],
+  "options": [
+    {
+      "name": "tone",
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "error",
+        "info"
+      ],
+      "default": "neutral",
+      "description": "The icon and its color."
+    },
+    {
+      "name": "title",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "One short sentence."
+    },
+    {
+      "name": "action",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "One ghost button, such as Undo."
+    }
+  ],
+  "states": [
+    "entering",
+    "shown",
+    "dismissed"
+  ],
+  "tokens": [
+    "elevated",
+    "rule",
+    "ink",
+    "muted",
+    "lift",
+    "radius-media",
+    "size-small",
+    "space-4"
+  ],
+  "rules": [
+    "At most three on screen; newest last.",
+    "Errors stay until dismissed."
+  ],
+  "accessibility": [
+    "Rendered in a polite live region; errors use role=alert."
+  ],
+  "platforms": {
+    "react": "Toast",
+    "swift": null
+  }
+}

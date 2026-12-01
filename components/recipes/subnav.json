@@ -1,0 +1,70 @@
+{
+  "name": "subnav",
+  "title": "Subnav",
+  "group": "layout",
+  "summary": "A product's own pages on a second bar under the masthead: its name in ink, then its pages at the end.",
+  "use": [
+    "Use on a site with two or more pages of its own inside a larger site, right after the masthead.",
+    "Leave it out on a single page; the masthead is enough."
+  ],
+  "anatomy": [
+    "Sticky bar on the material, under the masthead",
+    "Name in ink at reading size, linking home",
+    "Page links in muted at the end, the current one in ink and underlined"
+  ],
+  "options": [
+    {
+      "name": "name",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "The product or library name."
+    },
+    {
+      "name": "href",
+      "values": [
+        "string"
+      ],
+      "default": "./",
+      "description": "Where the name links."
+    },
+    {
+      "name": "links",
+      "values": [
+        "SubnavLink[]"
+      ],
+      "default": [],
+      "description": "Its pages; mark one current."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "current",
+    "scrolled under"
+  ],
+  "tokens": [
+    "material",
+    "rule",
+    "ink",
+    "muted",
+    "bar",
+    "size-nav",
+    "size-reading",
+    "target",
+    "space-5"
+  ],
+  "rules": [
+    "Items line up with the showcase edge, like the masthead.",
+    "Never more than five page links; never icons."
+  ],
+  "accessibility": [
+    "A nav landmark named after the product.",
+    "The current page carries aria-current=\"page\"."
+  ],
+  "platforms": {
+    "react": "Subnav",
+    "swift": null
+  }
+}

@@ -2,16 +2,21 @@
 // draws the same thing (the Swift captures come from DSGallery in Sources/Components).
 import { useEffect, useState, type ReactNode } from "react";
 import {
+  Accordion,
+  BentoGrid,
+  BentoTile,
   Button,
   ButtonGroup,
   Checkbox,
   CodeBlock,
   Dialog,
   Divider,
+  DocsShell,
   Figure,
   FigureGrid,
   Footer,
   Hero,
+  HeroGrid,
   IconButton,
   Knob,
   Link,
@@ -37,6 +42,33 @@ import {
   TextField,
   ThemeToggle,
   Title,
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Breadcrumb,
+  Card,
+  Closer,
+  CommandMenu,
+  EmptyState,
+  Kbd,
+  LinkList,
+  Menu,
+  OtpField,
+  Pagination,
+  SearchField,
+  SectionHead,
+  Sheet,
+  Skeleton,
+  SpecList,
+  Spinner,
+  Stats,
+  Steps,
+  Subnav,
+  Tabs,
+  Timeline,
+  Toast,
+  Tooltip,
+  useToast,
 } from "@hugocxl/components/react";
 import { ArrowLeftIcon } from "@hugocxl/icons/react/arrow-left";
 import { ArrowRightIcon } from "@hugocxl/icons/react/arrow-right";
@@ -49,6 +81,19 @@ import { EllipsisIcon } from "@hugocxl/icons/react/ellipsis";
 import { PencilIcon } from "@hugocxl/icons/react/pencil";
 import { PhoneIcon } from "@hugocxl/icons/react/phone";
 import { SendIcon } from "@hugocxl/icons/react/send";
+import { CommandIcon } from "@hugocxl/icons/react/command";
+import { CopyIcon } from "@hugocxl/icons/react/copy";
+import { DownloadIcon } from "@hugocxl/icons/react/download";
+import { FilterIcon } from "@hugocxl/icons/react/filter";
+import { FolderIcon } from "@hugocxl/icons/react/folder";
+import { MoonIcon } from "@hugocxl/icons/react/moon";
+import { PlusIcon } from "@hugocxl/icons/react/plus";
+import { SettingsIcon } from "@hugocxl/icons/react/settings";
+import { ShareIcon } from "@hugocxl/icons/react/share";
+import { TerminalIcon } from "@hugocxl/icons/react/terminal";
+import { TrashIcon } from "@hugocxl/icons/react/trash";
+import { UserIcon } from "@hugocxl/icons/react/user";
+import { EmptyInboxVector } from "@hugocxl/vectors/react/empty-inbox";
 import { FastPerformanceVector } from "@hugocxl/vectors/react/fast-performance";
 import { HandoffVector } from "@hugocxl/vectors/react/handoff";
 import { HowItWorksVector } from "@hugocxl/vectors/react/how-it-works";
@@ -195,6 +240,98 @@ function CameraPanel() {
       </ReadoutGrid>
       <Slider label="EV" min={-3} max={3} step={1 / 3} value={ev} onValueChange={setEv} centered ticks={19} majorEvery={3} format={formatEv} />
     </div>
+  );
+}
+
+function CommandMenuDemo() {
+  const [open, setOpen] = useState(false);
+  const [last, setLast] = useState<string | null>(null);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  const run = (label: string) => () => setLast(label);
+  return (
+    <>
+      <div className="site-row">
+        <Button variant="secondary" icon={<CommandIcon />} onClick={() => setOpen(true)}>
+          Open the command menu
+        </Button>
+        <Kbd keys={["⌘", "K"]} />
+        {last && <Status tone="success">Ran “{last}”</Status>}
+      </div>
+      <CommandMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        items={[
+          { id: "new", label: "New project", group: "Create", icon: <PlusIcon />, hint: "⌘N", onSelect: run("New project") },
+          { id: "invite", label: "Invite people", group: "Create", icon: <UserIcon />, onSelect: run("Invite people") },
+          { id: "terminal", label: "Open a terminal", group: "Go to", icon: <TerminalIcon />, onSelect: run("Open a terminal") },
+          { id: "settings", label: "Settings", group: "Go to", icon: <SettingsIcon />, hint: "⌘,", onSelect: run("Settings") },
+          { id: "theme", label: "Switch theme", group: "Preferences", icon: <MoonIcon />, keywords: "dark light appearance", onSelect: run("Switch theme") },
+        ]}
+      />
+    </>
+  );
+}
+
+function ToastDemo() {
+  const toast = useToast();
+  return (
+    <div className="site-row">
+      <Button variant="secondary" onClick={() => toast({ tone: "success", title: "Project archived.", description: "You can restore it for 30 days." })}>
+        Archive project
+      </Button>
+      <Button variant="ghost" onClick={() => toast({ tone: "error", title: "Couldn’t reach the server.", description: "Check your connection and try again.", duration: Infinity })}>
+        Show an error
+      </Button>
+    </div>
+  );
+}
+
+function SheetDemo() {
+  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState("all");
+  return (
+    <>
+      <Button variant="secondary" icon={<FilterIcon />} onClick={() => setOpen(true)}>
+        Filters
+      </Button>
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Filters"
+        description="Narrow the list of projects."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setStatus("all")}>
+              Reset
+            </Button>
+            <Button onClick={() => setOpen(false)}>Show results</Button>
+          </>
+        }
+      >
+        <div className="dsc-stack">
+          <RadioGroup
+            label="Status"
+            value={status}
+            onValueChange={setStatus}
+            options={[
+              { value: "all", label: "All" },
+              { value: "live", label: "Live" },
+              { value: "archived", label: "Archived" },
+            ]}
+          />
+          <Switch label="Only mine" />
+        </div>
+      </Sheet>
+    </>
   );
 }
 
@@ -1339,32 +1476,6 @@ export const examples: Record<string, RecipeExamples> = {
       }
     `,
   },
-  menu: {
-    examples: [],
-    card: () => <img className="site-swift-card" src="swift/menu-light.png" alt="" loading="lazy" />,
-    swift: code`
-      DSMenu("More", trigger: .icon(StrokeIcon.ellipsis)) {
-          Button("Rename") { rename() }
-          Button("Duplicate") { duplicate() }
-      }
-    `,
-  },
-  "search-field": {
-    examples: [],
-    card: () => <img className="site-swift-card" src="swift/search-field-light.png" alt="" loading="lazy" />,
-    swift: code`
-      DSSearchField("Search media", text: $query)
-    `,
-  },
-  "empty-state": {
-    examples: [],
-    card: () => <img className="site-swift-card" src="swift/empty-state-light.png" alt="" loading="lazy" />,
-    swift: code`
-      DSEmptyState("No media yet", message: "Drop video, audio or images here.", vector: Vector.mediaImport) {
-          DSButton("Import media", icon: StrokeIcon.plus, variant: .secondary) { importMedia() }
-      }
-    `,
-  },
   "data-mark": {
     examples: [],
     card: () => <img className="site-swift-card" src="swift/data-mark-light.png" alt="" loading="lazy" />,
@@ -1432,14 +1543,625 @@ export const examples: Record<string, RecipeExamples> = {
       DSDrum("Sample rate", selection: $rate, options: rates)
     `,
   },
+  "hero-grid": {
+    examples: [
+      {
+        title: "Halftone fade preset",
+        fill: true,
+        render: () => (
+          <HeroGrid preset="halftone-fade" seed={74}>
+            <Text variant="label">Procedural header</Text>
+            <Title byline="Noise-driven halftone canvas that adapts to light and dark themes.">Jumbo hero grid</Title>
+          </HeroGrid>
+        ),
+        react: code`
+          <HeroGrid preset="halftone-fade" seed={74}>
+            <Text variant="label">Procedural header</Text>
+            <Title byline="Noise-driven halftone canvas.">Jumbo hero grid</Title>
+          </HeroGrid>
+        `,
+      },
+      {
+        title: "Swiss cross preset",
+        fill: true,
+        render: () => (
+          <HeroGrid preset="swiss-cross" seed={42}>
+            <Text variant="label">Preset: swiss-cross</Text>
+            <Title byline="Diagonal architectural cross field for design-system headers.">Design tokens</Title>
+          </HeroGrid>
+        ),
+        react: code`
+          <HeroGrid preset="swiss-cross" seed={42}>
+            <Title>Design tokens</Title>
+          </HeroGrid>
+        `,
+      },
+    ],
+  },
+  "bento-grid": {
+    examples: [
+      {
+        title: "Vector bento layout",
+        fill: true,
+        render: () => (
+          <BentoGrid>
+            <BentoTile
+              span={8}
+              label="01 · Architecture"
+              title="Modular by default"
+              description="Asymmetric 12-column tiles framed on quiet Apple surfaces."
+              visual={<ModularDesignVector />}
+            />
+            <BentoTile
+              span={4}
+              label="02 · Speed"
+              title="Zero runtime bloat"
+              description="Built on native CSS tokens."
+              visual={<FastPerformanceVector />}
+            />
+          </BentoGrid>
+        ),
+        react: code`
+          <BentoGrid>
+            <BentoTile span={8} label="01 · Architecture" title="Modular by default" visual={<ModularDesignVector />} />
+            <BentoTile span={4} label="02 · Speed" title="Zero runtime bloat" visual={<FastPerformanceVector />} />
+          </BentoGrid>
+        `,
+      },
+    ],
+  },
+  "docs-shell": {
+    examples: [
+      {
+        title: "Tick-marked sidebar shell",
+        fill: true,
+        render: () => (
+          <DocsShell
+            sidebar={[
+              {
+                title: "Start",
+                items: [
+                  { label: "Getting started", href: "#/docs-shell", active: true },
+                  { label: "Tokens", href: "#/theme" },
+                ],
+              },
+            ]}
+          >
+            <Text variant="heading">Getting started</Text>
+            <Text tone="muted">Fine horizontal ticks highlight the active page calmly.</Text>
+          </DocsShell>
+        ),
+        react: code`
+          <DocsShell sidebar={[{ title: "Start", items: [{ label: "Getting started", href: "#/", active: true }] }]}>
+            <Title>Getting started</Title>
+          </DocsShell>
+        `,
+      },
+    ],
+  },
+  accordion: {
+    examples: [
+      {
+        title: "FAQ stack",
+        fill: true,
+        render: () => (
+          <Accordion
+            items={[
+              { question: "Is @hugocxl/components free to use?", answer: "Yes. Every library in the stack is MIT licensed.", open: true },
+              { question: "Does it require a CSS framework?", answer: "No. Import @hugocxl/components/styles.css or pair it with Tailwind v4." },
+            ]}
+          />
+        ),
+        react: code`
+          <Accordion items={[
+            { question: "Is it free to use?", answer: "Yes, MIT licensed.", open: true },
+            { question: "Does it require Tailwind?", answer: "No, plain CSS tokens work out of the box." },
+          ]} />
+        `,
+      },
+    ],
+  },
+  subnav: {
+    examples: [
+      {
+        title: "A library's own pages",
+        fill: true,
+        render: () => (
+          <div className="site-demo-bar">
+            <Subnav name="Components" href="#/" links={[{ label: "Overview", href: "#/" }, { label: "Docs", href: "#/subnav", current: true }, { label: "Changelog", href: "#/" }]} />
+          </div>
+        ),
+        react: code`
+          <Subnav
+            name="Components"
+            links={[
+              { label: "Overview", href: "/" },
+              { label: "Docs", href: "/docs", current: true },
+              { label: "Changelog", href: "/changelog" },
+            ]}
+          />
+        `,
+      },
+    ],
+  },
+  "section-head": {
+    examples: [
+      {
+        title: "Numbered, with a muted second sentence",
+        fill: true,
+        render: () => <SectionHead index="(01) Approach" title={<>Components you own. <Muted>Built from one recipe.</Muted></>} description="Each component is written down first, then built for the web and for Apple platforms." />,
+        react: code`
+          <SectionHead
+            index="(01) Approach"
+            title={<>Components you own. <Muted>Built from one recipe.</Muted></>}
+            description="Each component is written down first, then built for the web."
+          />
+        `,
+      },
+    ],
+  },
+  stats: {
+    examples: [
+      {
+        title: "Figures at a glance",
+        fill: true,
+        render: () => (
+          <Stats
+            items={[
+              { value: "99.98%", label: "Uptime over the last 90 days", trend: { tone: "success", label: "Up 0.02 points" } },
+              { value: "142 ms", label: "Median response time" },
+              { value: "3", label: "Regions serving traffic" },
+            ]}
+          />
+        ),
+        react: code`
+          <Stats items={[
+            { value: "99.98%", label: "Uptime over the last 90 days", trend: { tone: "success", label: "Up 0.02 points" } },
+            { value: "142 ms", label: "Median response time" },
+            { value: "3", label: "Regions serving traffic" },
+          ]} />
+        `,
+      },
+    ],
+  },
+  "link-list": {
+    examples: [
+      {
+        title: "Numbered rows",
+        fill: true,
+        render: () => (
+          <LinkList
+            items={[
+              { title: "Inputs", description: "Fields, choices, search and codes.", href: "#/text-field" },
+              { title: "Navigation", description: "Tabs, menus, pages and the command menu.", href: "#/tabs" },
+              { title: "Feedback", description: "Notices, toasts, sheets and progress.", href: "#/toast" },
+            ]}
+          />
+        ),
+        react: code`
+          <LinkList items={[
+            { title: "Inputs", description: "Fields, choices, search and codes.", href: "/inputs" },
+            { title: "Navigation", description: "Tabs, menus, pages and the command menu.", href: "/navigation" },
+          ]} />
+        `,
+      },
+      {
+        title: "Compact",
+        fill: true,
+        render: () => <LinkList size="compact" items={[{ title: "Read the docs", description: "Install and first steps", href: "#/" }, { title: "Browse icons", description: "2,462 in three styles", href: "../icons/" }]} />,
+        react: code`<LinkList size="compact" items={[{ title: "Read the docs", description: "Install and first steps", href: "/docs" }]} />`,
+      },
+    ],
+  },
+  closer: {
+    examples: [
+      {
+        title: "End of a home page",
+        fill: true,
+        render: () => (
+          <Closer
+            className="site-flush"
+            index="(05) Start"
+            title="Start building."
+            description="Install the package and import the styles once."
+            links={[
+              { title: "Install", description: "One package, one stylesheet", href: "#install" },
+              { title: "Browse components", description: "Live, with code", href: "#catalog" },
+            ]}
+          />
+        ),
+        react: code`
+          <Closer
+            index="(05) Start"
+            title="Start building."
+            description="Install the package and import the styles once."
+            links={[
+              { title: "Install", description: "One package, one stylesheet", href: "/install" },
+              { title: "Browse components", description: "Live, with code", href: "/components" },
+            ]}
+          />
+        `,
+      },
+    ],
+  },
+  breadcrumb: {
+    examples: [
+      {
+        title: "Three levels deep",
+        render: () => <Breadcrumb items={[{ label: "Projects", href: "#/" }, { label: "Fieldwork", href: "#/" }, { label: "Settings" }]} />,
+        react: code`<Breadcrumb items={[{ label: "Projects", href: "/projects" }, { label: "Fieldwork", href: "/projects/fieldwork" }, { label: "Settings" }]} />`,
+      },
+    ],
+  },
+  pagination: {
+    examples: [
+      {
+        title: "Around the current page",
+        render: () => <Controlled initial={4}>{(page, setPage) => <Pagination page={page} pages={12} onPageChange={setPage} />}</Controlled>,
+        react: code`
+          const [page, setPage] = useState(4);
+          <Pagination page={page} pages={12} onPageChange={setPage} />
+        `,
+      },
+    ],
+  },
+  tabs: {
+    examples: [
+      {
+        title: "Views of one thing",
+        fill: true,
+        render: () => (
+          <Tabs
+            label="Component"
+            items={[
+              { value: "preview", label: "Preview", content: <p>The component, live.</p> },
+              { value: "code", label: "Code", content: <CodeBlock code={`<Button>Save</Button>`} /> },
+              { value: "props", label: "Props", content: <SpecList items={[{ label: "variant", value: "primary" }, { label: "disabled", value: "false" }]} /> },
+            ]}
+          />
+        ),
+        react: code`
+          <Tabs label="Component" items={[
+            { value: "preview", label: "Preview", content: <Preview /> },
+            { value: "code", label: "Code", content: <CodeBlock code={source} /> },
+            { value: "props", label: "Props", content: <SpecList items={props} /> },
+          ]} />
+        `,
+      },
+    ],
+  },
+  menu: {
+    examples: [
+      {
+        title: "From words or an icon",
+        render: () => (
+          <div className="site-row">
+            <Menu
+              label="Sort"
+              items={[
+                { label: "Newest first", onSelect: () => {} },
+                { label: "Oldest first", onSelect: () => {} },
+                { label: "Name", onSelect: () => {} },
+              ]}
+            />
+            <Menu
+              ariaLabel="More"
+              icon={<EllipsisIcon />}
+              items={[
+                { label: "Rename", icon: <PencilIcon />, shortcut: "R", onSelect: () => {} },
+                { label: "Duplicate", icon: <CopyIcon />, shortcut: "⌘D", onSelect: () => {} },
+                "separator",
+                { label: "Delete", icon: <TrashIcon />, destructive: true, onSelect: () => {} },
+              ]}
+            />
+          </div>
+        ),
+        react: code`
+          <Menu ariaLabel="More" icon={<EllipsisIcon />} items={[
+            { label: "Rename", icon: <PencilIcon />, shortcut: "R", onSelect: rename },
+            { label: "Duplicate", icon: <CopyIcon />, shortcut: "⌘D", onSelect: duplicate },
+            "separator",
+            { label: "Delete", icon: <TrashIcon />, destructive: true, onSelect: remove },
+          ]} />
+        `,
+      },
+    ],
+    swift: code`
+      DSMenu("More", trigger: .icon(StrokeIcon.ellipsis)) {
+          Button("Rename") { rename() }
+          Button("Duplicate") { duplicate() }
+      }
+    `,
+  },
+  "command-menu": {
+    examples: [
+      {
+        title: "Press the button or ⌘K",
+        render: () => <CommandMenuDemo />,
+        react: code`
+          const [open, setOpen] = useState(false);
+          <CommandMenu open={open} onClose={() => setOpen(false)} items={[
+            { id: "new", label: "New project", group: "Create", icon: <PlusIcon />, hint: "⌘N", onSelect: create },
+            { id: "theme", label: "Switch theme", group: "Settings", icon: <MoonIcon />, onSelect: toggleTheme },
+          ]} />
+        `,
+      },
+    ],
+  },
+  "search-field": {
+    examples: [
+      {
+        title: "With a shortcut hint",
+        render: () => <SearchField label="Search components" shortcut="/" />,
+        react: code`<SearchField label="Search components" shortcut="/" onValueChange={setQuery} />`,
+      },
+    ],
+    swift: code`
+      DSSearchField("Search media", text: $query)
+    `,
+  },
+  "otp-field": {
+    examples: [
+      {
+        title: "Six digits",
+        render: () => <OtpField label="Verification code" help="We sent it to ana@example.com." />,
+        react: code`<OtpField label="Verification code" help="We sent it to ana@example.com." onComplete={verify} />`,
+      },
+    ],
+  },
+  badge: {
+    examples: [
+      {
+        title: "Labels, status and filters",
+        render: () => (
+          <div className="site-row">
+            <Badge>TypeScript</Badge>
+            <Badge tone="success">Live</Badge>
+            <Badge tone="warning">Degraded</Badge>
+            <Badge icon={<FolderIcon />}>12 files</Badge>
+            <Controlled initial={true}>{(shown, setShown) => (shown ? <Badge onRemove={() => setShown(false)}>Design</Badge> : <Button variant="ghost" onClick={() => setShown(true)}>Add the filter back</Button>)}</Controlled>
+          </div>
+        ),
+        react: code`
+          <Badge>TypeScript</Badge>
+          <Badge tone="success">Live</Badge>
+          <Badge icon={<FolderIcon />}>12 files</Badge>
+          <Badge onRemove={removeFilter}>Design</Badge>
+        `,
+      },
+    ],
+  },
+  kbd: {
+    examples: [
+      {
+        title: "Keys and shortcuts",
+        render: () => (
+          <div className="site-row">
+            <Kbd keys="Esc" />
+            <Kbd keys={["⌘", "K"]} />
+            <Kbd keys={["⇧", "⌘", "P"]} />
+          </div>
+        ),
+        react: code`
+          <Kbd keys="Esc" />
+          <Kbd keys={["⌘", "K"]} />
+        `,
+      },
+    ],
+  },
+  avatar: {
+    examples: [
+      {
+        title: "Initials, sizes and a group",
+        render: () => (
+          <div className="site-row">
+            <Avatar name="Ana Lima" size="small" />
+            <Avatar name="Li Wei" status="success" />
+            <Avatar name="Sam Okafor" size="large" />
+            <AvatarGroup people={[{ name: "Ana Lima" }, { name: "Li Wei" }, { name: "Sam Okafor" }, { name: "Mara Jensen" }, { name: "Tomás Ruiz" }, { name: "Yuki Sato" }]} max={4} />
+          </div>
+        ),
+        react: code`
+          <Avatar name="Li Wei" status="success" />
+          <Avatar name="Sam Okafor" src="/people/sam.jpg" size="large" />
+          <AvatarGroup people={team} max={4} />
+        `,
+      },
+    ],
+  },
+  card: {
+    examples: [
+      {
+        title: "Surface and outline",
+        fill: true,
+        render: () => (
+          <div className="site-cards">
+            <Card label="integration.ts" meta="Beta" title="GitHub" description="Write a note for every merged pull request." href="#/card">
+              <div className="site-card-figure"><HandoffVector /></div>
+            </Card>
+            <Card variant="outline" label="Plan" meta="Monthly" title="Team" description="Unlimited notes for up to ten people." footer={<Button variant="secondary">Choose Team</Button>} />
+          </div>
+        ),
+        react: code`
+          <Card label="integration.ts" meta="Beta" title="GitHub" description="Write a note for every merged pull request." href="/integrations/github">
+            <HandoffVector />
+          </Card>
+          <Card variant="outline" label="Plan" title="Team" description="Unlimited notes for up to ten people." footer={<Button variant="secondary">Choose Team</Button>} />
+        `,
+      },
+    ],
+  },
   "spec-list": {
-    examples: [],
-    card: () => <img className="site-swift-card" src="swift/spec-list-light.png" alt="" loading="lazy" />,
+    examples: [
+      {
+        title: "Facts people check",
+        fill: true,
+        render: () => <SpecList items={[{ label: "Format", value: "QuickTime · HEVC" }, { label: "Duration", value: "00:02:41" }, { label: "Size", value: "412 MB" }]} />,
+        react: code`<SpecList items={[{ label: "Format", value: "QuickTime · HEVC" }, { label: "Duration", value: "00:02:41" }]} />`,
+      },
+    ],
     swift: code`
       DSSpecList([
           .init("Format", value: "QuickTime · HEVC"),
           .init("Duration", value: "00:02:41"),
       ])
     `,
+  },
+  timeline: {
+    examples: [
+      {
+        title: "Activity, newest first",
+        fill: true,
+        render: () => (
+          <Timeline
+            items={[
+              { date: "Today, 09:12", title: "Deployed to production", description: "Version 2.4.0 is live in every region.", tone: "success" },
+              { date: "Yesterday", title: "Latency rose in Frankfurt", description: "Back to normal after 14 minutes.", tone: "warning" },
+              { date: "28 Nov", title: "Project created", description: "By Ana Lima." },
+            ]}
+          />
+        ),
+        react: code`
+          <Timeline items={[
+            { date: "Today, 09:12", title: "Deployed to production", description: "Version 2.4.0 is live.", tone: "success" },
+            { date: "28 Nov", title: "Project created", description: "By Ana Lima." },
+          ]} />
+        `,
+      },
+    ],
+  },
+  steps: {
+    examples: [
+      {
+        title: "Across",
+        fill: true,
+        render: () => <Steps current={1} steps={[{ label: "Account", description: "Name and email" }, { label: "Workspace", description: "Pick a name" }, { label: "Invite", description: "Optional" }]} />,
+        react: code`<Steps current={1} steps={[{ label: "Account" }, { label: "Workspace" }, { label: "Invite" }]} />`,
+      },
+      {
+        title: "Down",
+        render: () => <Steps orientation="vertical" current={2} steps={[{ label: "Connect a repository" }, { label: "Choose a deploy target" }, { label: "Ship a release" }]} />,
+        react: code`<Steps orientation="vertical" current={2} steps={steps} />`,
+      },
+    ],
+  },
+  skeleton: {
+    examples: [
+      {
+        title: "In the shape of what loads",
+        fill: true,
+        render: () => (
+          <div className="site-skeleton" aria-busy="true">
+            <Skeleton shape="circle" />
+            <div style={{ flex: 1 }}>
+              <Skeleton width="40%" />
+              <Skeleton lines={3} />
+            </div>
+          </div>
+        ),
+        react: code`
+          <div aria-busy="true">
+            <Skeleton shape="circle" />
+            <Skeleton width="40%" />
+            <Skeleton lines={3} />
+          </div>
+        `,
+      },
+    ],
+  },
+  spinner: {
+    examples: [
+      {
+        title: "Alone and in a button",
+        render: () => (
+          <div className="site-row">
+            <Spinner />
+            <Button variant="secondary" disabled>
+              <Spinner size="small" label="Saving" />
+              Saving
+            </Button>
+          </div>
+        ),
+        react: code`
+          <Spinner />
+          <Button variant="secondary" disabled><Spinner size="small" label="Saving" />Saving</Button>
+        `,
+      },
+    ],
+  },
+  "empty-state": {
+    examples: [
+      {
+        title: "Nothing yet",
+        render: () => <EmptyState vector={<EmptyInboxVector />} title="No messages yet" description="When someone writes to the team, it shows up here." action={<Button variant="secondary" icon={<PlusIcon />}>Invite people</Button>} />,
+        react: code`
+          <EmptyState
+            vector={<EmptyInboxVector />}
+            title="No messages yet"
+            description="When someone writes to the team, it shows up here."
+            action={<Button variant="secondary" icon={<PlusIcon />}>Invite people</Button>}
+          />
+        `,
+      },
+    ],
+    swift: code`
+      DSEmptyState("No media yet", message: "Drop video, audio or images here.", vector: Vector.mediaImport) {
+          DSButton("Import media", icon: StrokeIcon.plus, variant: .secondary) { importMedia() }
+      }
+    `,
+  },
+  tooltip: {
+    examples: [
+      {
+        title: "Names an icon button",
+        render: () => (
+          <div className="site-row">
+            <Tooltip content="Share · ⌘S"><IconButton label="Share" icon={<ShareIcon />} /></Tooltip>
+            <Tooltip content="Download" side="bottom"><IconButton label="Download" icon={<DownloadIcon />} /></Tooltip>
+          </div>
+        ),
+        react: code`
+          <Tooltip content="Share · ⌘S">
+            <IconButton label="Share" icon={<ShareIcon />} />
+          </Tooltip>
+        `,
+      },
+    ],
+  },
+  toast: {
+    examples: [
+      {
+        title: "Shown from anywhere",
+        render: () => <ToastDemo />,
+        react: code`
+          // Once, at the root:
+          <ToastProvider><App /></ToastProvider>
+
+          // Anywhere below it:
+          const toast = useToast();
+          toast({ tone: "success", title: "Project archived.", action: <Button variant="ghost">Undo</Button> });
+        `,
+      },
+      {
+        title: "On its own",
+        fill: true,
+        render: () => <Toast tone="success" title="Project archived." description="You can restore it for 30 days." onDismiss={() => {}} />,
+        react: code`<Toast tone="success" title="Project archived." description="You can restore it for 30 days." onDismiss={dismiss} />`,
+      },
+    ],
+  },
+  sheet: {
+    examples: [
+      {
+        title: "Filters beside the page",
+        render: () => <SheetDemo />,
+        react: code`
+          <Sheet open={open} onClose={close} title="Filters" description="Narrow the list."
+            actions={<><Button variant="secondary" onClick={close}>Reset</Button><Button onClick={close}>Show results</Button></>}>
+            <RadioGroup label="Status" options={statuses} value={status} onValueChange={setStatus} />
+          </Sheet>
+        `,
+      },
+    ],
   },
 };

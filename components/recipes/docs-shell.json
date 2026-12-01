@@ -1,0 +1,25 @@
+{
+  "name": "docs-shell",
+  "title": "Docs shell",
+  "group": "layout",
+  "summary": "A calm two-column documentation layout with a sticky tick-marked sidebar and an airy reading canvas.",
+  "use": [
+    "Use on documentation, component reference, and brand guideline pages."
+  ],
+  "anatomy": [
+    "Sticky left navigation rail with grouped links and fine horizontal ruler ticks",
+    "Main content column with generous whitespace"
+  ],
+  "options": [
+    { "name": "sidebar", "values": ["DocsNavGroup[]"], "default": [], "description": "Grouped navigation links rendered with tick indicators." }
+  ],
+  "states": ["default", "active-link"],
+  "tokens": ["canvas", "ink", "muted", "rule", "accent", "accent-text", "space-5"],
+  "rules": [
+    "Mark the current page with aria-current=page so its tick elongates and highlights in the accent color."
+  ],
+  "accessibility": [
+    "Sidebar uses <aside aria-label='Documentation navigation'> with native anchor elements."
+  ],
+  "platforms": { "react": "DocsShell", "swift": null }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "group": "feedback",
+  "summary": "Names what a control does on hover and focus, in a small ink label.",
+  "use": [
+    "Use to name icon buttons and to show their shortcut.",
+    "Never put anything people need only in a tooltip."
+  ],
+  "anatomy": [
+    "Trigger",
+    "Ink label above or below, after a short delay"
+  ],
+  "options": [
+    {
+      "name": "content",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "A few words."
+    },
+    {
+      "name": "side",
+      "values": [
+        "top",
+        "bottom"
+      ],
+      "default": "top",
+      "description": "Where it opens."
+    }
+  ],
+  "states": [
+    "hidden",
+    "visible on hover",
+    "visible on focus"
+  ],
+  "tokens": [
+    "ink",
+    "canvas",
+    "size-label",
+    "space-1",
+    "space-2",
+    "ease"
+  ],
+  "rules": [
+    "A few words; no links or buttons inside."
+  ],
+  "accessibility": [
+    "The trigger is described by the tooltip through aria-describedby.",
+    "Shows on keyboard focus as well as hover."
+  ],
+  "platforms": {
+    "react": "Tooltip",
+    "swift": null
+  }
+}

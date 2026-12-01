@@ -1,0 +1,26 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "group": "content",
+  "summary": "Calm stacked surface cards using native disclosure elements for FAQs and expandable reference notes.",
+  "use": [
+    "Use for frequently asked questions or optional detail blocks on landing and docs pages."
+  ],
+  "anatomy": [
+    "Vertical stack of rounded surface <details> cards",
+    "Summary row with question text and a rotating + indicator",
+    "Muted answer body"
+  ],
+  "options": [
+    { "name": "items", "values": ["AccordionItem[]"], "default": [], "description": "Question and answer pairs." }
+  ],
+  "states": ["closed", "open", "hover", "focus-visible"],
+  "tokens": ["surface", "edge", "rule", "ink", "muted", "radius-media", "space-4"],
+  "rules": [
+    "Use native <details> and <summary> so keyboard and screen reader behavior work without custom ARIA."
+  ],
+  "accessibility": [
+    "Native disclosure semantics announce expanded and collapsed state automatically."
+  ],
+  "platforms": { "react": "Accordion", "swift": null }
+}

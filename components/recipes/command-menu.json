@@ -1,0 +1,70 @@
+{
+  "name": "command-menu",
+  "title": "Command menu",
+  "group": "navigation",
+  "summary": "Finds and runs any action by typing: a search field over grouped results, driven by the keyboard.",
+  "use": [
+    "Use in apps with many actions, opened with ⌘K.",
+    "Keep a visible way to every action too; the command menu is a shortcut."
+  ],
+  "anatomy": [
+    "Dialog on the elevated surface",
+    "Search field with Esc hint",
+    "Grouped results; the active one on the hover wash with corner-down-left"
+  ],
+  "options": [
+    {
+      "name": "open",
+      "values": [
+        "boolean"
+      ],
+      "default": false,
+      "description": "Whether it is open."
+    },
+    {
+      "name": "items",
+      "values": [
+        "CommandItem[]"
+      ],
+      "default": [],
+      "description": "Label, group, icon, hint and onSelect."
+    },
+    {
+      "name": "placeholder",
+      "values": [
+        "string"
+      ],
+      "default": "Search for an action",
+      "description": "The field's placeholder and label."
+    }
+  ],
+  "states": [
+    "open",
+    "typing",
+    "active result",
+    "empty"
+  ],
+  "tokens": [
+    "elevated",
+    "rule",
+    "ink",
+    "muted",
+    "faint",
+    "lift",
+    "radius-media",
+    "size-lead",
+    "size-small"
+  ],
+  "rules": [
+    "Results match every word typed, in the label, group or keywords.",
+    "Enter runs the active result and closes the menu."
+  ],
+  "accessibility": [
+    "A modal dialog with a combobox that owns the listbox through aria-activedescendant.",
+    "Arrow keys move, Enter runs, Escape closes."
+  ],
+  "platforms": {
+    "react": "CommandMenu",
+    "swift": null
+  }
+}

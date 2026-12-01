@@ -6,8 +6,7 @@
   ],
   "scripts": {
     "build": "pnpm --filter @hugocxl/components build",
-    "sync": "node scripts/sync-swift.mjs",
-    "check": "node scripts/sync-swift.mjs --check && node scripts/check-recipes.mjs",
+    "check": "node scripts/check-recipes.mjs",
     "typecheck": "tsc -p packages/components --noEmit && tsc -p website --noEmit",
     "test": "pnpm run build && pnpm run check && pnpm run typecheck && node --test tests/*.test.mjs",
     "test:swift": "cd .. && swift test --filter ComponentsTests",

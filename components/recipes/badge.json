@@ -1,0 +1,73 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "group": "content",
+  "summary": "A short label on a hairline pill: a kind, a count or a filter, with an optional status dot or remove button.",
+  "use": [
+    "Use for short metadata beside a title, counts, and removable filter chips.",
+    "Use Status for a state that stands on its own."
+  ],
+  "anatomy": [
+    "Hairline pill on the canvas",
+    "Optional status dot or icon",
+    "Label, 13px medium",
+    "Optional remove button"
+  ],
+  "options": [
+    {
+      "name": "tone",
+      "values": [
+        "accent",
+        "success",
+        "warning",
+        "error",
+        "info",
+        "neutral"
+      ],
+      "default": null,
+      "description": "A status dot before the words."
+    },
+    {
+      "name": "icon",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "An icon before the words."
+    },
+    {
+      "name": "onRemove",
+      "values": [
+        "() => void"
+      ],
+      "default": null,
+      "description": "Shows a remove button."
+    }
+  ],
+  "states": [
+    "default",
+    "removable",
+    "hover"
+  ],
+  "tokens": [
+    "rule",
+    "canvas",
+    "ink",
+    "muted",
+    "radius-pill",
+    "size-label",
+    "space-2",
+    "space-3"
+  ],
+  "rules": [
+    "Color only ever on the dot; the words say what it means.",
+    "One or two words."
+  ],
+  "accessibility": [
+    "The remove button is labelled Remove and the badge's words."
+  ],
+  "platforms": {
+    "react": "Badge",
+    "swift": null
+  }
+}

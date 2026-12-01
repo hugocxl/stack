@@ -1,0 +1,49 @@
+{
+  "name": "timeline",
+  "title": "Timeline",
+  "group": "content",
+  "summary": "What happened, newest first: a date, a dot on a hairline, a title and one muted line.",
+  "use": [
+    "Use for activity, history and release notes.",
+    "Use Steps for a task in progress."
+  ],
+  "anatomy": [
+    "Date column in muted label type",
+    "Dot on a vertical hairline; status tone optional",
+    "Title in 600 and one muted line"
+  ],
+  "options": [
+    {
+      "name": "items",
+      "values": [
+        "TimelineItem[]"
+      ],
+      "default": [],
+      "description": "Date, datetime, title, description and tone."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "rule",
+    "ink",
+    "muted",
+    "canvas",
+    "size-label",
+    "size-small",
+    "space-4",
+    "space-6"
+  ],
+  "rules": [
+    "Newest first.",
+    "A tone colors only the dot; the title says what happened."
+  ],
+  "accessibility": [
+    "An ordered list with time elements."
+  ],
+  "platforms": {
+    "react": "Timeline",
+    "swift": null
+  }
+}

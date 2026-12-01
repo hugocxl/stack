@@ -121,3 +121,68 @@ test("instruments expose their values", () => {
   assert.match(html(h(C.Readout, { label: "ISO", value: 250, onPress() {}, selected: true })), /<button[^>]*aria-pressed="true"/);
   assert.match(html(h(C.Readout, { label: "Lens", value: "24", unit: "mm", dim: true })), /data-dim=""/);
 });
+
+test("navigation components carry their landmarks and current state", () => {
+  const subnav = html(h(C.Subnav, { name: "Icons", links: [{ label: "Browse", href: "/browse", current: true }] }));
+  assert.match(subnav, /<nav aria-label="Icons" class="dsc-subnav">/);
+  assert.match(subnav, /href="\/browse" aria-current="page"/);
+  const crumbs = html(h(C.Breadcrumb, { items: [{ label: "Projects", href: "/p" }, { label: "Settings" }] }));
+  assert.match(crumbs, /aria-label="Breadcrumb"/);
+  assert.match(crumbs, /<span aria-current="page">Settings<\/span>/);
+  const pages = html(h(C.Pagination, { page: 5, pages: 12, onPageChange() {} }));
+  assert.match(pages, /aria-current="page" aria-label="Page 5"/);
+  assert.match(pages, /aria-label="Page 1"/);
+  assert.match(pages, /aria-label="Page 12"/);
+  assert.match(pages, /…/);
+  const tabs = html(h(C.Tabs, { label: "View", items: [{ value: "a", label: "A", content: "One" }, { value: "b", label: "B", content: "Two" }] }));
+  assert.match(tabs, /role="tablist" aria-label="View"/);
+  assert.equal((tabs.match(/role="tab"/g) ?? []).length, 2);
+  assert.equal((tabs.match(/tabindex="0"/g) ?? []).length, 2); // the selected tab and its panel
+  assert.match(tabs, /role="tabpanel"[^>]*>One/);
+  assert.doesNotMatch(tabs, />Two</);
+  const menu = html(h(C.Menu, { ariaLabel: "More", icon: h("svg"), items: [{ label: "Rename" }] }));
+  assert.match(menu, /aria-haspopup="menu"/);
+  assert.match(menu, /aria-expanded="false"/);
+  assert.match(menu, /aria-label="More"/);
+});
+
+test("display components", () => {
+  assert.match(html(h(C.Badge, { tone: "success" }, "Live")), /class="dsc-badge" data-tone="success"><span class="dsc-status-dot"/);
+  assert.match(html(h(C.Badge, { onRemove() {} }, "Design")), /aria-label="Remove Design"/);
+  assert.match(html(h(C.Kbd, { keys: ["⌘", "K"] })), /<kbd class="dsc-kbd-group"><kbd class="dsc-kbd">⌘<\/kbd><kbd class="dsc-kbd">K<\/kbd><\/kbd>/);
+  const avatar = html(h(C.Avatar, { name: "Ana Lima" }));
+  assert.match(avatar, /role="img" aria-label="Ana Lima"/);
+  assert.match(avatar, />AL</);
+  assert.match(html(h(C.AvatarGroup, { people: [{ name: "A B" }, { name: "C D" }, { name: "E F" }], max: 2 })), /aria-label="1 more"/);
+  assert.match(html(h(C.Stats, { items: [{ value: "3", label: "Regions" }] })), /<strong>3<\/strong><span>Regions<\/span>/);
+  assert.match(html(h(C.SpecList, { items: [{ label: "Size", value: "4 MB" }] })), /<dt>Size<\/dt><dd>4 MB<\/dd>/);
+  const steps = html(h(C.Steps, { current: 1, steps: [{ label: "One" }, { label: "Two" }, { label: "Three" }] }));
+  assert.match(steps, /data-state="done"/);
+  assert.match(steps, /data-state="current" aria-current="step"/);
+  assert.match(html(h(C.Spinner, {})), /role="status" aria-label="Loading"/);
+  assert.match(html(h(C.Skeleton, {})), /aria-hidden="true"/);
+  assert.match(html(h(C.Card, { title: "GitHub", href: "/gh" })), /<h3><a href="\/gh">GitHub<\/a><\/h3>/);
+  const links = html(h(C.LinkList, { items: [{ title: "Docs", href: "/docs" }] }));
+  assert.match(links, /<span class="dsc-links-label">01<\/span>/);
+  const closer = html(h(C.Closer, { title: "Start", links: [{ title: "A", href: "/a" }, { title: "B", href: "/b" }] }));
+  assert.match(closer, /class="dsc-closer"/);
+  assert.match(closer, /data-size="compact"/);
+  assert.match(html(h(C.SectionHead, { index: "(01) Approach", title: "Hello" })), /<p class="dsc-section-index">\(01\) Approach<\/p><div><h2>Hello<\/h2>/);
+  assert.match(html(h(C.EmptyState, { title: "Nothing yet" })), /class="dsc-empty-title">Nothing yet/);
+});
+
+test("inputs and overlays", () => {
+  const search = html(h(C.SearchField, { label: "Search" }));
+  assert.match(search, /role="search"/);
+  assert.match(search, /<label class="dsc-visually-hidden"/);
+  assert.match(search, /type="search"/);
+  const otp = html(h(C.OtpField, { label: "Code", length: 4 }));
+  assert.match(otp, /<legend class="dsc-field-label">Code<\/legend>/);
+  assert.equal((otp.match(/<input/g) ?? []).length, 4);
+  assert.match(otp, /autoComplete="one-time-code"|autocomplete="one-time-code"/);
+  const tip = html(h(C.Tooltip, { content: "Share" }, h("button", null, "S")));
+  assert.match(tip, /<button aria-describedby="([^"]+)">S<\/button><span role="tooltip" id="\1"/);
+  assert.match(html(h(C.Toast, { tone: "error", title: "Failed" })), /role="alert"/);
+  assert.match(html(h(C.Toast, { tone: "success", title: "Saved" })), /role="status"/);
+  assert.match(html(h(C.Sheet, { open: false, onClose() {}, title: "Filters" })), /<dialog class="dsc-sheet" data-side="end" aria-labelledby/);
+});

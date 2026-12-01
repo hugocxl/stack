@@ -1,0 +1,49 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "group": "navigation",
+  "summary": "Where a page sits: each parent as a muted link, then the page itself in ink.",
+  "use": [
+    "Use on pages three or more levels deep.",
+    "Leave it out where the masthead and subnav already say where you are."
+  ],
+  "anatomy": [
+    "Muted parent links",
+    "chevron-right separators in faint",
+    "The current page in ink, not a link"
+  ],
+  "options": [
+    {
+      "name": "items",
+      "values": [
+        "BreadcrumbItem[]"
+      ],
+      "default": [],
+      "description": "Label and href; the last item is the page."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "current"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "faint",
+    "size-small",
+    "space-1",
+    "space-2"
+  ],
+  "rules": [
+    "Never wraps onto more than two lines; shorten labels instead."
+  ],
+  "accessibility": [
+    "A nav named Breadcrumb with an ordered list.",
+    "The last item carries aria-current=\"page\"."
+  ],
+  "platforms": {
+    "react": "Breadcrumb",
+    "swift": null
+  }
+}

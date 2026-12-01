@@ -1,0 +1,79 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "group": "content",
+  "summary": "A person: their photo, or their initials on the surface, with an optional status dot.",
+  "use": [
+    "Use beside a person's name in lists, comments and presence indicators.",
+    "Use AvatarGroup for a few people at once."
+  ],
+  "anatomy": [
+    "Circle on the surface with a hairline",
+    "Photo, or up to two initials in 600",
+    "Optional status dot on the corner"
+  ],
+  "options": [
+    {
+      "name": "name",
+      "values": [
+        "string"
+      ],
+      "default": null,
+      "description": "The person's name; alt text and initials."
+    },
+    {
+      "name": "src",
+      "values": [
+        "string"
+      ],
+      "default": null,
+      "description": "Their photo."
+    },
+    {
+      "name": "size",
+      "values": [
+        "small",
+        "regular",
+        "large"
+      ],
+      "default": "regular",
+      "description": "28, 36 or 56px."
+    },
+    {
+      "name": "status",
+      "values": [
+        "success",
+        "warning",
+        "error",
+        "info",
+        "neutral"
+      ],
+      "default": null,
+      "description": "A presence dot."
+    }
+  ],
+  "states": [
+    "photo",
+    "initials",
+    "with status"
+  ],
+  "tokens": [
+    "surface",
+    "rule",
+    "ink",
+    "muted",
+    "canvas",
+    "size-label"
+  ],
+  "rules": [
+    "Never a stock, generated or placeholder face; initials instead.",
+    "Initials are never colored."
+  ],
+  "accessibility": [
+    "role=img with the person's name as its label."
+  ],
+  "platforms": {
+    "react": "Avatar",
+    "swift": null
+  }
+}

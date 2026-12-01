@@ -13,5 +13,5 @@
   "tokens": ["ink", "muted", "measure", "space-2", "space-3", "space-5"],
   "rules": ["Left aligned, never centered text.", "One sentence that says how to fill the pane.", "The vector is drawn in ink, never the accent."],
   "accessibility": ["The vector is decorative; the heading carries the meaning."],
-  "platforms": { "react": null, "swift": "DSEmptyState" }
+  "platforms": { "react": "EmptyState", "swift": "DSEmptyState" }
 }

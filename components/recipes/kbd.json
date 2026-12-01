@@ -1,0 +1,45 @@
+{
+  "name": "kbd",
+  "title": "Kbd",
+  "group": "content",
+  "summary": "A key or a shortcut, each key a small hairline cap.",
+  "use": [
+    "Use to show keyboard shortcuts in menus, tooltips and docs."
+  ],
+  "anatomy": [
+    "One cap per key",
+    "Hairline border, a thicker bottom edge",
+    "Muted label"
+  ],
+  "options": [
+    {
+      "name": "keys",
+      "values": [
+        "string | string[]"
+      ],
+      "default": null,
+      "description": "One key, or several pressed together."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "rule",
+    "canvas",
+    "muted",
+    "size-label",
+    "space-1",
+    "space-2"
+  ],
+  "rules": [
+    "Write keys as the platform does: ⌘, ⇧, Esc, Enter."
+  ],
+  "accessibility": [
+    "Uses the kbd element so assistive tech reads it as keyboard input."
+  ],
+  "platforms": {
+    "react": "Kbd",
+    "swift": null
+  }
+}

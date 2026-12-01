@@ -12,5 +12,5 @@
   "tokens": ["ink", "muted", "faint", "rule", "target", "space-2"],
   "rules": ["Filter as people type; never require a submit.", "Show what the field filters in the placeholder."],
   "accessibility": ["The clear button is labelled Clear."],
-  "platforms": { "react": null, "swift": "DSSearchField" }
+  "platforms": { "react": "SearchField", "swift": "DSSearchField" }
 }

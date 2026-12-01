@@ -1,0 +1,60 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "group": "feedback",
+  "summary": "Holds the place of content that is loading, in its shape, on the surface.",
+  "use": [
+    "Use when the layout of what is loading is known.",
+    "Use Spinner or Progress when it is not."
+  ],
+  "anatomy": [
+    "Text lines, a block or a circle in the hover wash",
+    "A slow pulse"
+  ],
+  "options": [
+    {
+      "name": "shape",
+      "values": [
+        "text",
+        "block",
+        "circle"
+      ],
+      "default": "text",
+      "description": "The shape."
+    },
+    {
+      "name": "lines",
+      "values": [
+        "number"
+      ],
+      "default": 1,
+      "description": "Lines of text."
+    },
+    {
+      "name": "width",
+      "values": [
+        "CSS width"
+      ],
+      "default": null,
+      "description": "Width."
+    }
+  ],
+  "states": [
+    "loading"
+  ],
+  "tokens": [
+    "radius-pill",
+    "radius-media"
+  ],
+  "rules": [
+    "Match the real content's shape and size so nothing jumps.",
+    "No pulse when people ask for reduced motion."
+  ],
+  "accessibility": [
+    "Hidden from assistive tech; mark the region aria-busy while it loads."
+  ],
+  "platforms": {
+    "react": "Skeleton",
+    "swift": null
+  }
+}

@@ -3,28 +3,44 @@ import "./site.css";
 import { useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Accordion,
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Breadcrumb,
   Button,
-  ButtonGroup,
-  Checkbox,
+  Closer,
   CodeBlock,
+  DocsShell,
   Footer,
   Hero,
+  HeroGrid,
+  IconButton,
+  Kbd,
   List,
   Masthead,
   Meta,
+  Meter,
   Muted,
-  Notice,
   Page,
-  Progress,
+  Pagination,
+  SearchField,
   Section,
+  SectionHead,
   SegmentedControl,
-  Select,
+  Slider,
+  Stats,
   Status,
+  Steps,
+  Subnav,
   Switch,
   Table,
-  Text,
-  TextField,
+  Tabs,
+  ThemeToggle,
+  ToastProvider,
   Title,
+  Tooltip,
+  useToast,
 } from "@hugocxl/components/react";
 import recipes from "@hugocxl/components/recipes.json";
 import { ArrowLeftIcon } from "@hugocxl/icons/react/arrow-left";
@@ -35,6 +51,9 @@ import { FingerprintIcon } from "@hugocxl/icons/react/fingerprint";
 import { PenToolIcon } from "@hugocxl/icons/react/pen-tool";
 import { ShapesIcon } from "@hugocxl/icons/react/shapes";
 import { SwatchPaletteIcon } from "@hugocxl/icons/react/swatch-palette";
+import { ShareIcon } from "@hugocxl/icons/react/share";
+import { DownloadIcon } from "@hugocxl/icons/react/download";
+import { PencilIcon } from "@hugocxl/icons/react/pencil";
 import { examples } from "./examples.js";
 
 type Recipe = {
@@ -52,26 +71,36 @@ type Recipe = {
   platforms: { react: string | null; swift: string | null };
 };
 
-const all = recipes as Recipe[];
+// Web-only for now: display every recipe implemented in React.
+const all = (recipes as Recipe[]).filter((recipe) => Boolean(recipe.platforms.react));
+
 const groups: { id: string; title: string; text: string }[] = [
-  { id: "foundations", title: "Foundations", text: "The theme and the type every component is set in." },
-  { id: "actions", title: "Actions", text: "What people click to do something or go somewhere." },
-  { id: "inputs", title: "Inputs", text: "What people type into, pick and switch." },
-  { id: "instruments", title: "Instruments", text: "Meters, knobs, faders and readouts for values people tune and watch." },
-  { id: "feedback", title: "Feedback", text: "What the interface says back." },
-  { id: "content", title: "Content", text: "Headings, text, code, lists and figures." },
-  { id: "layout", title: "Layout", text: "The page or screen everything sits in." },
+  { id: "foundations", title: "Foundations", text: "Theme, typography, and surface tokens." },
+  { id: "actions", title: "Actions", text: "Pill buttons, icon buttons, and links." },
+  { id: "inputs", title: "Inputs", text: "Fields, search, codes, selects, switches and segmented controls." },
+  { id: "navigation", title: "Navigation", text: "Tabs, menus, breadcrumbs, pages and the command menu." },
+  { id: "feedback", title: "Feedback", text: "Status, notices, toasts, tooltips, sheets, steps and loading." },
+  { id: "instruments", title: "Instruments", text: "Tactile meters, knobs, sliders, and readouts." },
+  { id: "content", title: "Content", text: "Text, badges, avatars, stats, lists, tables, timelines and code." },
+  { id: "layout", title: "Layout", text: "Page shells, mastheads, docs sidebars, and footers." },
+  { id: "blocks", title: "Blocks", text: "Hero grids, section heads, cards, bento tiles, link lists and closers." },
 ];
+
 const ordered = groups.flatMap((group) => all.filter((recipe) => recipe.group === group.id));
-declare const SWIFT_CAPTURES: string[];
 
 function useRoute() {
   const read = () => window.location.hash.replace(/^#\/?/, "");
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const onChange = () => {
-      setRoute(read());
-      window.scrollTo(0, 0);
+      const next = read();
+      setRoute(next);
+      // In-page anchors on the home page scroll to their section; component pages open at the top.
+      requestAnimationFrame(() => {
+        const target = next && document.getElementById(next);
+        if (target) target.scrollIntoView();
+        else window.scrollTo(0, 0);
+      });
     };
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
@@ -79,8 +108,36 @@ function useRoute() {
   return route;
 }
 
-// Cards that need the room of two columns; the rest fill one.
-const wideCards = new Set(["hero", "meter", "slider", "readout", "list", "table", "figure", "figure-grid", "code-block", "masthead", "footer", "notice", "progress", "knob"]);
+const wideCards = new Set([
+  "hero",
+  "hero-grid",
+  "bento-grid",
+  "docs-shell",
+  "accordion",
+  "meter",
+  "slider",
+  "readout",
+  "list",
+  "table",
+  "figure",
+  "figure-grid",
+  "code-block",
+  "masthead",
+  "footer",
+  "notice",
+  "progress",
+  "knob",
+  "subnav",
+  "section-head",
+  "stats",
+  "link-list",
+  "closer",
+  "tabs",
+  "card",
+  "timeline",
+  "steps",
+  "toast",
+]);
 
 function Card({ recipe, number }: { recipe: Recipe; number: number }) {
   const entry = examples[recipe.name];
@@ -100,131 +157,309 @@ function Card({ recipe, number }: { recipe: Recipe; number: number }) {
   );
 }
 
-function Home() {
+function buildSidebar(activeName?: string) {
+  return groups
+    .map((group) => ({
+      title: group.title,
+      items: all
+        .filter((recipe) => recipe.group === group.id)
+        .map((recipe) => ({
+          label: recipe.title,
+          href: `#/${recipe.name}`,
+          active: recipe.name === activeName,
+        })),
+    }))
+    .filter((g) => g.items.length > 0);
+}
+
+function LiveShowcase() {
+  const toast = useToast();
+  const [period, setPeriod] = useState("week");
+  const [volume, setVolume] = useState(0.64);
+  const [page, setPage] = useState(3);
   return (
-    <>
-      <Hero
-        eyebrow="@hugocxl/components"
-        accent="every platform."
-        subhead="React and SwiftUI build the same recipe with the design system's tokens."
-        primary={{ label: "Open the examples", href: "#/examples" }}
-        secondary={{ label: "Install", onClick: () => document.getElementById("install")?.scrollIntoView({ behavior: "smooth" }) }}
-      >
-        One recipe per component, built for
-      </Hero>
-      <Meta items={[<Status key="s">Preview</Status>, `${all.length} components`, "React · Swift"]} />
-      <Section>
-        <p>
-          Each component starts as a recipe: what it is for, its parts, its options and the rules it keeps. <Muted>React and Swift build the same recipe with the design system's tokens. Open any card for its examples, code and recipe.</Muted>
-        </p>
-      </Section>
-      <div className="site-grid dsc-wide">
-        {ordered.map((recipe, index) => (
-          <Card key={recipe.name} recipe={recipe} number={index + 1} />
-        ))}
-      </div>
-      <Section heading="Install" id="install">
-        <CodeBlock label="React" code={'pnpm add @hugocxl/components\n\nimport "@hugocxl/components/styles.css";\nimport { Button } from "@hugocxl/components/react";'} />
-        <CodeBlock label="Swift Package Manager" code={'.package(url: "https://github.com/hugocxl/stack", branch: "main")\n\nimport Components\nContentView().dsTheme()'} />
-      </Section>
-      <Section heading="See them together" id="examples">
-        <p>Screens built only from these components, to judge them as a whole.</p>
-        <ButtonGroup>
-          <Button href="#/examples" icon={<ArrowRightIcon />}>
-            Open the examples
-          </Button>
-        </ButtonGroup>
-      </Section>
-    </>
+    <div className="site-live">
+      <article className="site-live-tile" data-span="6" data-rows="2">
+        <span className="site-live-label">stats.tsx</span>
+        <div className="site-live-stage" data-align="start">
+          <p className="site-live-number">{all.length}</p>
+          <p className="dsc-muted">components, each from a written recipe</p>
+          <ul className="site-live-groups">
+            {groups.map((group) => (
+              <li key={group.id}>
+                <span>{group.title}</span>
+                <span className="dsc-muted">{all.filter((recipe) => recipe.group === group.id).length}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="3">
+        <span className="site-live-label">switch.tsx</span>
+        <div className="site-live-stage"><Switch label="Sounds" defaultChecked /></div>
+      </article>
+      <article className="site-live-tile" data-span="3">
+        <span className="site-live-label">tooltip.tsx</span>
+        <div className="site-live-stage">
+          <div className="site-row">
+            <Tooltip content="Edit"><IconButton label="Edit" icon={<PencilIcon />} /></Tooltip>
+            <Tooltip content="Share"><IconButton label="Share" icon={<ShareIcon />} /></Tooltip>
+            <Tooltip content="Download"><IconButton label="Download" icon={<DownloadIcon />} /></Tooltip>
+          </div>
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="6">
+        <span className="site-live-label">segmented-control.tsx</span>
+        <div className="site-live-stage">
+          <SegmentedControl
+            label="Period"
+            value={period}
+            onValueChange={setPeriod}
+            options={[
+              { value: "day", label: "Day" },
+              { value: "week", label: "Week" },
+              { value: "month", label: "Month" },
+              { value: "year", label: "Year" },
+            ]}
+          />
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="4">
+        <span className="site-live-label">avatar.tsx</span>
+        <div className="site-live-stage">
+          <AvatarGroup people={[{ name: "Ana Lima" }, { name: "Li Wei" }, { name: "Sam Okafor" }, { name: "Mara Jensen" }, { name: "Yuki Sato" }]} max={4} />
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="4">
+        <span className="site-live-label">button.tsx</span>
+        <div className="site-live-stage">
+          <div className="site-row">
+            <Button onClick={() => toast({ tone: "success", title: "Saved.", description: "Every change is in." })}>Save</Button>
+            <Button variant="secondary">Cancel</Button>
+          </div>
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="4">
+        <span className="site-live-label">slider.tsx</span>
+        <div className="site-live-stage" data-fill="">
+          <Slider label="Volume" value={volume} onValueChange={setVolume} format={(v) => `${Math.round(v * 100)}%`} />
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="6">
+        <span className="site-live-label">search-field.tsx</span>
+        <div className="site-live-stage" data-fill="">
+          <SearchField label="Search components" shortcut="/" />
+          <div className="site-row">
+            <Badge tone="success">Stable</Badge>
+            <Badge>React</Badge>
+            <Badge>SwiftUI</Badge>
+            <Kbd keys={["⌘", "K"]} />
+          </div>
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="6">
+        <span className="site-live-label">steps.tsx</span>
+        <div className="site-live-stage" data-fill="">
+          <Steps current={1} steps={[{ label: "Account" }, { label: "Workspace" }, { label: "Invite" }]} />
+          <Pagination page={page} pages={9} onPageChange={setPage} />
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="8">
+        <span className="site-live-label">meter.tsx</span>
+        <div className="site-live-stage" data-fill="">
+          <Meter label="Storage" value={0.72} format={(v) => `${Math.round(v * 64)} of 64 GB`} />
+          <Meter label="Input" value={0.46} variant="dots" segments={24} />
+        </div>
+      </article>
+      <article className="site-live-tile" data-span="4">
+        <span className="site-live-label">theme.tsx</span>
+        <div className="site-live-stage" data-align="start">
+          <p className="site-live-title">Light and dark.</p>
+          <p className="dsc-muted">Every token has a dark twin. This switches the whole page.</p>
+          <ThemeToggle />
+        </div>
+      </article>
+    </div>
   );
 }
 
-const show = (value: unknown) => (value === null || value === undefined ? "—" : String(value));
+function Home() {
+  const first = ordered[0]?.name ?? "button";
+  return (
+    <div className="site-showcase">
+      <HeroGrid preset="pixel-matrix" seed={31}>
+        <Hero
+          eyebrow="@hugocxl/components"
+          accent="every product."
+          subhead={`${all.length} typed React components on @hugocxl/design-system: inputs, navigation, feedback, content and page blocks, each written as a recipe first.`}
+          primary={{ label: "Browse components", href: `#/${first}` }}
+          secondary={{ label: "Install", href: "#install" }}
+        >
+          One component library for
+        </Hero>
+        <Meta items={[<Status key="s">Web</Status>, `${all.length} components`, `${groups.length} groups`, "MIT license"]} />
+      </HeroGrid>
+
+      <section className="site-section" id="live">
+        <SectionHead
+          index="(01) Interface"
+          title={<>Every piece is live. <Muted>Try them.</Muted></>}
+          description="No screenshots: these are the components themselves, running on this page."
+        />
+        <LiveShowcase />
+      </section>
+
+      <section className="site-section" id="catalog">
+        <SectionHead
+          index="(02) Library"
+          title={<>{groups.length} groups. <Muted>One design language.</Muted></>}
+          description="Open any card for its states, options, tokens and the code to copy."
+        />
+        {groups.map((group) => {
+          const items = ordered.filter((recipe) => recipe.group === group.id);
+          if (!items.length) return null;
+          return (
+            <div key={group.id} className="site-group" id={`group-${group.id}`}>
+              <div className="site-group-head">
+                <h3>{group.title}</h3>
+                <p className="dsc-muted">{group.text}</p>
+                <span className="dsc-muted">{String(items.length).padStart(2, "0")}</span>
+              </div>
+              <div className="site-grid">
+                {items.map((recipe) => (
+                  <Card key={recipe.name} recipe={recipe} number={ordered.indexOf(recipe) + 1} />
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      <section className="site-section" id="coverage">
+        <SectionHead index="(03) Coverage" title={<>Written once. <Muted>Built twice.</Muted></>} description="Every component starts as a platform-neutral recipe: its anatomy, states, tokens, rules and accessibility." />
+        <Stats
+          items={[
+            { value: String(all.length), label: "React components with live examples" },
+            { value: String((recipes as Recipe[]).filter((recipe) => recipe.platforms.swift).length), label: "SwiftUI components from the same recipes" },
+            { value: String(groups.length), label: "Groups, from foundations to page blocks" },
+            { value: "0", label: "Raw colors, sizes or radii: tokens only" },
+          ]}
+        />
+      </section>
+
+      <section className="site-section" id="install">
+        <SectionHead index="(04) Install" title="One package. One stylesheet." description="The stylesheet brings Allo, every token and every component style." />
+        <CodeBlock code="pnpm add @hugocxl/components @hugocxl/icons" />
+        <CodeBlock code={`import "@hugocxl/components/styles.css";\nimport { Button, Tabs, Toast } from "@hugocxl/components/react";`} />
+      </section>
+
+      <section className="site-section" id="faq">
+        <SectionHead index="(05) Questions" title={<>Questions, <Muted>answered.</Muted></>} />
+        <Accordion
+          items={[
+            {
+              question: "Does it need Tailwind CSS?",
+              answer: "No. Import @hugocxl/components/styles.css once. Tailwind v4 projects can also import @hugocxl/design-system/tailwind for the same tokens as utilities.",
+            },
+            {
+              question: "Is there a SwiftUI version?",
+              answer: "Yes, for most recipes: the Components library of the hugocxlStack Swift package builds the same recipes in SwiftUI.",
+            },
+            {
+              question: "How do the HeroGrid presets work?",
+              answer: "HeroGrid draws a small noise field of dots, squares, crosses or rings on a canvas, follows the theme, pauses off-screen and holds still under reduced motion.",
+            },
+          ]}
+        />
+      </section>
+
+      <Closer
+        index="(06) Start"
+        title="Start building."
+        description="Read a recipe, copy the code, and every page stays in one language."
+        links={[
+          { title: "Browse components", description: `${all.length} components, live`, href: `#/${first}` },
+          { title: "Design system", description: "Tokens and page recipes", href: "../design-system/" },
+          { title: "Icons", description: "Label every action", href: "../icons/" },
+        ]}
+      />
+    </div>
+  );
+}
 
 function ComponentPage({ recipe }: { recipe: Recipe }) {
   const entry = examples[recipe.name];
-  const index = ordered.indexOf(recipe);
+  const index = ordered.findIndex((item) => item.name === recipe.name);
   const previous = ordered[index - 1];
   const next = ordered[index + 1];
-  const captures = ["light", "dark"].map((scheme) => `swift/${recipe.name}-${scheme}.png`).filter((path) => SWIFT_CAPTURES.includes(path));
+
   return (
-    <>
-      <Title byline={groups.find((group) => group.id === recipe.group)?.title}>{recipe.title}</Title>
+    <div className="site-docs">
+    <DocsShell sidebar={buildSidebar(recipe.name)}>
+      <Breadcrumb
+        className="site-breadcrumb"
+        items={[{ label: "Components", href: "#/" }, { label: groups.find((group) => group.id === recipe.group)?.title ?? recipe.group, href: `#group-${recipe.group}` }, { label: recipe.title }]}
+      />
+      <div className="site-doc-header">
+        <Title byline={recipe.summary}>{recipe.title}</Title>
+        <div className="site-doc-nav-btns">
+          {previous ? (
+            <IconButton label={`Previous: ${previous.title}`} icon={<ArrowLeftIcon />} onClick={() => { window.location.hash = `#/${previous.name}`; }} />
+          ) : null}
+          {next ? (
+            <IconButton label={`Next: ${next.title}`} icon={<ArrowRightIcon />} onClick={() => { window.location.hash = `#/${next.name}`; }} />
+          ) : null}
+        </div>
+      </div>
+
       <Meta
         items={[
-          <Status key="r" tone={recipe.platforms.react ? "success" : "neutral"}>
-            {recipe.platforms.react ? `React · ${recipe.platforms.react}` : "No React"}
-          </Status>,
-          <Status key="s" tone={recipe.platforms.swift ? "success" : "neutral"}>
-            {recipe.platforms.swift ? `Swift · ${recipe.platforms.swift}` : "No Swift"}
-          </Status>,
+          groups.find((group) => group.id === recipe.group)?.title ?? recipe.group,
+          recipe.platforms.react ? `React: <${recipe.platforms.react} />` : "Web",
         ]}
       />
-      <Section>
-        <p>{recipe.summary}</p>
-        {recipe.use.length > 0 && (
-          <ul>
-            {recipe.use.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        )}
-      </Section>
+
       {entry?.examples.map((example) => (
         <Section key={example.title} heading={example.title}>
-          <div className="site-stage" data-fill={example.fill ? "" : undefined}>
-            {example.render()}
-          </div>
-          <CodeBlock label="React" code={example.react} />
+          <Tabs
+            label={example.title}
+            items={[
+              {
+                value: "preview",
+                label: "Preview",
+                content: (
+                  <div className="site-stage" data-fill={example.fill ? "" : undefined}>
+                    {example.render()}
+                  </div>
+                ),
+              },
+              { value: "react", label: "React", content: <CodeBlock code={example.react} /> },
+            ]}
+          />
         </Section>
       ))}
-      {recipe.platforms.swift && entry?.swift && (
-        <Section heading="Swift" id="swift">
-          <p>
-            <code>{recipe.platforms.swift}</code> in the <code>Components</code> library. <Muted>Rendered by SwiftUI from the package's gallery.</Muted>
-          </p>
-          {captures.length > 0 && (
-            <div className="site-captures">
-              {captures.map((path) => (
-                <figure key={path}>
-                  <img src={path} alt={`${recipe.title} in SwiftUI, ${path.includes("dark") ? "dark" : "light"}`} loading="lazy" />
-                  <figcaption>{path.includes("dark") ? "Dark" : "Light"}</figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
-          <CodeBlock label="Swift" code={entry.swift} />
-        </Section>
-      )}
-      <Section heading="Recipe" id="recipe">
-        <p>
-          Every implementation keeps this. <Muted>From <code>recipes/{recipe.name}.json</code>.</Muted>
-        </p>
-        <List
-          items={[
-            { label: "Anatomy", title: recipe.anatomy.join(" · ") },
-            ...(recipe.states.length ? [{ label: "States", title: recipe.states.join(" · ") }] : []),
-            ...recipe.rules.map((rule, i) => ({ label: i === 0 ? "Rules" : "", title: rule })),
-            ...recipe.accessibility.map((line, i) => ({ label: i === 0 ? "Access" : "", title: line })),
-          ]}
-          density="compact"
-        />
-        {recipe.options.length > 0 && (
+
+      <Section heading="When to use">
+        <List items={recipe.use.map((text) => ({ title: text }))} />
+      </Section>
+
+      {recipe.options.length > 0 ? (
+        <Section heading="Options">
           <Table
-            caption="Options"
-            columns={[{ label: "Option" }, { label: "Values" }, { label: "Default" }]}
-            rows={recipe.options.map((option) => [
-              <span key="n">
-                <code>{option.name}</code>
-                <br />
-                <Muted>{option.description}</Muted>
-              </span>,
-              option.values.map(show).join(", "),
-              show(option.default),
+            caption={`${recipe.title} options`}
+            columns={[{ label: "Option" }, { label: "Values" }, { label: "Default" }, { label: "Purpose" }]}
+            rows={recipe.options.map((opt) => [
+              <code>{opt.name}</code>,
+              opt.values.map((v) => String(v)).join(", "),
+              opt.default === null ? "—" : <code>{String(opt.default)}</code>,
+              opt.description,
             ])}
           />
-        )}
-        <ul className="site-tokens" aria-label="Tokens">
+        </Section>
+      ) : null}
+
+      <Section heading="Tokens">
+        <ul className="site-tokens">
           {recipe.tokens.map((token) => (
             <li key={token}>
               <code>--ds-{token}</code>
@@ -232,168 +467,67 @@ function ComponentPage({ recipe }: { recipe: Recipe }) {
           ))}
         </ul>
       </Section>
-      <nav className="site-pager" aria-label="Components">
-        {previous ? (
-          <Button variant="secondary" href={`#/${previous.name}`} icon={<ArrowLeftIcon />}>
-            {previous.title}
-          </Button>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <Button variant="secondary" href={`#/${next.name}`}>
-            {next.title}
-            <ArrowRightIcon className="dsc-icon" />
-          </Button>
-        )}
+
+      <Section heading="Rules & accessibility">
+        <List items={[...recipe.rules, ...recipe.accessibility].map((text) => ({ title: text }))} />
+      </Section>
+
+      <nav className="site-pager" aria-label="Component pagination">
+        <div>
+          {previous ? (
+            <Button variant="secondary" icon={<ArrowLeftIcon />} href={`#/${previous.name}`}>
+              {previous.title}
+            </Button>
+          ) : (
+            <Button variant="secondary" icon={<ArrowLeftIcon />} href="#/">
+              Overview
+            </Button>
+          )}
+        </div>
+        <div>
+          {next ? (
+            <Button variant="secondary" icon={<ArrowRightIcon />} href={`#/${next.name}`}>
+              {next.title}
+            </Button>
+          ) : null}
+        </div>
       </nav>
-    </>
-  );
-}
-
-function SettingsScreen() {
-  const [sounds, setSounds] = useState(true);
-  const [period, setPeriod] = useState("week");
-  const [saved, setSaved] = useState(false);
-  return (
-    <div className="site-demo-screen">
-      <Title byline="Fieldwork">Settings</Title>
-      {saved && (
-        <Notice tone="success" title="Settings saved." onDismiss={() => setSaved(false)}>
-          They apply on every device you use.
-        </Notice>
-      )}
-      <div className="dsc-stack">
-        <TextField label="Display name" defaultValue="Ana Ruiz" />
-        <TextField label="Email" type="email" defaultValue="ana@" error="Add the rest of the address, such as ana@example.com." />
-        <Select
-          label="Region"
-          defaultValue="eu"
-          help="Where your data is stored."
-          options={[
-            { value: "eu", label: "Europe" },
-            { value: "us", label: "United States" },
-          ]}
-        />
-      </div>
-      <div>
-        <Switch label="Sounds" description="Play a sound when a task finishes." checked={sounds} onCheckedChange={setSounds} />
-        <Checkbox label="Send me release notes" defaultChecked />
-      </div>
-      <div className="site-row">
-        <Text variant="label">Digest</Text>
-        <SegmentedControl
-          label="Digest"
-          value={period}
-          onValueChange={setPeriod}
-          options={[
-            { value: "day", label: "Daily" },
-            { value: "week", label: "Weekly" },
-            { value: "never", label: "Never" },
-          ]}
-        />
-      </div>
-      <ButtonGroup align="end">
-        <Button variant="secondary">Cancel</Button>
-        <Button onClick={() => setSaved(true)}>Save changes</Button>
-      </ButtonGroup>
+    </DocsShell>
     </div>
   );
 }
 
-function StatusScreen() {
+function Shell({ children, onComponent }: { children: ReactNode; onComponent: boolean }) {
   return (
-    <div className="site-demo-screen">
-      <Title byline="Fieldwork">System status</Title>
-      <Status tone="success" mark="icon" appearance="text">
-        All systems operational
-      </Status>
-      <List
-        density="compact"
-        items={[
-          { title: "API", trailing: <Status tone="success">Operational</Status> },
-          { title: "Dashboard", trailing: <Status tone="success">Operational</Status> },
-          { title: "Webhooks", trailing: <Status tone="warning">Degraded</Status> },
-          { title: "Exports", trailing: <Status tone="info">Maintenance</Status> },
-        ]}
-      />
-      <Progress value={0.82} label="Webhook backlog cleared" />
-      <Table
-        caption="Incidents"
-        columns={[{ label: "Date" }, { label: "Incident" }, { label: "Duration", align: "end" }]}
-        rows={[
-          ["12 Nov", "Slow webhook delivery", "38 min"],
-          ["3 Nov", "Exports paused for maintenance", "1 h 10 min"],
-        ]}
-      />
-    </div>
-  );
-}
-
-function ExamplesPage() {
-  return (
-    <>
-      <Title byline="Built only from the components">Examples</Title>
-      <Section>
-        <p>
-          Two screens a project might need, to judge the components together. <Muted>Switch the theme from the masthead to see both appearances.</Muted>
-        </p>
-      </Section>
-      <Section heading="A settings screen">
-        <SettingsScreen />
-      </Section>
-      <Section heading="A status page">
-        <StatusScreen />
-      </Section>
-    </>
-  );
-}
-
-function NotFound({ route }: { route: string }) {
-  return (
-    <>
-      <Title byline="Not found">No component called “{route}”</Title>
-      <Section>
-        <p>
-          Go back to <a href="#/">every component</a>.
-        </p>
-      </Section>
-    </>
-  );
-}
-
-function App() {
-  const route = useRoute();
-  const recipe = all.find((item) => item.name === route);
-  let content: ReactNode;
-  if (route === "") content = <Home />;
-  else if (route === "examples") content = <ExamplesPage />;
-  else if (recipe) content = <ComponentPage recipe={recipe} />;
-  else content = <NotFound route={route} />;
-  useEffect(() => {
-    document.title = recipe ? `${recipe.title} · @hugocxl/components` : route === "examples" ? "Examples · @hugocxl/components" : "@hugocxl/components";
-  }, [route, recipe]);
-  return (
+    <ToastProvider>
     <Page
+      column={false}
       masthead={
+        <>
         <Masthead
           wordmark="@hugocxl"
           href="../"
           links={[
             { label: "Design system", href: "../design-system/", icon: <SwatchPaletteIcon /> },
+            { label: "Components", href: "#/", icon: <BlocksIcon />, current: true },
+            { label: "Icons", href: "../icons/", icon: <ShapesIcon /> },
+            { label: "Vectors", href: "../vectors/", icon: <PenToolIcon /> },
+            { label: "Sounds", href: "../sounds/", icon: <AudioLinesIcon /> },
             { label: "Brand", href: "../brand/", icon: <FingerprintIcon /> },
           ]}
-          menu={{
-            label: "Libraries",
-            icon: <BlocksIcon />,
-            items: [
-              { label: "Icons", href: "../icons/", icon: <ShapesIcon />, description: "Label what people can do" },
-              { label: "Vectors", href: "../vectors/", icon: <PenToolIcon />, description: "Illustrate what you mean" },
-              { label: "Sounds", href: "../sounds/", icon: <AudioLinesIcon />, description: "Confirm what the hand did" },
-            ],
-          }}
-          pageLink={{ label: "GitHub", href: "https://github.com/hugocxl/stack/tree/main/components" }}
+          pageLink={{ label: "GitHub", href: "https://github.com/hugocxl/stack" }}
         />
+        <Subnav
+          name="Components"
+          href="#/"
+          current={!onComponent}
+          links={[
+            { label: "Library", href: "#catalog" },
+            { label: "Docs", href: `#/${ordered[0]?.name ?? "button"}`, current: onComponent },
+            { label: "Install", href: "#install" },
+          ]}
+        />
+        </>
       }
       footer={
         <Footer
@@ -405,9 +539,16 @@ function App() {
         />
       }
     >
-      {content}
+      {children}
     </Page>
+    </ToastProvider>
   );
+}
+
+function App() {
+  const route = useRoute();
+  const recipe = all.find((item) => item.name === route);
+  return <Shell onComponent={Boolean(recipe)}>{recipe ? <ComponentPage recipe={recipe} /> : <Home />}</Shell>;
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

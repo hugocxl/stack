@@ -1,0 +1,70 @@
+{
+  "name": "link-list",
+  "title": "Link list",
+  "group": "blocks",
+  "summary": "Where to go next: numbered rows between hairlines with a large name, one muted line and an arrow.",
+  "use": [
+    "Use to index the parts of a product, or the next steps at the end of a page.",
+    "Use the compact size inside a Closer."
+  ],
+  "anatomy": [
+    "Rows between hairlines, on the section head's columns",
+    "Label: 01, 02… in muted",
+    "Name at title size with one muted line",
+    "arrow-up-right in a hairline circle"
+  ],
+  "options": [
+    {
+      "name": "items",
+      "values": [
+        "LinkListItem[]"
+      ],
+      "default": [],
+      "description": "Title, description, href and an optional label."
+    },
+    {
+      "name": "numbered",
+      "values": [
+        "boolean"
+      ],
+      "default": true,
+      "description": "Number rows without a label."
+    },
+    {
+      "name": "size",
+      "values": [
+        "regular",
+        "compact"
+      ],
+      "default": "regular",
+      "description": "compact drops the label and uses the heading size."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible"
+  ],
+  "tokens": [
+    "rule",
+    "ink",
+    "muted",
+    "faint",
+    "size-title",
+    "size-heading",
+    "size-label",
+    "space-5",
+    "space-6"
+  ],
+  "rules": [
+    "The whole row is one link.",
+    "Two to eight rows; more belong in a table or a list."
+  ],
+  "accessibility": [
+    "An ordered list of links; the arrow is decorative."
+  ],
+  "platforms": {
+    "react": "LinkList",
+    "swift": null
+  }
+}

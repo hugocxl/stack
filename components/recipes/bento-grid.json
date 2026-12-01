@@ -1,0 +1,28 @@
+{
+  "name": "bento-grid",
+  "title": "Bento grid",
+  "group": "blocks",
+  "summary": "A 12-column responsive bento grid of calm surface tiles showcasing @hugocxl/vectors illustrations and live component previews.",
+  "use": [
+    "Use on home and overview pages to present related libraries, pillars, or features with visual hierarchy.",
+    "Combine wide (8-col), half (6-col), third (4-col) and full (12-col) tiles."
+  ],
+  "anatomy": [
+    "12-column CSS grid container (BentoGrid)",
+    "Rounded surface tile (BentoTile) with optional label, visual stage, title and supporting description"
+  ],
+  "options": [
+    { "name": "span", "values": [4, 6, 8, 12], "default": 4, "description": "Column span on desktop." },
+    { "name": "rows", "values": [1, 2], "default": 1, "description": "Row span on desktop." }
+  ],
+  "states": ["default", "hover", "focus-visible"],
+  "tokens": ["surface", "edge", "rule", "ink", "muted", "radius-media", "space-4"],
+  "rules": [
+    "Prefer @hugocxl/vectors or live interactive components inside each tile's visual stage.",
+    "Keep tile copy to one short title and one supporting sentence."
+  ],
+  "accessibility": [
+    "Linked tiles stretch their anchor hit area across the tile while keeping semantic heading markup."
+  ],
+  "platforms": { "react": "BentoGrid", "swift": null }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "section-head",
+  "title": "Section head",
+  "group": "blocks",
+  "summary": "Opens a section on two columns: a numbered index, then a large headline whose second sentence is muted, and one muted line.",
+  "use": [
+    "Use to open each section of a home or library page, numbered (01), (02)…",
+    "Use Section for documentation, where headings are smaller."
+  ],
+  "anatomy": [
+    "Index: (01) and a word, uppercase small label",
+    "Headline: up to 2.85rem, 600, tight tracking; a second sentence wrapped in Muted",
+    "Optional muted description"
+  ],
+  "options": [
+    {
+      "name": "index",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "The section number and name, such as (01) Approach."
+    },
+    {
+      "name": "title",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "One or two short sentences."
+    },
+    {
+      "name": "description",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "One muted sentence."
+    },
+    {
+      "name": "as",
+      "values": [
+        "h2",
+        "h3"
+      ],
+      "default": "h2",
+      "description": "The heading level."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "space-2",
+    "space-3",
+    "space-6"
+  ],
+  "rules": [
+    "Number sections in order on a page, starting at (01).",
+    "Nothing on the page is larger than these headlines except the hero.",
+    "The second sentence is muted, never in the accent."
+  ],
+  "accessibility": [
+    "The headline is a real heading, h2 by default, so the outline stays correct."
+  ],
+  "platforms": {
+    "react": "SectionHead",
+    "swift": null
+  }
+}

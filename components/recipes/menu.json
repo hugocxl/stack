@@ -11,7 +11,7 @@
   ],
   "states": ["default", "hover", "open", "disabled"],
   "tokens": ["ink", "muted", "size-control", "target", "space-1", "space-2"],
-  "rules": ["Use the platform's menu; never draw a custom popover for a list of actions.", "The more icon is ellipsis."],
+  "rules": ["Use the platform's menu where there is one; on the web, the elevated popover with menu semantics. Never a custom list for anything but actions.", "The more icon is ellipsis."],
   "accessibility": ["The trigger has the menu's label."],
-  "platforms": { "react": null, "swift": "DSMenu" }
+  "platforms": { "react": "Menu", "swift": "DSMenu" }
 }

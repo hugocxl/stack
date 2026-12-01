@@ -1,0 +1,76 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "group": "navigation",
+  "summary": "Switches between views of the same thing on a hairline, the current tab underlined in ink.",
+  "use": [
+    "Use for two to six peer views of one subject, such as Preview, Code and Props.",
+    "Use a SegmentedControl to change a setting, and links to change pages."
+  ],
+  "anatomy": [
+    "Tab list on a hairline",
+    "Tabs in muted, the selected one in ink with a 2px ink underline",
+    "Panel below"
+  ],
+  "options": [
+    {
+      "name": "items",
+      "values": [
+        "TabItem[]"
+      ],
+      "default": [],
+      "description": "Value, label, optional icon and the panel content."
+    },
+    {
+      "name": "value",
+      "values": [
+        "string"
+      ],
+      "default": null,
+      "description": "Controlled selection."
+    },
+    {
+      "name": "defaultValue",
+      "values": [
+        "string"
+      ],
+      "default": null,
+      "description": "Initial selection."
+    },
+    {
+      "name": "label",
+      "values": [
+        "string"
+      ],
+      "default": null,
+      "description": "Names the tab list."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "disabled",
+    "focus-visible"
+  ],
+  "tokens": [
+    "rule",
+    "ink",
+    "muted",
+    "target",
+    "size-control",
+    "space-5"
+  ],
+  "rules": [
+    "The underline is ink, never the accent.",
+    "Tabs never navigate to another page."
+  ],
+  "accessibility": [
+    "WAI-ARIA tabs: tablist, tab and tabpanel with aria-controls.",
+    "Arrow keys, Home and End move between tabs; one tab stop."
+  ],
+  "platforms": {
+    "react": "Tabs",
+    "swift": null
+  }
+}

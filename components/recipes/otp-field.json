@@ -1,0 +1,71 @@
+{
+  "name": "otp-field",
+  "title": "Code field",
+  "group": "inputs",
+  "summary": "Takes a one-time code one character per box, with paste and arrow keys that move between boxes.",
+  "use": [
+    "Use for verification codes of four to eight characters."
+  ],
+  "anatomy": [
+    "Visible label",
+    "One box per character on the surface",
+    "Help or an error below"
+  ],
+  "options": [
+    {
+      "name": "length",
+      "values": [
+        "number"
+      ],
+      "default": 6,
+      "description": "How many characters."
+    },
+    {
+      "name": "mode",
+      "values": [
+        "numeric",
+        "alphanumeric"
+      ],
+      "default": "numeric",
+      "description": "Allowed characters."
+    },
+    {
+      "name": "onComplete",
+      "values": [
+        "(value) => void"
+      ],
+      "default": null,
+      "description": "Called when every box is filled."
+    }
+  ],
+  "states": [
+    "empty",
+    "filling",
+    "complete",
+    "invalid",
+    "disabled",
+    "focus"
+  ],
+  "tokens": [
+    "surface",
+    "rule",
+    "faint",
+    "ink",
+    "accent",
+    "error",
+    "size-heading",
+    "space-2"
+  ],
+  "rules": [
+    "Pasting a whole code fills every box.",
+    "Never auto-submit without telling people."
+  ],
+  "accessibility": [
+    "A fieldset with a legend; each box is labelled Character N of M.",
+    "The first box offers autocomplete=\"one-time-code\"."
+  ],
+  "platforms": {
+    "react": "OtpField",
+    "swift": null
+  }
+}

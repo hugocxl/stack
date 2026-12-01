@@ -1,0 +1,67 @@
+{
+  "name": "sheet",
+  "title": "Sheet",
+  "group": "feedback",
+  "summary": "A panel that slides in from the edge for a task beside the page: filters, details, settings.",
+  "use": [
+    "Use for a task that needs more room than a dialog but keeps the page in view.",
+    "Use Dialog for a decision."
+  ],
+  "anatomy": [
+    "Modal panel from the end or bottom edge on the elevated surface",
+    "Header with title, description and close",
+    "Scrolling body",
+    "Actions on a hairline"
+  ],
+  "options": [
+    {
+      "name": "open",
+      "values": [
+        "boolean"
+      ],
+      "default": false,
+      "description": "Whether it is open."
+    },
+    {
+      "name": "side",
+      "values": [
+        "end",
+        "bottom"
+      ],
+      "default": "end",
+      "description": "Which edge."
+    },
+    {
+      "name": "actions",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "Buttons, primary last."
+    }
+  ],
+  "states": [
+    "closed",
+    "open"
+  ],
+  "tokens": [
+    "elevated",
+    "rule",
+    "canvas",
+    "ink",
+    "muted",
+    "lift",
+    "space-4",
+    "space-6"
+  ],
+  "rules": [
+    "Escape and a click on the veil close it."
+  ],
+  "accessibility": [
+    "A modal dialog labelled by its title; focus moves in and returns on close."
+  ],
+  "platforms": {
+    "react": "Sheet",
+    "swift": null
+  }
+}

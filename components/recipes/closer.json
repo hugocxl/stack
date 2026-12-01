@@ -1,0 +1,80 @@
+{
+  "name": "closer",
+  "title": "Closer",
+  "group": "blocks",
+  "summary": "A page's last word before the footer: a surface band with the next step on the left and a few link rows on the right.",
+  "use": [
+    "Use once, at the end of a home or library page.",
+    "Never on documentation pages."
+  ],
+  "anatomy": [
+    "Surface band with the bento radius",
+    "Index, headline and one muted sentence",
+    "Compact link list with two to four rows"
+  ],
+  "options": [
+    {
+      "name": "index",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "The section index."
+    },
+    {
+      "name": "title",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "The next step, as one sentence."
+    },
+    {
+      "name": "description",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "One muted sentence."
+    },
+    {
+      "name": "links",
+      "values": [
+        "LinkListItem[]"
+      ],
+      "default": [],
+      "description": "Two to four next steps."
+    },
+    {
+      "name": "actions",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "Optional buttons."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "surface",
+    "rule",
+    "ink",
+    "muted",
+    "space-6",
+    "space-8",
+    "space-9"
+  ],
+  "rules": [
+    "It never holds the page's one filled button if the hero already has it.",
+    "It comes last before the footer."
+  ],
+  "accessibility": [
+    "A section with a heading, so it shows in the page outline."
+  ],
+  "platforms": {
+    "react": "Closer",
+    "swift": null
+  }
+}

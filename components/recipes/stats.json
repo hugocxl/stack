@@ -1,0 +1,50 @@
+{
+  "name": "stats",
+  "title": "Stats",
+  "group": "content",
+  "summary": "Figures people check at a glance: a number at title size over one muted line, between hairlines.",
+  "use": [
+    "Use for two to four real numbers: counts, coverage, results.",
+    "Use SpecList for facts that are not numbers."
+  ],
+  "anatomy": [
+    "Grid of columns, at least 12rem each",
+    "Hairline above each column and under the row",
+    "Number at title size, 600, tabular",
+    "One muted line; optional trend with a status dot"
+  ],
+  "options": [
+    {
+      "name": "items",
+      "values": [
+        "StatItem[]"
+      ],
+      "default": [],
+      "description": "Value, label and an optional trend."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "rule",
+    "ink",
+    "muted",
+    "size-title",
+    "size-small",
+    "space-2",
+    "space-5",
+    "space-6"
+  ],
+  "rules": [
+    "Every number comes from the brief or the data; never invent or round up.",
+    "A trend says its direction in words; its dot only adds the tone."
+  ],
+  "accessibility": [
+    "A list, so screen readers announce how many figures there are."
+  ],
+  "platforms": {
+    "react": "Stats",
+    "swift": null
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "steps",
+  "title": "Steps",
+  "group": "feedback",
+  "summary": "Where someone is in a task of a few steps: done, current and to do.",
+  "use": [
+    "Use for a task of three to six steps, such as checkout or onboarding."
+  ],
+  "anatomy": [
+    "One segment per step on a 2px rule, ink up to the current step",
+    "Number in a circle; a check once done",
+    "Label and an optional muted line"
+  ],
+  "options": [
+    {
+      "name": "steps",
+      "values": [
+        "{ label, description }[]"
+      ],
+      "default": [],
+      "description": "The steps."
+    },
+    {
+      "name": "current",
+      "values": [
+        "number"
+      ],
+      "default": 0,
+      "description": "Index of the step in progress."
+    },
+    {
+      "name": "orientation",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "description": "Across or down."
+    }
+  ],
+  "states": [
+    "done",
+    "current",
+    "todo"
+  ],
+  "tokens": [
+    "rule",
+    "ink",
+    "muted",
+    "canvas",
+    "size-small",
+    "size-label",
+    "space-3",
+    "space-4"
+  ],
+  "rules": [
+    "Ink, never the accent, marks progress."
+  ],
+  "accessibility": [
+    "An ordered list; the current step carries aria-current=\"step\" and each says done or current in words."
+  ],
+  "platforms": {
+    "react": "Steps",
+    "swift": null
+  }
+}

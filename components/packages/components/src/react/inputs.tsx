@@ -2,6 +2,7 @@ import {
   forwardRef,
   useId,
   useRef,
+  useState,
   type ChangeEvent,
   type InputHTMLAttributes,
   type KeyboardEvent,
@@ -11,6 +12,8 @@ import {
 } from "react";
 import { CheckIcon } from "@hugocxl/icons/react/check";
 import { ChevronDownIcon } from "@hugocxl/icons/react/chevron-down";
+import { CloseIcon } from "@hugocxl/icons/react/close";
+import { SearchIcon } from "@hugocxl/icons/react/search";
 import { cx, flag, renderIcon } from "./utils.js";
 
 type FieldOwnProps = {
@@ -286,5 +289,147 @@ export function SegmentedControl({ label, options, value, onValueChange, classNa
         );
       })}
     </div>
+  );
+}
+
+export type SearchFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className" | "value" | "defaultValue" | "type"> & {
+  /** Names the field for screen readers; shown when `showLabel` is set. */
+  label: string;
+  showLabel?: boolean;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  /** A key hint at the end, such as "/" or "⌘K". */
+  shortcut?: string;
+  className?: string;
+};
+
+/** Filters what is on screen as people type: a search icon, the field and a clear button. */
+export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(function SearchField(
+  { label, showLabel, value, defaultValue, onValueChange, shortcut, placeholder, className, id, ...props },
+  ref,
+) {
+  const generated = useId();
+  const fieldId = id ?? generated;
+  const [inner, setInner] = useState(defaultValue ?? "");
+  const current = value ?? inner;
+  const set = (next: string) => {
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  };
+  return (
+    <div className={cx("dsc-search", className)} role="search">
+      <label className={showLabel ? "dsc-field-label" : "dsc-visually-hidden"} htmlFor={fieldId}>
+        {label}
+      </label>
+      <div className="dsc-search-control">
+        <SearchIcon className="dsc-icon" />
+        <input
+          {...props}
+          ref={ref}
+          id={fieldId}
+          type="search"
+          value={current}
+          placeholder={placeholder ?? label}
+          autoComplete="off"
+          onChange={(event) => set(event.target.value)}
+          onKeyDown={(event) => {
+            props.onKeyDown?.(event);
+            if (event.key === "Escape" && current) {
+              event.preventDefault();
+              set("");
+            }
+          }}
+        />
+        {current ? (
+          <button type="button" className="dsc-search-clear" aria-label="Clear search" onClick={() => set("")}>
+            <CloseIcon className="dsc-icon" />
+          </button>
+        ) : (
+          shortcut && <kbd className="dsc-kbd">{shortcut}</kbd>
+        )}
+      </div>
+    </div>
+  );
+});
+
+export type OtpFieldProps = {
+  label: ReactNode;
+  /** How many characters. */
+  length?: number;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  /** Called once every box is filled. */
+  onComplete?: (value: string) => void;
+  /** Digits only, or letters and digits. */
+  mode?: "numeric" | "alphanumeric";
+  help?: ReactNode;
+  error?: ReactNode;
+  disabled?: boolean;
+  className?: string;
+};
+
+/** Takes a one-time code one character per box, with paste and arrow keys that move between boxes. */
+export function OtpField({ label, length = 6, value, onValueChange, onComplete, mode = "numeric", help, error, disabled, className }: OtpFieldProps) {
+  const id = useId();
+  const [inner, setInner] = useState("");
+  const current = (value ?? inner).slice(0, length);
+  const refs = useRef<(HTMLInputElement | null)[]>([]);
+  const allowed = mode === "numeric" ? /[0-9]/ : /[0-9a-z]/i;
+  const helpId = help || error ? `${id}-help` : undefined;
+  const set = (next: string) => {
+    const clean = [...next].filter((char) => allowed.test(char)).join("").slice(0, length).toUpperCase();
+    if (value === undefined) setInner(clean);
+    onValueChange?.(clean);
+    if (clean.length === length) onComplete?.(clean);
+    return clean;
+  };
+  const focus = (index: number) => refs.current[Math.max(0, Math.min(length - 1, index))]?.focus();
+  return (
+    <fieldset className={cx("dsc-field", "dsc-otp", className)} data-invalid={flag(error)} data-disabled={flag(disabled)} aria-describedby={helpId}>
+      <legend className="dsc-field-label">{label}</legend>
+      <div className="dsc-otp-boxes">
+        {Array.from({ length }, (_, index) => (
+          <input
+            key={index}
+            ref={(node) => {
+              refs.current[index] = node;
+            }}
+            aria-label={`Character ${index + 1} of ${length}`}
+            inputMode={mode === "numeric" ? "numeric" : "text"}
+            autoComplete={index === 0 ? "one-time-code" : "off"}
+            maxLength={length}
+            disabled={disabled}
+            aria-invalid={error ? true : undefined}
+            value={current[index] ?? ""}
+            onFocus={(event) => event.target.select()}
+            onChange={(event) => {
+              const typed = event.target.value.replace(current[index] ?? "", "") || event.target.value;
+              const next = set(current.slice(0, index) + typed + current.slice(index + 1));
+              focus(Math.min(next.length, index + typed.length));
+            }}
+            onPaste={(event) => {
+              event.preventDefault();
+              const next = set(event.clipboardData.getData("text"));
+              focus(next.length);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Backspace" && !current[index]) {
+                event.preventDefault();
+                set(current.slice(0, index - 1) + current.slice(index));
+                focus(index - 1);
+              } else if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                focus(index - 1);
+              } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                focus(index + 1);
+              }
+            }}
+          />
+        ))}
+      </div>
+      <FieldHelp id={helpId} help={help} error={error} />
+    </fieldset>
   );
 }

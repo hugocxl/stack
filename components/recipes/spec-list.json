@@ -12,5 +12,5 @@
   "tokens": ["rule", "muted", "ink", "size-label", "size-reading", "target"],
   "rules": ["One fact per row; never a paragraph of figures.", "Values people change belong in property rows, not a spec list."],
   "accessibility": ["Each row reads as its label and value."],
-  "platforms": { "react": null, "swift": "DSSpecList" }
+  "platforms": { "react": "SpecList", "swift": "DSSpecList" }
 }

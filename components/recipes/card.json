@@ -1,0 +1,87 @@
+{
+  "name": "card",
+  "title": "Card",
+  "group": "blocks",
+  "summary": "A self-contained group on a borderless surface: a label, content, a title and one muted line.",
+  "use": [
+    "Use for items in a grid people scan and open: projects, posts, integrations.",
+    "Use BentoTile for a figure-led feature."
+  ],
+  "anatomy": [
+    "Surface with the bento radius, or a hairline outline",
+    "Head: muted label and meta",
+    "Body",
+    "Title and one muted line",
+    "Optional footer actions"
+  ],
+  "options": [
+    {
+      "name": "label",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "Muted label at the top."
+    },
+    {
+      "name": "title",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "The card's name."
+    },
+    {
+      "name": "description",
+      "values": [
+        "ReactNode"
+      ],
+      "default": null,
+      "description": "One muted line."
+    },
+    {
+      "name": "href",
+      "values": [
+        "string"
+      ],
+      "default": null,
+      "description": "Makes the whole card a link."
+    },
+    {
+      "name": "variant",
+      "values": [
+        "surface",
+        "outline"
+      ],
+      "default": "surface",
+      "description": "Borderless surface or a hairline frame."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible"
+  ],
+  "tokens": [
+    "surface",
+    "canvas",
+    "rule",
+    "faint",
+    "ink",
+    "muted",
+    "size-small",
+    "space-1",
+    "space-4"
+  ],
+  "rules": [
+    "Flat: no shadow.",
+    "A linked card has one link; buttons in its footer sit above it."
+  ],
+  "accessibility": [
+    "An article; with href, the title link covers the card so it reads as one link."
+  ],
+  "platforms": {
+    "react": "Card",
+    "swift": null
+  }
+}

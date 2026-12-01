@@ -1,0 +1,69 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "group": "navigation",
+  "summary": "Steps through numbered pages: previous, the pages around the current one, next.",
+  "use": [
+    "Use for long lists people browse by page: results, archives, tables.",
+    "Use a Load more button where position does not matter."
+  ],
+  "anatomy": [
+    "Previous and next icon buttons",
+    "Page numbers as pill buttons; the current one on a hairline",
+    "An ellipsis for skipped ranges"
+  ],
+  "options": [
+    {
+      "name": "page",
+      "values": [
+        "number"
+      ],
+      "default": 1,
+      "description": "The current page, from 1."
+    },
+    {
+      "name": "pages",
+      "values": [
+        "number"
+      ],
+      "default": 1,
+      "description": "How many pages."
+    },
+    {
+      "name": "siblings",
+      "values": [
+        "number"
+      ],
+      "default": 1,
+      "description": "Pages shown on each side of the current one."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "current",
+    "disabled",
+    "focus-visible"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "faint",
+    "rule",
+    "canvas",
+    "target",
+    "radius-pill",
+    "size-small"
+  ],
+  "rules": [
+    "Always show the first and last page."
+  ],
+  "accessibility": [
+    "A nav named Pagination; each number is a button labelled Page N.",
+    "The current page carries aria-current=\"page\"."
+  ],
+  "platforms": {
+    "react": "Pagination",
+    "swift": null
+  }
+}
