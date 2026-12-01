@@ -33,11 +33,11 @@ test('the opening paragraph links to every section of the article', async ({ pag
   }
 });
 
-test('DESIGN.md, the schema and the page name the same thirteen components', async ({ page }) => {
+test('DESIGN.md, the schema and the page name the same seventeen components', async ({ page }) => {
   await page.goto('/');
   const specimens = await page.locator('.doc-specimen').evaluateAll(nodes => nodes.map(node => node.dataset.component));
   const documented = [...design.matchAll(/^### `([a-z-]+)`$/gm)].map(match => match[1]);
-  expect(specimens).toHaveLength(13);
+  expect(specimens).toHaveLength(17);
   expect(documented).toEqual(specimens);
   expect(schema.$defs.block.properties.component.enum).toEqual(specimens);
   for (const id of specimens) expect(schema.$defs[id].properties.component.const).toBe(id);
@@ -62,7 +62,7 @@ for (const layout of ['plain', 'field']) for (const width of [320, 760, 761, 144
         mainWidth: main.width,
         columnLeft: column.left,
         columnWidth: column.width,
-        measure: 640,
+        measure: 704,
         figureLeft: figure.left,
         figureWidth: figure.width,
         readingSize: parseFloat(style.fontSize),
@@ -77,11 +77,11 @@ for (const layout of ['plain', 'field']) for (const width of [320, 760, 761, 144
 
     expect(metrics.scrollWidth).toBe(width);
     const columnWidth = Math.min(metrics.measure, metrics.mainWidth);
-    const figureWidth = Math.min(metrics.mainWidth, 820);
+    const figureWidth = Math.min(metrics.mainWidth, 896);
     expect(metrics.columnWidth).toBeCloseTo(columnWidth, 0);
     expect(metrics.columnLeft).toBeCloseTo(metrics.mainLeft + (layout === 'plain' ? (metrics.mainWidth - columnWidth) / 2 : 0), 0);
     expect(metrics.figureLeft).toBeCloseTo(metrics.mainLeft + (layout === 'plain' ? (metrics.mainWidth - figureWidth) / 2 : 0), 0);
-    expect(metrics.figureWidth).toBeCloseTo(Math.min(metrics.mainWidth, 820), 0);
+    expect(metrics.figureWidth).toBeCloseTo(Math.min(metrics.mainWidth, 896), 0);
     expect(metrics.readingSize).toBe(px(typography.reading.fontSize));
     expect(metrics.lineHeight).toBeCloseTo(typography.reading.lineHeight, 2);
     expect(metrics.titleSize).toBe(px(typography.title.fontSize));
@@ -160,7 +160,7 @@ test('the example home page follows its recipe and accent budget', async ({ page
 test('component listings show the specimen markup', async ({ page }) => {
   await page.goto('/');
   const listings = page.locator('.doc-specimen + .ds-code code');
-  await expect(listings).toHaveCount(13);
+  await expect(listings).toHaveCount(17);
   await expect(listings.nth(1)).toHaveText('<hgroup class="ds-title">\n  <h1>Public testing is beginning</h1>\n  <p>Fieldwork team</p>\n</hgroup>');
   for (const listing of await listings.all()) await expect(listing).not.toContainText('<path');
 });

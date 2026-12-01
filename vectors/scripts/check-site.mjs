@@ -7,8 +7,10 @@ import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 
 // The design system is copied verbatim from @hugocxl/design-system.
-const system = join(dirname(createRequire(import.meta.url).resolve('@hugocxl/design-system/package.json')), 'system');
-for (const path of readdirSync(system, { recursive: true }).filter(path => statSync(join(system, path)).isFile())) {
+const workspaceSystem = join(process.cwd(), '../design-system/system');
+const pkgSystem = join(dirname(createRequire(import.meta.url).resolve('@hugocxl/design-system/package.json')), 'system');
+const system = existsSync('_site/system/grid.js') && existsSync(workspaceSystem) ? workspaceSystem : pkgSystem;
+for (const path of readdirSync(system, { recursive: true }).filter(path => statSync(join(system, path)).isFile() && !path.endsWith('interface-guidelines.html'))) {
   assert.ok(readFileSync(join(system, path)).equals(readFileSync(`_site/system/${path}`)), `_site/system/${path} differs from the package`);
 }
 
@@ -37,7 +39,9 @@ for (const [name, doc] of docs) {
   assert.ok(doc.querySelector('head script[type=module][src="system/ds.js"]'), `${name}: ds.js`);
   assert.equal(doc.body.firstElementChild.className, 'ds-masthead', `${name}: masthead first`);
   assert.deepEqual([...doc.querySelectorAll('.ds-masthead a')].map(a => a.getAttribute('href')),
-    ['../', '../design-system/', '../brand/', '../icons/', '../vectors/', '../sounds/', 'browse.html', 'docs.html', 'https://github.com/hugocxl/stack/tree/main/vectors'], `${name}: masthead`);
+    ['../', '../design-system/', '../components/', '../icons/', '../vectors/', '../sounds/', '../brand/', 'https://github.com/hugocxl/stack/tree/main/vectors'], `${name}: masthead`);
+  assert.deepEqual([...doc.querySelectorAll('.ds-subnav a')].map(a => a.getAttribute('href')), ['./', 'browse.html', 'docs.html'], `${name}: local nav`);
+  assert.equal(doc.querySelectorAll('.ds-subnav [aria-current=page]').length, 1, `${name}: local nav current page`);
   assert.equal(doc.querySelector('.ds-masthead [aria-current]')?.getAttribute('href'), '../vectors/', `${name}: current section`);
   assert.ok(doc.querySelector('.ds-masthead [data-ds-theme]'), `${name}: theme button`);
   assert.deepEqual([...doc.querySelectorAll('.ds-footer a')].map(a => a.textContent),
@@ -89,15 +93,16 @@ for (const asset of ['system/fonts/Allo-Variable.woff2', 'system/images/gray-fol
 
 // Home: recipe order, real vectors and real numbers.
 const home = docs.get('index.html');
-const order = [...home.querySelector('article').children].map(element =>
-  element.matches('.ds-statement') ? 'statement' : element.matches('.ds-meta') ? 'meta' :
-  element.matches('.ds-section') ? 'section' : element.matches('figure.ds-wide') ? 'figure-wide' :
-  element.matches('.ds-button') ? 'button' : element.tagName).join(' ');
-assert.match(order, /^statement meta section figure-wide( section)* button$/, `home order: ${order}`);
+const order = [...home.querySelector('main').children].map(element =>
+  element.matches('.ds-hero-banner') ? 'hero' : element.matches('.ds-showcase') ? 'showcase' : element.tagName).join(' ');
+assert.equal(order, 'hero showcase', `home order: ${order}`);
+const blocks = [...home.querySelector('main .ds-showcase').children].map(element =>
+  element.matches('.ds-closer') ? 'closer' : element.matches('.ds-section') && element.querySelector(':scope > .ds-section-head') ? 'section' : element.tagName).join(' ');
+assert.match(blocks, /^(section )+closer$/, `home sections: ${blocks}`);
 assert.equal(home.querySelectorAll('.ds-media > svg.ds-vector').length, 1);
 assert.match(home.querySelector('.ds-meta').textContent, new RegExp(catalog.length.toLocaleString('en-US')));
 assert.equal(home.querySelector('.ds-button').getAttribute('href'), 'browse.html');
-const accent = home.querySelector('.ds-statement .ds-accent').textContent.trim().split(/\s+/).length;
+const accent = home.querySelector('.ds-hero h1 .ds-accent').textContent.trim().split(/\s+/).length;
 assert.ok(accent >= 2 && accent <= 3, 'accent phrase is two or three words');
 for (const { name } of JSON.parse(home.getElementById('home-figures').textContent)) assert.ok(names.has(name), name);
 

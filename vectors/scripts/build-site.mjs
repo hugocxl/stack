@@ -41,7 +41,7 @@ const icons = new Map();
 for (const file of ['index.html', 'browse.html', 'docs.html']) {
   for (const [, name] of read(`website/${file}`).matchAll(/{{icon ([\w-]+)}}/g)) icons.set(name, null);
 }
-for (const name of ['contrast', 'chevron-down', 'swatch-palette', 'fingerprint', 'shapes', 'pen-tool', 'audio-lines', 'layout-grid', 'book-open']) icons.set(name, null);
+for (const name of ['contrast', 'chevron-down', 'arrow-up-right', 'arrow-right', 'swatch-palette', 'blocks', 'fingerprint', 'shapes', 'pen-tool', 'audio-lines', 'layout-grid', 'book-open']) icons.set(name, null);
 for (const name of icons.keys()) {
   const svg = Object.values(await import(`@hugocxl/icons/js/stroke/${name}`))[0];
   const inner = svg.trim().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').split('\n').map(line => line.trim()).join('');
@@ -52,22 +52,25 @@ const icon = name => icons.get(name);
 const masthead = `  <header class="ds-masthead">
     <a class="ds-wordmark" href="../">@hugocxl</a>
     <nav class="site-stack" aria-label="The @hugocxl stack">
-      <details class="ds-menu">
-        <summary>${icon('pen-tool')}Vectors${icon('chevron-down')}</summary>
-        <div class="ds-menu-panel">
-          <a href="../design-system/">${icon('swatch-palette')}<strong>Design system</strong><small>Type, color, space and components</small></a>
-          <a href="../brand/">${icon('fingerprint')}<strong>Brand</strong><small>Voice, naming and the rules</small></a>
-          <a href="../icons/">${icon('shapes')}<strong>Icons</strong><small>Label what people can do</small></a>
-          <a href="../vectors/" aria-current="page">${icon('pen-tool')}<strong>Vectors</strong><small>Illustrate what you mean</small></a>
-          <a href="../sounds/">${icon('audio-lines')}<strong>Sounds</strong><small>Confirm what the hand did</small></a>
-        </div>
-      </details>
-      <a href="browse.html">${icon('layout-grid')}Browse</a>
-      <a href="docs.html">${icon('book-open')}Docs</a>
+      <a href="../design-system/">${icon('swatch-palette')}Design system</a>
+      <a href="../components/">${icon('blocks')}Components</a>
+      <a href="../icons/">${icon('shapes')}Icons</a>
+      <a href="../vectors/" aria-current="page">${icon('pen-tool')}Vectors</a>
+      <a href="../sounds/">${icon('audio-lines')}Sounds</a>
+      <a href="../brand/">${icon('fingerprint')}Brand</a>
     </nav>
     <a href="${repo}">GitHub</a>
     <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme">${icon('contrast')}</button>
-  </header>`;
+  </header>
+  <nav class="ds-subnav" aria-label="Vectors">
+    <a href="./">Vectors</a>
+    <a href="browse.html">Browse</a>
+    <a href="docs.html">Docs</a>
+  </nav>`;
+// Mark the page's own link in the library's local nav.
+const markCurrent = (html, file) =>
+  html.replace(/<nav class="ds-subnav"[\s\S]*?<\/nav>/, nav =>
+    nav.replace(`href="${file === 'index.html' ? './' : file}">`, link => link.replace('>', ' aria-current="page">')));
 const footer = `  <footer class="ds-footer">
     <ul><li>© 2026 Hugo Corta</li></ul>
     <ul><li><a href="https://github.com/hugocxl">GitHub</a></li><li><a href="https://www.npmjs.com/~hugocxl">npm</a></li></ul>
@@ -83,13 +86,13 @@ const head = (title, description, file) => `  <meta charset="utf-8">
   <script type="module" src="system/ds.js"></script>`;
 
 function page(file, values) {
-  let html = read(`website/${file}`).replace(/{{icon ([\w-]+)}}/g, (_, name) => icon(name));
+  let html = read(`website/${file}`).replace(/{{icon ([\w-]+)}}/g, (_, name) => icon(name)).replace(/{{vector ([\w-]+)}}/g, (_, name) => inlineVector(name));
   for (const [key, value] of Object.entries({ masthead, footer, count, categories: categories.length, ...values })) {
     html = html.replaceAll(`{{${key}}}`, () => String(value));
   }
   const missing = html.match(/{{\w+}}/);
   if (missing) throw new Error(`${file}: unfilled placeholder ${missing[0]}`);
-  writeFileSync(`${out}/${file}`, html);
+  writeFileSync(`${out}/${file}`, markCurrent(html, file));
 }
 
 // Home.

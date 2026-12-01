@@ -1,11 +1,12 @@
 {
   "name": "@hugocxl/design-system",
   "version": "0.3.0",
-  "description": "The personal design system of @hugocxl: Luma's palette and nav bar, Allo for every word, @hugocxl icons, vectors and sounds, one cranberry accent.",
+  "description": "The personal design system of @hugocxl: Apple / suiss.app/ui foundation with Allo type, procedural hero grids, Vector Bento layouts, and @hugocxl icons, vectors and sounds.",
   "type": "module",
   "files": [
     "system/ds.css",
     "system/ds.js",
+    "system/grid.js",
     "system/theme.js",
     "system/sounds.js",
     "system/plan.schema.json",
@@ -23,6 +24,7 @@
     "./ds.css": "./system/ds.css",
     "./theme.js": "./system/theme.js",
     "./ds.js": "./system/ds.js",
+    "./grid.js": "./system/grid.js",
     "./sounds.js": "./system/sounds.js",
     "./css": "./dist/tokens.css",
     "./tokens.css": "./dist/tokens.css",

@@ -18,8 +18,17 @@ module.exports = {
         "accent-text": "var(--ds-accent-text)",
         "action": "var(--ds-action)",
         "on-action": "var(--ds-on-action)",
+        "secondary": "var(--ds-secondary)",
+        "hover": "var(--ds-hover)",
         "material": "var(--ds-material)",
         "elevated": "var(--ds-elevated)",
+        "background": "var(--ds-background)",
+        "foreground": "var(--ds-foreground)",
+        "primary": "var(--ds-primary)",
+        "primary-foreground": "var(--ds-primary-foreground)",
+        "border": "var(--ds-border)",
+        "card": "var(--ds-card)",
+        "ring": "var(--ds-ring)",
         "red": "var(--ds-red)",
         "orange": "var(--ds-orange)",
         "yellow": "var(--ds-yellow)",
@@ -36,6 +45,7 @@ module.exports = {
         "success": "var(--ds-success)",
         "warning": "var(--ds-warning)",
         "error": "var(--ds-error)",
+        "destructive": "var(--ds-destructive)",
         "info": "var(--ds-info)",
         "neutral": "var(--ds-neutral)"
       },
@@ -71,7 +81,9 @@ module.exports = {
       },
       "borderRadius": {
         "control": "var(--ds-radius-control)",
+        "field": "var(--ds-radius-field)",
         "media": "var(--ds-radius-media)",
+        "bento": "var(--ds-radius-bento)",
         "pill": "var(--ds-radius-pill)"
       },
       "maxWidth": {

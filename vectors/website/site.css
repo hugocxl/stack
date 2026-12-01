@@ -121,3 +121,8 @@
 .browse-search input::-webkit-search-cancel-button { appearance: none }
 
 /* ─── Stack navigation ───────────────────────────────────────────────── */
+
+/* ─── Home: the opening figure across the showcase ───────────────────── */
+.site-figure .ds-media { aspect-ratio: 21 / 9 }
+.site-figure .ds-media > .ds-vector { height: 86% }
+@media (max-width: 760px) { .site-figure .ds-media { aspect-ratio: 4 / 3 } }

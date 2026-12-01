@@ -1,5 +1,20 @@
-/* Stack home page additions to the design system. Only --ds-* properties are used here:
-   no new colors, fonts, sizes, weights, radii, shadows or gradients. */
-
-/* The sections of hugocxl.github.io/stack/ are the masthead's navigation on every page that
-   uses the workspace design system; the current section is in ink (from ds.css). */
+/* Stack home page additions to the design system. Only --ds-* properties are used here. */
+.site-brand-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-6);
+}
+.site-brand-vector {
+  display: grid;
+  place-items: center;
+}
+.site-brand-vector > .ds-vector {
+  width: auto;
+  max-width: 100%;
+  height: 11rem;
+  aspect-ratio: 4 / 3;
+}
+@media (max-width: 720px) {
+  .site-brand-row { grid-template-columns: minmax(0, 1fr) }
+}

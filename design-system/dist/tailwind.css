@@ -15,8 +15,17 @@
   --color-accent-text: var(--ds-accent-text);
   --color-action: var(--ds-action);
   --color-on-action: var(--ds-on-action);
+  --color-secondary: var(--ds-secondary);
+  --color-hover: var(--ds-hover);
   --color-material: var(--ds-material);
   --color-elevated: var(--ds-elevated);
+  --color-background: var(--ds-background);
+  --color-foreground: var(--ds-foreground);
+  --color-primary: var(--ds-primary);
+  --color-primary-foreground: var(--ds-primary-foreground);
+  --color-border: var(--ds-border);
+  --color-card: var(--ds-card);
+  --color-ring: var(--ds-ring);
   --color-red: var(--ds-red);
   --color-orange: var(--ds-orange);
   --color-yellow: var(--ds-yellow);
@@ -33,6 +42,7 @@
   --color-success: var(--ds-success);
   --color-warning: var(--ds-warning);
   --color-error: var(--ds-error);
+  --color-destructive: var(--ds-destructive);
   --color-info: var(--ds-info);
   --color-neutral: var(--ds-neutral);
   --font-sans: var(--ds-sans);
@@ -57,7 +67,9 @@
   --spacing-space-9: var(--ds-space-9);
   --spacing-space-10: var(--ds-space-10);
   --radius-control: var(--ds-radius-control);
+  --radius-field: var(--ds-radius-field);
   --radius-media: var(--ds-radius-media);
+  --radius-bento: var(--ds-radius-bento);
   --radius-pill: var(--ds-radius-pill);
   --container-measure: var(--ds-measure);
   --container-wide: var(--ds-wide);

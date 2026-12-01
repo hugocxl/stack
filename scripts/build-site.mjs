@@ -11,7 +11,7 @@
 //
 // Usage: SITE_VERSION=<sounds version> node scripts/build-site.mjs
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,6 +30,15 @@ for (const name of built) {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const name of built) cpSync(join(root, name, "_site"), join(out, name), { recursive: true, filter: notJunk });
+// Keep icons, vectors and sounds in the combined site on the workspace design-system stylesheet and runtime.
+for (const name of ["icons", "vectors", "sounds"]) {
+  const dest = join(out, name, "system");
+  rmSync(dest, { recursive: true, force: true });
+  cpSync(join(root, "design-system", "system"), dest, {
+    recursive: true,
+    filter: (path) => notJunk(path) && !path.endsWith("interface-guidelines.html"),
+  });
+}
 
 // The design system served its repository root: the reference page, its assets, DESIGN.md,
 // the system/ folder it documents and the published entry points.
@@ -64,8 +73,24 @@ const vector = (name) =>
     .replace(' xmlns="http://www.w3.org/2000/svg"', ` class="ds-vector" data-vector="${name}"`)
     .replace(/ color="[^"]*"/, "");
 
+// Real numbers for the home page's stats, read from each library's own catalog.
+const number = new Intl.NumberFormat("en");
+const counts = {
+  icons: JSON.parse(read("icons/catalog.json")).length,
+  vectors: JSON.parse(read("vectors/packages/vectors/dist/catalog.json")).length,
+  sounds: readdirSync(join(root, "sounds/packages/sounds/assets")).filter((file) => file.endsWith(".mp3")).length,
+  components: readdirSync(join(root, "components/recipes"))
+    .filter((file) => file.endsWith(".json"))
+    .filter((file) => JSON.parse(read(`components/recipes/${file}`)).platforms.react).length,
+};
+
 function render(path) {
-  const html = read(path).replace(/\{\{(icon|vector) ([\w-]+)\}\}/g, (_, kind, name) => (kind === "icon" ? icon(name) : vector(name)));
+  const html = read(path)
+    .replace(/\{\{count ([\w-]+)\}\}/g, (_, name) => {
+      if (!(name in counts)) throw new Error(`${path}: no count for ${name}`);
+      return number.format(counts[name]);
+    })
+    .replace(/\{\{(icon|vector) ([\w-]+)\}\}/g, (_, kind, name) => (kind === "icon" ? icon(name) : vector(name)));
   const unknown = html.match(/\{\{[^}]*\}\}/);
   if (unknown) throw new Error(`${path}: unknown template value ${unknown[0]}`);
   return html;

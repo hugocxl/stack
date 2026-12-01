@@ -60,6 +60,16 @@ palette, font sizes, spacing or radii (`bg-blue-500`, `text-xl`, `p-4`, `rounded
 The theme follows the reader's preference and switches with `data-theme="light|dark"` on
 `<html>`; `system/theme.js` sets it before the first paint.
 
+## Library and product homes
+
+Every @hugocxl site opens and closes the same way, so moving between them feels like one site:
+`masthead`, then `subnav` when the site has pages of its own, a hero over a procedural grid
+(`.ds-hero-banner`), numbered sections (`.ds-section-head` with an index like `(01) Styles`
+beside a headline whose second sentence is muted), `stats` and `links` where they fit, one
+`closer` with the next steps, then the `footer`. Copy each from DESIGN.md. In React, the same
+pieces are `Subnav`, `HeroGrid` with `Hero`, `SectionHead`, `Stats`, `LinkList` and `Closer`
+from `@hugocxl/components`.
+
 ## Rules that matter most
 
 The full list is in DESIGN.md under "Do's and Don'ts". The ones agents break most often:

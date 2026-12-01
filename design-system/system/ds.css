@@ -1,4 +1,5 @@
-/* Design system — the only stylesheet a page built with the system loads. Values mirror the DESIGN.md front matter. */
+/* Design system — Apple / suiss.app/ui foundation with Allo type, procedural hero grids,
+   Vector Bento layouts, and calm documentation shells. Values mirror DESIGN.md front matter. */
 @font-face {
   font-family: "Allo";
   src: url("fonts/Allo-Variable.woff2") format("woff2");
@@ -8,36 +9,45 @@
 
 /* ─── Tokens ─────────────────────────────────────────────────────────── */
 :root {
-  /* Palette: Luma's, value for value. Its pale page and white cards, ink #151515 whose greys are
-     its own strengths (64% secondary, 36% tertiary, 8% hairlines), and its brand cranberry as the
-     one accent. Where a Luma step misses WCAG, the next step of the same Luma scale is used. */
-  --ds-canvas: #f8f8f8;
-  --ds-ink: #151515;
-  --ds-muted: #151515a3;
-  --ds-faint: #1515155c;
-  --ds-rule: #15151514;
-  --ds-surface: #ffffffcc;
-  --ds-edge: #ffffff;
-  --ds-accent: #f31a7c;
-  --ds-accent-text: #d5176d;
-  --ds-action: #151515;
+  /* Apple / suiss.app/ui palette: true white canvas, crisp charcoal ink, quiet #f5f5f7
+     borderless surfaces for bento tiles, and warm Orange as the primary accent. */
+  --ds-canvas: #ffffff;
+  --ds-ink: #1d1d1f;
+  --ds-muted: #6e6e73;
+  --ds-faint: #86868b;
+  --ds-rule: #d2d2d7;
+  --ds-surface: #f5f5f7;
+  --ds-edge: #f5f5f7;
+  --ds-accent: #ea580c;
+  --ds-accent-text: #c2410c;
+  --ds-action: #c2410c;
   --ds-on-action: #ffffff;
-  /* Luma's thick translucent page color, under the fixed bar, and its elevated color, under menus. */
-  --ds-material: #f8f8f8cc;
+  --ds-secondary: #0000000a;
+  --ds-hover: #0000000f;
+  --ds-material: #ffffffcc;
   --ds-elevated: #ffffff;
-  --ds-lift: 0 12px 24px #0000001a;
+  --ds-lift: 0 12px 32px #00000014, 0 2px 6px #0000000a;
 
-  /* Hues: Luma's color scales, for marks only (colored icons and status dots), never text or
-     fills. Each reaches 3:1 on canvas and cards. */
-  --ds-red: #ed2b32;
-  --ds-orange: #d96326;
-  --ds-yellow: #926b18;
-  --ds-green: #35a527;
-  --ds-blue: #146aeb;
-  --ds-purple: #682fff;
-  --ds-barney: #ab46dd;
-  --ds-cranberry: #f31a7c;
-  /* Earlier hue names, kept so existing icon colors still resolve, mapped to the nearest Luma hue. */
+  /* Semantic aliases (Tailwind v4 / suiss naming). */
+  --ds-background: var(--ds-canvas);
+  --ds-foreground: var(--ds-ink);
+  --ds-primary: var(--ds-action);
+  --ds-primary-foreground: var(--ds-on-action);
+  --ds-border: var(--ds-rule);
+  --ds-card: var(--ds-elevated);
+  --ds-ring: var(--ds-accent);
+
+  /* Hues: Apple HIG calibrated scales, for marks only (colored icons and status dots).
+     Every hue reaches >= 3:1 on both canvas and surface in light and dark themes. */
+  --ds-red: #d70015;
+  --ds-orange: #c93400;
+  --ds-yellow: #8f6400;
+  --ds-green: #248a3d;
+  --ds-blue: #0071e3;
+  --ds-purple: #8944ab;
+  --ds-barney: #9b42cc;
+  --ds-cranberry: #d30f45;
+  /* Legacy hue aliases kept for backward compatibility. */
   --ds-teal: var(--ds-green);
   --ds-sky: var(--ds-blue);
   --ds-violet: var(--ds-purple);
@@ -48,22 +58,23 @@
   --ds-success: var(--ds-green);
   --ds-warning: var(--ds-yellow);
   --ds-error: var(--ds-red);
+  --ds-destructive: var(--ds-red);
   --ds-info: var(--ds-blue);
   --ds-neutral: var(--ds-muted);
 
-  /* One family: Allo for every word, code included. There is no monospace face. */
+  /* Typography: Allo as the signature typeface with native Apple system fallback. */
   --ds-sans: "Allo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
   --ds-size-reading: 1rem;
-  --ds-size-display: clamp(2.25rem, calc(1.5rem + 3vw), 3.5rem);
+  --ds-size-display: clamp(2.5rem, calc(1.75rem + 3vw), 4rem);
   --ds-size-title: 2rem;
   --ds-size-heading: 1.25rem;
   --ds-size-lead: 1.125rem;
   --ds-size-small: .875rem;
   --ds-size-control: .9375rem;
-  --ds-size-nav: .875rem;
+  --ds-size-nav: .8125rem;
   --ds-size-code: .875rem;
-  --ds-size-label: .875rem;
+  --ds-size-label: .8125rem;
 
   --ds-space-1: .25rem;
   --ds-space-2: .5rem;
@@ -76,45 +87,52 @@
   --ds-space-9: 5rem;
   --ds-space-10: 8rem;
 
-  --ds-radius-control: 8px;
-  --ds-radius-media: 12px;
+  /* Apple / suiss geometry: pill controls, 10px fields, 18px cards, 20px bento tiles. */
+  --ds-radius-control: 999px;
+  --ds-radius-field: 10px;
+  --ds-radius-media: 18px;
+  --ds-radius-bento: 20px;
   --ds-radius-pill: 999px;
+
   --ds-target: 40px;
-  --ds-bar: 3.25rem;
-  --ds-measure: 40rem;
-  --ds-wide: 51.25rem;
-  --ds-ease: 160ms cubic-bezier(.25, .1, .25, 1);
+  --ds-bar: 2.75rem;
+  --ds-measure: 44rem;
+  --ds-wide: 56rem;
+  --ds-showcase: 75rem;
+  --ds-ease: 180ms cubic-bezier(.25, .1, .25, 1);
 
   accent-color: var(--ds-accent);
   color-scheme: light;
 }
 :root[data-theme=dark] {
-  --ds-canvas: #151515;
-  --ds-ink: #ffffff;
-  --ds-muted: #ffffffc9;
-  --ds-faint: #ffffff80;
-  --ds-rule: #ffffff14;
-  --ds-surface: #ffffff0a;
-  --ds-edge: #ffffff0a;
-  --ds-accent-text: #f6539d;
-  --ds-action: #ffffff;
-  --ds-on-action: #151515;
-  --ds-material: #151515cc;
-  --ds-elevated: #232323;
-  --ds-lift: 0 12px 24px #00000073;
-  --ds-red: #f9524e;
-  --ds-orange: #f98346;
-  --ds-yellow: #edb541;
-  --ds-green: #54c546;
-  --ds-blue: #287eff;
-  --ds-purple: #7b49ff;
-  --ds-barney: #c350fd;
-  --ds-cranberry: #f6539d;
+  --ds-canvas: #000000;
+  --ds-ink: #f5f5f7;
+  --ds-muted: #86868b;
+  --ds-faint: #6e6e73;
+  --ds-rule: #262628;
+  --ds-surface: #141415;
+  --ds-edge: #141415;
+  --ds-accent: #ff6b2b;
+  --ds-accent-text: #ff7a3d;
+  --ds-action: #ff6b2b;
+  --ds-on-action: #000000;
+  --ds-secondary: #ffffff14;
+  --ds-hover: #ffffff1a;
+  --ds-material: #000000cc;
+  --ds-elevated: #1c1c1e;
+  --ds-lift: 0 16px 40px #00000099, 0 2px 8px #00000066;
+  --ds-red: #ff453a;
+  --ds-orange: #ff9f0a;
+  --ds-yellow: #ffd60a;
+  --ds-green: #30d158;
+  --ds-blue: #0a84ff;
+  --ds-purple: #bf5af2;
+  --ds-barney: #da8fff;
+  --ds-cranberry: #ff375f;
   color-scheme: dark;
 }
 
 /* ─── Shell and layout ───────────────────────────────────────────────── */
-/* Luma's page: a soft glow of the accent at the top of the canvas, fading into it. */
 .ds {
   --ds-gutter: clamp(1rem, 4vw, 2rem);
   --ds-field: 0px;
@@ -122,11 +140,12 @@
   margin: 0;
   padding: 0 calc(var(--ds-field) + var(--ds-gutter)) 0 var(--ds-gutter);
   color: var(--ds-ink);
-  background: radial-gradient(ellipse 120% 26rem at 50% 0, color-mix(in srgb, var(--ds-accent) 9%, transparent), transparent) no-repeat, var(--ds-canvas);
-  font: 400 var(--ds-size-reading)/1.5 var(--ds-sans);
-  letter-spacing: 0;
+  background: var(--ds-canvas);
+  font: 400 var(--ds-size-reading)/1.55 var(--ds-sans);
+  letter-spacing: -0.006em;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .ds *, .ds *::before, .ds *::after { box-sizing: border-box }
 .ds main { container-type: inline-size }
@@ -142,6 +161,7 @@
   pointer-events: none;
 }
 .ds-column { max-width: var(--ds-measure); margin-inline: auto }
+.ds-showcase { max-width: var(--ds-showcase); margin-inline: auto }
 .ds[data-layout=field] .ds-column { margin-inline: 0 }
 .ds-opening { padding-top: clamp(var(--ds-space-7), 6vw, var(--ds-space-9)) }
 .ds-wide {
@@ -162,65 +182,127 @@
 .ds-section :where(ul:not([class]), ol:not([class])) { padding-left: 1.2em }
 .ds-section :where(ul:not([class]), ol:not([class])) > li + li { margin-top: var(--ds-space-2) }
 .ds strong { font-weight: 600 }
-/* Links read as the text around them, underlined. The accent never means "clickable". */
-.ds a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: .2em }
+.ds a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 32%, transparent); text-underline-offset: .22em; transition: text-decoration-color var(--ds-ease), color var(--ds-ease) }
 .ds a:hover { text-decoration-color: currentColor }
-.ds :where(code, kbd, samp) { font: 500 .9375em/inherit var(--ds-sans); font-variant-numeric: tabular-nums slashed-zero }
+.ds :where(code, kbd, samp) { font: 500 .9em/inherit var(--ds-sans); font-variant-numeric: tabular-nums slashed-zero }
+.ds p code, .ds li code, .ds td code { padding: .12em .42em; border: 1px solid var(--ds-edge); border-radius: 6px; background: var(--ds-surface); font-size: .875em }
 .ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px }
 .ds-muted { color: var(--ds-muted) }
 .ds-accent { color: var(--ds-accent-text) }
 .ds-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
 
-/* Luma's page title: large, semibold, tight; the byline under it in muted. */
-.ds-title { font-size: var(--ds-size-title); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
+.ds-title { font-size: var(--ds-size-title); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance }
 .ds-title > * { display: block }
-.ds-title > :not(:first-child) { margin-top: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 400; line-height: 1.4; letter-spacing: 0 }
+.ds-title > :not(:first-child) { margin-top: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 400; line-height: 1.45; letter-spacing: 0 }
 
-/* The hero: Luma's landing. On the column's left edge, like everything else: the product name,
-   one display headline, a subhead in muted and the actions. */
-.ds-eyebrow { color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 500; line-height: 1.3 }
-.ds-hero h1 { max-width: 14em; margin-top: var(--ds-space-2); font-size: var(--ds-size-display); font-weight: 600; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance }
-.ds-hero h1 + p { max-width: 32em; margin-top: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-lead); line-height: 1.45; text-wrap: pretty }
+/* Hero & Procedural Grid Banner */
+.ds-eyebrow { color: var(--ds-muted); font-size: var(--ds-size-small); font-weight: 500; line-height: 1.3; letter-spacing: .01em }
+.ds-hero h1 { max-width: 15em; margin-top: var(--ds-space-2); font-size: var(--ds-size-display); font-weight: 600; line-height: 1.04; letter-spacing: -.032em; text-wrap: balance }
+.ds-hero h1 + p { max-width: 34em; margin-top: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-lead); line-height: 1.5; text-wrap: pretty }
 .ds-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-top: var(--ds-space-6) }
 .ds-hero + * { margin-top: var(--ds-space-8) }
+.ds-hero .ds-actions + .ds-meta { margin-top: var(--ds-space-6) }
 
-/* Sections: Luma's section heading, semibold ink, then the content. */
+.ds-hero-banner {
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(-1 * var(--ds-gutter));
+  border-bottom: 1px solid var(--ds-rule);
+  background: var(--ds-canvas);
+  padding: clamp(3.5rem, 8vw, 6.25rem) var(--ds-gutter);
+}
+.ds-hero-banner-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--ds-showcase);
+  margin-inline: auto;
+}
+.ds-hero-banner > :not(.ds-hero-grid) { position: relative; z-index: 1 }
+.ds-hero-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ds-ink);
+  pointer-events: none;
+  z-index: 0;
+}
+.ds-hero-banner[data-align=center] { text-align: center }
+.ds-hero-banner[data-align=center] h1,
+.ds-hero-banner[data-align=center] h1 + p { margin-inline: auto }
+.ds-hero-banner[data-align=center] .ds-actions { justify-content: center }
+
+/* Swiss 2-column section header (suiss.app/ui editorial cadence) */
+.ds-section-head {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--ds-space-3) var(--ds-space-6);
+  align-items: baseline;
+  margin-bottom: var(--ds-space-6);
+}
+.ds-section-head h2 {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.ds-section-head p {
+  margin-top: var(--ds-space-3);
+  max-width: 32em;
+  color: var(--ds-muted);
+  font-size: var(--ds-size-reading);
+  line-height: 1.5;
+}
+.ds-section-index {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  color: var(--ds-muted);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 820px) {
+  .ds-section-head { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-2) }
+}
+
+/* Sections */
 .ds-section { margin-top: var(--ds-space-8); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
-/* Anything a link jumps to lands below the fixed bar. */
 .ds :target { scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
-.ds-section > h2 { margin-bottom: var(--ds-space-4); font-size: var(--ds-size-heading); font-weight: 600; line-height: 1.3; letter-spacing: -.01em }
+.ds-section > h2 { margin-bottom: var(--ds-space-4); font-size: var(--ds-size-heading); font-weight: 600; line-height: 1.28; letter-spacing: -.015em }
 .ds-section h3 { font-weight: 600 }
+.ds-divider { border: 0; border-top: 1px solid var(--ds-edge); margin-block: var(--ds-space-7) }
 
-/* Labels: Luma's small grey line for dates, versions and captions, with tabular figures. */
+/* Labels & Status */
 .ds-label { font: 400 var(--ds-size-label)/1.4 var(--ds-sans); letter-spacing: 0; color: var(--ds-muted); font-variant-numeric: tabular-nums }
 .ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-4); margin-top: var(--ds-space-5); list-style: none; padding: 0 }
 .ds-meta + * { margin-top: var(--ds-space-7) }
 .ds-dot, .ds-feedback[data-status]::before { display: inline-block; width: .5rem; height: .5rem; margin-right: var(--ds-space-2); border-radius: 50%; background: var(--ds-status, var(--ds-accent)); vertical-align: .05em }
 .ds-feedback[data-status]::before { content: "" }
 
-/* Status: a dot or an icon in the status color, always before the words that name the status. */
 [data-status=success] { --ds-status: var(--ds-success) }
 [data-status=warning] { --ds-status: var(--ds-warning) }
 [data-status=error] { --ds-status: var(--ds-error) }
 [data-status=info] { --ds-status: var(--ds-info) }
 [data-status=neutral] { --ds-status: var(--ds-neutral) }
 
-/* ─── Masthead and footer ────────────────────────────────────────────── */
-/* Luma's nav bar, fixed: 52px, 16px from the window's edges, on Luma's translucent page color
-   that blurs what scrolls under it. A hairline appears once the page has scrolled (ds.js sets
-   data-scrolled). The wordmark goes home; up to three items follow, each an icon before its
-   words; more go in a menu. At the end, one page link and the sound and theme switches. */
+/* ─── Masthead (44px Apple / suiss / reacticx translucent top bar) ────── */
 .ds-masthead {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   display: flex;
   align-items: center;
   gap: 0 var(--ds-space-5);
   min-height: var(--ds-bar);
   margin-inline: calc(-1 * var(--ds-gutter));
-  padding-inline: var(--ds-space-4);
-  border-bottom: 1px solid transparent;
+  /* The bar's items line up with the showcase edge on wide screens. */
+  padding-inline: max(clamp(1rem, 3vw, 2rem), calc((100% - var(--ds-showcase)) / 2));
+  border-bottom: 1px solid var(--ds-edge);
   background: var(--ds-material);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
@@ -228,32 +310,31 @@
   font-weight: 500;
 }
 .ds-masthead[data-scrolled] { border-bottom-color: var(--ds-rule) }
-.ds-masthead a, .ds-menu > summary { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-muted); text-decoration: none; white-space: nowrap; cursor: pointer }
+.ds-masthead a, .ds-menu > summary { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-muted); text-decoration: none; white-space: nowrap; cursor: pointer; transition: color var(--ds-ease) }
 .ds-masthead a:hover, .ds-masthead a[aria-current], .ds-menu > summary:hover, .ds-menu[open] > summary, .ds-menu:has([aria-current]) > summary { color: var(--ds-ink) }
-.ds-masthead nav { display: flex; align-items: center; gap: 0 var(--ds-space-5); margin-left: var(--ds-space-4); margin-right: auto }
-.ds-masthead nav .ds-icon { width: 1.125em; height: 1.125em; margin-inline-end: .375rem; vertical-align: -.2em }
-.ds .ds-wordmark { color: var(--ds-ink); font-size: 1rem; font-weight: 700; letter-spacing: -.03em }
+.ds-masthead nav { display: flex; align-items: center; gap: 0 var(--ds-space-4); margin-left: var(--ds-space-3); margin-right: auto; min-width: 0 }
+.ds-masthead nav .ds-icon { width: 1.05em; height: 1.05em; margin-inline-end: .32rem; vertical-align: -.15em }
+.ds .ds-wordmark { color: var(--ds-ink); font-size: .9375rem; font-weight: 700; letter-spacing: -.03em }
 .ds-masthead > .ds-wordmark:has(+ :not(nav)) { margin-right: auto }
-.ds-masthead > nav ~ a:not(.ds-wordmark) { color: var(--ds-ink) }
-/* On narrow screens, like Luma's, the bar stays one row: items show only their icons (their words
-   stay for screen readers), and on a phone the page link steps out. */
-@media (max-width: 640px) {
-  .ds-masthead nav { gap: 0 var(--ds-space-5); margin-left: var(--ds-space-2) }
+.ds-masthead > nav ~ a:not(.ds-wordmark) { color: var(--ds-muted) }
+.ds-masthead > nav ~ a:not(.ds-wordmark):hover { color: var(--ds-ink) }
+@media (max-width: 920px) {
+  .ds-masthead nav { gap: 0 var(--ds-space-3); margin-left: var(--ds-space-2) }
   .ds-masthead nav > a, .ds-masthead nav > .ds-menu > summary { font-size: 0 }
-  .ds-masthead nav > a > .ds-icon, .ds-masthead nav > .ds-menu > summary > .ds-icon:first-child { width: 1.25rem; height: 1.25rem; margin: 0 }
+  .ds-masthead nav > a > .ds-icon, .ds-masthead nav > .ds-menu > summary > .ds-icon:first-child { width: 1.125rem; height: 1.125rem; margin: 0 }
   .ds-masthead nav > .ds-menu > summary > .ds-icon:last-child { width: .75rem; height: .75rem }
 }
-@media (max-width: 400px) {
-  .ds-masthead { gap: 0 var(--ds-space-3); padding-inline: var(--ds-space-3) }
-  .ds-masthead nav { gap: 0 var(--ds-space-4) }
+@media (max-width: 480px) {
+  .ds-masthead { gap: 0 var(--ds-space-2); padding-inline: var(--ds-space-3) }
+  .ds-masthead nav { gap: 0 var(--ds-space-2) }
   .ds-masthead > nav ~ a:not(.ds-wordmark) { display: none }
-  .ds-menu-panel { position: fixed; top: calc(var(--ds-bar) - var(--ds-space-1)); left: var(--ds-space-3); right: var(--ds-space-3); width: auto; min-width: 0 }
+  .ds-theme, .ds-sound { margin-inline: 0 }
+  .ds-menu-panel { position: fixed; top: calc(var(--ds-bar) + var(--ds-space-1)); left: var(--ds-space-3); right: var(--ds-space-3); width: auto; min-width: 0 }
 }
-.ds-theme, .ds-sound { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline: calc(-1 * var(--ds-space-3)); border: 0; border-radius: 50%; color: var(--ds-muted); background: transparent; font: inherit; font-size: 1.125rem; cursor: pointer }
-.ds-theme:hover, .ds-sound:hover { color: var(--ds-ink) }
+.ds-theme, .ds-sound { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline: calc(-1 * var(--ds-space-2)); border: 0; border-radius: 50%; color: var(--ds-muted); background: transparent; font: inherit; font-size: 1.05rem; cursor: pointer }
+.ds-theme:hover, .ds-sound:hover { color: var(--ds-ink); background: var(--ds-hover) }
 
-/* The menu: the bar's overflow, after Luma's dropdowns. A summary like any bar item with a
-   chevron after it, opening an elevated card of links, each an icon tile, a name and one line. */
+/* Dropdown menu */
 .ds-menu { position: relative }
 .ds-menu > summary { list-style: none }
 .ds-menu > summary::-webkit-details-marker { display: none }
@@ -263,40 +344,329 @@
   position: absolute;
   top: calc(100% + var(--ds-space-1));
   left: calc(-1 * var(--ds-space-3));
-  z-index: 11;
+  z-index: 21;
   display: grid;
   gap: var(--ds-space-1);
   width: max-content;
   min-width: 17rem;
   padding: var(--ds-space-2);
-  border: 1px solid var(--ds-rule);
+  border: 1px solid var(--ds-edge);
   border-radius: var(--ds-radius-media);
   background: var(--ds-elevated);
   box-shadow: var(--ds-lift);
 }
-.ds-menu-panel a { display: grid; grid-template-columns: 2.25rem auto; align-items: center; gap: 0 var(--ds-space-3); padding: var(--ds-space-2); border-radius: var(--ds-radius-control); color: var(--ds-ink); white-space: normal }
-.ds-menu-panel a:hover, .ds-menu-panel a[aria-current] { background: var(--ds-rule) }
-.ds-menu-panel .ds-icon { grid-row: span 2; display: block; box-sizing: content-box; width: 1.125rem; height: 1.125rem; margin: 0; padding: .5625rem; border-radius: var(--ds-radius-control); background: var(--ds-rule); color: var(--ds-ink) }
+.ds-menu-panel a { display: grid; grid-template-columns: 2.25rem auto; align-items: center; gap: 0 var(--ds-space-3); padding: var(--ds-space-2); border-radius: var(--ds-radius-field); color: var(--ds-ink); white-space: normal }
+.ds-menu-panel a:hover, .ds-menu-panel a[aria-current] { background: var(--ds-hover) }
+.ds-menu-panel .ds-icon { grid-row: span 2; display: block; box-sizing: content-box; width: 1.125rem; height: 1.125rem; margin: 0; padding: .5625rem; border-radius: var(--ds-radius-field); background: var(--ds-surface); color: var(--ds-ink) }
 .ds-menu-panel strong { font-weight: 500 }
 .ds-menu-panel small { color: var(--ds-muted); font-size: .8125rem; font-weight: 400; line-height: 1.35 }
 
-/* The sound switch shows the speaker while sound is on and the muted speaker while it is off. */
 .ds-sound[aria-pressed=false] > [data-icon=volume], .ds-sound:not([aria-pressed=false]) > [data-icon=volume-off] { display: none }
 
-/* Luma's footer: a hairline, then small grey words at both ends. */
-.ds-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-2) var(--ds-space-5); margin-top: var(--ds-space-9); padding-block: var(--ds-space-5) var(--ds-space-7); border-top: 1px solid var(--ds-rule); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-sans) }
+/* Local nav: a library's own pages, on a second bar under the stack bar. The library's name
+   leads in ink; its pages follow at the end, the current one in ink. */
+.ds-subnav {
+  position: sticky;
+  top: var(--ds-bar);
+  z-index: 19;
+  display: flex;
+  align-items: center;
+  gap: 0 var(--ds-space-5);
+  min-height: var(--ds-bar);
+  margin-inline: calc(-1 * var(--ds-gutter));
+  padding-inline: max(clamp(1rem, 3vw, 2rem), calc((100% - var(--ds-showcase)) / 2));
+  border-bottom: 1px solid var(--ds-rule);
+  background: var(--ds-material);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  font-size: var(--ds-size-nav);
+  font-weight: 500;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ds-subnav > :first-child { margin-right: auto; color: var(--ds-ink); font-size: var(--ds-size-reading); font-weight: 600; letter-spacing: -.015em }
+.ds-subnav a { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-muted); text-decoration: none; white-space: nowrap; transition: color var(--ds-ease) }
+.ds-subnav a:hover, .ds-subnav a[aria-current] { color: var(--ds-ink) }
+.ds-subnav > :first-child:is(a) { color: var(--ds-ink) }
+.ds-subnav a[aria-current]:not(:first-child) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em }
+.ds-subnav ~ :is(main, .ds-docs-shell) .ds-docs-sidebar { top: calc(2 * var(--ds-bar) + 2rem) }
+.ds-subnav ~ * :target, .ds-subnav ~ * .ds-section { scroll-margin-top: calc(2 * var(--ds-bar) + var(--ds-space-5)) }
+
+/* Stats: figures people check at a glance, a number over one muted line, between hairlines. */
+.ds-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0 var(--ds-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--ds-rule);
+}
+.ds-stats > li { display: flex; flex-direction: column; gap: var(--ds-space-2); padding-block: var(--ds-space-5) var(--ds-space-6); border-top: 1px solid var(--ds-rule) }
+.ds-stats strong { font-size: var(--ds-size-title); font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.ds-stats span { max-width: 18em; color: var(--ds-muted); font-size: var(--ds-size-small); line-height: 1.45 }
+
+/* Link rows: the numbered list of where to go next, on the section head's two columns. */
+.ds-links { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ds-rule) }
+.ds-links > li { border-top: 1px solid var(--ds-rule) }
+.ds-links a {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-space-1) var(--ds-space-6);
+  padding-block: var(--ds-space-5);
+  color: var(--ds-ink);
+  text-decoration: none;
+}
+.ds-links .ds-label { font-variant-numeric: tabular-nums }
+.ds-links strong { display: block; font-size: var(--ds-size-title); font-weight: 600; line-height: 1.1; letter-spacing: -.03em }
+.ds-links small { display: block; margin-top: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-small); line-height: 1.45 }
+.ds-links a > .ds-icon { box-sizing: content-box; width: 1rem; height: 1rem; margin: 0; padding: .625rem; border: 1px solid var(--ds-rule); border-radius: 50%; color: var(--ds-muted); transition: color var(--ds-ease), background-color var(--ds-ease), border-color var(--ds-ease) }
+.ds-links a:hover > .ds-icon { color: var(--ds-ink); border-color: var(--ds-faint); background: var(--ds-hover) }
+.ds-links a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em }
+.ds-links[data-size=compact] strong { font-size: var(--ds-size-heading); letter-spacing: -.015em }
+.ds-links[data-size=compact] a { grid-template-columns: minmax(0, 1fr) auto; padding-block: var(--ds-space-4) }
+@media (max-width: 820px) {
+  .ds-links a { grid-template-columns: minmax(0, 1fr) auto }
+  .ds-links a > .ds-label { grid-column: 1 / -1 }
+  .ds-links strong { font-size: var(--ds-size-heading); letter-spacing: -.015em }
+}
+
+/* Closer: the page's last word before the footer. A surface band with the next step on the
+   left and a few compact link rows on the right. */
+.ds-closer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--ds-space-6) var(--ds-space-8);
+  align-items: start;
+  margin-top: var(--ds-space-9);
+  padding: clamp(var(--ds-space-6), 5vw, var(--ds-space-8));
+  border-radius: var(--ds-radius-bento);
+  background: var(--ds-surface);
+}
+.ds-closer h2 { margin-top: var(--ds-space-3); font-size: clamp(2rem, 1.4rem + 2vw, 2.85rem); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance }
+.ds-closer h2 + p { margin-top: var(--ds-space-4); max-width: 28em; color: var(--ds-muted) }
+.ds-closer .ds-actions { margin-top: var(--ds-space-6) }
+.ds-closer .ds-links { border-bottom-color: color-mix(in srgb, var(--ds-ink) 10%, transparent) }
+.ds-closer .ds-links > li { border-top-color: color-mix(in srgb, var(--ds-ink) 10%, transparent) }
+@media (max-width: 820px) { .ds-closer { grid-template-columns: minmax(0, 1fr) } }
+
+/* Feature tile: an icon, a short name and one muted sentence, in a bento tile. */
+.ds-bento-tile > .ds-icon:first-child { width: 1.25rem; height: 1.25rem; margin: 0 0 var(--ds-space-6); color: var(--ds-ink) }
+.ds-bento-tile[data-span="3"] { grid-column: span 3 }
+
+/* Footer */
+.ds-footer { max-width: var(--ds-showcase); margin-inline: auto }
+.ds-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-2) var(--ds-space-5); margin-top: var(--ds-space-9); padding-block: var(--ds-space-5) var(--ds-space-7); border-top: 1px solid var(--ds-edge); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-sans) }
 .ds-footer ul { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-5); margin: 0; padding: 0; list-style: none }
 .ds-footer li + li { margin-top: 0 }
 .ds-footer a { color: var(--ds-muted); text-decoration: none }
 .ds-footer a:hover { color: var(--ds-ink) }
 
-/* ─── Cards ──────────────────────────────────────────────────────────── */
-/* Luma's card: the surface with a hairline edge and a 12px radius. Figures, tiles and code all
-   sit on one. */
+/* ─── Calm Documentation Shell (reacticx.com-inspired tick sidebar) ──── */
+.ds-docs-shell {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: var(--ds-showcase);
+  margin-inline: auto;
+  align-items: start;
+}
+.ds-docs-sidebar {
+  position: sticky;
+  top: calc(var(--ds-bar) + 2rem);
+  max-height: calc(100vh - var(--ds-bar) - 3rem);
+  overflow-y: auto;
+  padding-bottom: var(--ds-space-6);
+  font-size: var(--ds-size-small);
+}
+.ds-docs-group + .ds-docs-group { margin-top: var(--ds-space-5) }
+.ds-docs-group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-2);
+  color: var(--ds-muted);
+  font-size: var(--ds-size-label);
+  font-weight: 500;
+}
+.ds-docs-group-title .ds-icon { width: .95em; height: .95em; margin: 0 }
+.ds-docs-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.ds-docs-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: .3rem 0;
+  color: var(--ds-muted);
+  text-decoration: none;
+  font-size: .875rem;
+  line-height: 1.4;
+  transition: color var(--ds-ease);
+}
+/* Fine horizontal ruler tick (reacticx.com craft detail) */
+.ds-docs-nav a::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 1px;
+  background: var(--ds-rule);
+  transition: width var(--ds-ease), background-color var(--ds-ease);
+}
+.ds-docs-nav a:hover { color: var(--ds-ink) }
+.ds-docs-nav a:hover::before { width: 14px; background: var(--ds-muted) }
+.ds-docs-nav a[aria-current="true"],
+.ds-docs-nav a[aria-current="page"],
+.ds-docs-nav a[aria-current="location"] {
+  color: var(--ds-accent-text);
+  font-weight: 500;
+}
+.ds-docs-nav a[aria-current="true"]::before,
+.ds-docs-nav a[aria-current="page"]::before,
+.ds-docs-nav a[aria-current="location"]::before {
+  width: 18px;
+  height: 1.5px;
+  background: var(--ds-accent);
+}
+.ds-docs-main { min-width: 0 }
+.ds-docs-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  padding-bottom: var(--ds-space-5);
+  border-bottom: 1px solid var(--ds-edge);
+}
+.ds-docs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-4);
+}
+.ds-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 2rem;
+  padding: 0 var(--ds-space-3);
+  border: 1px solid var(--ds-edge);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font: 500 var(--ds-size-label)/1 var(--ds-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ds-ease), border-color var(--ds-ease);
+}
+.ds-chip-btn:hover { background: var(--ds-hover); border-color: var(--ds-rule) }
+.ds-chip-btn .ds-icon { width: .95em; height: .95em; margin: 0; color: var(--ds-muted) }
+@media (max-width: 960px) {
+  .ds-docs-shell { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-6) }
+  .ds-docs-sidebar { position: static; max-height: none; display: flex; flex-wrap: wrap; gap: var(--ds-space-4) var(--ds-space-6); padding: var(--ds-space-4); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+  .ds-docs-group + .ds-docs-group { margin-top: 0 }
+}
+
+/* ─── Vector Bento Grid (suiss.app/ui exact surface & tight 12px gap) ── */
+.ds-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--ds-space-3);
+  list-style: none;
+  padding: 0;
+}
+.ds-bento-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-column: span 4;
+  padding: 1.5rem 1.75rem;
+  border: 0;
+  border-radius: var(--ds-radius-bento);
+  background: var(--ds-surface);
+  overflow: hidden;
+  transition: background-color var(--ds-ease);
+}
+.ds-bento-tile:hover { background: color-mix(in srgb, var(--ds-surface) 92%, var(--ds-ink) 4%) }
+.ds-bento-tile[data-span="6"] { grid-column: span 6 }
+.ds-bento-tile[data-span="8"] { grid-column: span 8 }
+.ds-bento-tile[data-span="12"] { grid-column: span 12 }
+.ds-bento-tile[data-rows="2"] { grid-row: span 2 }
+.ds-bento-stage {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  margin-block: var(--ds-space-4);
+}
+.ds-bento-tile[data-span="8"] .ds-bento-stage { min-height: 13.5rem }
+.ds-bento-stage > .ds-vector {
+  width: auto;
+  max-width: 100%;
+  height: 11rem;
+  aspect-ratio: 4 / 3;
+}
+.ds-bento-tile[data-span="8"] .ds-bento-stage > .ds-vector { height: 13rem }
+.ds-bento-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2) }
+.ds-bento-tile h3 { margin-top: var(--ds-space-2); font-size: 1.125rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em }
+.ds-bento-tile h3 a { color: var(--ds-ink); text-decoration: none }
+.ds-bento-tile h3 a::after { content: ""; position: absolute; inset: 0 }
+.ds-bento-tile p { margin-top: var(--ds-space-1); color: var(--ds-muted); font-size: var(--ds-size-small); line-height: 1.48 }
+@media (max-width: 900px) {
+  .ds-bento { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  .ds-bento-tile, .ds-bento-tile[data-span="4"], .ds-bento-tile[data-span="6"] { grid-column: span 3 }
+  .ds-bento-tile[data-span="8"], .ds-bento-tile[data-span="12"] { grid-column: span 6 }
+}
+@media (max-width: 600px) {
+  .ds-bento { grid-template-columns: minmax(0, 1fr) }
+  .ds-bento-tile, .ds-bento-tile[data-span] { grid-column: span 1; grid-row: span 1 }
+}
+
+/* ─── Calm FAQ / Accordion (reacticx.com style) ──────────────────────── */
+.ds-accordion { display: grid; gap: var(--ds-space-3) }
+.ds-accordion details {
+  border: 1px solid var(--ds-edge);
+  border-radius: var(--ds-radius-media);
+  background: var(--ds-surface);
+  transition: border-color var(--ds-ease);
+}
+.ds-accordion details:hover { border-color: var(--ds-rule) }
+.ds-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-4) var(--ds-space-5);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.ds-accordion summary::-webkit-details-marker { display: none }
+.ds-accordion summary::after {
+  content: "+";
+  flex: none;
+  color: var(--ds-muted);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform var(--ds-ease);
+}
+.ds-accordion details[open] summary::after { transform: rotate(45deg) }
+.ds-accordion details > :not(summary) {
+  padding: 0 var(--ds-space-5) var(--ds-space-4);
+  color: var(--ds-muted);
+  font-size: var(--ds-size-small);
+  line-height: 1.55;
+}
+
+/* ─── Cards & Figures ────────────────────────────────────────────────── */
 .ds-media { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
 .ds-media > img { width: 100%; height: 100%; object-fit: cover }
-/* An annotation: a short note in the accent with a leader line, placed on the figure at --x and
-   --y (percentages of the card). It points at a detail; it never carries the only copy of a fact. */
 .ds-note {
   position: absolute;
   left: var(--x, 50%);
@@ -313,7 +683,6 @@
 @container (max-width: 34rem) { .ds-note { display: none } }
 .ds-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); min-height: var(--ds-target); margin-top: var(--ds-space-2) }
 
-/* Tiles: Luma's grid of cards, one idea each. */
 .ds-grid { display: grid; grid-template-columns: repeat(var(--ds-cols, 3), minmax(0, 1fr)); gap: var(--ds-space-4); list-style: none; padding: 0 }
 .ds-grid[data-columns="2"] { --ds-cols: 2 }
 .ds-grid[data-columns="4"] { --ds-cols: 4 }
@@ -327,9 +696,8 @@
 }
 
 /* ─── Index list and table ───────────────────────────────────────────── */
-/* Luma's event list: the date in grey above or beside the title, rows on hairlines. */
-.ds-index { list-style: none; padding: 0; border-bottom: 1px solid var(--ds-rule) }
-.ds-index > li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--ds-space-1) var(--ds-space-5); padding-block: var(--ds-space-4); border-top: 1px solid var(--ds-rule) }
+.ds-index { list-style: none; padding: 0; border-bottom: 1px solid var(--ds-edge) }
+.ds-index > li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--ds-space-1) var(--ds-space-5); padding-block: var(--ds-space-4); border-top: 1px solid var(--ds-edge) }
 .ds-index .ds-label { padding-top: .15em }
 .ds-index h3 { font-weight: 600 }
 .ds-index p { margin-top: var(--ds-space-1); color: var(--ds-muted) }
@@ -337,24 +705,21 @@
 
 .ds-table { width: 100%; border-collapse: collapse; font-size: var(--ds-size-small); font-variant-numeric: tabular-nums }
 .ds-table th { font: 500 var(--ds-size-label)/1.4 var(--ds-sans); color: var(--ds-muted); text-align: left }
-.ds-table :where(th, td) { padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-3) 0; border-bottom: 1px solid var(--ds-rule); vertical-align: top }
+.ds-table :where(th, td) { padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-3) 0; border-bottom: 1px solid var(--ds-edge); vertical-align: top }
 .ds-table tbody th { font: inherit; color: var(--ds-ink) }
 .ds-table-scroll { overflow-x: auto }
 
-/* ─── Controls ───────────────────────────────────────────────────────── */
-/* Luma's buttons: 8px corners, 15px medium words. The primary one is inverted (ink); the
-   secondary one (.ds-more) is an 8% wash of ink with grey words and an arrow after them. */
-.ds-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2); min-height: var(--ds-target); padding: 0 var(--ds-space-4); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-on-action); background: var(--ds-action); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none; cursor: pointer }
+/* ─── Controls (Apple / suiss pill buttons & clean rounded fields) ───── */
+.ds-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2); min-height: var(--ds-target); padding: 0 var(--ds-space-5); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-on-action); background: var(--ds-action); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none; cursor: pointer }
 .ds a.ds-button { color: var(--ds-on-action); text-decoration: none }
-.ds-button:hover { opacity: .86 }
-.ds .ds-more { display: inline-flex; align-items: center; min-height: var(--ds-target); padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none }
-.ds .ds-more:hover { color: var(--ds-ink) }
+.ds-button:hover { opacity: .88 }
+.ds .ds-more { display: inline-flex; align-items: center; min-height: var(--ds-target); padding: 0 var(--ds-space-5); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-control); color: var(--ds-ink); background: var(--ds-secondary); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none }
+.ds .ds-more:hover { background: var(--ds-hover) }
 .ds-more > .ds-icon { order: 1; width: .9em; height: .9em; margin: 0 0 0 var(--ds-space-2) }
 
-/* Luma's field: a card-colored box with a hairline edge that turns to the accent while focused. */
 .ds-form { margin-top: var(--ds-space-7) }
 .ds-form label { display: block; font-size: var(--ds-size-small); font-weight: 500 }
-.ds-input { display: flex; align-items: center; max-width: 24em; margin-top: var(--ds-space-2); padding-left: var(--ds-space-3); border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-control); background: var(--ds-surface) }
+.ds-input { display: flex; align-items: center; max-width: 24em; margin-top: var(--ds-space-2); padding-left: var(--ds-space-3); border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-field); background: var(--ds-surface) }
 .ds-input:hover { border-color: var(--ds-faint) }
 .ds-input:focus-within { border-color: var(--ds-accent) }
 .ds-input:has(input[aria-invalid=true]) { border-color: var(--ds-error) }
@@ -363,31 +728,30 @@
 .ds-input input:focus-visible { outline: none }
 .ds-input:has(input:focus-visible) { outline: 2px solid var(--ds-accent); outline-offset: 2px }
 .ds-input input[aria-invalid=true] { text-decoration: underline wavy var(--ds-error) 1px; text-underline-offset: .25em }
-.ds-input button { flex: none; width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: transparent; font: inherit; cursor: pointer }
+.ds-input button { flex: none; width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; border-radius: var(--ds-radius-field); color: var(--ds-muted); background: transparent; font: inherit; cursor: pointer }
 .ds-input button:hover { color: var(--ds-ink) }
 .ds-help { margin-top: var(--ds-space-3); color: var(--ds-muted); font-size: var(--ds-size-small) }
 .ds-feedback { display: block; margin-top: var(--ds-space-2); font-size: var(--ds-size-small) }
 .ds-feedback:empty { display: none }
 
 .ds-code { position: relative; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
-.ds-code pre { padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; font: 400 var(--ds-size-code)/1.6 var(--ds-sans); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
-.ds-code pre code { font: inherit }
-.ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-small)/1 var(--ds-sans); cursor: pointer }
-.ds-code button:hover { color: var(--ds-ink) }
+.ds-code pre { padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; font: 400 var(--ds-size-code)/1.65 var(--ds-sans); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
+.ds-code pre code { font: inherit; padding: 0; border: 0; background: transparent }
+.ds-code button { position: absolute; top: var(--ds-space-3); right: var(--ds-space-3); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-pill); color: var(--ds-muted); background: var(--ds-elevated); font: 500 var(--ds-size-label)/1 var(--ds-sans); cursor: pointer }
+.ds-code button:hover { color: var(--ds-ink); border-color: var(--ds-rule) }
 
 .ds-pager { display: inline-flex; gap: var(--ds-space-2); border-radius: var(--ds-radius-pill) }
-.ds-pager button { width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; border-radius: 50%; color: var(--ds-muted); background: var(--ds-rule); font: 400 1.1rem/1 var(--ds-sans); cursor: pointer }
-.ds-pager button:hover { color: var(--ds-ink) }
+.ds-pager button { width: var(--ds-target); height: var(--ds-target); padding: 0; border: 1px solid var(--ds-edge); border-radius: 50%; color: var(--ds-muted); background: var(--ds-surface); font: 400 1.1rem/1 var(--ds-sans); cursor: pointer }
+.ds-pager button:hover { color: var(--ds-ink); border-color: var(--ds-rule) }
 
 @media (prefers-reduced-motion: no-preference) {
   .ds-button, .ds-more, .ds-pager button, .ds-input, .ds-theme, .ds-sound { transition: transform var(--ds-ease), color var(--ds-ease), background-color var(--ds-ease), border-color var(--ds-ease), opacity var(--ds-ease) }
   .ds-button:active, .ds-more:active, .ds-pager button:active, .ds-theme:active, .ds-sound:active { transform: scale(.97) }
 }
 
-/* Icons from @hugocxl/icons (Stroke): before the words of a link, button or label, or alone in an icon button. */
+/* Icons from @hugocxl/icons (Stroke) */
 .ds-icon { display: inline-block; width: 1em; height: 1em; margin-inline-end: var(--ds-space-2); vertical-align: -.125em; flex: none }
 :is(.ds-theme, .ds-sound, .ds-pager button, .ds-input button) > .ds-icon { margin: 0 }
-/* Colored icons: a hue names a kind of thing (a language, a file type, a brand), a status names a state. */
 .ds-icon[data-status] { color: var(--ds-status) }
 .ds-icon[data-color=red] { color: var(--ds-red) }
 .ds-icon[data-color=orange] { color: var(--ds-orange) }
@@ -400,8 +764,10 @@
 .ds-icon[data-color=purple] { color: var(--ds-purple) }
 .ds-icon[data-color=pink] { color: var(--ds-pink) }
 .ds-icon[data-color=brown] { color: var(--ds-brown) }
+.ds-icon[data-color=cranberry] { color: var(--ds-cranberry) }
+.ds-icon[data-color=barney] { color: var(--ds-barney) }
 
-/* Vectors from @hugocxl/vectors: a 4:3 line illustration in place of a drawing, in ink. */
+/* Vectors from @hugocxl/vectors */
 .ds-vector { display: block; color: var(--ds-ink) }
 .ds-vector[hidden] { display: none }
 .ds-media > .ds-vector { width: auto; height: 82%; max-width: 92%; aspect-ratio: 4 / 3 }
