@@ -583,10 +583,17 @@ def notif_bell(s, x=0, y=0, z=0, k=1.0, ink=EDGE, clapper=True):
     prof = [(.5, 0), (34*k, 0), (35*k, 2*k), (33*k, 5*k), (28.5*k, 13*k), (25.5*k, 28*k), (24*k, 46*k), (19*k, 57*k),
             (10*k, 63*k), (.5, 64*k)]
     turned(s, [(r, h) for r, h in prof], x, y, z0, ink, steps=4)
+    s.ellipse(x, y, z0 + 2.4*k, 34.6*k, 34.6*k, DETAIL, -45, 135)
     s.ellipse(x, y, z0 + 5*k, 33.2*k, 33.2*k, DETAIL, -45, 135)
     s.ellipse(x, y, z0 + 13*k, 28.7*k, 28.7*k, DETAIL, -45, 135)
+    for a in range(-36, 130, 12):
+        s.ellipse(x + 27.6*k*cos(radians(a)), y + 27.6*k*sin(radians(a)), z0 + 18*k, 1.1*k, 1.1*k, DETAIL)
+    s.ellipse(x, y, z0 + 23*k, 26.5*k, 26.5*k, DETAIL, -45, 135)
     s.ellipse(x, y, z0 + 44*k, 24.3*k, 24.3*k, GUIDE, -45, 135)
-    s.tube([(x + 6*k*cos(radians(a)), y, z0 + 64*k + 6*k*sin(radians(a))) for a in range(0, 181, 15)], 1.6*k, ink)
+    s.ellipse(x, y, z0 + 50*k, 22.6*k, 22.6*k, DETAIL, -45, 135)
+    s.ellipse(x, y, z0 + 53*k, 21*k, 21*k, DETAIL, -45, 135)
+    s.disk(x, y, z0 + 62.5*k, 6*k, 6*k, 3*k, ink)
+    s.tube([(x + 6*k*cos(radians(a)), y, z0 + 66*k + 6*k*sin(radians(a))) for a in range(0, 181, 15)], 1.6*k, ink)
     return z0
 
 
