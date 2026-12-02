@@ -1,20 +1,21 @@
-from geometry import DETAIL, EDGE, oval, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import panel, rect
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, slab
 
-DESCRIPTION = "A timeline card shows three dated event nodes and a lock badge on its upper edge."
+DESCRIPTION = "A printed incident timeline lies sealed under a locked glass display case, its key event marked in bold."
 
 
 def draw(s):
-    face = lambda u, h: (u - h * .5, -u * .72, h)
-    panel(s, rounded(0, 0, 78, 50, 3), face, 4)
-    s.line([face(8, 23), face(70, 23)], EDGE)
-    for x, length in ((17, 13), (39, 10), (61, 13)):
-        s.face([face(u, v) for u, v in oval(x, 23, 3.8, 3.8, count=24)[:-1]])
-        s.line([face(x, 27), face(x, 31)], DETAIL)
-        rect(s, face, x - 4.6, 31, 9.2, 9, 1, DETAIL)
-        s.line([face(x - 4.5, 37), face(x + 4.5, 37)], DETAIL)
-        s.line([face(x - 2, 39), face(x - 2, 42)], EDGE)
-        s.line([face(x + 2, 39), face(x + 2, 42)], EDGE)
-        s.line([face(x - 6, 13), face(x - 6 + length, 13)], DETAIL)
-    badge(s, "lock", *face(76, 48), 13)
+    base = block(s, 0, 0, 0, 150, 70, 10, 2)
+    sh = slab(s, 10, 10, 10, 130, 50, .6)
+    sh.line([(8, 25), (122, 25)], DETAIL)
+    for i, u in enumerate((14, 42, 70, 98, 116)):
+        sh.oval(u, 25, 3, 3, BOLD if i == 2 else DETAIL)
+        sh.line([(u, 25 - 6 if i % 2 else 25 + 6), (u, 25 - 14 if i % 2 else 25 + 14)], DETAIL)
+        sh.rows(u - 6, 25 - 18 if i % 2 else 25 + 20, (14,), 4)
+    gl = [(4, 4, 10), (146, 4, 10), (146, 66, 10), (4, 66, 10)]
+    for a in gl:
+        s.line([a, (a[0], a[1], 40)], DETAIL)
+    s.line([(x, y, 40) for x, y, _ in gl] + [(4, 4, 40)], EDGE)
+    s.line([(4, 66, 10), (146, 66, 10), (146, 4, 10)], EDGE)
+    lock = block(s, 70, 66, 2, 10, 2, 8, 1, BOLD)
+    del lock, base

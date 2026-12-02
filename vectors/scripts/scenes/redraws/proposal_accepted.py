@@ -1,31 +1,20 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import folded_sheet, rule, upright_face
+from geometry import BOLD
+from scenes.redraws._s6 import circle, panel, slab, spanel
 
-DESCRIPTION = "A check badge overlaps the heading of a proposal tucked into a presentation folder."
+DESCRIPTION = "A desk tray holds three proposals, the chosen one lifted out on top with a bold approval stamp."
 
 
 def draw(s):
-    def point(x, z):
-        return .81*x, -.19*x - .40*z, .88*z
-
-    # The folder back and pocket hold the proposal at its bottom edge.
-    upright_face(s, point, rounded(0, 0, 110, 67, 5), 7)
-
-    def sheet(x, z):
-        a, b, c = point(x + 13, z + 9)
-        return a + 1, b + 3, c + 1
-
-    folded_sheet(s, sheet, 84, 91, fold=14, depth=3)
-    rule(s, sheet, 10, 74, 37, EDGE)
-    rule(s, sheet, 10, 59, 57, DETAIL)
-    rule(s, sheet, 10, 49, 49, DETAIL)
-
-    def pocket(x, z):
-        a, b, c = point(x, z)
-        return a + 3, b + 8, c
-
-    s.face([pocket(x, z) for x, z in ((0, 0), (110, 0), (110, 33),
-                                     (70, 33), (63, 26), (43, 26), (36, 33), (0, 33))], EDGE)
-    rule(s, pocket, 13, 10, 84, DETAIL)
-    badge(s, "check", *sheet(83, 80), 15)
+    slab(s, 0, 0, 0, 84, 100, 2, 2)
+    panel(s, 0, 2, 0, 84, 14, 2)
+    spanel(s, 2, 100, 0, 98, 14, 2)
+    for k in range(3):
+        f = slab(s, 6, 8 + k*3, 2 + k*1.6, 72, 86, .8)
+        f.rows(8, 70, (40,), 5)
+    panel(s, 0, 100, 0, 84, 8, 2)
+    spanel(s, 84, 100, 0, 98, 14, 2)
+    t = slab(s, 30, 36, 16, 72, 90, .8, 0, BOLD)
+    t.rows(8, 80, (40, 50, 46, 30), 6)
+    t.rows(8, 50, (54, 50), 6)
+    t.loop([(52 + a, 20 + b) for a, b in circle(11)], BOLD)
+    t.glyph("check", 52, 20, 7, BOLD)

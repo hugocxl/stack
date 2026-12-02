@@ -1,17 +1,17 @@
-from geometry import EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import Surface, sheet
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, front, slab
 
-DESCRIPTION = "A folded-corner settings file shows three slider controls and an arrow pointing out from its right edge."
+DESCRIPTION = "A flash drive carrying a set of slider settings lies flat, its connector pointing out, one slider knob in bold."
 
 
 def draw(s):
-    edge = Surface(s, (0, 0, 0), rise=(-.38, .92))
-    x, y, z = edge.point(59, 18)
-    arrow(s, [(x, y, z), (x + 23, y - 23, z)], EDGE, head=11)
-    page = sheet(s, 63, 79, rise=(-.38, .92), depth=5)
-    for z, knob in ((53, 24), (38, 40), (23, 30)):
-        page.rules(11, z, [41], ink=EDGE)
-        s.face([page.point(x, v) for x, v in
-                ((knob - 3, z - 5), (knob + 3, z - 5),
-                 (knob + 3, z + 5), (knob - 3, z + 5))], EDGE)
+    plug = block(s, 92, 12, 3, 22, 26, 10)
+    for y in (6, 16):
+        plug.box(8, y, 6, 4, 0, DETAIL)
+    body = slab(s, 0, 0, 0, 94, 50, 16, 8)
+    for j, k in enumerate((.3, .7, .5)):
+        v = 12 + j*13
+        body.line([(10, v), (78, v)], DETAIL)
+        cap = body.raise_(10 + 68*k - 4, v - 3.5, 8, 7, 2.5, 2, BOLD if j == 1 else EDGE)
+        del cap
+    front(s, 0, 50, 0).line([(10, 8), (24, 8)], DETAIL)

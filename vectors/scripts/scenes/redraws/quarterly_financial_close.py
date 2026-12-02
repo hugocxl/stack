@@ -1,26 +1,18 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import currency_mark, printed_stroke
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, book, slab
 
-DESCRIPTION = "A ring-bound ledger groups its financial entries in four period columns and carries a check badge at the final column."
+DESCRIPTION = "A closed quarterly ledger with a ribbon lies beside a desk calculator, its equals key in bold."
 
 
 def draw(s):
-    face = lambda x, z: (x, 16 - .69 * z, z)
-    rear = ((0, -31, 0), (90, -31, 0))
-    s.face([*rear, face(90, 48), face(0, 48)], EDGE)
-    s.face([rear[1], face(90, 0), face(90, 48)], EDGE)
-    s.face([face(0, 0), face(90, 0), face(90, 48), face(0, 48)], EDGE)
-    for x in (12, 32, 52, 72):
-        y = face(x, 48)[1]
-        s.tube([(x, y - 4, 45), (x, y - 5, 50), (x, y - 2, 53),
-                (x, y + 3, 52), (x, y + 5, 47), (x, y + 5, 42)], 1.4)
-    for x in (26, 46, 66):
-        printed_stroke(s, face, [(x, 7), (x, 36)], DETAIL)
-    printed_stroke(s, face, [(7, 25), (84, 25)], EDGE)
-    printed_stroke(s, face, [(7, 12), (84, 12)], DETAIL)
-    for x in (16, 36, 56, 76):
-        currency_mark(s, face, x, 31, 3.8)
-        printed_stroke(s, face, [(x - 5, 19), (x + 5, 19)], DETAIL)
-        printed_stroke(s, face, [(x - 5, 7), (x + 5, 7)], EDGE)
-    badge(s, "check", *face(88, 9), 11)
+    c = book(s, 0, 0, 0, 62, 86, 12)
+    c.box(14, 14, 34, 16, 1.5, DETAIL)
+    c.line([(0, 70), (62, 70)], DETAIL)
+    slab(s, 30, 85, 0, 4, 18, .4, 0, BOLD)
+    calc = block(s, 76, 10, 0, 50, 72, 8, 4)
+    calc.box(6, 6, 38, 14, 2, EDGE)
+    calc.rows(14, 13, (22,), 5)
+    for j in range(4):
+        for i in range(4):
+            bold = (i, j) == (3, 3)
+            calc.raise_(6 + i*10, 26 + j*10, 8, 7, 1.8 if not bold else 1.8, 1.4, BOLD if bold else EDGE)

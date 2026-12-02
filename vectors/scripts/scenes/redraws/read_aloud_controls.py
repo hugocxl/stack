@@ -1,15 +1,15 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, printed_glyph, speaker_art
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, front, side
 
-DESCRIPTION = "A raised read-aloud toolbar pairs a loudspeaker with a play button and an integrated progress track."
+DESCRIPTION = "A portable speaker with a fabric grille has rewind, play and forward buttons on top, the play button in bold."
 
 
 def draw(s):
-    toolbar = Surface(s, (0, 22, 0), rise=(-.61, .79), back=(0, -.79, -.61))
-    toolbar.plate(rounded(0, 0, 109, 52, 8), 12)
-    toolbar.stroke([(46, 9), (46, 43)], EDGE)
-    speaker_art(toolbar, 25, 26, 29, EDGE)
-    toolbar.rect(53, 23, 29, 22, 6, EDGE)
-    printed_glyph(toolbar, "play", 67.5, 34, 12, BOLD)
-    toolbar.rules(55, 13, [44], ink=EDGE)
-    toolbar.oval(73, 13, 3, 3, EDGE)
+    t = block(s, 0, 0, 0, 120, 44, 52, 14)
+    f = front(s, 0, 44, 0)
+    for j in range(6):
+        f.line([(10, 8 + j*7), (110, 8 + j*7)], DETAIL)
+    for i in range(3):
+        b = t.raise_(30 + i*22, 12, 16, 20, 2, 4, BOLD if i == 1 else EDGE)
+        b.glyph(("back", "play", "arrow")[i], 8, 10, 5, BOLD if i == 1 else DETAIL)
+    side(s, 120, 30, 20).oval(8, 8, 3, 3, DETAIL)

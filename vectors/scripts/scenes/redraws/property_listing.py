@@ -1,21 +1,17 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, currency, rule, upright_face
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, panel
 
-DESCRIPTION = "A real-estate listing card features a large house thumbnail above its price and two details."
+DESCRIPTION = "A real-estate yard sign hangs from the arm of its post, a house printed on it and a bold listing rider on top."
 
 
 def draw(s):
-    def p(x, z):
-        return .27*x - .31*z, -.73*x, .91*z
-
-    upright_face(s, p, rounded(0, 0, 100, 91, 5), 5)
-    closed_outline(s, p, [(9, 37), (91, 37), (91, 82), (9, 82)], DETAIL)
-    chart_line(s, p, [(26, 44), (26, 59), (47, 74), (69, 59), (69, 44),
-                      (26, 44)], EDGE)
-    chart_line(s, p, [(21, 56), (47, 76), (75, 56)], EDGE)
-    chart_line(s, p, [(34, 58), (41, 58), (41, 51), (34, 51), (34, 58)], DETAIL)
-    chart_line(s, p, [(51, 44), (51, 57), (60, 57), (60, 44)], DETAIL)
-    currency(s, p, 18, 21, .92, BOLD)
-    rule(s, p, 30, 21, 22, EDGE)
-    rule(s, p, 66, 25, 19)
-    rule(s, p, 66, 17, 14)
+    block(s, 0, 0, 0, 6, 6, 120)
+    block(s, 6, 0, 108, 80, 6, 5)
+    for x in (24, 68):
+        s.line([(x, 3, 108), (x, 3, 100)], EDGE)
+    f = panel(s, 14, 4.5, 50, 64, 50, 2.4, 2)
+    f.line([(14, 18), (14, 30), (32, 42), (50, 30), (50, 18), (14, 18)], EDGE)
+    f.line([(28, 18), (28, 27), (36, 27), (36, 18)], DETAIL)
+    f.rows(12, 10, (40,), 5)
+    r = panel(s, 18, 4.5, 116, 56, 12, 2, 1, BOLD)
+    r.line([(8, 6), (48, 6)], BOLD)

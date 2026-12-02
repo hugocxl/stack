@@ -1,14 +1,12 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.systems_shapes import bezel
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import clipboard, hourglass
 
-DESCRIPTION = "A standing registration form shows three outlined entry fields and a clock badge."
+DESCRIPTION = "A registration form on a clipboard waits beside an hourglass whose sand is still running."
 
 
 def draw(s):
-    s.face([(27, 0, 0), (27, 0, 59), (27, -18, 0)], EDGE)
-    s.box(-28, -4, 0, 56, 4, 59, 2)
-    s.line([(-19, 0, 48), (0, 0, 48)], EDGE)
-    for height in (10, 22, 34):
-        bezel(s, -20, 0, height, 40, 7, DETAIL, 1.2)
-    badge(s, "clock", 28, 0, 55, 13)
+    f = clipboard(s, 0, 0, 0, 66, 88)
+    for j, w in enumerate((40, 40, 40, 24)):
+        f.line([(6, 18 + j*14), (6 + w, 18 + j*14)], DETAIL)
+        f.box(6, 9 + j*14, 44, 8, 1.2, DETAIL)
+    hourglass(s, 92, 50, 0, 13, 46)

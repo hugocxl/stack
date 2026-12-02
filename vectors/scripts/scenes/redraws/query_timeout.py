@@ -1,19 +1,13 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._kit import badge
-from scenes.redraws._w1 import laptop, prompt
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import hourglass
 
-DESCRIPTION = "A database query appears on a laptop terminal with a clock badge at the screen corner."
+DESCRIPTION = "A database stack of three disks stands beside an hourglass whose sand has fully run out, the pile in bold."
 
 
 def draw(s):
-    y = laptop(s, -36, -10)
-    prompt(s, -24, y, 33, 5)
-    s.line([(-23, y, 18), (8, y, 18)], DETAIL)
-    s.line([(-23, y, 13), (-3, y, 13)], DETAIL)
-    x, z = 15, 29
-    s.line([(a, y, b) for a, b in oval(x, z, 8, 3.5, count=32)], EDGE)
-    for level in (z - 5, z - 10):
-        s.line([(a, y, b) for a, b in oval(x, level, 8, 3.5, 180, 360, 18)], EDGE)
-    for side in (x - 8, x + 8):
-        s.line([(side, y, z), (side, y, z - 10)], EDGE)
-    badge(s, "clock", 37, -10, 50, 13)
+    for k in range(3):
+        s.disk(0, 0, k*22, 32, 32, 18)
+        s.line([(0 + 32*__import__("math").cos(a/57.3), 0 + 32*__import__("math").sin(a/57.3), k*22 + 9) for a in range(-45, 136, 10)], DETAIL)
+    hourglass(s, 76, 46, 0, 15, 54, sand=False)
+    s.line([(76 + 12*__import__("math").cos(a/57.3), 46 + 12*__import__("math").sin(a/57.3), 7) for a in range(-45, 136, 10)], BOLD)
+    s.line([(64, 46, 4), (76, 46, 12), (88, 46, 4)], BOLD)

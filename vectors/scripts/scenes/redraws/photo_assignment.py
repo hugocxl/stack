@@ -1,11 +1,13 @@
-from geometry import EDGE
-from scenes.redraws._w3 import clipboard
-from scenes.redraws._w4 import Surface, camera_emblem
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import camera, slab
 
-DESCRIPTION = "A clipped assignment sheet displays a large camera pictogram above two short instruction lines."
+DESCRIPTION = "A camera rests on an editorial brief envelope whose shot list has one item outlined in bold."
 
 
 def draw(s):
-    sheet = clipboard(s, w=79, h=93)
-    camera_emblem(Surface(s, lambda u, v: sheet.point(u, 88 - v)), 16, 24, 46)
-    sheet.rules(17, 22, (40, 28), gap=7, ink=EDGE)
+    env = slab(s, 0, 0, 0, 120, 84, 2.4, 2)
+    env.line([(0, 0), (60, 30), (120, 0)], DETAIL)
+    for j in range(4):
+        env.box(10, 50 + j*8, 5, 5, .8, BOLD if j == 1 else DETAIL)
+        env.line([(19, 52.5 + j*8), (56, 52.5 + j*8)], BOLD if j == 1 else DETAIL)
+    camera(s, 56, 30, 2.4, 54, 24, 34)

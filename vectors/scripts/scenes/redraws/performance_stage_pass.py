@@ -1,9 +1,6 @@
 from geometry import DETAIL, EDGE, rounded
 from scenes.redraws._w3 import Surface
 
-DESCRIPTION = "A short lanyard clips to a theater access pass printed with parted stage curtains."
-
-
 def curtain(face, x, v, w, h):
     """Print the proscenium and the two swept-back curtains."""
     face.rect(x, v, w, h, 2, EDGE)
@@ -16,12 +13,25 @@ def curtain(face, x, v, w, h):
             )], EDGE if fold == .46 else DETAIL)
 
 
+# Redrawn as a true isometric drawing.
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import card, portrait, slab
+
+DESCRIPTION = "A laminated backstage pass with a clip and a looped lanyard lies on a dressing table, its star in bold."
+
+
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.29, .96), back=(0, -.96, -.29))
-    s.tube([face.point(u, v, 1) for u, v in [(30, 71), (16, 86), (14, 97),
-            (19, 104), (28, 107), (37, 103), (41, 95), (39, 86), (30, 71)]], 1.7)
-    face.plate(rounded(0, 0, 61, 75, 6), 6)
-    face.rect(24, 64, 13, 5, 2.2, EDGE)
-    s.tube([face.point(30, 66, -1), face.point(30, 77, -1)], 1.5)
-    curtain(face, 9, 16, 43, 39)
-    face.rules(18, 8, [25])
+    pts = [(48, 6, 4)]
+    from math import cos, radians, sin
+    for a in range(0, 361, 15):
+        pts.append((48 + 40*sin(radians(a)), -30 - 34*(1 - cos(radians(a)))/2 + 36*(1 - cos(radians(a)))/2*0 - 30*sin(radians(a/2))**2*1.4, 1.4))
+    s.tube([(48, 4, 2)] + [(48 + 38*sin(radians(a)), 4 - 70*sin(radians(a/2))**2, 1.4) for a in range(0, 361, 15)], 2.2, EDGE)
+    slab(s, 42, -2, 2.6, 12, 10, 3, 2)
+    c = card(s, 10, 8, 0, 76, 104, 2.4, 6)
+    c.box(29, 6, 18, 5, 2.5, DETAIL)
+    c.glyph("star", 38, 34, 13, BOLD)
+    c.box(10, 56, 24, 30, 2, DETAIL)
+    portrait(c, 22, 71, 20, DETAIL)
+    c.rows(40, 62, (26, 20, 24), 7)
+    c.line([(0, 94), (76, 94)], DETAIL)
+    del pts

@@ -1,12 +1,20 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, component_art
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, slab
 
-DESCRIPTION = "One thick component tile carries a publish badge with an upward arrow on its corner."
+DESCRIPTION = "One building brick lifts off a studded baseplate, drawn in bold above the bare studs of the spot it left."
+
+
+def studs(s, x, y, z, nx, ny, ink=EDGE):
+    for j in range(ny):
+        for i in range(nx):
+            s.disk(x + 6 + i*12, y + 6 + j*12, z, 3.6, 3.6, 2.4, ink)
 
 
 def draw(s):
-    tile = Surface(s, (0, 0, 0), rise=(-.48, .88), back=(0, -.88, -.48), across=(.96, -.28))
-    tile.plate(rounded(0, 0, 72, 65, 8), 9)
-    component_art(tile, 36, 32, 38, 34, EDGE)
-    badge(s, "up", *tile.point(70, 60, -4), 15)
+    slab(s, 0, 0, 0, 96, 96, 4, 1)
+    studs(s, 0, 0, 4, 8, 8, DETAIL)
+    for (x, y) in ((0, 0), (48, 0), (0, 24), (0, 48), (48, 72)):
+        block(s, x + .4, y + .4, 4, 47.2, 23.2, 14)
+        studs(s, x, y, 18, 4, 2)
+    block(s, 48.4, 36.4, 46, 47.2, 23.2, 14, 0, BOLD)
+    studs(s, 48, 36, 60, 4, 2, BOLD)

@@ -1,23 +1,21 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import cutlery, printed_stroke
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import panel, slab, spanel, tilted
 
-DESCRIPTION = "A tabbed recipe card has a fork-and-knife header, ruled steps, and a refresh badge at one corner."
+DESCRIPTION = "A recipe tin with its lid flipped back holds a row of index cards, a revised card raised in bold."
 
 
 def draw(s):
-    face = lambda x, z: (x, 9 - .49 * z, z - 4)
-    outline = [(0, 4), (65, 4), (65, 42), (29, 42),
-               (25, 51), (4, 51), (0, 47)]
-    front = [face(x, z) for x, z in outline]
-    back = [(x, y - 4, z) for x, y, z in front]
-    s.face(back)
-    s.face([front[1], back[1], back[2], front[2]])
-    s.face(front, EDGE)
-    cutlery(s, face, 14, 37, .95)
-    printed_stroke(s, face, [(27, 36), (46, 36)], EDGE)
-    printed_stroke(s, face, [(7, 27), (55, 27)], DETAIL)
-    for z, width in ((21, 34), (15, 26), (9, 30)):
-        printed_stroke(s, face, [(9, z), (11, z)], EDGE)
-        printed_stroke(s, face, [(16, z), (16 + width, z)], DETAIL)
-    badge(s, "refresh", *face(63, 42), 10)
+    tilted(s, 0, 0, 40, 90, 60, -20, 2, 3)
+    slab(s, 0, 0, 0, 90, 64, 2, 3)
+    panel(s, 0, 2, 0, 90, 40, 2, 2)
+    for k in range(7):
+        c = panel(s, 4, 10 + k*7, 2, 82, 44, .6, 1)
+        if k % 3 == 0:
+            c.raise_(8 + k*8, 42, 16, 6, .3, 1)
+    card = panel(s, 4, 60, 22, 82, 50, .8, 1, BOLD)
+    card.rows(6, 42, (34,), 5)
+    for j in range(4):
+        card.line([(6, 32 - j*6), (54 - (j % 2)*10, 32 - j*6)], DETAIL)
+    card.line([(44, 26), (74, 20)], BOLD)
+    panel(s, 0, 64, 0, 90, 40, 2, 2)
+    spanel(s, 90, 64, 0, 62, 40, 2, 2)

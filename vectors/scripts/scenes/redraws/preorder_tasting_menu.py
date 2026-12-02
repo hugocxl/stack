@@ -1,16 +1,16 @@
-from geometry import DETAIL, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import course_rows, panel, place_setting, printed_stroke, rect
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import badge, panel, turned
 
-DESCRIPTION = "A tabletop tasting menu shows a plate above two course lines and carries a clock badge."
+DESCRIPTION = "A covered cloche on a plate waits beside a standing tasting-menu card, with a clock badge for the booked date."
 
 
 def draw(s):
-    face = lambda x, z: (x, 9 - .52 * z, z)
-    s.box(-2, -3, 0, 55, 16, 5, 1.6)
-    panel(s, rounded(0, 4, 51, 55, 2), face, 3)
-    rect(s, face, 4, 8, 43, 47, 1.5, DETAIL)
-    place_setting(s, face, 22, 40, 9.2)
-    printed_stroke(s, face, [(12, 24), (39, 24)], DETAIL)
-    course_rows(s, face, 13, 19, (25, 19))
-    badge(s, "clock", *face(51, 53), 10.5)
+    m = panel(s, 0, 0, 0, 46, 70, 2.4, 2)
+    m.rows(9, 58, (28,), 5)
+    for j in range(5):
+        m.line([(12, 48 - j*8), (34, 48 - j*8)], BOLD if j == 2 else DETAIL)
+    turned(s, [(36, 0), (36, 1.5), (30, 3), (.1, 3)], 72, 44, 0)
+    turned(s, [(28, 3), (27, 12), (22, 24), (12, 32), (.1, 34)], 72, 44, 0)
+    turned(s, [(3.5, 34), (4, 38), (.1, 39)], 72, 44, 0)
+    s.line([(72 + 28*__import__("math").cos(a/57.3), 44 + 28*__import__("math").sin(a/57.3), 4) for a in range(-45, 136, 10)], DETAIL)
+    badge(s, "clock", 112, 76, 16, 13)

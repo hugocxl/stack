@@ -1,12 +1,13 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import currency_mark, invoice, printed_stroke
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import circle, envelope
 
-DESCRIPTION = "An invoice carries a clock badge beside the amount due below its itemized charges."
+DESCRIPTION = "An invoice envelope with an address window lies on a second one, a bold clock stamped in its corner."
 
 
 def draw(s):
-    face = invoice(s)
-    currency_mark(s, face, 17, 10, 6, ink=BOLD)
-    printed_stroke(s, face, [(27, 10), (42, 10)], EDGE)
-    badge(s, "clock", *face(53, 13), 12)
+    envelope(s, 10, -12, 0, 96, 60)
+    e = envelope(s, 0, 0, 2.6, 96, 60)
+    e.box(10, 30, 40, 16, 2, DETAIL)
+    e.rows(14, 41, (26, 20), 5)
+    e.loop([(80 + a, 16 + b) for a, b in circle(9)], BOLD)
+    e.glyph("clock", 80, 16, 7, BOLD)

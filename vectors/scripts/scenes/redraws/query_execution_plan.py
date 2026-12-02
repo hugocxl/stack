@@ -1,22 +1,17 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w1 import database, upright_profile
-from scenes.systems_shapes import bezel, ring_upright
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import block, turned
 
-DESCRIPTION = "An execution tree connects a database root through an intersecting-ring join node to two table scans."
+DESCRIPTION = "A database drum feeds a funnel that filters rows down onto a sorting tray, the chosen path in bold."
 
 
 def draw(s):
-    s.line([(0, 0, 83), (0, 0, 63)], EDGE)
-    s.line([(0, 0, 43), (0, 0, 32)], EDGE)
-    s.line([(-34, 0, 20), (-34, 0, 32), (34, 0, 32), (34, 0, 20)], EDGE)
-    for x in (-34, 34):
-        s.box(x - 16, -8, 0, 32, 8, 21, 2)
-        bezel(s, x - 11, 0, 4, 22, 12, EDGE, 1)
-        s.line([(x - 11, 0, 11), (x + 11, 0, 11)], DETAIL)
-        s.line([(x - 3, 0, 4), (x - 3, 0, 16)], DETAIL)
-
-    join = [(-16, 53), (0, 64), (16, 53), (0, 42)]
-    upright_profile(s, join, 0, 5)
-    for x in (-4, 4):
-        ring_upright(s, x, 0, 53, 5.5, BOLD)
-    database(s, 0, 0, 13.5, bottom=81, pitch=5)
+    tray = block(s, -10, -10, 0, 70, 60, 6, 2)
+    for i in range(4):
+        tray.box(6 + i*15, 8, 12, 44, 1, BOLD if i == 1 else DETAIL)
+    for k in range(4):
+        block(s, 12, 8 + k*10, 6, 10, 8, 4 + k*2, 1, BOLD)
+    s.tube([(25, 25, 12), (25, 25, 40)], 2, BOLD)
+    turned(s, [(2.4, 40), (3, 48), (20, 66), (21, 68)], 25, 25, 0)
+    s.line([(25 + 17*__import__("math").cos(a/57.3), 25 + 17*__import__("math").sin(a/57.3), 68) for a in range(0, 361, 10)], DETAIL)
+    for k in range(3):
+        s.disk(25, 25, 80 + k*14, 22, 22, 11)

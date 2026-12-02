@@ -1,9 +1,9 @@
-from scenes.redraws._kit import badge
-from scenes.redraws.payment_methods import chip_card
+from geometry import BOLD
+from scenes.redraws._s6 import pos_terminal
 
-DESCRIPTION = "A chip payment card carries an X badge at its upper-right corner."
+DESCRIPTION = "A card payment terminal holds a card in its slot while its screen shows a bold X."
 
 
 def draw(s):
-    chip_card(s)
-    badge(s, "x", 92, 2, 30, 14)
+    scr = pos_terminal(s)
+    scr.glyph("x", 17, 12, 6, BOLD)

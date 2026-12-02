@@ -1,20 +1,25 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import chart_line, upright_face
+from geometry import BOLD, DETAIL, EDGE, GUIDE
+from scenes.redraws._s6 import Face, block, hcyl, panel, prism
 
-DESCRIPTION = "An architectural print shows a building with upright sides in front of its skewed dashed crop guide."
+DESCRIPTION = "A large-format view camera on a rail, its front lens standard shifted up and the rear ground glass gridded in bold."
 
 
 def draw(s):
-    def point(x, z):
-        return .91*x, -.09*x - .12*z, z
-
-    corners = [(-25, 8), (62, -13), (88, 88), (-4, 106), (-25, 8)]
-    chart_line(s, point, corners, DETAIL, dash=(5, 3))
-    upright_face(s, point, [(0, 0), (86, 0), (86, 97), (0, 97)], 4)
-    chart_line(s, point, [(8, 11), (8, 86), (78, 86), (78, 11), (8, 11)], EDGE)
-    chart_line(s, point, [(16, 22), (26, 22), (26, 71), (58, 71),
-                          (58, 22), (72, 22)], BOLD)
-    chart_line(s, point, [(58, 71), (68, 65), (68, 22)], EDGE)
-    for z in (58, 47, 36):
-        chart_line(s, point, [(33, z), (51, z)], EDGE)
-    chart_line(s, point, [(38, 22), (38, 31), (47, 31), (47, 22)], EDGE)
+    block(s, 0, 0, 0, 14, 120, 6, 2)
+    block(s, -4, 12, 6, 22, 10, 6)
+    block(s, -4, 88, 6, 22, 10, 6)
+    rear = panel(s, -16, 20, 12, 46, 50, 4, 2)
+    rear.box(5, 6, 36, 38, 1, EDGE)
+    for k in (1, 2):
+        rear.line([(5 + 36*k/3, 6), (5 + 36*k/3, 44)], BOLD)
+        rear.line([(5, 6 + 38*k/3), (41, 6 + 38*k/3)], BOLD)
+    for i, (w, h, zz) in enumerate(((40, 42, 16), (36, 38, 20), (32, 34, 24), (28, 30, 28))):
+        y0 = 24 + i*16
+        prism(s, [(7 - w/2, y0, zz), (7 + w/2, y0, zz), (7 + w/2, y0, zz + h), (7 - w/2, y0, zz + h)], (0, 16, 0), EDGE)
+    front = panel(s, -10, 92, 26, 34, 40, 4, 2)
+    front.line([(0, -8), (0, 0)], GUIDE)
+    hcyl(s, 7, 92, 46, 10, 10, "y")
+    f = Face(s, (7, 102, 46), (1, 0, 0), (0, 0, 1))
+    f.oval(0, 0, 6, 6, DETAIL)
+    for x in (-10, 24):
+        s.line([(x, 92, 12), (x, 92, 26)], EDGE)

@@ -1,17 +1,18 @@
-from geometry import BOLD, DETAIL, EDGE, oval, rounded
-from scenes.systems_shapes import bezel
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, panel
 
-DESCRIPTION = "A windshield parking permit hangs by its hook and carries a large parking P."
+DESCRIPTION = "A street parking sign on its post shows a bold P, with a permit-holders plate fixed below it."
 
 
 def draw(s):
-    outline = rounded(-19, 0, 38, 59, 4)
-    opening = oval(0, 50, 5, 5, count=36)[:-1]
-    s.tube([(0, -4, 49), (0, -4, 66), (0, 4, 72), (0, 12, 67)], 2.1)
-    for y in (-2.7, 1.5):
-        s.face([(x, y, z) for x, z in outline], EDGE,
-               openings=[[(x, y, z) for x, z in opening]])
-    bezel(s, -14, 1.5, 7, 28, 32, EDGE, 3.2)
-    s.line([(-5, 1.5, 13), (-5, 1.5, 33), (2, 1.5, 33),
-            (6, 1.5, 31), (7, 1.5, 27), (5, 1.5, 24), (-5, 1.5, 24)], BOLD)
-    s.line([(-8, 1.5, 4), (8, 1.5, 4)], DETAIL)
+    block(s, -10, -10, 0, 24, 24, 4, 2)
+    block(s, -2, -2, 4, 8, 8, 120)
+    f = panel(s, -24, 6.5, 74, 56, 52, 2, 3)
+    f.box(4, 4, 48, 44, 2, DETAIL)
+    p = [(18, 12), (18, 40), (32, 40), (38, 34), (38, 30), (32, 25), (18, 25)]
+    f.line(p, BOLD)
+    g = panel(s, -24, 6.5, 46, 56, 24, 2, 2)
+    g.box(6, 6, 16, 12, 1.5, EDGE)
+    g.rows(28, 16, (20, 16), 6)
+    for zz in (100, 58):
+        s.line([(-2, 7, zz), (6, 7, zz)], DETAIL)

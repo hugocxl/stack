@@ -3,9 +3,6 @@ from shapely.geometry import MultiPoint
 from geometry import DETAIL, EDGE, oval, project, rounded
 from scenes.redraws._kit import coin
 
-DESCRIPTION = "A chip payment card overlaps the rim of a single coin."
-
-
 def card_face(s):
     """Draw a payment-size card in a shallow tilt and return its face mapping."""
     def point(x, y):
@@ -32,8 +29,22 @@ def chip_card(s):
         s.line([point(x, y), point(x + width, y)], DETAIL)
 
 
+# Redrawn as a true isometric drawing.
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, chip, front, panel
+
+DESCRIPTION = "A leather card sleeve holds three payment cards standing in staggered slots, the front card's chip in bold."
+
+
 def draw(s):
-    x, z = 102, 11
-    y = coin(s, x, 38, z, 19, depth=4)
-    s.line([(a, y, b) for a, b in oval(x, z, 13, 13, count=32)], DETAIL)
-    chip_card(s)
+    for k, (dx, h) in enumerate(((24, 58), (12, 54), (0, 50))):
+        c = panel(s, dx, 3 + k*5, 0, 70, h, 1.4, 4, BOLD if k == 2 else EDGE)
+        if k == 2:
+            chip(c, 44, h - 19, 14, 11)
+            c.box(44, h - 19, 14, 11, 1.8, BOLD)
+        else:
+            c.line([(48, h - 8), (64, h - 8)], DETAIL)
+    block(s, -4, 0, 0, 102, 20, 22, 4)
+    f = front(s, -4, 20, 0)
+    f.line([(4, 18), (98, 18)], DETAIL, dashed=True)
+    f.line([(4, 4), (98, 4)], DETAIL, dashed=True)

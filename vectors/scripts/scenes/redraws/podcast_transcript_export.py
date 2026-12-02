@@ -1,17 +1,16 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, microphone
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import sheet
+from scenes.redraws._kit import arrow
 
-DESCRIPTION = "A transcript page has a microphone header, rows of dialogue, and an outward arrow badge."
+DESCRIPTION = "A printed episode transcript marked with a microphone lies over a second page, a bold arrow leading down from it."
 
 
 def draw(s):
-    page = Surface(s, (0, 58, 5), rise=(-.54, .84), back=(0, -.84, -.54))
-    page.plate([(0, 0), (75, 0), (75, 79), (59, 95), (0, 95)], 5)
-    page.stroke([(59, 95), (59, 79), (75, 79)], EDGE)
-    microphone(page, 19, 70, 21, EDGE)
-    page.rules(33, 76, (21, 16), gap=7, ink=BOLD)
-    for v, widths in ((47, (37, 31)), (28, (39, 26)), (10, (38,))):
-        page.rules(11, v, (4,), ink=EDGE)
-        page.rules(22, v, widths, gap=6)
-    badge(s, "arrow", *page.point(74, 43), 14)
+    sheet(s, 6, -8, 0, 70, 92, 1)
+    f = sheet(s, 0, 0, 1, 70, 92, 1, fold=12)
+    f.oval(14, 78, 4, 5.5, EDGE)
+    f.line([(14, 71), (14, 68)], EDGE)
+    f.line([(8, 78), (8, 76), (14, 72), (20, 76), (20, 78)], DETAIL)
+    for j in range(8):
+        f.line([(28 if j > 5 else 8, 12 + j*8), (62, 12 + j*8)], DETAIL)
+    arrow(s, [(35, 100, 0), (35, 134, 0)], BOLD, 10)

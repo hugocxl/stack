@@ -1,9 +1,6 @@
 from geometry import DETAIL, EDGE
 from scenes.redraws._w3 import Surface, sheet, speech_outline
 
-DESCRIPTION = "Two overlapping speech bubbles sit along the edge of an assignment with marked answers."
-
-
 def conversation(face, x, v, w, h, *, depth=2, lines=2):
     """Attach a speech balloon with a short tail to the local face."""
     face.plate(speech_outline(x, v, w, h), depth)
@@ -11,16 +8,20 @@ def conversation(face, x, v, w, h, *, depth=2, lines=2):
     face.rules(x + w * .18, v + h * .66, widths, gap=h * .24, ink=EDGE)
 
 
-def draw(s):
-    page = sheet(s, 73, 84, rise=(-.61, .79))
-    page.rules(9, 72, [32], ink=EDGE)
-    for v, width in ((54, 30), (37, 23), (20, 26)):
-        page.oval(14, v, 3.8, 3.8, EDGE)
-        if v != 37:
-            page.rules(12, v, [4], ink=EDGE)
-        page.rules(24, v, [width], ink=DETAIL)
+# Redrawn as a true isometric drawing.
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import sheet, slab, tube
 
-    back = Surface(s, page.point(56, 45, -2), rise=page.rise, back=page.back)
-    conversation(back, 0, 0, 41, 26, lines=1)
-    front = Surface(s, page.point(42, 17, -6), rise=page.rise, back=page.back)
-    conversation(front, 0, 0, 47, 27)
+DESCRIPTION = "Two sticky notes from classmates sit on a written assignment beside a pencil, the newest outlined in bold."
+
+
+def draw(s):
+    f = sheet(s, 0, 0, 0, 80, 100, 1, fold=12)
+    f.rows(8, 90, (50, 60, 56, 40), 6)
+    f.rows(8, 56, (60, 52, 58, 30), 6)
+    n1 = slab(s, 44, 14, 1, 30, 30, .8)
+    n1.rows(5, 22, (20, 16, 12), 5)
+    n2 = slab(s, 50, 52, 1, 30, 30, .8, ink=BOLD)
+    n2.rows(5, 22, (20, 14), 5)
+    tube(s, [(10, 70, 3), (40, 104, 3)], 2.4, EDGE)
+    s.line([(10, 70, 3), (6.5, 66, 3)], EDGE)

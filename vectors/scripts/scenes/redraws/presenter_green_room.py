@@ -1,17 +1,20 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import glyph
-from scenes.redraws._w3 import Surface
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import block, desk, panel
 
-DESCRIPTION = "A dressing-room door has a large star plaque above its lever handle."
+DESCRIPTION = "A dressing-room vanity mirror ringed with bulbs sits over a dressing table, the bulb ring in bold."
 
 
 def draw(s):
-    frame = Surface(s, (0, 0, 0))
-    frame.plate(rounded(0, 0, 64, 105, 2), 13)
-    frame.rect(5, 3, 54, 97, 1, EDGE)
-    frame.rect(12, 14, 40, 34, 2)
-    frame.rect(14, 55, 36, 35, 4, EDGE)
-    glyph(s, "star", 32, 0, 72, 17)
-    frame.oval(51, 48, 3.3, 3.3)
-    frame.stroke([(51, 48), (42, 48)], EDGE)
-    frame.stroke([(4, 2), (60, 2)], EDGE)
+    panel(s, -20, 0, 0, 160, 130, 3)
+    m = panel(s, 14, 6, 66, 92, 60, 4, 2)
+    m.box(8, 8, 76, 44, 1, DETAIL)
+    m.line([(20, 40), (36, 24)], DETAIL)
+    m.line([(28, 46), (48, 26)], DETAIL)
+    for i in range(6):
+        m.oval(8 + i*15.2, 56, 3, 3, BOLD)
+        m.oval(8 + i*15.2, 4, 3, 3, BOLD)
+    for j in range(1, 4):
+        m.oval(4, 4 + j*13, 3, 3, BOLD)
+        m.oval(88, 4 + j*13, 3, 3, BOLD)
+    desk(s, 4, 4, 0, 112, 44, 56)
+    block(s, 20, 20, 56, 14, 10, 12, 2)

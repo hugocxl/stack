@@ -1,14 +1,19 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w1 import clipboard, task_rows
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import badge, block, front, side
 
-DESCRIPTION = "A records request clipboard has an archive-folder emblem and a clock badge."
+DESCRIPTION = "A lidded archive records box with a hand hole and a filled label waits beside a clock badge."
 
 
 def draw(s):
-    clipboard(s)
-    s.face([(-15, 0, 24), (-15, 0, 39), (-5, 0, 39), (-1, 0, 35),
-            (14, 0, 35), (14, 0, 24)], EDGE)
-    s.line([(-15, .1, 24), (-9, .1, 32), (17, .1, 32), (14, .1, 24)], EDGE)
-    task_rows(s, (-18, 15, 30), (-18, 6, 24))
-    badge(s, "clock", 29, -1, 37, 10.5)
+    block(s, 0, 0, 0, 70, 100, 50, 1)
+    block(s, -2, -2, 42, 74, 104, 12, 1)
+    f = front(s, -2, 102, 42)
+    f.line([(0, 0), (74, 0)], DETAIL)
+    sd = side(s, 70, 100, 0)
+    sd.box(20, 22, 60, 22, 2, BOLD)
+    sd.rows(26, 38, (40, 34, 26), 5)
+    fr = front(s, 0, 100, 0)
+    fr.box(22, 26, 26, 8, 4, EDGE)
+    sd2 = side(s, 72, 102, 42)
+    sd2.line([(4, 6), (100, 6)], DETAIL)
+    badge(s, "clock", 92, 112, 18, 13)

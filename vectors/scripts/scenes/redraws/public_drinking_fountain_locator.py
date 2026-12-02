@@ -1,18 +1,17 @@
-from geometry import EDGE, oval
-from scenes.redraws._w1 import upright_profile
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, front, map_pin, slab, tube
 
-DESCRIPTION = "A pedestal drinking fountain sends a water arc into its basin beside a map pin."
+DESCRIPTION = "A park drinking fountain on its pedestal arcs water into a basin, beside a map pin marking it in bold."
 
 
 def draw(s):
-    s.box(-13, -12, 0, 26, 24, 33, 4)
-    s.box(-27, -21, 33, 54, 42, 6, 8)
-    s.ellipse(0, 0, 39, 23, 16, EDGE)
-    s.ellipse(1, 2, 39, 3, 2.6, EDGE)
-    s.tube([(-17, -6, 39), (-17, -6, 45), (-13, -5, 49)], 2.3)
-    s.line([(-13 + 16 * t / 24, -5 + 7 * t / 24,
-             49 - 10 * (t / 24) ** 2 + 17 * (t / 24) * (1 - t / 24))
-            for t in range(25)], EDGE)
-    pin = [(29, 25), *oval(29, 47, 12, 12, 220, -40, 36)]
-    upright_profile(s, pin, -9, 3)
-    s.line([(x, -9, z) for x, z in oval(29, 47, 5, 5, count=28)], EDGE)
+    slab(s, -24, -20, 0, 66, 56, 3, 2)
+    block(s, -12, -10, 3, 26, 22, 44, 3)
+    f = front(s, -12, 12, 3)
+    f.box(6, 6, 14, 26, 2, DETAIL)
+    top = block(s, -24, -18, 47, 50, 40, 8, 8)
+    top.box(5, 5, 40, 30, 10, EDGE)
+    top.oval(25, 20, 3, 3, DETAIL)
+    tube(s, [(-12, 2, 55), (-12, 2, 61), (-8, 2, 63)], 2.2, EDGE)
+    s.line([(-8 + 14*t/24, 2, 63 + 14*(t/24)*(1 - t/24) - 8*(t/24)**2) for t in range(25)], DETAIL)
+    map_pin(s, 50, 10, 30, 14, 5, BOLD)

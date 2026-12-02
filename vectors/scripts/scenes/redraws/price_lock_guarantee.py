@@ -1,11 +1,15 @@
-from geometry import BOLD
-from scenes.redraws._kit import badge
-from scenes.redraws._sf import Face2D, currency, padlock
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import padlock, prism
 
-DESCRIPTION = "A padlock printed with a currency sign carries a check badge for a locked price."
+DESCRIPTION = "A bold padlock is snapped through the eyelet of a paper price tag, holding the quoted price in place."
 
 
 def draw(s):
-    body = padlock(s, -30, 0, 0, w=60, h=48, depth=16, keyhole=False)
-    currency(s, lambda u, v: body(30 + u, 24 + v), 12, BOLD)
-    badge(s, "check", 30, 0, 4, 14)
+    tag = [(30, 30, 0), (100, 30, 0), (112, 46, 0), (100, 62, 0), (30, 62, 0)]
+    prism(s, tag, (0, 0, 1), EDGE)
+    s.line([(40 + a, 46 + b, 1.05) for a, b in ((0, -16), (0, 16))], DETAIL)
+    for k in range(3):
+        s.line([(54, 38 + k*8, 1.05), (88 - k*10, 38 + k*8, 1.05)], DETAIL)
+    s.ring(100, 46, 1, 3.4, 3.4, .2, 1)
+    padlock(s, 112, 58, 0, 36, 30, 12, BOLD)
+    s.tube([(100, 46, 1.2), (118, 46, 1.2), (124, 52, 8)], .5, EDGE)

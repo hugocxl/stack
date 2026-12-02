@@ -1,16 +1,26 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import front_surface, stethoscope_mark, upright
-from scenes.redraws.find_a_clinic import medical_cross
+from math import cos, radians, sin
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, panel, prism
 
-DESCRIPTION = "A clinician directory credential shows a stethoscope beside a medical cross and two specialty lines."
+DESCRIPTION = "A rotary card file on its stand holds provider cards around its drum, one card flipped up front in bold."
+
+
+def disc(s, x, cy, cz, r, t):
+    prism(s, [(x, cy + r*cos(radians(a)), cz + r*sin(radians(a))) for a in range(0, 360, 10)], (t, 0, 0), EDGE, sharp=False)
 
 
 def draw(s):
-    angle = -28
-    upright(s, rounded(0, 0, 98, 63, 6), 4, 7, angle=angle)
-    face = front_surface(s, angle=angle, y=4)
-    face.frame(38, 54, 22, 4, 2, EDGE)
-    face.frame(8, 10, 33, 36, 3)
-    stethoscope_mark(face, 23, 29, .90, BOLD)
-    medical_cross(face, 55, 37, 5, EDGE)
-    face.rows(50, 17, (28, 37), step=8, ink=EDGE)
+    block(s, -6, -8, 0, 116, 60, 5, 3)
+    cy, cz = 22, 44
+    disc(s, 0, cy, cz, 26, 4)
+    for x in (2, 98):
+        block(s, x, cy - 4, 5, 4, 8, cz - 5)
+    for k, a in enumerate((150, 125, 100, 80, 60, 38)):
+        y0, z0 = cy + 14*cos(radians(a)), cz + 14*sin(radians(a)) - 18
+        c = panel(s, 8, y0 + 18, z0, 88, 34 + k % 2*2, .6, 2)
+        c.rows(28, 26, (30,), 5)
+    c = panel(s, 8, cy + 30, cz - 4, 88, 40, .8, 2, BOLD)
+    c.box(6, 12, 16, 18, 2, DETAIL)
+    c.rows(28, 28, (40, 30, 44), 6)
+    disc(s, 100, cy, cz, 26, 4)
+    disc(s, 104, cy, cz, 6, 10)

@@ -1,21 +1,17 @@
 from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, hcyl, slab
 
-DESCRIPTION = "A surveyed parcel has a bold property boundary and a crosshair at every corner."
+DESCRIPTION = "A surveyor's theodolite on a tripod sights along a staked boundary line, the corner stake in bold."
 
 
 def draw(s):
-    foot = [(0, 10), (26, 0), (97, 0), (106, 19), (106, 69),
-            (78, 80), (0, 74)]
-    s.solid(foot, 0, 7, crease=False)
-    s.line([(x, y, 7) for x, y in [*foot, foot[0]]], EDGE)
-
-    # Road edge and one building footprint give the parcel its map context.
-    s.line([(14, 8, 7), (23, 27, 7), (23, 70, 7)], DETAIL)
-    s.line([(20, 5, 7), (29, 25, 7), (29, 72, 7)], DETAIL)
-    corners = [(36, 14), (85, 12), (93, 57), (37, 64)]
-    s.line([(x, y, 7) for x, y in [*corners, corners[0]]], BOLD)
-    s.line([(53, 27, 7), (70, 27, 7), (70, 37, 7), (76, 37, 7),
-            (76, 46, 7), (53, 46, 7), (53, 27, 7)], DETAIL)
-    for x, y in corners:
-        s.line([(x - 5, y, 7), (x + 5, y, 7)], EDGE)
-        s.line([(x, y - 5, 7), (x, y + 5, 7)], EDGE)
+    g = slab(s, -20, -20, 0, 150, 120, 1, 0)
+    g.line([(10, 100), (130, 100)], BOLD, dashed=True)
+    g.line([(130, 100), (130, 10)], DETAIL, dashed=True)
+    for x, y in ((-10, 80), (110, 80), (110, -10)):
+        block(s, x, y, 1, 4, 4, 12, 0, BOLD if (x, y) == (110, 80) else EDGE)
+    for dx, dy in ((-16, -6), (14, -8), (2, 16)):
+        s.tube([(40 + dx, 40 + dy, 1), (40, 40, 58)], 1.4, EDGE)
+    block(s, 30, 30, 58, 20, 20, 4, 2)
+    block(s, 34, 34, 62, 12, 12, 14, 1)
+    hcyl(s, 26, 40, 72, 4, 28, "x")

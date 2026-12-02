@@ -1,14 +1,17 @@
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import front_bar, front_marks, outline, rule, search_display
+from scenes.redraws._s6 import Face, hcyl, tube
 
-DESCRIPTION = "A search analytics display ranks three queries with progressively shorter frequency bars."
+DESCRIPTION = "A handheld tally counter clicks up search counts, its plunger and digit window in bold."
 
 
 def draw(s):
-    p = search_display(s, 115, 88)
-    outline(s, 10, 0, 54, 94, 14, 6, EDGE)
-    front_marks(s, 19, 0, 61, "search", .72)
-    rule(s, p, 30, 61, 34, DETAIL)
-    for z, label_width, length in ((42, 23, 59), (27, 17, 44), (12, 20, 27)):
-        rule(s, p, 12, z + 3, label_width, EDGE)
-        front_bar(s, p, 45, z, length, 7, BOLD if length == 59 else EDGE)
+    tube(s, [(40, 4, -40), (54, 4, -46), (66, 4, -40), (66, 4, -24)], 3, EDGE)
+    hcyl(s, 40, 0, 0, 36, 18, "y")
+    s.disk(40, 9, 36, 6, 6, 12, BOLD)
+    s.disk(40, 9, 48, 8, 8, 3, BOLD)
+    f = Face(s, (40, 18, 0), (1, 0, 0), (0, 0, 1))
+    f.oval(0, 0, 30, 30, DETAIL)
+    f.box(-22, 2, 44, 14, 2, BOLD)
+    for i in range(4):
+        f.line([(-16 + i*11, 5), (-16 + i*11, 13)], DETAIL)
+    f.oval(0, -14, 5, 5, EDGE)

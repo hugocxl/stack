@@ -1,15 +1,21 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import _strokes
-from scenes.redraws._w5 import clipboard, rect
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, front, panel, turned
 
-DESCRIPTION = "A data-use clipboard lists three purposes and has a check mark in just one purpose box."
+DESCRIPTION = "Labelled storage canisters stand in a row on a shelf, each for one use, one opened with its lid set aside in bold."
 
 
 def draw(s):
-    face = clipboard(s, 59, 66)
-    s.line([face(11, 48), face(36, 48)], DETAIL)
-    for z, width in ((14, 23), (26, 28), (38, 19)):
-        rect(s, face, 11, z - 3.5, 7, 7, .8, EDGE)
-        s.line([face(24, z), face(24 + width, z)], DETAIL)
-    for stroke in _strokes("check", 6):
-        s.line([face(15.3 + x, 27.3 + z) for x, z in stroke], EDGE)
+    panel(s, -6, 0, 0, 150, 76, 3)
+    block(s, -6, 0, 0, 150, 40, 6)
+    front(s, -6, 40, 0).line([(4, 3), (146, 3)], DETAIL)
+    for i, h in enumerate((44, 36, 50, 40)):
+        x = 14 + i*34
+        open_ = i == 2
+        turned(s, [(14, 0), (14, h)], x, 20, 6)
+        s.line([(x + 14*__import__("math").cos(a/57.3), 20 + 14*__import__("math").sin(a/57.3), 6 + h*.35) for a in range(-40, 141, 8)], DETAIL)
+        s.line([(x + 14*__import__("math").cos(a/57.3), 20 + 14*__import__("math").sin(a/57.3), 6 + h*.6) for a in range(-40, 141, 8)], DETAIL)
+        if open_:
+            s.ring(x, 20, 6 + h - .1, 14, 14, .2, 2)
+        else:
+            turned(s, [(15, h), (15, h + 5), (5, h + 6), (4, h + 9), (.1, h + 9)], x, 20, 6)
+    turned(s, [(15, 0), (15, 5), (5, 6), (4, 9), (.1, 9)], 96, 50, 6, BOLD)

@@ -1,15 +1,26 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, podium_art
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, panel, spanel
 
-DESCRIPTION = "A slotted event pass shows a session lectern and carries a forward arrow at its right edge."
+DESCRIPTION = "A conference wayfinding post carries three direction plates, the plate pointing to the session in bold."
+
+
+def plate(s, x, z, w, right, ink, face_x=False):
+    if right:
+        pts = [(0, 0), (w, 0), (w + 8, 7), (w, 14), (0, 14)]
+    else:
+        pts = [(-8, 7), (0, 0), (w, 0), (w, 14), (0, 14)]
+    del pts
+    return panel(s, x, 8, z, w, 14, 2.4, 1, ink)
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0))
-    face.plate(rounded(0, 0, 68, 84, 6), 6)
-    face.rect(24, 70, 20, 5, 2, EDGE)
-    podium_art(face, 32, 47, 28)
-    face.rules(12, 24, [33], ink=EDGE)
-    face.rules(12, 15, [27])
-    badge(s, "arrow", 69, 0, 33, 16)
+    block(s, -10, -10, 0, 28, 28, 4, 3)
+    block(s, 0, 0, 4, 8, 8, 120)
+    f = panel(s, 8, 6, 90, 60, 16, 2.4, 1, BOLD)
+    f.glyph("arrow", 48, 8, 6, BOLD)
+    f.rows(6, 8, (28,), 5)
+    g = spanel(s, 8.5, 2, 70, 50, 14, 2.4, 1)
+    g.rows(6, 7, (30,), 5)
+    h = panel(s, -52, 6, 50, 52, 14, 2.4, 1)
+    h.glyph("back", 8, 7, 5, EDGE)
+    h.rows(18, 7, (26,), 5)
