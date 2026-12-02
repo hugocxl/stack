@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" color="#8792a2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
   <title>Favorites</title>
   <desc>A five-point favorite star has one clean silhouette and a shallow side wall.</desc>
-  <path vector-effect="non-scaling-stroke" stroke-opacity=".55" d="M233.19,70.65 269.81,155.56 370.34,186.94 M308.29,211.56 292.56,217.69 318.05,302.34 M95.80,113.95 196.17,135.98 204.07,121.86"/>
-  <path vector-effect="non-scaling-stroke" stroke-opacity="1" d="M95.03,113.78 109.06,100.59 204.28,121.50 232.99,70.19 247.01,57.00 283.83,142.37 384.97,173.94 370.94,187.13 308.66,211.41 332.27,289.81 318.25,303.00 232.99,236.52 147.73,257.67 173.42,186.02 95.03,113.78"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity=".55" d="M123.88,91.67 201.34,125.92 208.84,110.45 M229.98,67.72 258.27,154.38 335.99,197.74 M295.53,302.21 275.86,217.32 296.68,210.68"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity="1" d="M123.16,91.35 143.55,81.16 209.01,110.10 229.81,67.19 250.19,57.00 278.66,144.19 356.84,187.80 336.45,198.00 297.04,210.56 316.10,292.81 295.72,303.00 229.81,227.75 163.90,237.09 183.75,171.26 123.16,91.35"/>
 </svg>

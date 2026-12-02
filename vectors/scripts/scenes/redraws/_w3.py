@@ -3,7 +3,7 @@
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from geometry import BOLD, DETAIL, EDGE, oval, project, rounded
+from geometry import BOLD, DETAIL, EDGE, oval, plan_turn, project, rotate_z, rounded
 from scenes.redraws._kit import _strokes
 
 
@@ -38,29 +38,21 @@ class Surface:
         self.rise = rise
         self.back = back
         self.across = across
+        self.turn = 0
+        self.turn = plan_turn(lambda x, v: self.point(x, v))
 
     def point(self, x, v, depth=0):
         ox, oy, oz = self.origin
         bx, by, bz = self.back
         dy, dz = self.rise
         ax, ay = self.across
-        return (ox + x * ax + bx * depth, oy + x * ay + v * dy + by * depth,
-                oz + v * dz + bz * depth)
+        p = (ox + x * ax + bx * depth, oy + x * ay + v * dy + by * depth,
+             oz + v * dz + bz * depth)
+        return rotate_z(p, self.turn) if self.turn else p
 
     def viewer_axes(self, x, v):
-        """Align a printed pictogram with screen-right and screen-up."""
-        origin = project(self.point(x, v))
-        right = project(self.point(x + 1, v))
-        up = project(self.point(x, v + 1))
-        ax, ay = right[0] - origin[0], right[1] - origin[1]
-        bx, by = up[0] - origin[0], up[1] - origin[1]
-        determinant = ax * by - ay * bx
-
-        def align(u, w):
-            return (x + (by * u + bx * w) / determinant,
-                    v - (ay * u + ax * w) / determinant)
-
-        return align
+        """Place a printed pictogram in the plane's own axes, so it lies on the isometric face."""
+        return lambda u, w: (x + u, v + w)
 
     def stroke(self, points, ink=DETAIL, *, closed=False, dashed=False):
         path = [self.point(*p) for p in points]

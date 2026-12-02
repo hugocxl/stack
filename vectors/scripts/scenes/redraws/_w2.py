@@ -5,7 +5,11 @@ from math import dist, pi, sin, sqrt
 from shapely.geometry import LineString, MultiPoint, Polygon
 from shapely.ops import unary_union
 
-from geometry import BOLD, DETAIL, EDGE, oval, project, rounded
+from functools import wraps
+from inspect import signature
+from types import FunctionType
+
+from geometry import BOLD, DETAIL, EDGE, oval, project, rounded, surface_normal, unturn
 from scenes.redraws._kit import arrow, badge, glyph
 
 
@@ -364,7 +368,8 @@ def column_row(s, heights):
 def upright_face(s, point, outline_points, depth, ink=EDGE):
     """Extrude a convex outline behind its visible face."""
     front = [point(x, z) for x, z in outline_points]
-    back = [(x - depth*.25, y - depth*.75, z) for x, y, z in front]
+    n = surface_normal(point)
+    back = [(x - depth*n[0], y - depth*n[1], z - depth*n[2]) for x, y, z in front]
     hull = MultiPoint([project(p) for p in front + back]).convex_hull
     s.layers.append((hull.boundary, hull, ink))
     s.line(front + front[:1], ink)
@@ -400,7 +405,8 @@ def speech_bubble(s, point, width, height, *, tail=.22, depth=5, ink=EDGE):
     if not depth:
         s.face(front, ink)
         return
-    back = [(x - .22*depth, y - .78*depth, z) for x, y, z in front]
+    n = surface_normal(point)
+    back = [(x - depth*n[0], y - depth*n[1], z - depth*n[2]) for x, y, z in front]
     front = [project(vertex) for vertex in front]
     back = [project(vertex) for vertex in back]
     face = Polygon(front)
@@ -487,7 +493,7 @@ class SurfaceStrokes:
     """Map shared two-dimensional strokes onto the visible surface of an object."""
     def __init__(self, scene, point, *, from_ground=False):
         self.scene = scene
-        self.point = point
+        self.point = unturn(point)
         self.vertical_axis = 1 if from_ground else 2
 
     def line(self, vertices, ink):
@@ -695,3 +701,18 @@ def merge_diagram(s, *, checked=False):
         badge(s, "check", *c, 12)
     else:
         s.disk(*c, 8, 8, 6, BOLD)
+
+
+def _on_axes(function):
+    """Snap the surface mapping a helper draws on onto the isometric axes in plan."""
+    @wraps(function)
+    def wrapper(s, point, *args, **kwargs):
+        return function(s, unturn(point), *args, **kwargs)
+    return wrapper
+
+
+for _name, _function in list(globals().items()):
+    if (callable(_function) and getattr(_function, "__module__", None) == __name__
+            and not _name.startswith("_") and isinstance(_function, FunctionType)
+            and list(signature(_function).parameters)[:2] == ["s", "point"]):
+        globals()[_name] = _on_axes(_function)

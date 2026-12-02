@@ -3,13 +3,16 @@ from math import cos, radians, sin
 from shapely.geometry import LineString, MultiPoint, Polygon
 from shapely.ops import unary_union
 
-from geometry import BOLD, DETAIL, EDGE, interlace, oval, project, rounded, segments
+from geometry import BOLD, DETAIL, EDGE, interlace, oval, project, rounded, segments, surface_normal, unturn
 from scenes.redraws._kit import _strokes, arrow
 from scenes.redraws._w2 import face_magnifier, funnel as nav_funnel
 
 
 def upright(s, outline, y, depth, ink=EDGE, *, angle=0):
-    """Extrude an x-z outline toward the back, preserving any notches."""
+    """Extrude an x-z outline toward the back, preserving any notches.
+
+    The angle snaps to the nearest quarter turn, so the outline stays on an isometric plane."""
+    angle = round(angle/90)*90
     cos_angle, sin_angle = cos(radians(angle)), sin(radians(angle))
 
     def profile(at):
@@ -65,7 +68,7 @@ class Surface:
 
     def __init__(self, scene, place):
         self.scene = scene
-        self.at = place
+        self.at = unturn(place)
 
     def line(self, points, ink=DETAIL, dashed=False):
         self.scene.line([self.at(u, v) for u, v in points], ink, dashed=dashed)
@@ -85,8 +88,10 @@ class Surface:
             self.line([(u, row), (u + width, row)], ink)
 
     def slab(self, outline, depth, ink=EDGE):
+        """A plate of the given thickness behind the surface, along its own normal."""
+        n = surface_normal(self.at)
         front = [project(self.at(u, v)) for u, v in outline]
-        back = [(x, y + depth * .8660254) for x, y in front]
+        back = [project(tuple(c - depth*k for c, k in zip(self.at(u, v), n))) for u, v in outline]
         face = Polygon(front)
         sides = [
             Polygon((front[i - 1], front[i], back[i], back[i - 1]))

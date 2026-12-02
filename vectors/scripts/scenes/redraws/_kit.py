@@ -1,7 +1,7 @@
 """Shared state modifiers for redraws, so every figure speaks the same visual vocabulary.
 
-A badge is a coin that faces the viewer with one upright glyph on it, like an SF Symbols
-badge. Draw it last so it sits in front of the object it qualifies.
+A badge is a coin standing upright on the isometric x-z plane with one glyph printed on its
+face. Draw it last so it sits in front of the object it qualifies.
 """
 from math import cos, radians, sin
 
@@ -66,22 +66,24 @@ def glyph(s, kind, x, y, z, r, ink=BOLD):
         s.line([(x + u, y + .01, z + v) for u, v in stroke], ink)
 
 
-# Unit vectors spanning the plane that faces the viewer, scaled so they project to one screen unit.
-_U = (1/1.7320508, -1/1.7320508, 0)
-_V = (-1/2.5980762, -1/2.5980762, 2/2.5980762)
+# Unit vectors spanning the plane a badge stands in: the x-z plane, an isometric face whose
+# front looks toward the viewer's lower left. Nothing in the collection faces the viewer flat.
+_U = (1, 0, 0)
+_V = (0, 0, 1)
 
 
 def _screen(x, y, z, u, v, back=0):
-    return (x + u*_U[0] + v*_V[0] - back, y + u*_U[1] + v*_V[1] - back, z + u*_U[2] + v*_V[2] - back)
+    """A point on the badge plane through (x, y, z); `back` moves it behind the face along -y."""
+    return (x + u*_U[0] + v*_V[0], y + u*_U[1] + v*_V[1] - back, z + u*_U[2] + v*_V[2])
 
 
 def badge(s, kind, x, y, z, r=12):
-    """State badge: a coin that faces the viewer, so its glyph stays upright and undistorted.
+    """State badge: a coin standing upright on the isometric x-z plane, its glyph printed on its face.
 
-    (x, y, z) is the badge centre in scene space; r is its radius in projected units. Draw it last.
+    (x, y, z) is the badge centre in scene space; r is its radius in scene units. Draw it last.
     """
     ring = [(r*cos(radians(a)), r*sin(radians(a))) for a in range(0, 360, 8)]
-    rim = [_screen(x, y, z, u, v, back=r*.14) for u, v in ring]
+    rim = [_screen(x, y, z, u, v, back=r*.22) for u, v in ring]
     face = [_screen(x, y, z, u, v) for u, v in ring]
     hull = MultiPoint([project(p) for p in rim + face]).convex_hull
     s.layers.append(knockout_layer(hull))
@@ -110,13 +112,13 @@ def _soft_triangle(x, y, z, size, r):
 
 
 def warning(s, x, y, z, size=26, depth=None):
-    """Warning triangle with an exclamation mark that faces the viewer, like a badge.
+    """Warning triangle with an exclamation mark, standing upright on the x-z plane like a badge.
 
     (x, y, z) is the centre of its base in scene space; size is its width in projected units.
     A depth gives the plate a visible thickness, for a triangle that is the subject itself.
     """
     if depth is None:
-        depth = size*.1 if size >= 50 else 0
+        depth = max(size*.1, 2.4)
     h = size*.87
     outline = [(u - x, v - z) for u, _, v in _soft_triangle(x, 0, z, size, size*.16)]
     rim = [_screen(x, y - depth, z, u, v) for u, v in outline]

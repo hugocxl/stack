@@ -9,7 +9,7 @@ from math import cos, radians, sin
 from shapely.geometry import MultiPoint, Polygon
 from shapely.ops import unary_union
 
-from geometry import DETAIL, EDGE, oval, project, rounded
+from geometry import DETAIL, EDGE, oval, project, rounded, surface_normal, unturn
 
 
 def smooth(points, steps=6, closed=False):
@@ -34,7 +34,7 @@ def plane(origin, across, up):
         return (ox + u*across[0] + v*up[0] + w*normal[0],
                 oy + u*across[1] + v*up[1] + w*normal[1],
                 oz + u*across[2] + v*up[2] + w*normal[2])
-    return at
+    return unturn(at)
 
 
 # Planes that face the viewer's lower left (+y) and lower right (+x), and the ground.
@@ -57,6 +57,10 @@ def plate(s, at, outline, depth, back, ink=EDGE, rim=True):
     the front outline is drawn so the face reads as a crisp edge, as in SF's cube.
     Returns a function mapping (u, v) to the front face.
     """
+    at = unturn(at)
+    n = surface_normal(at)
+    side = 1 if sum(b*k for b, k in zip(back, n)) > 0 else -1
+    back = tuple(side*k for k in n)           # thickness runs along the plate's own normal
     front = [at(u, v) for u, v in outline]
     rear = [(x + back[0]*depth, y + back[1]*depth, z + back[2]*depth) for x, y, z in front]
     fp = [project(p) for p in front]
@@ -70,7 +74,7 @@ def plate(s, at, outline, depth, back, ink=EDGE, rim=True):
     s.layers.append((body.boundary, body, ink))
     if rim:
         s.line(front + front[:1], ink)
-    return lambda u, v: at(u, v)
+    return at
 
 
 def turned(s, profile, x=0, y=0, z=0, ink=EDGE, count=72, steps=6):

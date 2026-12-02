@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" color="#8792a2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
   <title>Plain-language rewrite</title>
   <desc>A downward rewrite arrow connects a dense paragraph to two short lines on the same document.</desc>
-  <path vector-effect="non-scaling-stroke" stroke-opacity=".55" d="M175.90,185.41 268.00,166.99 M180.69,172.70 313.72,146.09 M185.48,159.99 314.42,134.20 M190.27,147.28 327.39,119.85 M195.06,134.57 317.86,110.01 M346.10,65.19 334.13,96.96 364.83,90.82"/>
-  <path vector-effect="non-scaling-stroke" stroke-opacity=".9" d="M106.99,303.00 184.41,97.52 192.60,89.34 354.29,57.00 373.01,82.63 307.56,256.34 299.37,264.52 106.99,303.00 M106.99,303.00 184.41,97.52 346.10,65.19 364.83,90.82 299.37,264.52 106.99,303.00 M143.17,272.26 208.67,259.16 M150.36,253.19 267.02,229.86"/>
-  <path vector-effect="non-scaling-stroke" stroke-opacity="1" d="M218.20,207.52 223.03,221.03 234.90,215.87 M223.03,221.03 237.40,182.90"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity=".55" d="M205.46,191.35 266.16,161.00 M207.64,179.70 295.31,135.86 M209.82,168.05 294.79,125.56 M211.99,156.40 302.36,111.22 M214.17,144.76 295.10,104.29 M310.45,61.42 305.01,90.54 325.24,80.42"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity=".9" d="M154.76,298.58 168.70,303.00 295.49,239.60 325.24,80.42 310.45,61.42 296.51,57.00 189.95,110.28 154.76,298.58 M168.70,303.00 203.89,114.70 310.45,61.42 325.24,80.42 295.49,239.60 168.70,303.00 M190.59,270.94 233.75,249.36 M193.85,253.47 270.74,215.02"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity="1" d="M264.94,220.38 269.12,232.07 279.39,227.60 M269.12,232.07 281.55,199.07"/>
 </svg>

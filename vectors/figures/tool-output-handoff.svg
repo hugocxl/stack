@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" color="#8792a2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
   <title>Tool output handoff</title>
   <desc>A folded output document sends a bold arrow outward from its last row.</desc>
-  <path vector-effect="non-scaling-stroke" stroke-opacity=".55" d="M281.68,94.17 275.20,128.24 306.04,137.18"/>
-  <path vector-effect="non-scaling-stroke" stroke-opacity=".9" d="M136.80,263.06 174.78,63.17 180.95,57.00 287.85,88.00 312.20,131.01 280.69,296.83 274.52,303.00 136.80,263.06 M136.80,263.06 174.78,63.17 281.68,94.17 306.04,137.18 274.52,303.00 136.80,263.06 M172.79,199.20 230.35,215.89 M177.97,171.94 256.09,194.60 M183.15,144.68 271.54,170.32 M188.76,115.15 248.38,132.44"/>
-  <path vector-effect="non-scaling-stroke" stroke-opacity="1" d="M223.98,238.01 343.20,238.01 M315.30,224.06 343.20,238.01 315.30,251.96"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity=".55" d="M269.65,102.74 261.99,134.80 286.37,146.99"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity=".9" d="M140.15,248.54 185.11,60.47 196.81,57.00 281.35,99.27 298.07,143.52 260.77,299.53 249.08,303.00 140.15,248.54 M140.15,248.54 185.11,60.47 269.65,102.74 286.37,146.99 249.08,303.00 140.15,248.54 M173.87,191.23 219.39,213.99 M180.00,165.58 241.78,196.47 M186.13,139.94 256.04,174.89 M192.78,112.16 239.92,135.73"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity="1" d="M224.50,224.30 339.85,224.30 M312.85,210.80 339.85,224.30 312.85,237.80"/>
 </svg>

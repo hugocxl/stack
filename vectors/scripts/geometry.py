@@ -6,7 +6,7 @@ rather than by weight, short rounded dashes, and a clearance gap wherever one pa
 passes in front of another. Gaps and dashes are measured in output units of the
 480 x 360 canvas, so every figure carries the same rhythm whatever its scene scale.
 """
-from math import cos, sin, radians
+from math import atan2, cos, degrees, sin, radians
 from shapely.geometry import LineString, MultiPoint, Polygon
 from shapely.ops import substring, unary_union
 from shapely.validation import explain_validity
@@ -57,6 +57,71 @@ def interlace(scene, rings, crossings, ink=EDGE):
 def project(point):
     x, y, z = point
     return ((x-y)*.8660254, (x+y)*.4330127-z*.8660254)
+
+
+VIEWER = (1, 1, 1)     # the direction toward the viewer: +x, +y and +z faces are visible
+
+
+def _plane_axes(at, step=10.0):
+    o = at(0, 0)
+    if len(o) != 3:
+        raise ValueError("not a scene mapping")
+    a = [p - q for p, q in zip(at(step, 0), o)]
+    b = [p - q for p, q in zip(at(0, step), o)]
+    n = (a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0])
+    length = sum(c*c for c in n) ** .5
+    return a, (tuple(c/length for c in n) if length > 1e-9 else None)
+
+
+def plan_turn(at):
+    """How far, in degrees, a 2-D surface mapping is turned off the isometric axes in plan.
+
+    Isometric drawing reads only when every plane lies on an axis plane or tilts about a
+    single horizontal axis, like a roof or a laptop lid. A plane turned about the vertical
+    by any other angle reads as flat artwork, so surfaces are snapped back onto the axes.
+    """
+    a, n = _plane_axes(at)
+    if n is None:
+        return 0.0
+    if abs(n[2]) > .97:                       # lies flat: its u axis sets the turn
+        yaw = degrees(atan2(a[1], a[0]))
+    else:                                     # its horizontal line sets the turn
+        yaw = degrees(atan2(n[0], -n[1]))
+    return (round(yaw/90)*90 - yaw + 45) % 90 - 45
+
+
+def rotate_z(point, angle):
+    c, q = cos(radians(angle)), sin(radians(angle))
+    x, y, *rest = point
+    return (x*c - y*q, x*q + y*c, *rest)
+
+
+def unturn(at):
+    """Snap a surface mapping (u, v) -> scene point onto the isometric axes in plan.
+
+    The whole mapping turns about the vertical through the scene origin, so parts built
+    with the same turn stay attached. Extra arguments pass through to the mapping."""
+    if getattr(at, "unturned", False):
+        return at
+    try:
+        delta = plan_turn(at)
+    except Exception:
+        return at                              # not a planar (u, v) -> (x, y, z) mapping
+    if abs(delta) < .5:
+        return at
+
+    def snapped(u, v, *args, **kwargs):
+        return rotate_z(at(u, v, *args, **kwargs), delta)
+    snapped.unturned = True
+    return snapped
+
+
+def surface_normal(at):
+    """The unit normal of a surface mapping, oriented toward the viewer."""
+    _, n = _plane_axes(at)
+    if n is None:
+        return (0, 0, 1)
+    return n if sum(c*v for c, v in zip(n, VIEWER)) >= 0 else tuple(-c for c in n)
 
 
 def oval(x, y, rx, ry, start=0, end=360, count=72):

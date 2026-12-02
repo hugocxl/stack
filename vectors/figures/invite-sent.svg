@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" color="#8792a2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
   <title>Invite sent</title>
   <desc>A lined invitation rises from an open envelope with a send arrow at its upper edge.</desc>
-  <path vector-effect="non-scaling-stroke" stroke-opacity=".55" d="M201.99,127.35 274.67,163.69 M209.63,108.62 267.40,137.51 M223.42,237.77 264.42,299.65 M89.24,212.05 193.60,222.86"/>
-  <path vector-effect="non-scaling-stroke" stroke-opacity=".9" d="M164.52,143.58 167.51,140.86 174.37,138.81 M217.45,89.80 310.64,136.39 M285.21,280.71 342.69,228.45 327.47,172.78 M298.45,101.58 307.28,98.93 309.52,107.11 M327.78,122.23 394.49,122.23 M367.08,108.52 394.49,122.23 367.08,135.93 M85.51,215.41 163.78,142.73 202.92,236.84 338.96,230.32 260.69,303.00 85.51,215.41"/>
-  <path vector-effect="non-scaling-stroke" stroke-opacity="1" d="M168.66,153.55 208.51,57.00 346.42,125.95 302.78,231.70 M181.87,185.32 277.10,232.93"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity=".55" d="M206.45,127.35 279.14,163.69 M214.10,108.62 271.87,137.51 M227.89,237.77 268.89,299.65 M93.70,212.05 198.07,222.86"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity=".9" d="M168.99,143.58 171.98,140.86 178.84,138.81 M221.92,89.80 315.10,136.39 M289.68,280.71 347.16,228.45 331.94,172.78 M302.92,101.58 311.75,98.93 313.99,107.11 M332.25,122.23 390.02,151.11 M351.26,151.11 390.02,151.11 390.02,131.73 M89.98,215.41 168.25,142.73 207.39,236.84 343.43,230.32 265.16,303.00 89.98,215.41"/>
+  <path vector-effect="non-scaling-stroke" stroke-opacity="1" d="M173.13,153.55 212.98,57.00 350.89,125.95 307.24,231.70 M186.34,185.32 281.57,232.93"/>
 </svg>
