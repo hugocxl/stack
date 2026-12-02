@@ -1,14 +1,19 @@
-from geometry import DETAIL
-from scenes.redraws._w5 import currency_mark, desk_calendar, rect
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A standing payment calendar repeats the same dollar mark across three spaced due dates."
+DESCRIPTION = "Four equal envelopes stand in evenly spaced slots along a wooden due-date rail, the first one opened with its payment card rising."
 
 
 def draw(s):
-    face = desk_calendar(s)
-    for row in (5, 17):
-        for col in (6, 23, 40):
-            rect(s, face, col, row, 15, 11, .7, DETAIL)
-    for col in (6, 23, 40):
-        rect(s, face, col, 29, 15, 11, .8)
-        currency_mark(s, face, col + 7.5, 34.5, 3.8)
+    s.box(0, 0, 0, 200, 30, 10, 3)
+    top = G(0, 30, 10)
+    for k in range(5):
+        path(s, F(0, 30, 0), [(10 + k*45, 3), (10 + k*45, 7)], DETAIL)
+    for i in range(4):
+        x = 8 + i*48
+        s.box(x - 2, 10, 10, 44, 10, 3, 1)
+        if i == 0:
+            pocket, letter = envelope(s, x, 18, 12, 40, 30, True, 44, BOLD)
+            from scenes.redraws._sf import currency
+            currency(s, lambda u, v: letter(u + 14, v + 34), 5, BOLD)
+        else:
+            envelope(s, x, 18, 12, 40, 30, False)

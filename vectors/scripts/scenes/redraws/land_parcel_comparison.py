@@ -1,24 +1,21 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w2 import chart_line, closed_outline, upright_face
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "An open cadastral map compares two adjoining lots with matching dimension ticks and visibly different widths."
+DESCRIPTION = "A survey model shows two fenced land parcels of visibly different widths with dimension ticks along their front."
 
 
 def draw(s):
-    def p(x, z):
-        fold = abs(x - 38) * .16
-        return .75*x, -.25*x - .45*z + fold, .88*z
-
-    # A folded map stands on its lower edge, with each lot printed on a panel.
-    for left, right in ((0, 38), (38, 126)):
-        points = [(left, 0), (right, 0), (right, 67), (left, 67)]
-        upright_face(s, p, points, 3)
-    for x0, x1 in ((12, 38), (38, 112)):
-        closed_outline(s, p, [(x0, 21), (x1, 21), (x1, 56), (x0, 56)], EDGE)
-        chart_line(s, p, [(x0, 12), (x1, 12)], DETAIL)
-    for x in (12, 38, 112):
-        chart_line(s, p, [(x, 8), (x, 17)], EDGE)
-    chart_line(s, p, [(4, 55), (8, 62), (38, 62), (87, 62), (121, 58)], DETAIL)
-    chart_line(s, p, [(21, 29), (30, 29), (30, 40), (21, 40), (21, 29)], DETAIL)
-    chart_line(s, p, [(55, 28), (71, 28), (71, 38), (63, 38), (63, 47),
-                      (55, 47), (55, 28)], DETAIL)
+    s.box(0, 0, 0, 200, 110, 8, 3)
+    for x0, w, ink in ((10, 70, EDGE), (90, 100, BOLD)):
+        s.box(x0, 14, 8, w, 80, 4, 1, ink)
+        top = G(x0, 94, 12)
+        for k in range(1, int(w/12)):
+            path(s, top, [(k*12, 6), (k*12 - 6, 74)], GUIDE)
+        for px, py in ((x0 + 2, 16), (x0 + w - 4, 16), (x0 + 2, 90), (x0 + w - 4, 90)):
+            s.box(px, py, 12, 2.4, 2.4, 12, .5)
+        s.line([(x0 + 3, 91, 20), (x0 + w - 3, 91, 20), (x0 + w - 3, 17, 20)], DETAIL)
+        f = F(0, 110, 0)
+        path(s, G(0, 110, 8), [(x0, 4), (x0 + w, 4)], ink)
+        for u in (x0, x0 + w):
+            path(s, G(0, 110, 8), [(u, 1), (u, 8)], ink)
+    s.box(150, 40, 12, 22, 18, 14, 1)
+    s.solid([(150, 40), (172, 40), (172, 58), (150, 58)], 26, 0.1, ink=EDGE) if False else None

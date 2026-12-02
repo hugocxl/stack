@@ -1,14 +1,19 @@
-from geometry import BOLD, DETAIL, rounded
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "Two opposing crop corners frame the mountains and sun in a landscape photograph."
+DESCRIPTION = "Two L-shaped cropping guides lie on a landscape print, marking a tighter frame inside it."
 
 
 def draw(s):
-    photo = Surface(s, (0, 0, 0), rise=(-.20, .98), back=(0, -1, 0), across=(.96, -.28))
-    photo.plate(rounded(0, 0, 107, 71, 4), 5)
-    photo.rect(7, 7, 93, 57, 2)
-    photo.oval(72, 48, 6, 6, DETAIL)
-    photo.stroke([(7, 18), (34, 40), (48, 26), (65, 39), (100, 19)])
-    photo.stroke([(24, 39), (24, 55), (45, 55)], BOLD)
-    photo.stroke([(63, 14), (83, 14), (83, 26)], BOLD)
+    p = sheet(s, 0, 0, 0, 132, 92, fold=0, depth=1.6)
+    photo(s, p, 6, 6, 120, 80, DETAIL)
+    rect(s, p, 22, 16, 82, 58, .5, GUIDE, dashed=True)
+    g = G(0, 92, 1.6)
+    for corner in ((20, 14, 1, 1), (106, 76, -1, -1)):
+        u, v, du, dv = corner
+        L, t = 40, 7
+        pts = [(u, v), (u + du*L, v), (u + du*L, v + dv*t), (u + du*t, v + dv*t), (u + du*t, v + dv*L), (u, v + dv*L)]
+        if du*dv > 0 and du < 0:
+            pts = pts[::-1]
+        if du > 0:
+            pts = pts[::-1]
+        slab(s, lambda a, b: (g(a, b)[0], g(a, b)[1], g(a, b)[2] + 3), pts, 3, BOLD)

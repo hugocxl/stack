@@ -1,18 +1,21 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w5 import panel, physical_key, rect
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A key sits in the single enabled slot of a three-cell permissions block."
+DESCRIPTION = "An access block has three gates; a narrow key card fits the one open slot while the two wider slots stay shuttered."
 
 
 def draw(s):
-    face = lambda x, z: (x, -.23 * z, z)
-    panel(s, rounded(0, 0, 73, 35, 4), face, 12)
-    for center in (15, 36.5, 58):
-        rect(s, face, center - 8, 8, 16, 18, 2,
-             EDGE if center == 36.5 else DETAIL)
-        if center != 36.5:
-            s.line([face(center - 3, 17), face(center + 3, 17)], DETAIL)
-    s.line([face(35, 13), face(35, 21), face(38, 21), face(38, 13)], EDGE)
-    key = lambda x, z: (15.5 + .87 * x + .3 * z,
-                        12 - .66 * x, 43 - 1.04 * x + .95 * z)
-    physical_key(s, key)
+    s.box(0, 0, 0, 160, 60, 50, 5)
+    top = G(0, 60, 50)
+    for i, (u, w) in enumerate(((14, 36), (62, 12), (100, 46))):
+        rect(s, top, u, 26, w, 8, 2, EDGE)
+        if i != 1:
+            s.box(u - 2, 60 - 36, 50, w + 4, 12, 3, 1.5)
+            for k in range(1, 4):
+                s.line([(u + k*w/4, 60 - 36, 53), (u + k*w/4, 60 - 24, 53)], DETAIL)
+    s.box(64, 60 - 33.5, 50, 8, 3, 0.01, .5) if False else None
+    s.box(60, 27, 24, 16, 3, 66, 1.5, BOLD)
+    c = F(60, 30, 50)
+    rect(s, c, 3, 22, 10, 8, 1.5, EDGE)
+    f = F(0, 60, 0)
+    for u in (32, 68, 123):
+        circle(s, f, u, 12, 2.4, BOLD if u == 68 else DETAIL)

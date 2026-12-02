@@ -1,15 +1,22 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import axes, chart_line, chart_marker, desktop_monitor, face_magnifier
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A magnifier centers on the peak of a single service-metric plot displayed on a desktop monitor."
+DESCRIPTION = "A magnifier is held over the needle of an analog panel meter as it peaks at the top of its scale."
 
 
 def draw(s):
-    point = desktop_monitor(s, 120, 81)
-    axes(s, point, x=12, y=33, width=94, height=53)
-    for z in (49, 66, 83):
-        s.line([point(13, z), point(105, z)], DETAIL)
-    chart_line(s, point, [(16, 42), (34, 56), (49, 53),
-                         (74, 75), (92, 59), (103, 64)], EDGE)
-    chart_marker(s, point, 74, 75, 4.1, BOLD)
-    face_magnifier(s, point, 74, 75, 16, direction=(.79, -.61))
+    s.box(0, 0, 0, 120, 34, 92, 5)
+    f = F(0, 34, 0)
+    rect(s, f, 8, 8, 104, 76, 4, DETAIL)
+    cx, cv = 60, 22
+    for k in range(13):
+        a = radians(150 - k*10)
+        L = 50 if k % 3 == 0 else 46
+        path(s, f, [(cx + 42*cos(a), cv + 42*sin(a)), (cx + L*cos(a), cv + L*sin(a))], DETAIL)
+    path(s, f, arc(cx, cv, 40, 150, 30, 30), EDGE)
+    path(s, f, arc(cx, cv, 54, 54, 30, 10), BOLD)
+    a = radians(48)
+    s.line([f(cx, cv), f(cx + 48*cos(a), cv + 48*sin(a))], BOLD)
+    circle(s, f, cx, cv, 4, EDGE)
+    for u in (20, 100):
+        circle(s, f, u, 14, 2.4, DETAIL)
+    magnifier(s, 92, 70, 70, 22, 34)

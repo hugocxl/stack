@@ -1,9 +1,8 @@
-from scenes.redraws._kit import badge
-from scenes.redraws.local_pickup_appointment import pickup_locker
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A closed parcel locker has a clock badge beside its outlined lower access door."
+DESCRIPTION = "A closed parcel locker bank shows one door's access window counting down on a small timer screen beside the keypad."
 
 
 def draw(s):
-    front = pickup_locker(s)
-    badge(s, "clock", *front.at(72, 20), 13)
+    f = locker_bank(s, 0, 0, 3, 3, bold_cell=(2, 0))
+    clock_face(s, f, 113, 82, 7, 90, 300, BOLD)

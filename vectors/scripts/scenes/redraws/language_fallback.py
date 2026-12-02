@@ -1,24 +1,19 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A two-row language selector uses a bent arrow to return from a primary script to its fallback row."
+DESCRIPTION = "A two-tier card holder stands with its upper slot empty and a fallback card resting in the slot below."
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.31, .95), back=(0, -.95, -.31),
-                   across=(.96, -.28))
-    face.plate(rounded(0, 0, 104, 74, 5), 12)
-    for v in (42, 12):
-        face.rect(9, v, 67, 21, 4, EDGE)
-        face.rules(41, v + 13, [22, 15], gap=5)
-    face.stroke([(17, 57), (31, 57)], EDGE)
-    face.stroke([(23, 60), (22, 51), (24, 46)], EDGE)
-    face.stroke([(30, 55), (26, 49), (21, 47), (17, 50), (20, 53),
-                 (28, 53), (32, 50), (29, 46)], EDGE)
-    face.stroke([(17, 17), (24, 29), (31, 17)], EDGE)
-    face.rules(20, 22, [8], ink=EDGE)
-    place = face.viewer_axes(78, 39)
-    path = [(0, 13), (8, 13), (13, 11), (16, 7), (17, 2), (17, -5),
-            (16, -10), (12, -14), (7, -15), (-7, -15)]
-    arrow(s, [face.point(*place(x, v)) for x, v in path], ink=BOLD, head=8)
+    s.box(0, 0, 0, 130, 60, 8, 3)
+    for k, (y, z) in enumerate(((10, 8), (40, 8))):
+        pass
+    s.box(0, 0, 8, 130, 14, 70, 2)
+    s.box(0, 14, 34, 130, 8, 4, 1)
+    s.box(0, 14, 38, 130, 3, 8, 1)
+    rect(s, F(0, 14, 40), 10, 6, 110, 24, 2, BOLD, dashed=True)
+    c = lean(10, 44, 8, 10)
+    slab(s, c, squircle(110, 48, 3), 1.5)
+    rect(s, c, 8, 30, 22, 12, 2, EDGE)
+    lines(s, c, 36, 38, [50, 36], 6)
+    lines(s, c, 8, 20, [80, 64, 70], 6)
+    s.box(0, 50, 8, 130, 4, 10, 1)

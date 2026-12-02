@@ -1,24 +1,19 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import coin, glyph
-from scenes.redraws._w4 import Surface, landscape, upright
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A landscape thumbnail and a raised star seal appear on a photo license certificate."
+DESCRIPTION = "A landscape print carries a raised wax seal stamped with a star, its two ribbon tails beneath."
 
 
 def draw(s):
-    upright(s, rounded(0, 0, 105, 74, 4), 0, 8, angle=-18)
-
-    def at(u, v):
-        return (.9510565*u, -.309017*u, 74 - v)
-
-    certificate = Surface(s, at)
-    certificate.frame(6, 6, 93, 62, 2, EDGE)
-    landscape(certificate, 12, 14, 44, 32)
-    certificate.rows(12, 53, (42, 31), step=7)
-    certificate.rows(64, 17, (24, 19), step=6, ink=EDGE)
-    x, y, z = at(79, 47)
-    y += 2
-    s.face([(x - 9, y, z - 4), (x - 12, y, z - 17), (x - 3, y, z - 14),
-            (x + 5, y, z - 17), (x + 7, y, z - 4)])
-    coin(s, x, y + 2, z, 12, depth=2)
-    glyph(s, "star", x, y + 2, z, 10)
+    p = sheet(s, 0, 0, 0, 132, 92, fold=0, depth=1.6)
+    rect(s, p, 6, 6, 120, 80, 2, DETAIL)
+    photo(s, p, 12, 26, 108, 54, DETAIL)
+    lines(s, p, 12, 16, [40, 0], 6)
+    g = G(0, 92, 1.6)
+    for a, b in (((96, 10), (88, -6)), ((106, 10), (114, -6))):
+        u, v = a
+        u2, v2 = b
+        slab(s, g, [(u - 4, v), (u + 4, v), (u2 + 4, v2), (u2, v2 + 4), (u2 - 4, v2)], .8)
+    s.disk(101 + 0, 92 - 20, 1.6, 20, 20, 6, BOLD)
+    top = G(101, 92 - 20, 7.6)
+    circle(s, top, 0, 0, 15, DETAIL)
+    star(s, top, 0, 0, 10, BOLD)

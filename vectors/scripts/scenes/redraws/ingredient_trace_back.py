@@ -7,7 +7,7 @@ DESCRIPTION = "A produce crate carries a tied traceability tag printed with a re
 
 def draw(s):
     harvest_crate(s)
-    s.tube([(41, 32, 22), (44, 33, 27), (48, 36, 23), (51, 38, 19)], 1.05)
+    s.tube([(41, 38, 22), (44, 38, 27), (48, 38, 23), (51, 38, 19)], 1.05)
     face = lambda x, z: (x, 38, z)
     panel(s, [(30, 3), (58, 3), (58, 15), (51, 23), (39, 23), (30, 15)], face, 2)
     s.line([(x, 38, z) for x, z in oval(50, 19, 1.6, 1.6, count=24)], EDGE)

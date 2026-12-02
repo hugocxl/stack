@@ -1,25 +1,17 @@
-from geometry import BOLD, EDGE, oval
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s4 import *
+from scenes.redraws._sf import currency
 
-DESCRIPTION = "An upright price tag shows two aligned price rows marked with euro and yen signs."
+DESCRIPTION = "Two shelf price plates stand side by side in clip stands, one marked with a dollar and one with a euro."
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.26, .97), back=(0, -.97, -.26),
-                   across=(.94, -.34))
-    face.plate([(0, 4), (4, 0), (86, 0), (90, 4), (90, 76),
-                (76, 92), (14, 92), (0, 76)], 9)
-    face.oval(45, 81, 4, 4)
-    face.stroke([(9, 41), (81, 41)])
-    euro = face.viewer_axes(22, 61)
-    face.stroke([euro(x, v) for x, v in oval(0, 0, 7, 9, 50, 310, 24)], BOLD)
-    for v in (-2, 2):
-        face.stroke([euro(-6, v), euro(1, v)], BOLD)
-    yen = face.viewer_axes(22, 23)
-    face.stroke([yen(-6, 8), yen(0, 1), yen(6, 8)], BOLD)
-    face.stroke([yen(0, 1), yen(0, -8)], BOLD)
-    for v in (0, -4):
-        face.stroke([yen(-5, v), yen(5, v)], BOLD)
-    for v in (60, 23):
-        face.rules(38, v, [33], ink=EDGE)
-        face.rules(38, v - 5, [19])
+    for i, (x, mark_) in enumerate(((0, "$"), (90, "€"))):
+        ink = BOLD if i == 1 else EDGE
+        s.box(x, 0, 0, 70, 30, 6, 3)
+        s.box(x + 30, 12, 6, 10, 6, 8, 2)
+        c = lean(x, 14, 12, 10)
+        slab(s, c, squircle(70, 54, 4), 2, ink)
+        currency(s, lambda u, v, c=c: c(u + 18, v + 30), 9, BOLD if i == 1 else EDGE, mark_)
+        lines(s, c, 34, 38, [26, 18], 7, EDGE)
+        lines(s, c, 8, 12, [54], 0, DETAIL)
+        barcode(s, c, 36, 8, 26, 8, DETAIL)

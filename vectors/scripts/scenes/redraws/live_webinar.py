@@ -1,15 +1,15 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w3 import microphone, video_camera, video_device
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A laptop webinar window shows an active presenter microphone above three attendee camera tiles."
+DESCRIPTION = "A projected picture fills a stand-up screen between a presenter's microphone and a lit recording lamp."
 
 
 def draw(s):
-    screen = video_device(s)
-    screen.rect(12, 27, 88, 35, 3, DETAIL)
-    microphone(screen, 49, 44, 25, BOLD)
-    for dx in (13, 20):
-        screen.stroke([(49 + dx, 51), (52 + dx, 47), (52 + dx, 42), (49 + dx, 38)], EDGE)
-    for x in (12, 42, 72):
-        screen.rect(x, 12, 27, 11, 2)
-        video_camera(screen, x + 13.5, 17.5, 9)
+    for x in (0, 140):
+        s.box(x - 10, -14, 0, 20, 28, 4, 2)
+        s.tube([(x, 0, 4), (x, 0, 120)], 2.2)
+    s.box(-6, -4, 120, 152, 8, 6, 3)
+    scr = F(0, 0, 36)
+    s.face([scr(0, 0), scr(140, 0), scr(140, 82), scr(0, 82)], EDGE)
+    photo(s, scr, 10, 8, 120, 66, EDGE)
+    mic(s, 20, 70, 0, 44, 8)
+    stack_light(s, 140, 70, 0, 1, lit=0, r=8, h=12)

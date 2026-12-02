@@ -1,23 +1,16 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w2 import folded_sheet, rule
-from scenes.redraws.homebuyer_closing_packet import house_emblem, signature
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A pen touches the signature line of a landscape lease sheet headed by a house outline."
+DESCRIPTION = "A pen rests on the signature line of a lease headed by a house, with the house keys lying beside it."
 
 
 def draw(s):
-    def point(x, z):
-        return .80*x + .12*z, -.20*x - .65*z, .64*z
-
-    folded_sheet(s, point, 103, 68, fold=11, depth=4)
-    house_emblem(s, point, 24, 50, 13)
-    for z, width in ((55, 40), (45, 29), (32, 67)):
-        rule(s, point, 44 if z > 40 else 12, z, width)
-    signature(s, point, 12, 13, 59)
-    tip = point(51, 19)
-    shoulder = (tip[0] + 6, tip[1] - 8, tip[2] + 12)
-    cap = (tip[0] + 29, tip[1] - 31, tip[2] + 47)
-    s.tube([shoulder, cap], 3.0, EDGE)
-    s.tube([tip, shoulder], 1.25, EDGE)
-    s.line([(cap[0] - 7, cap[1] + 2, cap[2] - 1),
-            (cap[0] - 13, cap[1] + 7, cap[2] - 10)], DETAIL)
+    sh = sheet(s, 0, 0, 0, 110, 140, fold=14)
+    loop(s, sh, [(10, 110), (30, 110), (30, 122), (20, 130), (10, 122)], EDGE)
+    lines(s, sh, 38, 124, [40, 30], 7, EDGE)
+    lines(s, sh, 10, 96, [86, 80, 88, 70, 84, 60], 8)
+    path(s, sh, [(50, 22), (100, 22)], DETAIL)
+    path(s, sh, smooth([(54, 26), (60, 32), (66, 24), (72, 30), (80, 25)], 3), BOLD)
+    s.tube([(80, 140 - 25, 6), (150, 140 - 25 - 0, 6)], 3.4, BOLD)
+    s.line([(79, 140 - 27.5, 6), (72, 140 - 25, 2), (79, 140 - 22.5, 6)], BOLD)
+    s.tube([(150, 115, 6), (164, 115, 6)], 3.8)
+    key(s, 140, 40, 0, 50, 10)

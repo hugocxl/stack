@@ -1,21 +1,22 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, chart_marker, closed_outline, rule, upright_face
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A prompt editor shows two prompt lines above a landscape thumbnail and a paperclip."
+DESCRIPTION = "A reference photo and a written prompt card are pinned side by side on a cork board."
 
 
 def draw(s):
-    def point(x, z):
-        return .73*x, -.27*x - .30*z, z
-
-    upright_face(s, point, rounded(0, 0, 111, 85, 6), 9)
-    closed_outline(s, point, rounded(8, 8, 95, 69, 3), DETAIL)
-    rule(s, point, 16, 66, 69, EDGE)
-    rule(s, point, 16, 56, 42, EDGE)
-    chart_line(s, point, [(8, 46), (103, 46)], DETAIL)
-    s.face([point(x, z) for x, z in rounded(16, 13, 47, 28, 2)], EDGE)
-    chart_marker(s, point, 50, 33, 4, EDGE)
-    chart_line(s, point, [(16, 21), (29, 34), (39, 24), (45, 28), (63, 19)], EDGE)
-    chart_line(s, point, [(86, 33), (79, 25), (79, 22), (81, 21), (84, 22),
-                          (94, 33), (94, 36), (91, 37), (88, 36), (77, 24),
-                          (76, 20), (79, 17), (83, 17), (87, 20), (95, 29)], EDGE)
+    for x in (12, 112):
+        s.box(x, -12, 0, 12, 18, 4, 2)
+    b = F(0, 0, 4)
+    slab(s, b, squircle(136, 90, 4), 6)
+    rect(s, b, 6, 6, 124, 78, 2, DETAIL)
+    p = F(16, .8, 22)
+    slab(s, p, squircle(56, 44, 1.5), .8, BOLD)
+    photo(s, p, 4, 4, 48, 36, EDGE)
+    c = F(80, .8, 16)
+    slab(s, c, squircle(44, 52, 1.5), .8)
+    lines(s, c, 6, 40, [30, 24, 32, 18, 26], 6.5)
+    for (x, z), ink in (((44, 62), BOLD), ((102, 64), EDGE)):
+        s.tube([(x, 1, z), (x, 7, z)], .8)
+        s.disk(x, 7, z - 0.01, 0.1, 0.1, 0.02)
+        head = F(x, 9, z)
+        slab(s, head, oval(0, 0, 3.4, 3.4, count=24)[:-1], 3, ink)

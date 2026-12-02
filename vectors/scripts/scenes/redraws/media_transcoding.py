@@ -1,23 +1,25 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w4 import paper, play_mark
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A video file shows a conversion arrow pointing from a perforated film frame to a playback frame."
+DESCRIPTION = "A wide film band feeds into a transcoding casing and leaves it as three narrower bands of different widths."
 
 
 def draw(s):
-    file = paper(s, 76, pitch=.77, run=.50, angle=-22, depth=6)
-    file.slab([(0, 0), (95, 0), (112, 17), (112, 76), (0, 76)], 6)
-    file.line([(95, 0), (95, 17), (112, 17)], EDGE)
-    file.rows(10, 14, (44,), ink=EDGE)
-    file.frame(15, 25, 23, 39, 2, EDGE)
-    file.line([(21, 26), (21, 63)])
-    file.line([(32, 26), (32, 63)])
-    file.line([(21, 45), (32, 45)], EDGE)
-    for v in (32, 40, 49, 57):
-        file.rows(17, v, (2,), ink=EDGE)
-        file.rows(34, v, (2,), ink=EDGE)
-    file.frame(75, 29, 27, 31, 2, EDGE)
-    play_mark(file, 88, 42, 6, EDGE)
-    file.rows(81, 54, (14,))
-    arrow(s, [file.at(45, 45), file.at(68, 45)], BOLD, head=9)
+    g = G(0, 0, 10)
+    s.face([(0, -40, 10), (70, -40, 10), (70, 40, 10), (0, 40, 10)], EDGE)
+    for k in range(6):
+        rect(s, g, 4 + k*11, 34, 6, 4, 1, DETAIL)
+        rect(s, g, 4 + k*11, -38, 6, 4, 1, DETAIL)
+        rect(s, g, 4 + k*11, -24, 9, 52, 1, GUIDE) if k % 2 == 0 else None
+    for i, (y0, w) in enumerate(((-42, 30), (0, 18), (30, 10))):
+        ink = BOLD if i == 0 else EDGE
+        s.face([(150, y0, 10), (220, y0, 10), (220, y0 + w, 10), (150, y0 + w, 10)], ink)
+        for k in range(5):
+            s.line([(156 + k*13, y0 + 2, 10), (156 + k*13, y0 + w - 2, 10)], DETAIL)
+    s.box(60, -54, 0, 100, 108, 46, 6)
+    f = F(60, 54, 0)
+    rect(s, f, 8, 18, 30, 10, 3, DETAIL)
+    for k in range(3):
+        circle(s, f, 60 + k*12, 23, 3, DETAIL)
+    top = G(60, 54, 46)
+    for k in range(6):
+        path(s, top, [(20, 20 + k*12), (80, 20 + k*12)], GUIDE)

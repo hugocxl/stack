@@ -1,16 +1,22 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws.lab_results import lab_report
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A bound lab report lists past specimens beside date marks and carries a download badge."
+DESCRIPTION = "A cryogenic sample box with its lid raised holds a full grid of capped vials, one lifted out for export, with a download badge."
 
 
 def draw(s):
-    page = lab_report(s)
-    page.line([(15, 42), (71, 42)], EDGE)
-    for v in (47, 59, 71):
-        page.frame(17, v, 10, 7, 1, EDGE)
-        page.line([(19, v + 2), (25, v + 2)], DETAIL)
-        page.rows(33, v + 4, (32,), ink=EDGE)
-        page.rows(15, v + 10, (55,))
-    badge(s, "down", *page.at(84, 22), 17)
+    lid = lean(0, 0, 22, 18)
+    slab(s, lid, squircle(110, 30, 3), 3)
+    fr = open_box(s, 0, 0, 0, 110, 110, 22, 3)
+    for r in range(6):
+        for c in range(6):
+            x, y = 12 + c*17, 12 + r*17
+            if (c, r) == (3, 4):
+                s.ellipse(x, y, 4, 6, 6, GUIDE)
+                continue
+            s.disk(x, y, 1, 6.5, 6.5, 16 + (r % 2), EDGE)
+            s.ellipse(x, y, 17 + (r % 2), 3, 3, DETAIL)
+    fr()
+    x, y = 12 + 3*17, 12 + 4*17
+    vial(s, x, y, 46, 6, 34, .5, BOLD)
+    s.line([(x, y, 20), (x, y, 44)], GUIDE, dashed=True)
+    badge(s, "down", 124, 114, 18, 13)

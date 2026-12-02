@@ -1,18 +1,17 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import rule, speech_bubble
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A stopwatch overlaps the upper corner of a response bubble with three lines of output."
+DESCRIPTION = "A stopwatch stands at the end of a short motion rail whose carriage has run from its start stop to its finish stop."
 
 
 def draw(s):
-    def point(x, z):
-        return .71*x, -.29*x - .20*z, z
-
-    speech_bubble(s, point, 101, 64, depth=8)
-    for z, width in ((48, 48), (34, 64), (20, 49)):
-        rule(s, point, 13, z, width, EDGE if z == 48 else DETAIL)
-    x, y, z = point(95, 57)
-    # The push button attaches above the viewer-facing clock badge.
-    s.box(x - 6, y - 4, z + 22, 11, 7, 6, 2)
-    badge(s, "clock", x, y, z, 20)
+    s.box(0, 0, 0, 150, 20, 6, 3)
+    s.box(4, 7, 6, 142, 6, 3, 1)
+    for x in (6, 138):
+        s.box(x, 0, 6, 6, 20, 14, 1.5)
+    s.box(14, 2, 9, 22, 16, 10, .5, GUIDE) if False else rect(s, G(14, 18, 9.2), 0, 0, 22, 16, 2, GUIDE, dashed=True)
+    s.box(112, 1, 9, 24, 18, 12, 3, BOLD)
+    top = G(0, 20, 6)
+    for k in range(13):
+        u = 14 + k*10
+        path(s, F(0, 20, 0), [(u, 1.5), (u, 4.5 if k % 2 else 3)], DETAIL)
+    stopwatch(s, 70, -50, 0, 26, 130)

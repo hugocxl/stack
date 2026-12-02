@@ -1,15 +1,14 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w5 import avatar_mark, identity_card
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "An ID card bearing a laboratory flask sits inside a dashed isolation boundary."
+DESCRIPTION = "A test ID card bearing a flask stands sealed inside a lab glovebox with two glove ports."
 
 
 def draw(s):
-    boundary = rounded(-10, -8, 91, 65, 6)
-    s.line([(x, -.15 * z, z) for x, z in boundary + boundary[:1]], EDGE, dashed=True)
-    face = identity_card(s)
-    avatar_mark(s, face, 21, 23, 1.52)
-    s.line([face(x, z) for x, z in ((48, 34), (57, 34), (55, 34), (55, 27),
-                                   (62, 15), (60, 12), (45, 12), (43, 15),
-                                   (50, 27), (50, 34))], EDGE)
-    s.line([face(46, 20), face(59, 20)], EDGE)
+    glovebox(s, 0, 0, 150, 80, 90)
+    s.box(55, 30, 11, 40, 12, 4, 2)
+    c = F(45, 38, 15)
+    slab(s, c, squircle(60, 40, 4), 2, BOLD)
+    rect(s, c, 6, 8, 20, 24, 2, DETAIL)
+    path(s, c, [(13, 30), (13, 22), (9, 12), (23, 12), (19, 22), (19, 30)], EDGE)
+    lines(s, c, 32, 28, [20, 14, 18], 6)
+    glovebox_front(s, 0, 0, 150, 80, 90)

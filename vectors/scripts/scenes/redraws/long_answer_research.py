@@ -1,22 +1,18 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, magnifier, rule, upright_face
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A magnifier rests over a bound research report with section headings and short footnotes."
+DESCRIPTION = "A stack of three thick research volumes bristles with sticky tabs, a magnifier standing in front."
 
 
 def draw(s):
-    def point(x, z):
-        return .61*x, -.39*x - .33*z, .93*z
-
-    upright_face(s, point, rounded(0, 0, 93, 112, 5), 11)
-    chart_line(s, point, [(9, 2), (9, 110)], EDGE)
-    chart_line(s, point, [(14, 5), (88, 5), (88, 107), (14, 107)], DETAIL)
-    rule(s, point, 20, 95, 44, EDGE)
-    for z, widths in ((78, (24, 54, 51, 37)), (46, (29, 57, 42))):
-        for index, width in enumerate(widths):
-            rule(s, point, 20, z - 7*index, width, EDGE if index == 0 else DETAIL)
-    rule(s, point, 20, 19, 51, EDGE)
-    for x, width in ((20, 20), (46, 16)):
-        rule(s, point, x, 11, width)
-    x, y, z = point(70, 51)
-    magnifier(s, x, y + 2, z, 16, direction=(.89, -.46))
+    for i, (w, d, h) in enumerate(((120, 86, 20), (110, 80, 16), (116, 84, 22))):
+        z = (0, 20, 36)[i]
+        x = (0, 6, 2)[i]
+        y = (0, 2, 0)[i]
+        book_closed(s, x, y, z, w, d, h)
+        for k in range(3):
+            tab = F(x + 14 + k*26 + i*6, y + d + .5, z + h - 8)
+            slab(s, tab, [(0, 0), (10, 0), (10, 14), (0, 14)], .4, BOLD if (i, k) == (2, 1) else EDGE)
+    cover = G(2, 84, 58)
+    rect(s, cover, 20, 40, 76, 28, 2, DETAIL)
+    lines(s, cover, 26, 60, [50, 36], 7)
+    magnifier(s, 120, 110, 30, 20, 30)

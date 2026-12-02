@@ -1,15 +1,19 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import browser_window, photo_art
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A browser window has a bounded left navigation sidebar with one outlined row and a page preview to its right."
+DESCRIPTION = "An open ring binder shows a column of tabbed dividers down its left edge, one tab pulled out to open its section."
 
 
 def draw(s):
-    page = browser_window(s, 117, 77)
-    page.stroke([(44, 0), (44, 62)], EDGE)
-    page.rect(5, 43, 34, 13, 3, BOLD)
-    for z in (49.5, 34, 24, 14):
-        page.rect(10, z - 2, 4, 4, .8, EDGE)
-        page.rules(19, z, [15 if z != 24 else 11], ink=EDGE)
-    photo_art(page, 57, 25, 47, 27)
-    page.rules(57, 17, [43, 29], gap=6)
+    left, right = book_open(s, 0, 0, 0, 180, 120, 4)
+    for k in range(4):
+        s.tube([(88, 18 + k*28, 7), (88, 18 + k*28 + 1, 14), (93, 18 + k*28 + 1, 14), (93, 18 + k*28, 7)], 1.4)
+    for k in range(5):
+        v = 100 - k*22
+        ink = BOLD if k == 1 else EDGE
+        g = G(-12 if k == 1 else -6, 120 - v + 18, 6.4)
+        slab(s, g, squircle(14, 16, 2), .8, ink)
+        path(s, left, [(4, v), (60, v)], GUIDE)
+    lines(s, left, 10, 96, [60, 0, 54, 0, 40, 0, 58, 0, 46], 9)
+    rect(s, right, 10, 70, 70, 38, 2, DETAIL)
+    photo(s, right, 12, 72, 66, 34, GUIDE, frame=False)
+    lines(s, right, 10, 58, [70, 60, 72, 50, 66], 9)

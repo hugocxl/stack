@@ -1,13 +1,14 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, microphone, speech_outline
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A tabletop speaking prompt shows a large microphone and one short line inside a speech bubble."
+DESCRIPTION = "A tabletop microphone faces a prompt card on a tent stand that shows a speech bubble."
 
 
 def draw(s):
-    s.box(0, 0, 0, 98, 38, 5, 4)
-    face = Surface(s, (0, 33, 5), rise=(-.27, .96), back=(0, -.96, -.27))
-    face.plate(rounded(2, 0, 94, 61, 5), 8)
-    microphone(face, 24, 28, 33, BOLD)
-    face.stroke(speech_outline(46, 18, 40, 32), EDGE, closed=True)
-    face.rules(53, 36, [24], ink=EDGE)
+    a = 14
+    back = plane((0, -60*sin(radians(a))*2, 0), (1, 0, 0), (0, sin(radians(a)), cos(radians(a))))
+    s.face([back(0, 0), back(110, 0), back(110, 60), back(0, 60)], EDGE)
+    c = lean(0, 0, 0, a)
+    slab(s, c, squircle(110, 76, 3), 1.5)
+    bubble_plate(s, sub(c, 20, 28), 70, 36, 1, EDGE)
+    lines(s, c, 34, 54, [42, 30], 7)
+    mic(s, 70, 60, 0, 44, 9)

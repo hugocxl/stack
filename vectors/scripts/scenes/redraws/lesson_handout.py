@@ -1,15 +1,16 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import cover_cap, sheet
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A lesson handout has a mortarboard heading, a framed exercise diagram and short instruction lines."
+DESCRIPTION = "A stack of lesson handouts is gripped at its top edge by a binder clip, the top sheet showing a diagram exercise."
 
 
 def draw(s):
-    face = sheet(s, 78, 93, rise=(-.47, .88))
-    cover_cap(face, 21, 75, 21)
-    face.rules(37, 75, [24], ink=BOLD)
-    face.rules(37, 66, [19])
-    face.rect(12, 27, 54, 30, 2, EDGE)
-    face.stroke([(20, 34), (28, 49), (35, 34)], EDGE, closed=True)
-    face.oval(51, 41, 7, 7, EDGE)
-    face.rules(12, 19, [48, 39], gap=8)
+    for i in range(5):
+        sheet(s, -i*1.2, i*1.6, i*1.4, 110, 140, fold=0, depth=1.2)
+    top = G(-4*1.2, 140 + 4*1.6, 7)
+    loop(s, top, [(12, 120), (30, 128), (48, 120), (30, 112)], EDGE)
+    lines(s, top, 56, 124, [36], 6, EDGE)
+    rect(s, top, 12, 56, 86, 46, 2, DETAIL)
+    loop(s, top, [(24, 64), (50, 92), (76, 64)], EDGE)
+    circle(s, top, 76, 86, 6, EDGE)
+    lines(s, top, 12, 42, [80, 70, 76, 50], 8)
+    binder_clip(s, 36, 8, 7, 36)

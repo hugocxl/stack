@@ -1,18 +1,18 @@
-from geometry import EDGE
-from scenes.redraws._w4 import magazine
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A bound magazine with a landscape cover is wrapped with a ribbon tied in a bow."
+DESCRIPTION = "A glossy magazine lies tied with a crossing ribbon finished in a tall bow."
 
 
 def draw(s):
-    cover = magazine(s)
-    cover.slab([(48, 0), (56, 0), (56, 99), (48, 99)], 6)
-    cover.slab([(0, 58), (75, 58), (75, 66), (0, 66)], 6)
-    for loop in (
-        [(52, 62), (44, 58), (35, 50), (35, 45), (41, 44), (48, 48), (52, 59)],
-        [(52, 62), (58, 51), (66, 49), (72, 52), (70, 58), (62, 62)],
-    ):
-        cover.slab(loop, 1, EDGE)
-    cover.oval(52, 62, 3, 3, EDGE)
-    cover.line([(50, 65), (43, 74), (37, 76)], EDGE)
-    cover.line([(54, 65), (61, 73), (63, 78)], EDGE)
+    s.box(0, 0, 0, 110, 140, 6, 2)
+    c = G(0, 140, 6)
+    rect(s, c, 8, 30, 94, 76, 2, DETAIL)
+    photo(s, c, 8, 30, 94, 76, GUIDE, frame=False)
+    rect(s, c, 8, 112, 60, 16, 2, EDGE)
+    lines(s, c, 8, 18, [50], 6)
+    s.box(66, -0.5, 0, 12, 141, 6.8, .5, BOLD)
+    s.box(-0.5, 64, 0, 111, 12, 6.8, .5, BOLD)
+    for d in (-1, 1):
+        s.tube([(72, 70, 7), (72 + d*20, 70, 22), (72 + d*24, 70, 14), (72, 70, 8)], 2.2, BOLD)
+    s.tube([(72, 70, 7), (66, 70, 0.5 + 6.8)], 2.2, BOLD) if False else None
+    s.disk(72, 70, 6.8, 4, 4, 4, BOLD)

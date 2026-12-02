@@ -1,28 +1,27 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface, component_art
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A vernier caliper closes its jaws against opposite edges of a diamond-marked sample tile."
+DESCRIPTION = "A vernier caliper lies flat with its sliding jaw closed against a machined block, its scales lined up."
 
 
 def draw(s):
-    caliper = Surface(s, (0, 0, 0), rise=(-.61, .79), back=(0, -.79, -.61),
-                      across=(.94, -.34))
-    fixed = [(0, 66), (119, 66), (121, 64), (121, 51), (19, 51), (19, 15),
-             (7, 15), (1, 30), (0, 42)]
-    caliper.plate(fixed, 6)
-    for x in range(23, 119, 7):
-        caliper.stroke([(x, 66), (x, 59 if x % 2 else 62)], DETAIL)
-
-    tile = Surface(s, caliper.point(19, 11, -1), rise=caliper.rise, back=caliper.back,
-                   across=caliper.across)
-    tile.plate(rounded(0, 0, 47, 33, 2), 7)
-    component_art(tile, 23.5, 17, 20, 17, EDGE)
-
-    jaw = Surface(s, caliper.point(0, 0, -4), rise=caliper.rise, back=caliper.back,
-                  across=caliper.across)
-    jaw.plate([(62, 48), (62, 69), (90, 69), (90, 48), (83, 48),
-               (80, 26), (73, 15), (66, 15), (66, 48)], 5)
-    jaw.rules(67, 55, [18], ink=EDGE)
-    for x in (69, 74, 79, 84):
-        jaw.stroke([(x, 55), (x, 59)], DETAIL)
-    jaw.oval(76, 63, 3, 3, EDGE)
+    s.box(70, 30, 0, 64, 40, 24, 2)
+    tb = G(70, 70, 24)
+    circle(s, tb, 32, 20, 8, EDGE)
+    circle(s, tb, 32, 20, 5, DETAIL)
+    rect(s, F(70, 70, 0), 6, 6, 52, 12, 2, GUIDE)
+    s.box(0, 0, 0, 220, 20, 6, 2)
+    t = G(0, 20, 6)
+    for k in range(40):
+        path(s, t, [(150 + k*1.6, 20), (150 + k*1.6, 15)], GUIDE) if False else None
+    for k in range(42):
+        u = 140 + k*1.8
+    for k in range(30):
+        u = 140 + k*2.6
+        path(s, t, [(u, 20), (u, 16 if k % 5 else 12)], DETAIL)
+    s.box(52, 0, 0, 18, 72, 6, 2)
+    s.box(134, -6, 0, 30, 32, 10, 3, BOLD)
+    s.box(134, 20, 0, 18, 52, 6, 2, BOLD)
+    tt = G(134, 26, 10)
+    for k in range(10):
+        path(s, tt, [(4 + k*2.4, 4), (4 + k*2.4, 8 if k % 5 else 11)], EDGE)
+    s.disk(150, -10, 4, 5, 5, 8)

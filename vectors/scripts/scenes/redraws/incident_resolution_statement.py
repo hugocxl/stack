@@ -1,15 +1,13 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge, warning
-from scenes.redraws._w5 import clipboard
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "An incident statement on a clipboard shows a compact warning heading and a check badge."
+DESCRIPTION = "A clipboard holds an incident statement headed by a small warning triangle and signed off with a bold check."
 
 
 def draw(s):
-    face = clipboard(s, 60, 67)
-    warning(s, 18, -16, 40, 17)
-    s.line([face(30, 48), face(49, 48)], EDGE)
-    s.line([face(30, 42), face(45, 42)], DETAIL)
-    for z, length in ((31, 38), (24, 42), (17, 29)):
-        s.line([face(9, z), face(9 + length, z)], DETAIL)
-    badge(s, "check", *face(56, 20), 12)
+    page = clipboard(s, 0, 0, 0, 100, 128)
+    loop(s, page, [(8, 98), (20, 98), (14, 108)], EDGE)
+    lines(s, page, 26, 104, [40, 28], 6, EDGE)
+    lines(s, page, 8, 84, [72, 66, 74, 50], 7)
+    lines(s, page, 8, 50, [70, 58, 40], 7)
+    s.line([page(8, 14), page(50, 14)], DETAIL)
+    mark(s, page, "check", 70, 20, 10, BOLD)

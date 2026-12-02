@@ -4,18 +4,20 @@ DESCRIPTION = "A route crosses the folds of a wayfinding map to a festival stage
 
 
 def folded_map(s):
-    """Open an accordion map on its lower edge and return its fold coordinates."""
-    folds = ((0, 0), (29, -13), (58, 0), (87, -13))
+    """Lay an accordion map open on the table, its three panels tilting about their folds.
+
+    Returns point(x, v): x along the map (folds at 29 and 58), v up the sheet away from the viewer."""
+    folds = ((0, 0), (29, 9), (58, 0), (87, 9))
 
     def point(x, v):
-        index = min(2, int(x // 29))
-        left, y0 = folds[index]
-        right, y1 = folds[index + 1]
-        return (x, y0 + (y1 - y0) * (x - left) / (right - left) - .24 * v, .97 * v)
+        index = min(2, max(0, int(x // 29)))
+        left, z0 = folds[index]
+        right, z1 = folds[index + 1]
+        return (x, 56 - v*1.15, z0 + (z1 - z0) * (x - left) / (right - left))
 
     for (left, _), (right, _) in zip(folds, folds[1:]):
         face = [point(left, 0), point(right, 0), point(right, 56), point(left, 56)]
-        s.face([(x, y - 1.6, z - .5) for x, y, z in face])
+        s.face([(x, y, z - 1.4) for x, y, z in face])
         s.face(face)
     return point
 
@@ -41,3 +43,6 @@ def draw(s):
         map_path(s, point, [(a, 46), (b, 39), (c, 36), (b, 31)], EDGE)
     map_path(s, point, [(4, 41), (13, 45), (24, 43)], DETAIL)
     map_path(s, point, [(62, 11), (70, 15), (83, 15)], DETAIL)
+    x, y, z = point(72, 31)
+    from scenes.redraws._s4 import pin
+    pin(s, x, y, z, 6, BOLD)

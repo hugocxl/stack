@@ -1,21 +1,25 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w5 import panel, printed_stroke, rect
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A countertop kitchen monitor displays two hanging order tickets with itemized lines."
+DESCRIPTION = "Order tickets hang clipped along a kitchen ticket rail above the pass shelf, the newest ticket in bold."
 
 
 def draw(s):
-    s.box(21, -25, 0, 36, 25, 4, 4)
-    s.box(33, -21, 4, 13, 14, 14, 2)
-    face = lambda x, z: (x, 5 - .23 * x - .20 * (z - 15), z)
-    panel(s, rounded(0, 15, 80, 49, 4.3), face, 7)
-    rect(s, face, 4, 21, 72, 38, 2, EDGE)
-    for x, widths in ((11, (11, 14, 9)), (44, (14, 8, 13))):
-        ticket = [(x, 23), (x + 4, 25), (x + 9, 23), (x + 14, 25),
-                  (x + 19, 23), (x + 24, 25), (x + 27, 23),
-                  (x + 27, 55), (x, 55), (x, 23)]
-        printed_stroke(s, face, ticket, EDGE)
-        printed_stroke(s, face, [(x + 4, 49), (x + 18, 49)], EDGE)
-        for z, w in zip((43, 37, 31), widths):
-            printed_stroke(s, face, [(x + 4, z), (x + 4 + w, z)], DETAIL)
-            printed_stroke(s, face, [(x + 21, z), (x + 23, z)], DETAIL)
+    s.box(0, 0, 0, 200, 8, 120, 2)
+    s.box(0, 8, 92, 200, 10, 8, 2)
+    rail = F(0, 18, 92)
+    path(s, rail, [(4, 4), (196, 4)], DETAIL)
+    for i in range(5):
+        x = 10 + i*38
+        ink = BOLD if i == 4 else EDGE
+        h = 58 - (i % 2)*10
+        t = F(x, 19, 96 - h)
+        slab(s, t, [(0, 0), (30, 0), (30, h)] + [(30 - k*3.75, h + (2 if k % 2 else 0)) for k in range(9)], .6, ink)
+        s.box(x + 11, 18, 92, 8, 4, 8, 3, ink)
+        lines(s, t, 4, h - 10, [14, 22, 18, 20, 12], 6.5, DETAIL)
+        path(s, t, [(4, 8), (26, 8)], EDGE if i == 4 else DETAIL)
+    s.box(0, 8, 0, 200, 70, 26, 3)
+    top = G(0, 78, 26)
+    for k in range(4):
+        rect(s, top, 10 + k*48, 12, 40, 44, 3, GUIDE)
+    s.box(110, 30, 26, 40, 30, 10, 4)
+    s.ellipse(130, 45, 36, 14, 10, DETAIL)

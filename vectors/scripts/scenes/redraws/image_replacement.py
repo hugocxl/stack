@@ -1,20 +1,21 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, photo_art, printed_glyph
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A standing landscape photo frame carries a corner control with two opposing arrows."
+DESCRIPTION = "A new print slides down into a standing picture frame while the old print lies flat beside it."
 
 
 def draw(s):
-    frame = Surface(s, (0, 0, 0), rise=(-.43, .9), back=(0, -.9, -.43),
-                    across=(.71, -.70))
-    support = Surface(s, frame.point(53, 0, 9), rise=frame.rise,
-                      back=frame.back, across=frame.across)
-    s.face([support.point(17, 47), support.point(34, 22.5, 38),
-            support.point(19, 22.5, 38), support.point(4, 47)], EDGE)
-    frame.plate(rounded(0, 0, 100, 71, 6), 7)
-    photo_art(frame, 10, 10, 81, 50)
-    control = Surface(s, frame.point(72, 53, -4), rise=frame.rise, back=frame.back,
-                      across=frame.across)
-    control.plate(rounded(0, 0, 37, 29, 5), 4)
-    printed_glyph(control, "arrow", 18.5, 19.5, 13.5, BOLD)
-    printed_glyph(control, "back", 18.5, 9.5, 13.5, BOLD)
+    s.box(-6, -14, 0, 112, 20, 4, 2)
+    back = F(0, -3, 4)
+    slab(s, back, squircle(100, 74, 2), 3)
+    p = F(10, -2.2, 34)
+    slab(s, p, squircle(80, 58, 1), .6, BOLD)
+    photo(s, p, 4, 4, 72, 50, EDGE)
+    f = F(0, 2, 4)
+    out = squircle(100, 74, 3)
+    hole = [(10, 10), (90, 10), (90, 64), (10, 64)]
+    slab(s, f, [(0, 0), (100, 0), (100, 74), (90, 74), (90, 10), (10, 10), (10, 74), (0, 74)], 3)
+    path(s, f, [(10, 74), (10, 10), (90, 10), (90, 74)], DETAIL)
+    s.line([(0, 2, 78), (100, 2, 78)], EDGE)
+    arrow2d(s, F(0, 2.5, 0), [(50, 118), (50, 98)], BOLD, 6)
+    q = sheet(s, 112, 20, 0, 60, 46, fold=0, depth=1)
+    photo(s, q, 4, 4, 52, 38, DETAIL)

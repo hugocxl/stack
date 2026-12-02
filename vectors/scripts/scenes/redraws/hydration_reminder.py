@@ -1,19 +1,20 @@
-from geometry import EDGE, DETAIL, oval
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import Surface
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A reusable water bottle with a carry loop and a droplet emblem carries a clock badge."
+DESCRIPTION = "A tall graduated water bottle shows its current water line well below the next bold intake mark."
 
 
 def draw(s):
-    body = oval(0, 0, 23, 23)[:-1]
-    neck = oval(0, 0, 13, 13)[:-1]
-    s.disk(0, 0, 0, 23, 23, 69)
-    s.solid(body, 69, 13, top=neck, crease=False)
-    s.disk(0, 0, 82, 14, 14, 12)
-    s.tube([(-9, 1, 92), (-11, 1, 103), (-7, 1, 109),
-            (4, 1, 109), (9, 1, 104), (9, 1, 93)], 2.6, EDGE)
-    s.ellipse(0, 0, 11, 23, 23, DETAIL, 8, 83)
-    face = Surface(s, lambda u, v: (18*.707 + u*.707, 18*.707 - u*.707, v))
-    face.outline([(0, 55), *oval(0, 37, 9, 9, 150, 390, 35)], EDGE)
-    badge(s, "clock", 26, -2, 67, 16)
+    x, y = 0, 0
+    r, h = 22, 104
+    turned(s, [(r*.9, 0), (r, 3), (r, h - 16), (r*.72, h - 5), (r*.5, h)], x, y, 0, steps=3)
+    s.disk(x, y, h, r*.56, r*.56, 12)
+    s.tube([(x - 4, y + r*.56, h + 8), (x - 4, y + r*.56 + 12, h + 10), (x - 4, y + r*.56 + 12, h + 22), (x - 4, y + 2, h + 22),
+            (x - 4, y + 2, h + 13)], 2.2)
+    for k in range(1, 9):
+        zz = k*h*.1
+        span = 22 if k % 2 == 0 else 12
+        s.line([(x + r*cos(radians(a)), y + r*sin(radians(a)), zz) for a in range(45 - span, 46 + span, 4)],
+               BOLD if k == 6 else DETAIL)
+    s.line([(x + a, y + b, h*.38) for a, b in oval(0, 0, r, r, -45, 135, 30)], EDGE)
+    s.line([(x + r*cos(radians(45)), y + r*sin(radians(45)), h*.4), (x + r*cos(radians(45)), y + r*sin(radians(45)), h*.58)],
+           GUIDE, dashed=True)
