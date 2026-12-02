@@ -131,13 +131,39 @@ def main():
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 
 
+PATH_DATA = re.compile(r' d="([^"]*)"')
+JITTER = 1.5          # canvas units a stroke end may move between platforms, under a pixel at 320 px
+
+
+def strokes(data):
+    from shapely.geometry import LineString, MultiLineString
+    runs = []
+    for run in data.split("M")[1:]:
+        points = [tuple(map(float, p.split(","))) for p in run.split()]
+        if len(points) > 1:
+            runs.append(LineString(points))
+    return MultiLineString(runs)
+
+
 def same_output(committed, built):
-    """Floating-point rounding can move a coordinate by 0.01 between platforms. Accept that, and nothing else."""
+    """Floating-point rounding can move a coordinate by 0.01 between platforms, and GEOS can end an
+    occlusion cut a fraction of a pixel apart, adding or dropping a sub-pixel stub. Accept that:
+    identical markup apart from path data, and every ink's strokes within JITTER of each other."""
     if committed == built:
         return True
-    if NUMBER.sub("#", committed) != NUMBER.sub("#", built):
+    if NUMBER.sub("#", committed) == NUMBER.sub("#", built):
+        if all(abs(float(a) - float(b)) <= 0.0101
+               for a, b in zip(NUMBER.findall(committed), NUMBER.findall(built))):
+            return True
+    if PATH_DATA.sub(' d=""', committed) != PATH_DATA.sub(' d=""', built):
         return False
-    return all(abs(float(a) - float(b)) <= 0.0101 for a, b in zip(NUMBER.findall(committed), NUMBER.findall(built)))
+    for a, b in zip(PATH_DATA.findall(committed), PATH_DATA.findall(built)):
+        if a == b:
+            continue
+        first, second = strokes(a), strokes(b)
+        if first.hausdorff_distance(second) > JITTER or abs(first.length - second.length) > 2*JITTER:
+            return False
+    return True
 
 
 if __name__ == "__main__":
