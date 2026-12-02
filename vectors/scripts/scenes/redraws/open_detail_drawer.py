@@ -1,23 +1,19 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import attached_panel, desktop_display
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A right-hand detail drawer slides out beside a selected profile row on a desktop display."
+DESCRIPTION = "A desktop display highlights one profile row while a raised detail drawer slides in from its right edge with the profile's fields."
 
 
 def draw(s):
-    screen = desktop_display(s, width=123, height=82, angle=-32)
-    screen.rows(11, 67, (33,), ink=EDGE)
-    screen.line([(6, 60), (117, 60)], EDGE)
-    for v, width in ((52, 26), (37, 30), (22, 22)):
-        screen.frame(12, v - 5, 7, 8, 1, EDGE)
-        screen.rows(24, v - 1, (width,), ink=EDGE)
-    screen.frame(8, 29, 60, 15, 2, BOLD)
-
-    drawer = attached_panel(screen, 3)
-    drawer.slab(rounded(62, 12, 51, 43, 3), 3)
-    drawer.line([(67, 29), (67, 37)], EDGE)
-    drawer.frame(75, 33, 12, 13, 2, EDGE)
-    drawer.rows(92, 43, (14,), ink=EDGE)
-    drawer.rows(92, 37, (10,))
-    drawer.line([(75, 28), (105, 28)])
-    drawer.rows(75, 21, (24,), ink=EDGE)
+    sc, (w, h) = monitor(s, 0, 0, 0, 140, 86)
+    for i in range(6):
+        y = h - 14 - i*12
+        ink = EDGE if i == 2 else DETAIL
+        sc.circle(10, y + 4, 3, ink)
+        sc.line([(17, y + 4), (60, y + 4)], ink)
+        if i == 2:
+            sc.rect(4, y - 1, 90, 10, 2, BOLD)
+    d = sc.raised(rr(46, h - 4, 2, w - 48, 2), 3, BOLD)
+    d.circle(w - 25, h - 18, 8, EDGE)
+    avatar(d, w - 25, h - 23, 12, EDGE)
+    for k in range(4):
+        d.rect(w - 44, h - 42 - k*9, 38, 6, 1.5, DETAIL)

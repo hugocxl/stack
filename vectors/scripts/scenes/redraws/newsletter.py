@@ -1,20 +1,20 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._sf import left_face, plate
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An illustrated issue rises out of an open envelope."
+DESCRIPTION = 'A tabletop magazine holder displays the latest illustrated issue standing in front of two earlier ones.'
 
 
 def draw(s):
-    w, h = 100, 60
-    # The back of the open envelope.
-    back = left_face(0, 0, 0)
-    plate(s, back, [(0, 0), (w, 0), (w, h), (0, h)], 3, (0, -1, 0))
-    # The issue stands inside.
-    page = left_face(12, 3, 18)
-    plate(s, page, [(0, 0), (w - 24, 0), (w - 24, 70), (0, 70)], 2, (0, -1, 0))
-    s.line([page(u, v) for u, v in [(8, 48), (24, 62), (36, 52), (48, 64), (68, 46)]], EDGE)
-    for v, width in ((38, 58), (30, 46), (22, 52)):
-        s.line([page(8, v), page(8 + width, v)], DETAIL)
-    # The front pocket of the envelope, cut in a shallow V.
-    front = left_face(0, 6, 0)
-    plate(s, front, [(0, 0), (w, 0), (w, h*.62), (w/2, h*.3), (0, h*.62)], 3, (0, -1, 0))
+    close = tray(s, 0, 0, 0, 100, 40, 30)
+    for k, ink in ((0, EDGE), (1, EDGE), (2, BOLD)):
+        y = 8 + k*10
+        m = lean(s, 6 + k*2, y, 2, 14 - k*4)
+        m.plate(rr(84, 96 - k*6, 1.2), 2, ink)
+        if k == 2:
+            m.rect(6, 70, 72, 12, 1, EDGE)
+            m.rect(6, 28, 44, 34, 1, DETAIL)
+            m.line([(8, 30), (20, 46), (30, 38), (38, 50), (48, 30)], DETAIL)
+            m.circle(40, 54, 3, DETAIL)
+            m.rules(56, 60, [22, 18, 22, 14], 6)
+    close()
+    f = front(s, 0, 40, 0)
+    f.rect(30, 12, 40, 8, 1.5, DETAIL)

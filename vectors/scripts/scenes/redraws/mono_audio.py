@@ -1,15 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A single loudspeaker shows one centered waveform strip beneath its cone."
+DESCRIPTION = 'A single loudspeaker cabinet shows one woofer cone and tweeter, fed by one cable carrying one signal.'
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0))
-    face.plate(rounded(0, 0, 65, 79, 5), 26)
-    face.oval(32.5, 48, 23, 23, EDGE)
-    face.oval(32.5, 48, 17, 17, DETAIL)
-    face.oval(32.5, 48, 7, 7, EDGE)
-    face.rect(10, 7, 45, 15, 2)
-    face.stroke([(14, 14), (20, 14), (23, 17), (26, 11), (30, 20),
-                 (33, 9), (37, 18), (41, 12), (45, 14), (51, 14)], BOLD)
+    b = block(s, 0, 0, 0, 72, 60, 112)
+    f = b.front
+    cone = f.at(36, 40)
+    cone.raised(circ(0, 0, 26), 2.5)
+    c2 = cone.at(0, 0, 2.5)
+    c2.circle(0, 0, 21, DETAIL)
+    c2.circle(0, 0, 12, DETAIL)
+    c2.circle(0, 0, 6, BOLD)
+    tw = f.at(36, 88)
+    tw.raised(circ(0, 0, 11), 2)
+    tw.at(0, 0, 2).circle(0, 0, 5, DETAIL)
+    f.rect(30, 6, 12, 4, 1.5, DETAIL)
+    s.tube([(36, 60, 2), (36, 90, 2), (110, 90, 2)], 1.8)
+    s.tube([(110, 90, 2), (122, 90, 2)], 3)

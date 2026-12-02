@@ -1,15 +1,22 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import clipboard, printed_stroke, ruled_amounts
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A clipped receivables list shows three invoice rows with amounts and a clock badge."
+DESCRIPTION = 'Three stacked letter trays each hold an invoice waiting in the queue, the top one tagged with a small clock.'
 
 
 def draw(s):
-    face = clipboard(s, 58, 68)
-    for z in (47, 33, 19):
-        printed_stroke(s, face, [(10, z - 4), (10, z + 5), (15, z + 5),
-                                 (18, z + 2), (18, z - 4), (10, z - 4)], EDGE)
-        printed_stroke(s, face, [(8, z - 7), (48, z - 7)], DETAIL)
-    ruled_amounts(s, face, ((47, 8), (33, 11), (19, 9)), 21, 48, width=8)
-    badge(s, "clock", *face(58, 55), 10.5)
+    for i in range(3):
+        z = i*24
+        close = tray(s, 0, 0, z, 100, 74, 14)
+        inv = top(s, 8 + i*3, 90 - i*4, z + 2)
+        p = inv.raised(rr(70, 76, 1), .8, BOLD if i == 2 else EDGE)
+        p.rules(6, 66, [26, 18], 5)
+        p.line([(46, 66), (62, 66)], EDGE)
+        for k in range(3):
+            p.line([(6, 50 - k*7), (40, 50 - k*7)], DETAIL)
+            p.line([(52, 50 - k*7), (62, 50 - k*7)], DETAIL)
+        close()
+        for x, y in ((3, 3), (97, 3), (97, 71), (3, 71)):
+            post(s, x, y, z + 14, 10, 1) if i < 2 else None
+    tg = front(s, 70, 92, 50)
+    tg.plate(circ(0, 0, 9), 2, BOLD)
+    clock_face(tg, 0, 0, 6, EDGE, BOLD)

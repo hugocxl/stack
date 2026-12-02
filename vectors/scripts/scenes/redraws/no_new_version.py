@@ -1,13 +1,18 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w1 import software_package
-from scenes.redraws._w3 import Surface, printed_glyph
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A sealed carton bears a code mark on the front and an equals sign on its side label."
+DESCRIPTION = 'A product box stands on a display shelf beside a dashed outline where a newer version would go, the shelf label unchanged.'
 
 
 def draw(s):
-    software_package(s, 0, 0, 0)
-    label = Surface(s, (29, 21, 0), across=(0, -1))
-    label.rect(9, 6, 24, 23, 2, EDGE)
-    for z in (14, 21):
-        printed_glyph(label, "minus", 21, z, 9, BOLD)
+    b = block(s, 0, 0, 0, 150, 50, 6)
+    b.front.rect(60, 1.2, 30, 3.6, 1, DETAIL)
+    c = block(s, 14, 10, 6, 46, 30, 64)
+    c.front.rect(6, 34, 34, 22, 2, EDGE)
+    c.front.line([(14, 40), (10, 45), (14, 50)], BOLD)
+    c.front.line([(32, 40), (36, 45), (32, 50)], BOLD)
+    c.front.rules(8, 24, [28, 18], 6)
+    c.side.rules(6, 54, [16, 12], 5)
+    d = front(s, 84, 40, 6)
+    d.rect(0, 0, 46, 64, 1.5, BOLD, dashed=True)
+    s.line([(84, 40, 70), (84, 10, 70), (130, 10, 70), (130, 40, 70)], GUIDE, dashed=True)
+    s.line([(130, 10, 70), (130, 10, 6)], GUIDE, dashed=True)

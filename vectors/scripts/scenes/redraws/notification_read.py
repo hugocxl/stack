@@ -1,12 +1,18 @@
+from scenes.redraws._s5 import *  # noqa: F401,F403
 from shapely.geometry import MultiPoint
 from shapely.ops import unary_union
-
 from geometry import DETAIL, EDGE, oval, project
 from scenes.redraws._kit import _screen, badge
 
-DESCRIPTION = "A flared notification bell carries a check badge on its lower-right rim."
+DESCRIPTION = 'A flared notification bell with banded body and clapper carries a check badge on its lower-right rim.'
 
 
+def draw(s):
+    notif_bell(s)
+    badge(s, "check", 34, 34, 18, 12)
+
+
+# Shared with other figures.
 def _smooth(points, steps=6):
     """Catmull-Rom through the profile, so the bell's curve has no visible facets."""
     padded = [points[0], *points, points[-1]]
@@ -44,8 +50,3 @@ def notification_bell(s):
     s.layers.append((silhouette.boundary, silhouette, EDGE))
     # The lip's rolled edge, on the visible front of the flare.
     s.ellipse(0, 0, 15.6, 27.4, 27.4, DETAIL, -45, 135)
-
-
-def draw(s):
-    notification_bell(s)
-    badge(s, "check", *_screen(0, 0, 0, 33, 9), 12.6)

@@ -1,14 +1,14 @@
-from geometry import EDGE
-from scenes.redraws._w3 import book
-from scenes.redraws.introduction_buddy import avatar
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A bound orientation booklet shows three profile pictograms above a short list of three steps."
+DESCRIPTION = 'An open orientation booklet shows three member portraits on one page and a three-step checklist on the facing page.'
 
 
 def draw(s):
-    face = book(s, w=72, h=77, depth=10)
-    for x, v, size in ((29, 55, 13), (55, 55, 13), (42, 53, 17)):
-        avatar(face, x, v, size)
-    for v, length in ((35, 33), (25, 27), (15, 31)):
-        face.oval(21, v, 1.8, 1.8, EDGE)
-        face.rules(28, v, [length])
+    l, r = open_book(s, 0, 0, 0, 62, 84)
+    for i in range(3):
+        l.rect(6 + i*18, 52, 15, 19, 2, DETAIL)
+        avatar(l, 13.5 + i*18, 57, 11, EDGE)
+    l.rules(6, 40, [48, 36, 42, 28], 7)
+    for i in range(3):
+        checkbox(r, 8, 64 - i*20, 8, i == 0, EDGE if i else BOLD)
+        r.rules(21, 70 - i*20, [34, 24], 5)

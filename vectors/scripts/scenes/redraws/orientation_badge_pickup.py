@@ -1,24 +1,25 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, cover_cap
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A campus welcome credential hangs from a looped lanyard and carries an outward arrow badge."
+DESCRIPTION = 'A welcome-desk tray holds rows of lanyard credentials, one lifted out with its looped strap under an outward arrow badge.'
 
 
 def draw(s):
-    turn = [(32, 24, 57), (12, 15, 69), (-3, 1, 87), (-5, -18, 91),
-            (5, -32, 88), (25, -34, 82), (45, -23, 72), (42, -6, 64),
-            (32, 24, 57)]
-    strap = [turn[0]]
-    for a, b in zip(turn, turn[1:]):
-        strap.extend(tuple(p * (1 - t) + q * t for p, q in zip(a, b))
-                     for t in (.25, .75))
-    strap.append(turn[-1])
-    s.tube(strap, 3.3)
-    face = Surface(s, (0, 30, 0), rise=(-.33, .94), back=(0, -.94, -.33))
-    face.plate(rounded(0, 0, 64, 62, 6), 5)
-    face.rect(22, 51, 20, 5, 2.4, EDGE)
-    s.tube([(32, 24, 57), (32, 15, 54), face.point(32, 54)], 2)
-    cover_cap(face, 30, 35, 34)
-    face.rules(13, 15, [32, 23], gap=7)
-    badge(s, "arrow", 66, 19, 36, 14)
+    close = tray(s, 0, 0, 0, 120, 70, 10)
+    for i in range(4):
+        for j in range(2):
+            if (i, j) == (2, 0):
+                continue
+            c = front(s, 8 + i*28, 16 + j*30, 2)
+            c.plate(rr(22, 26, 2), .8)
+            c.rect(6, 10, 10, 10, 1.5, GUIDE)
+    close()
+    c = front(s, 60, 50, 40)
+    c.plate(rr(30, 38, 3), 1.4, BOLD)
+    c.rect(8, 14, 14, 14, 2, DETAIL)
+    avatar(c, 15, 17, 10, EDGE)
+    c.rect(11, 33, 8, 2.4, 1, DETAIL)
+    c.rules(6, 8, [18], 4)
+    s.line([(66, 50, 76), (75, 46, 108)], BOLD)
+    s.line([(84, 50, 76), (75, 46, 108)], BOLD)
+    s.tube([(75, 46, 108), (75, 46, 112)], 1.4, BOLD)
+    badge(s, "arrow", 104, 56, 64, 11)

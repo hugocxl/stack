@@ -1,16 +1,24 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import play_mark, video_player
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A movie thumbnail with perforated film edges and a play symbol carries a plus badge."
+DESCRIPTION = 'An open disc case shows the feature disc on one side and, lifted out of the booklet side, a bold bonus disc.'
 
 
 def draw(s):
-    player = video_player(s)
-    for u in (15, 32, 49, 66, 83, 100):
-        for v in (11, 45):
-            player.frame(u - 3, v, 6, 3.5, .7, EDGE)
-    player.line([(8, 18), (107, 18)], DETAIL)
-    player.line([(8, 41), (107, 41)], DETAIL)
-    play_mark(player, 57, 30, 11, EDGE)
-    badge(s, "plus", *player.at(115, 11), 17)
+    b = slab(s, 0, 0, 0, 150, 96, 4, 4)
+    t = b.top
+    t.line([(75, 0), (75, 96)], DETAIL)
+    t.rect(5, 5, 66, 86, 2, GUIDE)
+    t.rect(79, 5, 66, 86, 2, GUIDE)
+    s.disk(112, 48, 4, 30, 30, 1.6)
+    tt = top(s, 0, 96, 5.6)
+    tt.circle(112, 48, 22, GUIDE)
+    tt.circle(112, 48, 8, DETAIL)
+    tt.circle(112, 48, 3, EDGE)
+    for k in range(4):
+        tt.line([(10, 80 - k*7), (60, 80 - k*7)], GUIDE)
+    s.disk(38, 48, 18, 30, 30, 1.6, BOLD)
+    t2 = top(s, 0, 96, 19.6)
+    t2.circle(38, 48, 22, DETAIL)
+    t2.circle(38, 48, 8, DETAIL)
+    t2.circle(38, 48, 3, BOLD)
+    t2.glyph("plus", 38 + 15, 48 + 12, 3, BOLD)

@@ -1,18 +1,18 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import glyph
-from scenes.redraws._w4 import desktop_display
-from scenes.redraws.find_a_clinic import medical_cross
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A patient portal on a desktop monitor shows a medical cross above two credential fields and a sign-in arrow."
+DESCRIPTION = 'A desktop display shows a patient portal: a medical cross above two credential fields and a bold sign-in arrow button.'
 
 
 def draw(s):
-    display = desktop_display(s, width=96, height=69, angle=9)
-    medical_cross(display, 48, 49, 9, BOLD)
-    for v in (26, 35):
-        display.frame(26, v - 3.5, 44, 7, 2, EDGE)
-    display.rows(31, 35, (20,))
-    for u in (32, 38, 44, 50):
-        display.oval(u, 26, .7, .7, EDGE)
-    display.frame(39, 10, 18, 9, 3, EDGE)
-    glyph(s, "arrow", *display.at(48, 14.5), 6, EDGE)
+    sc, (w, h) = monitor(s, 0, 0, 0, 132, 86)
+    p = sc.raised(rr(64, h - 12, 4, (w - 64)/2, 6), 2)
+    x0 = (w - 64)/2
+    cross(p, w/2, h - 18, 14, BOLD)
+    p.rect(x0 + 8, 34, 48, 8, 2, EDGE)
+    p.circle(x0 + 13, 38, 1.6, DETAIL)
+    p.rect(x0 + 8, 22, 48, 8, 2, EDGE)
+    for k in range(4):
+        p.circle(x0 + 14 + k*5, 26, 1, DETAIL)
+    b = p.raised(rr(24, 8, 4, w/2 - 12, 10), 1.6, BOLD)
+    b.line([(w/2 - 5, 14), (w/2 + 5, 14)], BOLD)
+    b.line([(w/2 + 2, 16.5), (w/2 + 5, 14), (w/2 + 2, 11.5)], BOLD)

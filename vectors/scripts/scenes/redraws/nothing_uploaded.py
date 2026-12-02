@@ -1,17 +1,16 @@
-from geometry import EDGE
-from scenes.redraws.page_moved import Surface
-from scenes.redraws.replace_file_failed import FILE_OUTLINE, FOLD
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An empty upload tray holds the dashed outline of an upright file above its opening."
+DESCRIPTION = 'A flatbed scanner stands open with its lid raised and a bare glass bed, only a dashed page outline waiting on it.'
 
 
 def draw(s):
-    s.box(0, 0, 0, 95, 51, 6, 4)
-    s.face([(0, 0, 6), (95, 0, 6), (95, 0, 25), (0, 0, 25)])
-    s.face([(0, 0, 6), (0, 51, 6), (0, 51, 16), (0, 0, 25)])
-    page = Surface(s, (19, 21, 11), lean=.24)
-    page.loop(FILE_OUTLINE, EDGE, dashed=True)
-    page.line(FOLD, EDGE, dashed=True)
-    s.face([(95, 0, 6), (95, 51, 6), (95, 51, 16), (95, 0, 25)])
-    s.face([(0, 51, 0), (95, 51, 0), (95, 51, 16), (67, 51, 16),
-            (61, 51, 10), (34, 51, 10), (28, 51, 16), (0, 51, 16)])
+    b = slab(s, 0, 0, 0, 120, 90, 16, 4)
+    t = b.top
+    t.rect(8, 8, 104, 74, 1.5, EDGE)
+    t.rect(14, 14, 64, 62, 1, BOLD, dashed=True)
+    t.line([(8, 78), (112, 78)], GUIDE)
+    b.front.rect(86, 5, 24, 6, 2, DETAIL)
+    b.front.circle(80, 8, 2, DETAIL)
+    lid = lean(s, 0, 0, 16, 18)
+    lid.plate(rr(120, 80, 4), 6)
+    lid.rect(8, 8, 104, 64, 2, GUIDE)

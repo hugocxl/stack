@@ -1,21 +1,23 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import front_surface, upright
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A laptop shows a large laboratory flask for a software trial and carries a plus badge for joining."
+DESCRIPTION = 'An Erlenmeyer flask bubbles beside a small test-tube rack, inviting early testers in under a plus badge.'
 
 
 def draw(s):
-    s.box(0, 0, 0, 98, 58, 5, 4)
-    upright(s, rounded(0, 5, 98, 64, 4), 8, 8)
-    glass = front_surface(s, angle=0, y=8)
-    glass.frame(5, 10, 88, 53, 2, DETAIL)
-    glass.outline([(43, 54), (55, 54), (55, 41), (65, 22), (62, 19), (36, 19),
-                   (33, 22), (43, 41)], BOLD)
-    glass.line([(39, 32), (59, 32)], EDGE)
-    glass.oval(47, 26, 1.5, 1.5, DETAIL)
-    glass.oval(54, 28, 1.3, 1.3, DETAIL)
-    for y in (17, 24, 31):
-        s.line([(12, y, 5), (86, y, 5)], DETAIL)
-    s.face([(x, y, 5) for x, y in rounded(36, 38, 26, 12, 2)], DETAIL)
-    badge(s, "plus", *glass.at(95, 59), 14)
+    from scenes.redraws._sf import turned
+    turned(s, [(.5, 0), (32, 0), (33, 3), (28, 18), (14, 46), (9, 54), (9, 74), (11, 76), (.5, 76)], 0, 0, 0, EDGE, steps=3)
+    s.ellipse(0, 0, 76, 9.6, 9.6, DETAIL)
+    s.ellipse(0, 0, 22, 27, 27, BOLD, -60, 150)
+    for i in range(4):
+        s.ellipse(-6 + i*5, 6 - i*2, 28 + i*6, 2 + (i % 2), 2 + (i % 2), DETAIL)
+    for k in (0, 1):
+        s.ellipse(0, 0, 10 + k*20, 30 - k*8, 30 - k*8, GUIDE, -40, 100)
+    r = block(s, 46, -30, 0, 60, 16, 4)
+    for x in (50, 100):
+        post(s, x, -22, 4, 26, 1.2)
+    block(s, 46, -30, 30, 60, 16, 3)
+    for i in range(4):
+        x = 56 + i*13
+        s.disk(x, -22, 4, 4, 4, 44)
+        s.ellipse(x, -22, 20, 4, 4, DETAIL, -60, 150)
+    badge(s, "plus", 36, 20, 92, 12)

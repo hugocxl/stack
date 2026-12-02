@@ -1,20 +1,20 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import glyph
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An office-hours ticket dispenser shows three queue slips with an arrow beside the first."
+DESCRIPTION = 'A take-a-number ticket dispenser on its stand feeds a strip of queue tickets, the first one pulled forward.'
 
 
 def draw(s):
-    s.box(0, 0, 0, 85, 35, 47, 6)
-    display = Surface(s, (0, 35, 0))
-    display.rect(7, 20, 71, 20, 3, EDGE)
-    for x in (29, 47, 65):
-        display.rect(x - 5, 25, 10, 9, 1, EDGE)
-        display.rules(x - 2, 29, [4])
-    display.rect(17, 7, 51, 7, 2, BOLD)
-    stub = Surface(s, (0, 38, 0))
-    stub.plate([(28, 11), (57, 11), (57, -8), (53, -5), (48, -8),
-                (43, -5), (38, -8), (33, -5), (28, -8)], 2)
-    stub.rules(34, 4, [17], ink=EDGE)
-    glyph(s, "arrow", 15, 35, 29.5, 6.4)
+    slab(s, -14, -14, 0, 28, 28, 4, 4)
+    post(s, 0, 0, 4, 70, 2.4)
+    b = slab(s, -22, -16, 70, 44, 32, 40, 10)
+    b.front.rect(6, 26, 32, 8, 2, DETAIL)
+    b.front.circle(22, 30, 2, EDGE)
+    b.front.rect(12, 6, 20, 3, 1.4, EDGE)
+    for k in range(3):
+        t = front(s, -12, 17, 64 - k*14)
+        t.plate(rr(24, 13, .8), .5, BOLD if k == 2 else EDGE)
+        t.line([(4, 6.5), (14, 6.5)], DETAIL)
+        t.circle(19, 6.5, 1.6, DETAIL)
+        t.line([(0, 13), (24, 13)], GUIDE, dashed=True)
+    from scenes.redraws._kit import arrow
+    arrow(s, [(18, 20, 40), (34, 20, 40)], BOLD, 5)

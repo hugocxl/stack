@@ -1,14 +1,22 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._sf import map_pin
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A parcel follows a dashed route on the ground toward a standing map pin."
+DESCRIPTION = 'A taped parcel sits at the start of a dashed ground route that bends past two waypoints to a tall standing map pin.'
 
 
 def draw(s):
-    route = [(-58, 40, 0), (-30, 40, 0), (-14, 22, 0), (8, 6, 0), (30, 0, 0)]
-    s.line(route, DETAIL, dashed=True)
-    s.box(-82, 26, 0, 30, 28, 22, 2)
-    for y in (36, 44):
-        s.line([(-82, y, 22), (-52, y, 22), (-52, y, 16)], DETAIL)
-    s.disk(30, 0, 0, 7, 7, 1.4)
-    map_pin(s, 30, 0, 1, 18)
+    b = slab(s, -10, 0, 0, 170, 110, 4, 8)
+    t = b.top
+    for k in range(1, 4):
+        t.line([(0, k*28), (170, k*28 - 10)], GUIDE)
+    for k in range(1, 5):
+        t.line([(k*36, 0), (k*36 - 8, 110)], GUIDE)
+    c = block(s, 0, 56, 4, 44, 38, 30)
+    c.top.line([(22, 0), (22, 38)], DETAIL)
+    c.front.line([(22, 30), (22, 22)], DETAIL)
+    c.front.rect(4, 6, 12, 8, 1, DETAIL)
+    c.side.rect(6, 6, 14, 10, 1, DETAIL)
+    route = [(46, 84), (70, 88), (92, 66), (110, 46), (134, 40), (146, 30)]
+    s.line([(x, y, 4) for x, y in route], BOLD, dashed=True)
+    for x, y in ((92, 66), (134, 40)):
+        s.ellipse(x, y, 4, 3, 3, EDGE)
+    pin(s, 148, 26, 4, 17, ink=BOLD)

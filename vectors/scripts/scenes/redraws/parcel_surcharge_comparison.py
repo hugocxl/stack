@@ -1,29 +1,16 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w1 import panel_coin
-from scenes.systems_shapes import bezel
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A standing parcel rate card compares a standard box with one coin and an oversized box with three coins."
-
-
-def carton_mark(s, x, z, size):
-    def line(points):
-        s.line([(x + a * size, 0, z + b * size) for a, b in points], EDGE)
-
-    line([(0, .24), (.53, 0), (1, .21), (1, .75), (.51, 1), (0, .77), (0, .24)])
-    line([(0, .77), (.53, .52), (1, .75)])
-    line([(.53, .52), (.53, 0)])
-    line([(.25, .89), (.78, .64), (.78, .47)])
+DESCRIPTION = 'A parcel scale weighs an oversized box beside a small standard box, three coins stacked before the large box and one before the small.'
 
 
 def draw(s):
-    s.face([(-33, -6, 30), (33, -6, 30), (33, -23, 0), (-33, -23, 0)], EDGE)
-    s.box(-39, -6, 0, 78, 6, 66, 3)
-    bezel(s, -33, 0, 6, 66, 54, DETAIL, 2)
-    s.line([(-33, 0, 34), (33, 0, 34)], DETAIL)
-    s.line([(-5, 0, 6), (-5, 0, 60)], DETAIL)
-
-    carton_mark(s, -27, 40, 15)
-    carton_mark(s, -30, 9, 22)
-    panel_coin(s, 4, 0, 47, 4.4)
-    for x in (4, 15, 26):
-        panel_coin(s, x, 0, 20, 4.4)
+    from scenes.redraws._sf import coin_stack
+    slab(s, 0, 0, 0, 90, 80, 6, 4)
+    block(s, 70, 0, 6, 16, 12, 56).front.rect(2, 36, 12, 14, 1.5, EDGE)
+    big = block(s, 8, 12, 6, 64, 58, 46, BOLD)
+    big.top.line([(32, 0), (32, 58)], DETAIL)
+    big.front.rect(6, 8, 18, 12, 1, DETAIL)
+    sm = block(s, 112, 30, 0, 30, 28, 22)
+    sm.top.line([(15, 0), (15, 28)], DETAIL)
+    coin_stack(s, 40, 100, 0, 9, 3, 3.6)
+    coin_stack(s, 128, 76, 0, 9, 1, 3.6)

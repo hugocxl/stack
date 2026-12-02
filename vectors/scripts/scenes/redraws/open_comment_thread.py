@@ -1,21 +1,18 @@
-from geometry import EDGE
-from scenes.redraws._w2 import rule, speech_bubble
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A threaded connector runs from an original speech bubble to its smaller indented reply."
+DESCRIPTION = 'A thick speech bubble stands on the desk with a smaller indented reply standing in front, joined by a bold threaded connector.'
 
 
 def draw(s):
-    def point(x, z):
-        return .73*x, -.27*x, z
-
-    s.line([point(23, 43), point(23, 20), point(28, 15), point(53, 15)], EDGE)
-    for x, z, width, height, lines in (
-        (0, 49, 87, 43, ((28, 56), (15, 41))),
-        (40, 0, 72, 36, ((23, 46), (12, 34))),
-    ):
-        def bubble(u, v):
-            return point(x + u, z + v)
-
-        speech_bubble(s, bubble, width, height, depth=5)
-        for row, length in lines:
-            rule(s, bubble, 11, row, length, EDGE)
+    b = slab(s, 0, 0, 0, 140, 70, 5, 6)
+    post(s, 30, 20, 5, 34, 1.8)
+    b1 = front(s, 0, 22, 38)
+    b1.plate(bubble_outline(84, 50, left=True, tail=10), 5)
+    b1.rules(12, 38, [58, 48, 32], 8)
+    post(s, 96, 54, 5, 16, 1.8)
+    b.top.line([(30, 50), (30, 26), (96, 26), (96, 16)], BOLD)
+    b.top.circle(30, 50, 2.4, BOLD)
+    b.top.circle(96, 16, 2.4, BOLD)
+    b2 = front(s, 70, 56, 18)
+    b2.plate(bubble_outline(62, 34, left=True, tail=7), 4, BOLD)
+    b2.rules(10, 24, [40, 28], 7)

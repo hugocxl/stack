@@ -1,19 +1,22 @@
-from geometry import EDGE
-from scenes.redraws._kit import glyph, warning
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "Three seats on a shared bench have checked backrests and a warning triangle beside them."
-
-
-def seat(s, x):
-    s.box(x, 1, 11, 29, 7, 37, 4)
-    s.box(x, 6, 12, 29, 27, 7, 4)
-    glyph(s, "check", x + 14.5, 8, 35, 8, EDGE)
+DESCRIPTION = 'Three seats on a shared beam each carry a folded reserved card, with a warning triangle standing beside the full row.'
 
 
 def draw(s):
-    s.box(1, 12, 0, 7, 15, 12, 2)
-    s.box(94, 12, 0, 7, 15, 12, 2)
-    s.box(0, 15, 8, 103, 10, 5, 2)
-    for x in (0, 37, 74):
-        seat(s, x)
-    warning(s, 111, 5, 44, 34)
+    for x in (4, 140):
+        slab(s, x - 6, 12, 0, 12, 30, 3, 2)
+        post(s, x, 26, 3, 30, 2)
+    block(s, 0, 20, 33, 148, 12, 4)
+    for i in range(3):
+        x = 4 + i*48
+        seat = slab(s, x, 8, 37, 44, 40, 5, 4)
+        back = lean(s, x, 8, 42, 10)
+        back.plate(rr(44, 44, 6), 4)
+        back.rect(5, 5, 34, 34, 5, GUIDE)
+        t = 18
+        a = radians(30)
+        c1 = F(s, (x + 12, 32, 42), (1, 0, 0), (0, -sin(a), cos(a)))
+        c1.plate(rr(20, 14, .5), .6, BOLD if i == 1 else EDGE)
+        c1.line([(4, 7), (16, 7)], DETAIL)
+    warning(s, 172, 40, 0, 34, 4)

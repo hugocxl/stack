@@ -1,9 +1,27 @@
+from scenes.redraws._s5 import *  # noqa: F401,F403
 from geometry import EDGE, oval
 from scenes.redraws._w2 import closed_outline, printed_glyph, rule, standing_notebook
 
-DESCRIPTION = "A spiral checklist shows a house key above three square checkboxes."
+DESCRIPTION = 'A house key on a tagged ring lies on a move-in checklist clipboard with three checkboxes, the first one ticked.'
 
 
+def draw(s):
+    pf, (w, h) = clipboard(s, top(s, 0, 112, 0), 86, 112)
+    pf.rect(6, h - 16, 30, 8, 1.2, DETAIL)
+    for i in range(3):
+        checkbox(pf, 6, h - 34 - i*14, 8, i == 0, EDGE)
+        pf.rules(20, h - 30 - i*14, [40 - i*6], 5)
+    k = pf.at(18, 10, 1)
+    k.raised(circ(0, 0, 9), 2.4, BOLD)
+    kk = k.at(0, 0, 2.4)
+    kk.circle(0, 0, 3.6, BOLD)
+    kk.raised([(8, -3), (40, -3), (40, 1), (37, 1), (37, 4), (32, 4), (32, 1), (28, 1), (28, 3), (24, 3), (24, 3), (8, 3)], 1.2, BOLD)
+    s.tube([pf.p(14 + 7*cos(radians(a)), 2 + 7*sin(radians(a)), 3) for a in range(0, 361, 15)], .8)
+    t = pf.at(-4, -18, 1)
+    t.raised([(0, 0), (16, 0), (20, 6), (16, 12), (0, 12)], .8).circle(15, 6, 1.4, DETAIL)
+
+
+# Shared with other figures.
 def key_outline(s, point, x, z, size, ink=EDGE):
     """Print the key's bow, shaft, teeth and the opening through its bow."""
     profile = oval(-.48, 0, .37, .33, 25, 335, 36)
@@ -21,9 +39,3 @@ def checklist(s, point, x, z, width, *, marked):
         if i in marked:
             printed_glyph(s, point, "check", x + 4, y + 4, 4.6, EDGE)
         rule(s, point, x + 15, y + 4, width - i*5)
-
-
-def draw(s):
-    point = standing_notebook(s, 67, 80)
-    key_outline(s, point, 33, 57, 19)
-    checklist(s, point, 12, 38, 26, marked=(0,))

@@ -1,16 +1,18 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A lock badge overlaps the upper corner of a framed mountain painting."
+DESCRIPTION = 'A mountain painting hangs on a gallery wall behind a velvet rope strung between two brass stanchions.'
 
 
 def draw(s):
-    frame = Surface(s, (0, 0, 0), rise=(-.18, .98), back=(0, -.98, -.18))
-    frame.plate(rounded(0, 0, 89, 72, 2), 10)
-    frame.rect(6, 6, 77, 60, 1, EDGE)
-    frame.rect(11, 11, 67, 50, 1)
-    frame.stroke([(12, 19), (29, 40), (40, 27), (58, 48), (77, 23)], BOLD)
-    frame.stroke([(51, 40), (58, 42), (63, 40)])
-    frame.oval(27, 50, 4, 4)
-    badge(s, "lock", *frame.point(85, 64, -2), 16)
+    w = block(s, 0, 0, 0, 136, 8, 96)
+    f = w.front
+    fr = f.at(28, 30, 0)
+    fr.raised(rr(80, 56, 1), 3)
+    fr2 = fr.at(0, 0, 3)
+    fr2.rect(6, 6, 68, 44, 1, EDGE)
+    fr2.line([(6, 12), (24, 34), (34, 24), (50, 44), (74, 18)], DETAIL)
+    fr2.circle(60, 40, 4, DETAIL)
+    f.rect(56, 22, 24, 4, 1, DETAIL)
+    a = stanchion(s, 22, 44, 0)
+    b = stanchion(s, 116, 44, 0)
+    rope(s, a, b, 12, BOLD, 1.5)

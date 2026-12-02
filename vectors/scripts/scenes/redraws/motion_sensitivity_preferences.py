@@ -1,16 +1,25 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "Two fading position outlines trail a moving tile marked with a slash badge."
+DESCRIPTION = "A Newton's cradle hangs its row of steel balls at rest, with one lifted ball's swing shown only as faint outlines under a slash badge."
 
 
 def draw(s):
-    outline = rounded(0, 0, 44, 44, 7)
-    rise, back = (-.22, .98), (0, -.98, -.22)
-    for x, ink in ((0, DETAIL), (15, EDGE)):
-        ghost = Surface(s, (x, 0, 2), rise=rise, back=back)
-        ghost.stroke(outline, ink, closed=True, dashed=True)
-    tile = Surface(s, (30, 0, 2), rise=rise, back=back)
-    tile.plate(outline, 7)
-    badge(s, "slash", *tile.point(39, 37, -2), 14)
+    from scenes.redraws._sf import turned
+    slab(s, 0, 0, 0, 120, 60, 5, 4)
+    for x in (8, 112):
+        for y in (10, 50):
+            post(s, x, y, 5, 76, 1.6)
+    s.tube([(8, 10, 81), (112, 10, 81)], 1.6)
+    xs = [36, 48, 60, 72, 84]
+    for x in xs:
+        s.line([(x, 10, 81), (x, 30, 30)], DETAIL)
+    for x in xs:
+        turned(s, [(.3, -6), (4.2, -4.2), (6, 0), (4.2, 4.2), (.3, 6)], x, 30, 30, EDGE, steps=3)
+    s.tube([(8, 50, 81), (112, 50, 81)], 1.6)
+    for x in xs:
+        s.line([(x, 50, 81), (x, 30, 30)], DETAIL)
+    for a in (25, 45):
+        s.ellipse(36 - 51*sin(radians(a)), 30, 81 - 51*cos(radians(a)), 0.01, 0.01, GUIDE)
+        f = front(s, 36 - 51*sin(radians(a)), 31, 81 - 51*cos(radians(a)))
+        f.circle(0, 0, 6, GUIDE, dashed=True)
+    badge(s, "slash", 104, 56, 56, 11)

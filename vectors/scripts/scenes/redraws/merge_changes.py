@@ -1,18 +1,19 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._sf import BACK, plate, screen, smooth
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "Two branch lines with commit nodes curve together into one larger merge commit."
-
-
-def node(s, at, u, v, r):
-    plate(s, lambda a, b: at(u + a, v + b), oval(0, 0, r, r, count=48)[:-1], r*.4, BACK)
+DESCRIPTION = 'Two rows of commit pegs run along grooves on a board and curve together into one larger, outlined merge peg.'
 
 
 def draw(s):
-    at = screen()
-    s.tube([at(u, 0) for u in (-70, 70)], 2.6, EDGE)
-    s.tube([at(u, v) for u, v in smooth([(-70, 40), (-20, 40), (8, 26), (28, 0)], 8)], 2.6, EDGE)
-    for u, v in ((-60, 0), (-28, 0), (-60, 40), (-26, 40)):
-        node(s, at, u, v, 8)
-    node(s, at, 30, 0, 14)
-    node(s, at, 64, 0, 8)
+    b = slab(s, 0, 0, 0, 160, 70, 6, 8)
+    t = b.top
+    t.line([(12, 50), (110, 50)], DETAIL)
+    t.line([(12, 20), (60, 20), (80, 22), (96, 34), (110, 47)], DETAIL)
+    t.line([(116, 50), (150, 50)], DETAIL)
+    for x in (20, 44, 68, 92):
+        cyl(s, x, 70 - 50, 6, 4.6, 5, EDGE, 2.4)
+    for x in (20, 44):
+        cyl(s, x, 70 - 20, 6, 4.6, 5, EDGE, 2.4)
+    cyl(s, 74, 70 - 22, 6, 4.6, 5, EDGE, 2.4)
+    cyl(s, 92, 70 - 32, 6, 4.6, 5, EDGE, 2.4)
+    cyl(s, 140, 70 - 50, 6, 4.6, 5, EDGE, 2.4)
+    cyl(s, 114, 70 - 50, 6, 8, 8, BOLD, 4.4)

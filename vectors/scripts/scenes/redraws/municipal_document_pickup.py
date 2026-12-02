@@ -1,22 +1,26 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w1 import upright_profile
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A tabbed document folder protrudes through the open door of a civic pickup locker."
+DESCRIPTION = 'A civic pickup locker bank has one door swung open, a tabbed document folder standing inside the lit compartment.'
 
 
 def draw(s):
-    left, right, back, front = -31, 31, -18, 14
-    s.box(left, back, 0, 62, 5, 70, 1.5)
-    s.box(left, back, 0, 4, 32, 70, 1)
-    s.box(27, back, 0, 4, 32, 70, 1)
-    s.box(left, back, 66, 62, 32, 4, 1)
-    s.box(left, back, 34, 62, 32, 4, 1)
-    s.box(left, back, 0, 62, 32, 33, 1.5)
-    s.line([(-7, front, 20), (7, front, 20)], DETAIL)
-    points = [(-22, 38), (-22, 53), (-10, 53), (-6, 58),
-              (13, 58), (13, 38)]
-    upright_profile(s, points, 21, 3)
-    s.line([(-17, 21, 45), (6, 21, 45)], DETAIL)
-    door = [(right, front, 36), (right, front, 66), (46, 40, 66), (46, 40, 36)]
-    s.face(door, EDGE)
-    s.line([(44, 36, 47), (44, 36, 55)], DETAIL)
+    b = block(s, 0, 0, 0, 120, 44, 110)
+    f = b.front
+    cells = [(x, y) for x in range(4) for y in range(4)]
+    for i, j in cells:
+        x, y = 4 + i*28.5, 4 + j*26
+        if (i, j) == (2, 1):
+            continue
+        f.rect(x, y, 26, 23, 1.5, EDGE)
+        f.rect(x + 20, y + 9, 2.4, 6, 1, DETAIL)
+    x, y = 4 + 2*28.5, 4 + 26
+    f.face([(x, y), (x + 26, y), (x + 26, y + 23), (x, y + 23)])
+    f.line([(x + 1.5, y + 1.5), (x + 1.5, y + 21.5), (x + 24.5, y + 21.5)], GUIDE)
+    fd = front(s, x + 4, 40, y + 2)
+    fd.plate([(0, 0), (18, 0), (18, 15), (12, 15), (11, 18), (4, 18), (3, 15), (0, 15)], 1, BOLD)
+    fd.rules(3, 10, [12, 8], 4)
+    lf = F(s, (x, 44 + 24, y), (0, -1, 0), (0, 0, 1))
+    lf.plate(rr(24, 23, 1), 1.6, BOLD)
+    lf.rect(3, 8, 2.4, 6, 1, DETAIL)
+    b.side.rect(8, 60, 28, 30, 2, DETAIL)
+    b.side.rect(12, 70, 20, 16, 1, GUIDE)

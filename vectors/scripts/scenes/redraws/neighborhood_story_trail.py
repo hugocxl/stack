@@ -1,18 +1,23 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w3 import speech_outline
-from scenes.redraws.local_festival_routing import folded_map, map_path
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A walking path connects three speech-bubble story stops on a folded neighborhood map."
+DESCRIPTION = 'A gravel path winds across a park lawn past three small story posts, each carrying a speech-bubble plaque, the nearest outlined in bold.'
 
 
 def draw(s):
-    point = folded_map(s)
-    map_path(s, point, [(5, 7), (10.25, 20.5), (21, 17), (33, 19), (37.25, 26.5),
-                        (51, 19), (61, 21), (66, 31), (69.25, 41.5)], dashed=True)
-    for x, v in ((8, 22), (35, 28), (67, 43)):
-        bubble = speech_outline(x, v, 15, 10)
-        map_path(s, point, [*bubble, bubble[0]], EDGE)
-        map_path(s, point, [(x + 4, v + 6), (x + 11, v + 6)], EDGE)
-    for block in ([(3, 42), (11, 48), (22, 46)], [(47, 10), (51, 5), (64, 5)],
-                  [(32, 45), (37, 49), (49, 47)]):
-        map_path(s, point, block, DETAIL)
+    b = slab(s, 0, 0, 0, 170, 120, 4, 8)
+    t = b.top
+    path = [(8, 100), (40, 92), (70, 70), (96, 54), (120, 40), (160, 30)]
+    t.line([(x, y + 7) for x, y in path], EDGE)
+    t.line([(x, y - 7) for x, y in path], EDGE)
+    for i in range(18):
+        q = i/17
+        k = min(int(q*5), 4)
+        (x0, y0), (x1, y1) = path[k], path[k + 1]
+        u = q*5 - k
+        t.circle(x0 + (x1 - x0)*u + (i % 3 - 1)*2.5, y0 + (y1 - y0)*u + (i % 2)*2, .6, GUIDE)
+    for (x, y), ink in (((30, 76), EDGE), ((96, 80), EDGE), ((126, 18), BOLD)):
+        py = 120 - y
+        post(s, x, py, 4, 30, 1.4)
+        sg = lean(s, x - 15, py + 1, 30, 20)
+        sg.plate(bubble_outline(30, 20, left=True, tail=5), 2, ink)
+        sg.rules(6, 13, [18, 11], 5)

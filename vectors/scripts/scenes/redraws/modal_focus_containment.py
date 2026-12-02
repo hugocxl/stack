@@ -1,24 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A tab-cycle arrow loops around two controls entirely inside an open modal dialog."
+DESCRIPTION = 'A desktop display dims its page behind a raised modal dialog, where a bold looping arrow cycles focus between its two buttons.'
 
 
 def draw(s):
-    s.box(25, -24, 0, 52, 30, 5, 4)
-    s.box(43, -13, 5, 16, 11, 14, 3)
-    monitor = Surface(s, (0, 0, 18))
-    monitor.plate(rounded(0, 0, 102, 72, 5), 8)
-    monitor.rect(5, 8, 92, 59, 3)
-    monitor.rules(10, 61, [26], ink=DETAIL)
-    modal = Surface(s, (0, 1, 18))
-    modal.plate(rounded(13, 14, 76, 44, 3), 2)
-    modal.rules(22, 50, [23], ink=EDGE)
-    modal.rect(29, 28, 19, 8, 2, EDGE)
-    modal.rules(34, 32, [9])
-    modal.rect(55, 28, 19, 8, 2, EDGE)
-    modal.rules(60, 32, [9])
-    route = [(45, 23), (27, 23), (22, 27), (22, 37), (27, 42), (74, 42),
-             (80, 38), (80, 27), (75, 23), (54, 23)]
-    arrow(s, [modal.point(x, v) for x, v in route], BOLD, head=4)
+    sc, (w, h) = monitor(s, 0, 0, 0, 132, 84)
+    for i in range(6):
+        sc.line([(8, h - 10 - i*11), (w - 8, h - 10 - i*11)], GUIDE)
+    m = sc.raised(rr(80, 52, 4, 26, 14), 3, EDGE)
+    m.rect(26, 56, 80, 10, 0, DETAIL)
+    m.rules(34, 54, [48, 36], 6)
+    m.rect(36, 20, 26, 10, 2.5, EDGE)
+    m.rect(70, 20, 26, 10, 2.5, EDGE)
+    pts = [(49 + 34*cos(radians(a))*.95, 25 + 13*sin(radians(a))) for a in range(200, 340, 8)]
+    m.line([(66 + 32*cos(radians(a)), 25 + 12*sin(radians(a))) for a in range(150, 420, 8)], BOLD)
+    a = radians(420)
+    tip = (66 + 32*cos(a), 25 + 12*sin(a))
+    m.line([(tip[0] - 4, tip[1] + 3.5), tip, (tip[0] - 5, tip[1] - 2.5)], BOLD)
+    del pts

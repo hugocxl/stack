@@ -1,29 +1,20 @@
-from math import cos, radians, sin
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, upright_face
-
-DESCRIPTION = "A strip of film shows two outlined paper-plane poses around a dashed intermediate pose."
+DESCRIPTION = 'A flipbook fans its pages open, each showing a ball a step further along its arc, with the in-between page drawn in dashes.'
 
 
 def draw(s):
-    def point(x, z):
-        return .76*x, -.24*x - .21*z, z
-
-    upright_face(s, point, rounded(0, 0, 140, 66, 4), 5)
-    for x in range(9, 136, 14):
-        for z in (5, 56):
-            closed_outline(s, point, rounded(x - 3.8, z, 7.6, 5, 1), DETAIL)
-    for x, angle in ((24, 27), (70, 0), (116, -27)):
-        closed_outline(s, point, rounded(x - 19, 15, 38, 36, 1), EDGE)
-        c, s_ = cos(radians(angle)), sin(radians(angle))
-
-        def pose(u, v):
-            return point(x + u*c - v*s_, 33 + u*s_ + v*c)
-
-        outline = [(-13, 8), (16, 0), (-12, -8), (-7, 0), (-13, 8)]
-        if angle:
-            chart_line(s, pose, outline, BOLD)
-            chart_line(s, pose, [(-7, 0), (10, 0)], DETAIL)
-        else:
-            chart_line(s, pose, outline, EDGE, dash=(3, 2))
+    slab(s, 0, 0, 0, 80, 58, 6, 2)
+    for k, a in enumerate((60, 45, 30, 15, 0)):
+        f = F(s, (4, 4, 6), (1, 0, 0), (0, -sin(radians(-a)) * -1 if False else sin(radians(a)), cos(radians(a))))
+        f = F(s, (4, 46, 6), (1, 0, 0), (0, -sin(radians(a)), cos(radians(a))))
+        ink = BOLD if k == 4 else EDGE
+        f.plate(rr(72, 50, 2), .8, ink)
+        if k in (2,):
+            f.circle(30, 30, 6, EDGE, dashed=True)
+        elif k == 4:
+            f.circle(52, 22, 6, BOLD)
+            f.circle(30, 30, 6, GUIDE, dashed=True)
+            f.circle(12, 24, 6, GUIDE)
+            f.line([(12, 24), (22, 30), (30, 31), (40, 28), (52, 22)], GUIDE, dashed=True)
+        f.line([(6, 6), (66, 6)], GUIDE)

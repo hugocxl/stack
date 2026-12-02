@@ -1,19 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._w5 import open_guide, rect
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An open neighborhood guide shows a street map on one page and three short place entries on the facing page."
+DESCRIPTION = 'An open neighbourhood guide shows a street map with one marked spot on its left page and three short place entries on the right.'
 
 
 def draw(s):
-    left, right = open_guide(s)
-    for point, a, b in ((left, 0, 40), (right, 40, 80)):
-        s.line([point(a + 2, 2), point(b - 2, 2)], DETAIL)
-    for street in ([(5, 15), (16, 15), (34, 19)], [(5, 31), (18, 30), (35, 35)],
-                   [(12, 7), (12, 19), (17, 31), (17, 41)],
-                   [(26, 7), (27, 18), (25, 30), (26, 42)]):
-        s.line([left(x, z) for x, z in street], EDGE)
-    s.line([left(x, z) for x, z in oval(23, 24, 3.4, 3.4, count=24)], BOLD)
-    s.line([right(46, 40), right(71, 40)], BOLD)
-    for z, length in ((11, 13), (22, 17), (33, 15)):
-        rect(s, right, 47, z - 2, 4, 4, 1, DETAIL)
-        s.line([right(56, z), right(56 + length, z)], EDGE)
+    l, r = open_book(s, 0, 0, 0, 62, 84)
+    l.line([(0, 30), (62, 40)], DETAIL)
+    l.line([(0, 34), (62, 44)], DETAIL)
+    l.line([(22, 0), (30, 84)], DETAIL)
+    l.line([(26, 0), (34, 84)], DETAIL)
+    l.line([(0, 64), (28, 62)], GUIDE)
+    l.line([(36, 18), (62, 14)], GUIDE)
+    l.rect(6, 6, 12, 18, 1, GUIDE)
+    l.rect(40, 52, 16, 22, 1, GUIDE)
+    l.circle(46, 30, 4, BOLD)
+    l.circle(46, 30, 1.2, BOLD)
+    for i in range(3):
+        r.rect(8, 60 - i*22, 14, 14, 2, DETAIL)
+        r.rules(26, 72 - i*22, [28, 20], 6)

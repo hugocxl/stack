@@ -1,15 +1,17 @@
-from geometry import EDGE, rounded
-from scenes.redraws.page_moved import Surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An activity timeline has evenly spaced date ticks above a dashed event lane with no entries."
+DESCRIPTION = 'A cork activity board hangs on the wall with its pushpins waiting in a row and one dashed note outline where the first entry will go.'
 
 
 def draw(s):
-    timeline = Surface(s, (0, 15, 2), lean=.63)
-    timeline.plate(rounded(0, 0, 125, 49, 5), 6)
-    timeline.line([(0, 29), (125, 29)], EDGE)
-    for x in (17, 39, 62, 85, 108):
-        timeline.line([(x, 29), (x, 36)], EDGE)
-        timeline.line([(x - 3, 41), (x + 3, 41)])
-        timeline.line([(x, 25), (x, 20)])
-    timeline.line([(10, 13), (115, 13)], EDGE, dashed=True)
+    f = front(s, 0, 0, 0)
+    f.plate(rr(140, 96, 3), 6)
+    f.rect(6, 6, 128, 84, 1.5, EDGE)
+    for i in range(7):
+        f.line([(14 + i*19, 82), (14 + i*19, 86)], DETAIL)
+    for i, (x, y) in enumerate(((20, 18), (36, 64), (60, 30), (98, 70), (116, 22), (84, 14))):
+        f.circle(x, y, .8, GUIDE)
+    for i in range(4):
+        p = f.at(22 + i*30, 66)
+        p.raised(circ(0, 0, 3.4), 3)
+    f.rect(46, 24, 46, 32, 1.5, BOLD, dashed=True)

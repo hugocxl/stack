@@ -1,23 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w1 import upright_profile
-from scenes.systems_shapes import bezel, ring_upright
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "Three speech bubbles in a standing queue show one, two, and three dots beside a downward arrow."
+DESCRIPTION = 'A kitchen-style order rail holds three message slips in sequence, the first marked with one dot and pulled forward.'
 
 
 def draw(s):
-    s.box(-39, -25, 0, 78, 25, 9, 4)
-    s.box(-35, -8, 9, 70, 8, 75, 4)
-    bezel(s, -30, 0, 14, 60, 65, DETAIL, 2)
-
-    for center, count in ((65, 1), (46, 2), (27, 3)):
-        bottom, top = center - 6, center + 6
-        outline = [(-19, bottom), (-23, bottom + 3), (-23, top - 3),
-                   (-19, top), (7, top), (11, top - 3), (11, bottom + 3),
-                   (7, bottom), (-12, bottom), (-18, bottom - 4),
-                   (-18, bottom)]
-        upright_profile(s, outline, .8, 1, EDGE)
-        for index in range(count):
-            ring_upright(s, -15 + index * 8, .8, center, 1.8, EDGE)
-    arrow(s, [(21, .5, 67), (21, .5, 23)], BOLD, head=8)
+    w = block(s, 0, 0, 0, 150, 6, 92)
+    w.front.slots(6, 6, 0, 0)
+    for i, x in enumerate((92, 54, 16)):
+        n = 3 - i
+        ink = BOLD if n == 1 else EDGE
+        f = front(s, x, 7 + (3 if n == 1 else 0), 18 - (6 if n == 1 else 0))
+        f.plate(rr(32, 58 + (6 if n == 1 else 0), 2), .8, ink)
+        hh = 58 + (6 if n == 1 else 0)
+        for k in range(n):
+            f.circle(8 + k*6, hh - 10, 1.8, ink)
+        f.rules(6, hh - 20, [20, 14, 18, 10], 5.5)
+        f.line([(4, 6), (28, 6)], GUIDE)
+    b = block(s, 4, 6, 70, 142, 8, 6)
+    b.front.line([(3, 3), (139, 3)], DETAIL)

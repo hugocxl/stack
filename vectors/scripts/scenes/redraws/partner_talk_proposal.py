@@ -1,17 +1,18 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import Surface, podium_art, sheet
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A talk proposal projects from an open envelope and shows a lectern, a title and three abstract lines."
+DESCRIPTION = "A speaker's lectern carries a talk proposal on its slanted top beside a gooseneck microphone, the proposal outlined in bold."
 
 
 def draw(s):
-    back = Surface(s, (0, 0, 0))
-    back.plate([(0, 0), (90, 0), (90, 45), (45, 77), (0, 45)], 4)
-    page = sheet(s, 66, 71, origin=(12, 1, 12), rise=(0, 1), depth=2)
-    podium_art(page, 26, 52, 22)
-    page.rules(9, 34, [43], ink=BOLD)
-    page.rules(9, 25, [39, 44, 30], gap=6)
-    pocket = Surface(s, (0, 5, 0))
-    pocket.plate([(0, 0), (90, 0), (90, 37), (48, 18), (0, 37)], 2)
-    pocket.stroke([(2, 1), (31, 20)], EDGE)
-    pocket.stroke([(88, 1), (63, 21)], EDGE)
+    b = block(s, 10, 10, 0, 70, 50, 90)
+    b.front.rect(6, 6, 58, 74, 2, DETAIL)
+    b.front.rect(20, 50, 30, 16, 1.5, EDGE)
+    a = radians(22)
+    t = F(s, (4, 66, 90), (1, 0, 0), (0, -cos(a), sin(a)))
+    t.plate(rr(82, 60, 3), 4)
+    p = t.at(10, 8, 0).raised(rr(46, 46, 1), 1, BOLD)
+    p.rules(16, 44, [30, 20], 5)
+    p.rect(16, 28, 10, 8, 1, DETAIL)
+    p.rules(16, 24, [36, 30, 34], 5)
+    s.tube([t.p(68, 50, 2), (72, 30, 116), (64, 34, 124)], 1.2)
+    s.disk(64, 34, 122, 3, 3, 6)

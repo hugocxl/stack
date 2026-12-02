@@ -1,23 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import glyph
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A membership card with a rosette peeks out of an open welcome envelope."
+DESCRIPTION = 'An open welcome box holds a membership card with a ribbon rosette and a folded booklet.'
 
 
 def draw(s):
-    back = Surface(s, (0, 0, 0))
-    back.plate([(0, 0), (94, 0), (94, 47), (50, 88), (44, 88), (0, 47)], 4)
-    back.stroke([(5, 49), (47, 81), (89, 49)], DETAIL)
-
-    card = Surface(s, (0, 3, 0))
-    card.plate(rounded(14, 20, 66, 48, 4), 2)
-    card.oval(30, 55, 9, 9, EDGE)
-    glyph(s, "star", 30, 3, 55, 8, BOLD)
-    card.rules(44, 57, [26, 20], gap=8)
-
-    front = Surface(s, (0, 9, 0))
-    s.face([front.point(x, v) for x, v in
-            ((0, 48), (47, 24), (94, 48), (94, 4), (90, 0), (4, 0), (0, 4))])
-    front.stroke([(5, 4), (34, 29)], DETAIL)
-    front.stroke([(89, 4), (60, 29)], DETAIL)
+    from scenes.redraws._sf import open_carton
+    close = open_carton(s, 0, 0, 0, 92, 60, 40, .5)
+    bk = front(s, 10, 22, 4)
+    bk.plate(rr(36, 52, 1.5), 3)
+    bk.rules(6, 44, [24, 18, 22], 6)
+    bk.rect(6, 8, 24, 18, 1.5, DETAIL)
+    c = front(s, 36, 34, 6)
+    c.plate(rr(52, 50, 4), 1.4, BOLD)
+    c.rules(6, 42, [22, 14], 6)
+    c.circle(36, 24, 8, EDGE)
+    star(c, 36, 24, 5, BOLD)
+    c.line([(32, 17), (28, 4), (32, 7), (34, 3)], EDGE)
+    c.line([(40, 17), (44, 4), (40, 7), (38, 3)], EDGE)
+    close()

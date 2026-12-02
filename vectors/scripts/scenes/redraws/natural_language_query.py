@@ -1,26 +1,21 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import closed_outline, lens_outline, question_mark, rule, speech_bubble, upright_face
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A phone search screen pairs a spoken-style question bubble with an attached answer row."
+DESCRIPTION = 'A smart speaker with a glowing top ring answers a raised question bubble standing beside it, its reply row attached below.'
 
 
 def draw(s):
-    def p(x, z):
-        return .68*x, -.32*x - .10*z, z
-
-    upright_face(s, p, rounded(0, 0, 76, 110, 9), 8)
-    closed_outline(s, p, rounded(6, 9, 64, 91, 5), DETAIL)
-    rule(s, p, 29, 105, 18, DETAIL)
-    search = rounded(11, 21, 54, 71, 3)
-    closed_outline(s, p, search, EDGE)
-    rule(s, p, 11, 46, 54, EDGE)
-    lens_outline(s, p, 21, 81, 4.4)
-    rule(s, p, 32, 80, 25)
-
-    def speech(x, z):
-        return p(22 + x, 54 + z)
-
-    speech_bubble(s, speech, 32, 19, tail=.25, depth=0)
-    question_mark(s, speech, 16, 9, 8.1)
-    rule(s, p, 18, 37, 36, EDGE)
-    rule(s, p, 18, 29, 27, DETAIL)
+    from scenes.redraws._sf import turned, question
+    turned(s, [(.5, 0), (24, 0), (26, 4), (26, 70), (24, 74), (.5, 74)], 0, 0, 0, EDGE, steps=3)
+    for j in range(9):
+        z = 10 + j*6
+        for a in range(-40, 150, 22):
+            s.line([(26.2*cos(radians(a + (j % 2)*11)), 26.2*sin(radians(a + (j % 2)*11)), z), (26.2*cos(radians(a + (j % 2)*11)), 26.2*sin(radians(a + (j % 2)*11)), z + .6)], DETAIL)
+    s.ellipse(0, 0, 74, 18, 18, BOLD)
+    s.ellipse(0, 0, 74, 8, 8, DETAIL)
+    bf = front(s, 34, 30, 50)
+    bf.plate(bubble_outline(56, 34, left=True, tail=9), 3, BOLD)
+    question(s, lambda u, v: bf.p(28 + u, 17 + v), 10)
+    rf = front(s, 40, 32, 22)
+    rf.plate(rr(56, 16, 5), 2.4)
+    rf.rules(8, 8, [30], 5)
+    rf.circle(46, 8, 3, DETAIL)

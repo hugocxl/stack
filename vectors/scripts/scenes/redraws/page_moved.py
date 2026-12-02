@@ -1,12 +1,30 @@
+from scenes.redraws._s5 import *  # noqa: F401,F403
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
-
 from geometry import BOLD, DETAIL, EDGE, oval, project, rounded
 from scenes.redraws._kit import _screen, _strokes, arrow
 
-DESCRIPTION = "A browser window with an address bar shows a bent forward arrow."
+DESCRIPTION = 'A road barrier blocks the old way while a detour sign on its post points around it with a bold bent arrow.'
 
 
+def draw(s):
+    for x in (0, 110):
+        slab(s, x - 6, 36, 0, 14, 20, 4, 2)
+        post(s, x + 1, 46, 4, 44, 2)
+    bar = front(s, -8, 50, 34)
+    bar.plate(rr(126, 14, 2), 4)
+    for k in range(6):
+        bar.line([(8 + k*20, 0), (18 + k*20, 14)], DETAIL)
+    slab(s, 140, 10, 0, 16, 16, 3, 3)
+    post(s, 148, 18, 3, 80, 2.2)
+    sg = front(s, 124, 22, 66)
+    sg.plate(rr(48, 38, 4), 3)
+    sg.rect(3, 3, 42, 32, 3, DETAIL)
+    sg.line([(10, 8), (10, 22), (32, 22)], BOLD)
+    sg.line([(27, 28), (33, 22), (27, 16)], BOLD)
+
+
+# Shared with other figures.
 class Surface:
     """Local drawing coordinates on an upright, leaning, or viewer-facing surface."""
 
@@ -57,13 +75,3 @@ class Surface:
     def glyph(self, kind, u, v, radius, ink=EDGE):
         for stroke in _strokes(kind, radius):
             self.line([(u + a, v + b) for a, b in stroke], ink)
-
-
-def draw(s):
-    page = Surface(s, (0, 20, 3), lean=.31)
-    page.plate(rounded(0, 0, 104, 68, 6), 6)
-    page.line([(0, 49), (104, 49)], EDGE)
-    page.frame(25, 54, 69, 8, 3)
-    for x in (9, 15):
-        page.loop(oval(x, 58, 1.3, 1.3, count=10)[:-1], DETAIL)
-    page.arrow([(29, 12), (29, 20), (30, 24), (33, 27), (37, 28), (73, 28)], BOLD, 11)

@@ -1,16 +1,24 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws.local_festival_routing import folded_map, map_path
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "Three location pins are printed across a folded map, with the center pin outlined in bold."
+DESCRIPTION = 'A folded map lies open in accordion panels with three booking pins standing on it, the centre pin outlined in bold.'
 
 
 def draw(s):
-    point = folded_map(s)
-    map_path(s, point, [(4, 12), (28, 16), (42, 10), (60, 13), (83, 10)], DETAIL)
-    map_path(s, point, [(3, 44), (19, 47), (30, 43), (39, 47)], DETAIL)
-    map_path(s, point, [(50, 38), (64, 42), (81, 41)], DETAIL)
-    for x, z, rx, ink in ((15, 31, 8, EDGE), (44, 36, 11, BOLD), (73, 29, 8, EDGE)):
-        outline = [*oval(x, z, rx, 8, -30, 210, count=32), (x, z - 14)]
-        s.face([point(a, b) for a, b in outline], ink)
-        s.line([point(a, b) for a, b in oval(x, z, rx*.37, 2.9, count=32)], ink)
-    s.line([point(a, b) for a, b in oval(44, 18, 7, 1.8, count=32)], EDGE)
+    a = radians(14)
+    pw, d = 46, 96
+    x = 0
+    for k in range(4):
+        up = k % 2 == 0
+        if up:
+            f = F(s, (x, d, 0), (cos(a), 0, sin(a)), (0, -1, 0))
+        else:
+            f = F(s, (x, d, pw*sin(a)), (cos(a), 0, -sin(a)), (0, -1, 0))
+        f.face([(0, 0), (pw, 0), (pw, d), (0, d)])
+        f.line([(0, 30 + k*6), (pw, 44 + k*4)], DETAIL)
+        f.line([(12 + k*3, 0), (20 + k*2, d)], GUIDE)
+        if k == 1:
+            f.line([(0, 70), (pw, 62)], DETAIL)
+        x += pw*cos(a)
+    for i, (px, py) in enumerate(((30, 36), (90, 54), (150, 30))):
+        zz = 4 if i != 1 else 6
+        pin(s, px, py, zz + 4, 10 if i != 1 else 12, ink=BOLD if i == 1 else EDGE)

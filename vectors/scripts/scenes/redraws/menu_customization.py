@@ -1,27 +1,25 @@
-from geometry import DETAIL, EDGE, oval, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import cloche_mark, panel, printed_stroke, rect
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A single dish card lists three toppings, with a check on the middle option."
+DESCRIPTION = 'A pizza on a wooden peel shows toppings slice by slice, with one customised slice lifted and outlined.'
 
 
 def draw(s):
-    face = lambda x, z: (x, 8 - .48 * z, z)
-    panel(s, rounded(0, 0, 68, 48, 3.7), face, 5)
-    cloche_mark(s, face, 16, 30, 1)
-    printed_stroke(s, face, [(7, 22), (25, 22)], DETAIL)
-    printed_stroke(s, face, [(7, 16), (20, 16)], DETAIL)
-    printed_stroke(s, face, [(31, 8), (31, 40)], DETAIL)
-    toppings = (
-        [(34, 35), (35, 38), (38, 39), (41, 38), (42, 35), (39, 35),
-         (39, 32), (37, 32), (37, 35), (34, 35)],
-        [(38, 28), (38, 26), (35, 26), (34, 23), (35, 20), (40, 20),
-         (42, 23), (41, 26), (38, 26)],
-        oval(38, 12, 3.6, 2.8, count=24),
-    )
-    for (z, w), topping in zip(((36, 8), (24, 8), (12, 6)), toppings):
-        printed_stroke(s, face, topping, EDGE)
-        printed_stroke(s, face, [(45, z), (45 + w, z)], DETAIL)
-        if z != 24:
-            rect(s, face, 56, z - 3.3, 7, 6.6, 1, EDGE)
-    badge(s, "check", *face(59.5, 24), 5.2)
+    s.disk(0, 0, 0, 62, 62, 4)
+    s.face([(54, -8, 0), (100, -8, 0), (100, 8, 0), (54, 8, 0)])
+    block(s, 62, -6, 0, 40, 12, 4)
+    s.disk(0, 0, 4, 54, 54, 3)
+    t = top(s, 0, 0, 7)
+    t.circle(0, 0, 47, DETAIL)
+    for k in range(6):
+        a = radians(k*60 + 30)
+        if k != 5:
+            t.line([(0, 0), (47*cos(a), 47*sin(a))], DETAIL)
+    for k, (r, a) in enumerate([(30, 50), (20, 120), (36, 150), (22, 200), (34, 250), (16, 300), (32, 95), (12, 30)]):
+        if not -60 < a < 30:
+            t.circle(r*cos(radians(a)), r*sin(radians(a)), 4.5, EDGE)
+    lift = t.at(10, -4, 6)
+    wedge = [(0, 0)] + [(47*cos(radians(a)), 47*sin(radians(a))) for a in range(-30, 31, 6)]
+    lift.plate(wedge, 3, BOLD)
+    for r, a in ((22, -12), (34, 10), (36, -18)):
+        lift.circle(r*cos(radians(a)), r*sin(radians(a)), 3.4, EDGE)
+    lift.line([(42*cos(radians(a)), 42*sin(radians(a))) for a in range(-28, 29, 4)], DETAIL)

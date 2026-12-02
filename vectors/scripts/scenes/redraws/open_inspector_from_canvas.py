@@ -1,30 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, GUIDE, rounded
-from scenes.redraws._w3 import Surface, component_art, selection_handle
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An editor canvas on a laptop shows a selected diamond beside three fields in its attached inspector."
+DESCRIPTION = "A laptop's design editor shows a selected diamond on its canvas beside an attached inspector panel with three fields."
 
 
 def draw(s):
-    s.box(0, -2, 0, 108, 46, 5, 4)
-    deck = Surface(s, (0, 44, 5), rise=(-1, 0))
-    deck.rect(43, 4, 23, 10, 3)
-    for y in (22, 30):
-        for x in range(16, 95, 12):
-            deck.rules(x, y, [7])
-
-    screen = Surface(s, (0, 0, 5), rise=(-.22, .98), back=(0, -.98, -.22))
-    screen.plate(rounded(0, 0, 108, 76, 5), 6)
-    screen.rect(5, 6, 98, 64, 2, EDGE)
-    screen.stroke([(5, 59), (103, 59)], DETAIL)
-    screen.rules(11, 64, [17])
-    screen.stroke([(65, 6), (65, 59)], EDGE)
-    screen.rules(73, 51, [19], ink=EDGE)
-    for z in (15, 26, 37):
-        screen.rect(73, z, 22, 7, 1, EDGE)
-        screen.rules(77, z + 3.5, [7])
-    screen.stroke([(19, 17), (51, 17), (51, 47), (19, 47)],
-                  GUIDE, closed=True, dashed=True)
-    for x in (19, 51):
-        for z in (17, 47):
-            selection_handle(screen, x, z, 4)
-    component_art(screen, 35, 32, 23, 21, BOLD)
+    sc, (w, h) = laptop(s, 0, 0, 0, 136, 88)
+    sc.line([(0, h - 10), (w, h - 10)], DETAIL)
+    for i in range(3):
+        sc.circle(6 + i*5, h - 5, 1.4, DETAIL)
+    sc.grid(6, 6, 72, h - 20, 6, 4, GUIDE)
+    dm = sc.raised([(42, 16), (58, 36), (42, 56), (26, 36)], 1.6, BOLD)
+    for x, y in ((26, 16), (58, 16), (26, 56), (58, 56)):
+        dm.rect(x - 2, y - 2, 4, 4, 0, BOLD)
+    dm.rect(26, 16, 32, 40, 0, GUIDE)
+    ip = sc.raised(rr(40, h - 18, 2, w - 44, 4), 2)
+    for k in range(3):
+        ip.line([(w - 40, h - 26 - k*16), (w - 26, h - 26 - k*16)], DETAIL)
+        ip.rect(w - 40, h - 36 - k*16, 32, 7, 1.5, EDGE)
+    sc.line([(58, 36), (w - 44, h - 30)], GUIDE, dashed=True)
