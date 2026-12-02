@@ -1,20 +1,27 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import closed_outline, printed_glyph, rule, upright_face
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, blk, circ, dotgrid, front, leg, rod_x, seg, top
+from scenes.redraws._kit import coin
 
-DESCRIPTION = "A large check badge marks the final row of a three-item acceptance checklist."
+DESCRIPTION = "A dial indicator on a magnetic stand checks a machined part on a surface plate, with a check badge."
 
 
 def draw(s):
-    def point(x, z):
-        return .61*x, -.39*x - .43*z, .84*z
-
-    upright_face(s, point, rounded(0, 0, 79, 110, 4), 8)
-    rule(s, point, 12, 94, 39, EDGE)
-    rule(s, point, 12, 86, 53, DETAIL)
-    for z, length in ((68, 34), (46, 27), (20, 30)):
-        closed_outline(s, point, rounded(12, z - 6, 12, 12, 1.5), EDGE)
-        rule(s, point, 31, z, length, EDGE)
-    for z in (68, 46):
-        printed_glyph(s, point, "check", 18, z, 5.5, EDGE)
-    badge(s, "check", *point(17, 20), 14)
+    blk(s, 0, 0, 0, 110, 70, 10, 2)
+    dotgrid(s, top(0, 0, 10), 8, 8, 9, 5, 12, .6)
+    blk(s, 6, 8, 10, 22, 22, 14, 2)
+    s.line([(6, 19, 24), (28, 19, 24)], DETAIL)
+    leg(s, 17, 19, 24, 86, 2)
+    s.box(13, 15, 76, 8, 8, 8, 1.5)
+    rod_x(s, 17, 70, 19, 80, 1.6)
+    blk(s, 54, 28, 10, 36, 28, 18, 1.5)
+    seg(s, top(54, 28, 28), [(4, 14), (32, 14)], DETAIL)
+    s.line([(72, 24, 70), (72, 24, 52)], EDGE)
+    s.line([(72, 26, 52), (72, 42, 28)], BOLD)
+    leg(s, 72, 24, 70, 80, 1.6)
+    coin(s, 72, 27, 58, 12, 4)
+    face = front(72, 27.1, 58)
+    circ(s, face, 0, 0, 9.5, DETAIL)
+    from math import cos, radians, sin
+    for a in range(0, 360, 30):
+        seg(s, face, [(8*cos(radians(a)), 8*sin(radians(a))), (9.5*cos(radians(a)), 9.5*sin(radians(a)))])
+    seg(s, face, [(0, 0), (5, 6)], BOLD)
+    badge(s, "check", 96, 60, 40, 11)

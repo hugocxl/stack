@@ -1,15 +1,19 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w3 import Surface, photo_art
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, frame, front, seg, slab
 
-DESCRIPTION = "A gallery story board mounts a framed photograph directly above its caption."
+DESCRIPTION = "A gallery wall hangs five framed photographs of different sizes above a ledge, one frame in bold."
+
+
+def photo(s, at, w, h):
+    seg(s, at, [(0, h*.3), (w*.3, h*.65), (w*.5, h*.45), (w*.75, h*.8), (w, h*.5)], DETAIL)
+    circ(s, at, w*.78, h*.82, min(w, h)*.09, DETAIL)
 
 
 def draw(s):
-    board = Surface(s, (0, 0, 0), rise=(-.39, .92), back=(0, -.92, -.39))
-    board.plate(rounded(0, 0, 79, 84, 3), 11)
-    board.rect(5, 5, 69, 74, 2)
-    photo = Surface(s, (0, 2.7, .7), rise=board.rise, back=board.back)
-    photo.plate(rounded(12, 35, 55, 38, 2), 2.5)
-    photo_art(photo, 16, 39, 47, 30)
-    board.rect(17, 11, 45, 16, 1.5, EDGE)
-    board.rules(22, 22, [31, 22], gap=6)
+    slab(s, front(0, 0, 0), [(0, 0), (140, 0), (140, 100), (0, 100)], 4)
+    for u, v, w, h, ink in ((10, 46, 34, 44, EDGE), (52, 58, 40, 32, BOLD), (100, 50, 30, 40, EDGE),
+                            (52, 18, 26, 32, EDGE), (86, 16, 40, 28, EDGE)):
+        inner = frame(s, front(u, 3.5, v), w, h, 2.5, ink, 3)
+        photo(s, inner, w - 6, h - 6)
+    blk(s, 6, 0, 8, 40, 10, 3, .8)
+    slab(s, front(14, 6, 11), [(0, 0), (16, 0), (16, 22), (0, 22)], 1.5)
+    seg(s, front(14, 6, 11), [(3, 6), (13, 6)], DETAIL)

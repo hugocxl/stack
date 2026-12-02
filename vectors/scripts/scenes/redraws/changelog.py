@@ -1,18 +1,17 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import front_surface, printed_glyph
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, circ, open_book, pencil, seg
 
-DESCRIPTION = "A release-note sheet has three bold version headings and individual change lines arranged along a timeline."
+DESCRIPTION = "An open logbook lists release entries along a dotted timeline, its newest entry marked, with a ribbon and a pen."
 
 
 def draw(s):
-    page = front_surface(s, angle=-22, z=5, lean=.52)
-    page.slab([(0, 4), (4, 0), (63, 0), (67, 4), (67, 74),
-               (50, 90), (4, 90), (0, 86)], 5)
-    page.line([(50, 90), (50, 74), (67, 74)], EDGE)
-    for v, width in ((69, 29), (48, 24), (27, 31)):
-        page.oval(13, v, 3.1, 3.1, EDGE)
-        page.rows(24, v, (width,), ink=BOLD)
-        page.rows(24, v - 7, (width + 6,), ink=DETAIL)
-    for hi, lo in ((66, 51), (45, 30), (24, 12)):
-        page.line([(13, hi), (13, lo)], DETAIL)
-    printed_glyph(page, "down", 13, 11, 5, EDGE)
+    left, right = open_book(s, 0, 0, 0, 120, 78)
+    seg(s, left, [(10, 10), (10, 70)], DETAIL)
+    for k, v in enumerate((14, 34, 54)):
+        circ(s, left, 10, v, 2.2, BOLD if k == 0 else EDGE)
+        seg(s, left, [(17, v), (44, v)], BOLD if k == 0 else EDGE)
+        seg(s, left, [(17, v + 6), (50, v + 6)])
+        seg(s, left, [(17, v + 11), (40, v + 11)])
+    for k in range(9):
+        seg(s, right, [(8, 12 + k*7), (8 + (44, 36, 48, 30)[k % 4], 12 + k*7)])
+    s.face([(64, 78, 1.6), (68, 78, 1.6), (68, 92, 0), (66, 89, 0), (64, 92, 0)], EDGE)
+    pencil(s, (98, 96, 1), (132, 70, 1), 2)

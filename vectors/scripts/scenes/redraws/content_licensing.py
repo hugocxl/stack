@@ -1,12 +1,20 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import photo_print
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, blk, circ, rr, seg, slab, squircle, top
 
-DESCRIPTION = "A landscape print carries a ribboned certificate seal with a lock at its lower corner."
+DESCRIPTION = "Photo slides lie in rows on a glowing lightbox, one licensed slide set apart under a lock badge."
+
+
+def slide(s, x, y, z, ink=EDGE):
+    at = slab(s, top(x, y, z), squircle(18, 18, 1), 1, ink)
+    rr(s, at, 3.5, 4, 11, 10, .5, DETAIL)
+    seg(s, at, [(3.5, 8), (7, 11), (10, 9), (14.5, 12)], DETAIL)
 
 
 def draw(s):
-    print_ = photo_print(s, 94, 73, angle=-12)
-    print_.slab([(70, 55), (82, 60), (79, 81), (72, 76), (66, 80)], 2, EDGE)
-    print_.slab([(85, 57), (94, 55), (103, 77), (96, 75), (93, 81)], 2, EDGE)
-    badge(s, "lock", *print_.at(88, 58), 17)
+    blk(s, 0, 0, 0, 110, 80, 8, 3)
+    rr(s, top(0, 0, 8), 5, 5, 100, 70, 2, DETAIL)
+    for j in range(3):
+        for i in range(4):
+            if (i, j) != (2, 1):
+                slide(s, 10 + i*24, 9 + j*23, 9)
+    slide(s, 62, 38, 20, BOLD)
+    badge(s, "lock", 86, 54, 34, 10)

@@ -1,16 +1,31 @@
-from geometry import BOLD, EDGE, oval
-from scenes.redraws._sf import BACK, bolt, chevron_arrow, plate, screen
+from math import cos, radians, sin
 
-DESCRIPTION = "A bold arrow leads from a trigger disc marked with a bolt to an effect disc marked with a target."
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, rbox, seg, side
+
+DESCRIPTION = "The first domino in a row tips onto the next, the start of a chain of cause and effect."
+
+
+def pips(s, at, d, h, n):
+    seg(s, at, [(1.5, h/2), (d - 1.5, h/2)])
+    spots = {1: [(.5, .5)], 2: [(.3, .3), (.7, .7)], 3: [(.3, .3), (.5, .5), (.7, .7)],
+             4: [(.3, .3), (.7, .3), (.3, .7), (.7, .7)], 5: [(.3, .3), (.7, .3), (.5, .5), (.3, .7), (.7, .7)]}[n]
+    for a, b in spots:
+        circ(s, at, d*a, h/2 + 1 + b*(h/2 - 2), .9, EDGE, n=12)
+        circ(s, at, d*(1 - a), (h/2 - 1) - b*(h/2 - 2), .9, EDGE, n=12)
 
 
 def draw(s):
-    at = screen()
-    a = lambda u, v: at(u - 60, v)
-    plate(s, a, oval(0, 0, 22, 22, count=64)[:-1], 6, BACK)
-    bolt(s, a, 12)
-    b = lambda u, v: at(u + 60, v)
-    plate(s, b, oval(0, 0, 22, 22, count=64)[:-1], 6, BACK)
-    for r in (14, 7):
-        s.line([b(u, v) for u, v in oval(0, 0, r, r, count=48)], BOLD if r == 7 else EDGE)
-    plate(s, lambda u, v: at(u - 30, v), chevron_arrow(56, 7, 15), 4, BACK)
+    blk(s, -16, -6, -3, 118, 26, 3, 2)
+    d, h, t = 14, 28, 4
+    for k in range(5, 0, -1):
+        pass
+    for k in range(6):
+        x = k*17
+        if k == 0:
+            a = radians(28)
+            ex = (t*cos(a), 0, -t*sin(a))
+            ez = (h*sin(a), 0, h*cos(a))
+            P = rbox(s, (x, 0, 0), ex, (0, d, 0), ez, BOLD)
+            continue
+        blk(s, x, 0, 0, t, d, h, .6)
+        pips(s, side(x + t, d, 0), d, h, k)

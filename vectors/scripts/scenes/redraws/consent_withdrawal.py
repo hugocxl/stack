@@ -1,15 +1,26 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import clipboard, rect
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, blk, front, lines, slab, squircle, tray
 
-DESCRIPTION = "A clipped consent form carries an X badge at its signature field."
+DESCRIPTION = "A signed consent form is lifted back out of its slot in a stacked mail sorter, under an X badge."
+
+
+def letters(n):
+    def inside(s, floor, w, d, h):
+        x, y, z = floor(0, 0)
+        for k in range(n):
+            slab(s, front(x + 2, y + 4 + k*3, z), squircle(w - 4, h - 4, .5), .5)
+    return inside
 
 
 def draw(s):
-    face = clipboard(s, 53, 68)
-    for z, width in ((46, 28), (38, 34), (30, 24)):
-        s.line([face(10, z), face(10 + width, z)], DETAIL)
-    rect(s, face, 9.5, 10, 33, 13, 1, EDGE)
-    signature = [(13, 15), (17, 20), (17, 13), (22, 17), (24, 15), (31, 15)]
-    s.line([face(x, z) for x, z in signature], EDGE)
-    badge(s, "x", *face(45, 17), 12)
+    blk(s, 0, 0, 0, 98, 36, 2, 1)
+    for j in range(2):
+        for i in range(3):
+            if (i, j) == (1, 1):
+                tray(s, 4 + i*30, 0, 2 + j*26, 28, 36, 24, 1.4, letters(1))
+            else:
+                tray(s, 4 + i*30, 0, 2 + j*26, 28, 36, 24, 1.4, letters(2 + (i + j) % 2))
+    form = front(38, 30, 28 + 14)
+    slab(s, form, squircle(22, 30, .5), .6, BOLD)
+    lines(s, form, 3, 25, (14, 10, 16), 4, DETAIL)
+    s.line([form(3, 7), form(6, 9), form(9, 6), form(13, 9), form(16, 7)], BOLD)
+    badge(s, "x", 96, 40, 62, 10)

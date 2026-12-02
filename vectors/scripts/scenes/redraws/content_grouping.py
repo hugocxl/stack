@@ -1,21 +1,19 @@
-from geometry import DETAIL, EDGE, GUIDE, rounded
-from scenes.redraws._w3 import Surface, photo_art, selection_handle
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, lines, seg, top, tray
 
-DESCRIPTION = "A single selection frame encloses a landscape tile, a text tile, and a pill-shaped button."
+DESCRIPTION = "A shallow tray groups three tiles together: a landscape tile, a text tile and a pill-shaped button."
+
+
+def tiles(s, floor, w, d, h):
+    x, y, z = floor(0, 0)
+    blk(s, x + 4, y + 4, z, 40, 30, 5, 2)
+    t = top(x + 4, y + 4, z + 5)
+    seg(s, t, [(3, 24), (12, 14), (20, 20), (30, 8), (37, 16)], DETAIL)
+    circ(s, t, 30, 22, 3, DETAIL)
+    blk(s, x + 48, y + 4, z, 30, 30, 5, 2)
+    lines(s, top(x + 48, y + 4, z + 5), 4, 6, (20, 16, 22, 12), 5, DETAIL)
+    s.box(x + 10, y + 40, z, 62, 12, 5, 6)
+    seg(s, top(x + 10, y + 40, z + 5), [(20, 6), (42, 6)], DETAIL)
 
 
 def draw(s):
-    frame = Surface(s, (0, 0, 0), rise=(-.68, .73), back=(0, -.73, -.68),
-                    across=(.97, -.24))
-    for x, v, w, h, radius in ((7, 10, 41, 47, 4), (57, 33, 47, 24, 4), (57, 10, 37, 15, 7)):
-        block = Surface(s, frame.point(x, v, -5), rise=frame.rise, back=frame.back, across=frame.across)
-        block.plate(rounded(0, 0, w, h, radius), 5)
-        if x == 7:
-            photo_art(block, 5, 8, 31, 31)
-        elif v == 33:
-            block.rules(6, 17, [24, 33, 27], gap=5)
-        else:
-            block.rules(11, 8, [15], ink=EDGE)
-    frame.stroke([(0, 0), (111, 0), (111, 64), (0, 64), (0, 0)], GUIDE, dashed=True)
-    for x, v in ((0, 0), (0, 64), (111, 64), (111, 0)):
-        selection_handle(frame, x, v, 5)
+    tray(s, 0, 0, 0, 90, 64, 7, 2.5, tiles, BOLD)

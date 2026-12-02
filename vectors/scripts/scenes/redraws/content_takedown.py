@@ -1,18 +1,15 @@
-from geometry import DETAIL, EDGE, oval, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import upright
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, circ, frame, front, seg, slab, tilt
 
-DESCRIPTION = "A published article card shows a landscape preview with an X badge over its upper corner."
+DESCRIPTION = "A framed picture taken down from the wall leans on the floor below its empty hook and a pale outline, under an X badge."
 
 
 def draw(s):
-    upright(s, rounded(0, 0, 90, 68, 4), 0, 4)
-
-    preview = [(x, 0, z) for x, z in rounded(8, 24, 74, 36, 2)]
-    s.line([*preview, preview[0]], DETAIL)
-    s.line([(8, 0, 31), (28, 0, 49), (45, 0, 32), (57, 0, 42), (82, 0, 28)], EDGE)
-    s.line([(x, 0, z) for x, z in oval(48, 51, 4.5, 4.5)], EDGE)
-    s.line([(9, 0, 16), (57, 0, 16)], EDGE)
-    s.line([(9, 0, 8), (42, 0, 8)], DETAIL)
-
-    badge(s, "x", 87, 4, 65, 16)
+    slab(s, front(0, 0, 0), [(0, 0), (120, 0), (120, 100), (0, 100)], 4)
+    wall = front(0, .1, 0)
+    seg(s, wall, [(30, 50), (90, 50), (90, 92), (30, 92), (30, 50)], DETAIL, dashed=True)
+    s.line([(60, .1, 94), (60, 3, 94), (60, 3, 96)], EDGE)
+    at = tilt(28, 18, 0, 76)
+    inner = frame(s, at, 64, 46, 3, BOLD)
+    seg(s, inner, [(0, 14), (14, 26), (28, 18), (42, 34), (58, 20)], DETAIL)
+    circ(s, inner, 44, 30, 3, DETAIL)
+    badge(s, "x", 98, 22, 48, 11)

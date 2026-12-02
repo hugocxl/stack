@@ -1,15 +1,23 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w4 import open_book
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, frame, leg, lines, seg, slab, tilt
 
-DESCRIPTION = "An open report pairs a rising bar chart with a short written summary on the facing page."
+DESCRIPTION = "A flip chart on a tripod easel presents a customer result as a rising bar chart above two lines of summary."
 
 
 def draw(s):
-    chart, summary = open_book(s)
-    chart.rows(11, 12, (34,), ink=EDGE)
-    chart.line([(12, 24), (12, 59), (56, 59)], EDGE)
-    for u, top in ((18, 47), (29, 38), (40, 26)):
-        chart.outline([(u, 58), (u, top), (u + 6, top), (u + 6, 58)], BOLD)
-    summary.rows(72, 13, (34,), ink=EDGE)
-    summary.rows(72, 24, (43, 36, 42, 31), step=7)
-    summary.rows(72, 56, (41, 29), step=7)
+    at = tilt(0, 10, 30, 80)
+    for x in (6, 70):
+        s.tube([(x, 18, 0), at(x, 86)], 1.8, EDGE)
+    s.tube([(38, -16, 0), at(38, 76)], 1.6, EDGE)
+    s.box(-2, 6, 28, 80, 8, 3, 1)
+    slab(s, at, [(0, 0), (76, 0), (76, 70), (0, 70)], 2)
+    for k in range(4):
+        x0 = 4 + k*3
+        s.line([at(x0 + 4, 72 + k*.2), at(x0 + 4, 76)], DETAIL)
+    s.box(-2, 7, 99, 80, 6, 4, 1.5)
+    seg(s, at, [(10, 26), (10, 62), ], DETAIL)
+    seg(s, at, [(10, 26), (66, 26)], DETAIL)
+    for k, h in enumerate((10, 16, 22, 32)):
+        u = 16 + k*12
+        ink = BOLD if k == 3 else EDGE
+        seg(s, at, [(u, 26), (u, 26 + h), (u + 8, 26 + h), (u + 8, 26)], ink)
+    lines(s, at, 10, 16, (50, 36), 6, DETAIL)

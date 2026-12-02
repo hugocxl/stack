@@ -1,26 +1,22 @@
-from shapely.geometry import MultiPoint
+from math import cos, radians, sin
 
-from geometry import BOLD, EDGE, oval, project
-from scenes.redraws._kit import arrow
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, rod_x
 
-DESCRIPTION = "A rolled diploma is tied with a notched ribbon and marked by a pickup arrow curling outward."
+DESCRIPTION = "A rolled diploma tied with a ribbon waits for pickup beside its open mailing tube and cap."
+
+
+def ring_x(s, x, y, z, r, ink=DETAIL, a0=0, a1=360):
+    s.line([(x, y + r*cos(radians(a)), z + r*sin(radians(a))) for a in range(a0, a1 + 1, 6)], ink)
 
 
 def draw(s):
-    def roll_surface(y, r):
-        return [(x, y, z) for x, z in oval(27, 27, r, r, count=48)[:-1]]
-
-    rear, front = roll_surface(0, 17), roll_surface(87, 17)
-    roll = MultiPoint([project(p) for p in rear + front]).convex_hull
-    s.layers.append((roll.boundary, roll, EDGE))
-    s.face(front)
-    spiral = [(27 + (13 - i * .14) * x, 87.1, 27 + (13 - i * .14) * z)
-              for i, (x, z) in enumerate(oval(0, 0, 1, 1, 20, 495, count=52))]
-    s.line(spiral, EDGE)
-    for y in (42, 53):
-        points = [(x, y, z) for x, z in oval(27, 27, 17.3, 17.3, -90, 90, count=28)]
-        s.line(points, EDGE)
-    s.face([(43, 48, 24), (43, 55, 25), (43, 61, 4), (43, 55, 9),
-            (43, 49, 4), (43, 50, 15)], BOLD)
-    arrow(s, [(47, 43, 9), (52, 35, 4), (60, 27, 4),
-              (64, 20, 9), (72, 14, 13)], EDGE, head=9)
+    rod_x(s, -6, 74, -14, 13, 13)
+    ring_x(s, 74, -14, 13, 10.5)
+    rod_x(s, 84, 96, -14, 13, 14.5)
+    ring_x(s, 90, -14, 13, 14.5, DETAIL, -80, 180)
+    rod_x(s, 0, 66, 22, 9, 9)
+    s.line([(66.05, 22 + (8 - k*.055)*cos(radians(k*9)), 9 + (8 - k*.055)*sin(radians(k*9))) for k in range(120)], EDGE)
+    for x in (30, 36):
+        ring_x(s, x, 22, 9, 9.3, BOLD, -80, 180)
+    s.face([(33, 30, 6), (35, 40, 0), (36, 36, 2), (39, 41, 0), (37, 31, 5)], BOLD)
+    s.face([(33, 30, 9), (28, 37, 14), (31, 39, 11), (35, 38, 9), (36, 31, 9)], BOLD)

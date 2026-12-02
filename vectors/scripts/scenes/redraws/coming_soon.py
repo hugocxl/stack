@@ -1,17 +1,21 @@
-from geometry import BOLD, DETAIL, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import front_surface
+from math import sin
 
-DESCRIPTION = "A tabletop announcement sign bears a megaphone and a clock badge."
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, blk, front, seg
+
+DESCRIPTION = "A small stage waits with its curtains drawn closed under a valance, a clock badge counting down to the reveal."
 
 
 def draw(s):
-    sign = front_surface(s, angle=-14, y=14, z=4, lean=.48)
-    heel = front_surface(s, angle=-14, y=-45)
-    s.face([sign.at(82, 0), heel.at(82, 0), sign.at(82, 65)])
-    sign.slab(rounded(0, 0, 82, 65, 4), 4)
-    sign.outline([(39, 29), (55, 20), (55, 47), (39, 38), (24, 38), (24, 29)], BOLD)
-    sign.line([(29, 29), (32, 18), (38, 18), (35, 29)])
-    for a, b in (((60, 39), (65, 42)), ((61, 33), (67, 33)), ((60, 27), (65, 24))):
-        sign.line([a, b], DETAIL)
-    badge(s, "clock", *sign.at(80, 61), 15)
+    blk(s, 0, 0, 0, 120, 44, 12, 2)
+    for x in (0, 112):
+        blk(s, x, 30, 12, 8, 8, 86, 1)
+    hem = [(8 + k*1.3, 36, 12 + 1.6*abs(sin(k*.7))) for k in range(81)]
+    for half, (u0, u1) in enumerate(((8, 60), (60, 112))):
+        pts = [p for p in hem if u0 <= p[0] <= u1]
+        s.face(pts + [(u1, 36, 90), (u0, 36, 90)], EDGE)
+        for u in range(u0 + 6, u1 - 2, 7):
+            s.line([(u, 36.1, 16), (u, 36.1, 88)], DETAIL)
+    s.line([(60, 36.2, 14), (60, 36.2, 88)], BOLD)
+    blk(s, -4, 28, 88, 128, 12, 12, 1.5)
+    seg(s, front(-4, 40, 88), [(4, 3), (124, 3)], DETAIL)
+    badge(s, "clock", 104, 46, 24, 11)

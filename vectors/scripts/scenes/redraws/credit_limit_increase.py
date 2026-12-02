@@ -1,11 +1,14 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w5 import payment_card, printed_stroke
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, arrow, blk, card_flat, rod_y
 
-DESCRIPTION = "An upward arrow rises from the credit-limit line on a chipped payment card."
+DESCRIPTION = "A payment card rides a scissor lift raised to a higher platform, lifting its credit limit."
 
 
 def draw(s):
-    face = payment_card(s)
-    printed_stroke(s, face, [(35, 21), (61, 21)], EDGE)
-    arrow(s, [face(52, 21), face(52, 37)], BOLD, head=7)
+    blk(s, 0, 0, 0, 70, 46, 6, 2)
+    for y in (4, 42):
+        s.line([(6, y, 6), (64, y, 52)], EDGE)
+        s.line([(6, y, 52), (64, y, 6)], EDGE)
+    rod_y(s, 2, 44, 35, 29, 1.6)
+    blk(s, 0, 0, 52, 70, 46, 4, 2)
+    card_flat(s, 8, 6, 56, 54, 34, BOLD)
+    arrow(s, [(88, -8, 6), (88, -8, 52)], EDGE, 7)

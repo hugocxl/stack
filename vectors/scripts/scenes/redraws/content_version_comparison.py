@@ -1,19 +1,18 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, monitor, rr, seg
 
-DESCRIPTION = "A split document spread aligns the same two layouts and outlines the changed line in each version."
+DESCRIPTION = "Two monitors side by side show the same page layout, the one changed line outlined on each."
+
+
+def layout(s, scr, changed_v):
+    rr(s, scr, 0, 30, 30, 18, 1, DETAIL)
+    for k in range(5):
+        v = 44 - k*8
+        seg(s, scr, [(36, v), (36 + (30, 24, 34, 20, 28)[k], v)], DETAIL)
+    for k in range(3):
+        seg(s, scr, [(0, 22 - k*7), (40 + (k % 2)*12, 22 - k*7)], DETAIL)
+    rr(s, scr, -2, changed_v - 3, 60, 6, 1.5, BOLD)
 
 
 def draw(s):
-    spread = Surface(s, (0, 0, 0), rise=(-.58, .81), back=(0, -.81, -.58),
-                     across=(.99, -.11))
-    spread.plate(rounded(0, 0, 114, 74, 5), 8)
-    for x in (4, 58):
-        page = Surface(s, spread.point(x, 4, -3), rise=spread.rise,
-                       back=spread.back, across=spread.across)
-        page.plate(rounded(0, 0, 52, 68, 4), 2)
-        page.rules(7, 57, [29], ink=EDGE)
-        page.rules(7, 47, [37, 29])
-        page.rect(5, 22, 41, 12, 1, EDGE)
-        page.rules(9, 28, [18 if x == 4 else 33], ink=BOLD)
-        page.rules(7, 15, [33, 24])
+    layout(s, monitor(s, 0, 0, 80, 64), 15)
+    layout(s, monitor(s, 88, 0, 80, 64), 15)

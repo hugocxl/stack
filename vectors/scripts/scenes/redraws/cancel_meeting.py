@@ -1,18 +1,17 @@
-from geometry import DETAIL, EDGE, oval, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import chart_line, closed_outline, rule, upright_face
+from scenes.redraws._s1 import DETAIL, EDGE, badge, blk, chair, leg, turned
 
-DESCRIPTION = "An invitation card with an overhead meeting-table pictogram carries an X badge on its upper corner."
+DESCRIPTION = "A conference table set with six chairs and a speakerphone carries an X badge for a cancelled meeting."
 
 
 def draw(s):
-    def point(x, z):
-        return .86*x, -.14*x - .22*z, .9*z
-
-    upright_face(s, point, rounded(0, 0, 105, 76, 6), 6)
-    closed_outline(s, point, oval(48, 47, 23, 9), EDGE)
-    for x, z in ((30, 61), (49, 64), (68, 61), (37, 32), (59, 32)):
-        closed_outline(s, point, rounded(x - 4, z - 2.5, 8, 5, 2), EDGE)
-    rule(s, point, 18, 18, 55, DETAIL)
-    chart_line(s, point, [(18, 10), (54, 10)], DETAIL)
-    badge(s, "x", *point(104, 75), 13)
+    for x in (12, 40, 68):
+        chair(s, x, -12, "+y")
+    chair(s, -14, 22, "+x")
+    for x, y in ((4, 4), (86, 4), (4, 40), (86, 40)):
+        leg(s, x, y, 0, 24, 1.6)
+    blk(s, 0, 0, 24, 90, 44, 3, 4)
+    turned(s, [(8, 0), (8, 1.5), (5, 3.5), (1.5, 4.5), (0.2, 4.6)], 45, 22, 27)
+    s.ellipse(45, 22, 28.5, 5.5, 5.5, DETAIL)
+    for x in (12, 40, 68):
+        chair(s, x, 56, "-y")
+    badge(s, "x", 90, 46, 44, 11)

@@ -1,13 +1,13 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w4 import landscape, magnifier, video_player
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, front, loupe, monitor, rr, seg
 
-DESCRIPTION = "A video player shows a magnifier over the active line in its caption strip."
+DESCRIPTION = "A monitor plays a video above a strip of caption cues, with a magnifier held over the cue under review."
 
 
 def draw(s):
-    player = video_player(s)
-    landscape(player, 13, 10, 88, 24)
-    player.slab([(14, 36), (101, 36), (101, 54), (14, 54)], 0, EDGE)
-    player.rows(21, 42, (72,), ink=BOLD)
-    player.rows(21, 49, (51,))
-    magnifier(player, 65, 44, 13, text=((-2, 14, BOLD), (5, 11, EDGE)))
+    scr = monitor(s, 0, 0, 112, 72)
+    seg(s, scr, [(0, 30), (22, 46), (36, 36), (56, 54), (78, 34), (100, 44)], DETAIL)
+    rr(s, scr, 0, 2, 100, 16, 1.5, EDGE)
+    for u, w, ink in ((4, 18, DETAIL), (26, 26, BOLD), (56, 16, DETAIL), (76, 20, DETAIL)):
+        rr(s, scr, u, 6, w, 8, 1.2, ink)
+    seg(s, scr, [(30, 10), (48, 10)], BOLD)
+    loupe(s, front(0, 14, 28), 45, 10, 15, EDGE, handle=(1, -1))

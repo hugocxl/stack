@@ -1,14 +1,18 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, printed_glyph
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, rod_x, rod_y, side
 
-DESCRIPTION = "Two inward arrows squeeze a list of closely spaced rows toward its center."
+DESCRIPTION = "A bench vise squeezes a stack of thin plates tightly together between its jaws."
 
 
 def draw(s):
-    panel = Surface(s, (0, 0, 0), rise=(-.25, .97), across=(.95, -.3))
-    panel.plate(rounded(0, 0, 79, 86, 7), 10)
-    for v, width in ((53, 32), (46, 36), (39, 28), (32, 32)):
-        panel.oval(12, v, 1.7, 1.7, EDGE)
-        panel.rules(20, v, [width], ink=EDGE)
-    printed_glyph(panel, "down", 64, 65, 12, BOLD)
-    printed_glyph(panel, "up", 64, 21, 12, BOLD)
+    blk(s, 0, 0, 0, 120, 40, 8, 2)
+    blk(s, 6, 6, 8, 18, 28, 34, 2)
+    for k in range(9):
+        blk(s, 25 + k*4.2, 8, 12, 3.4, 24, 28, .4)
+    blk(s, 64, 6, 8, 18, 28, 34, 2, BOLD)
+    rod_x(s, 82, 112, 20, 24, 3)
+    rod_y(s, 4, 36, 112, 24, 1.6)
+    for y in (4, 36):
+        rod_y(s, y - 2, y + 1, 112, 24, 3)
+    jaw = side(82, 34, 8)
+    for v in (24, 30):
+        s.line([jaw(2, v), jaw(26, v)], DETAIL)

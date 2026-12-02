@@ -1,26 +1,30 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import panel, rect
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, front, rr, seg, slab, top
 
-DESCRIPTION = "A sealed evidence pouch carries an attached label with three connected custody entries."
+DESCRIPTION = "A sealed evidence box carries a strip of tamper tape and a hanging custody tag with three signed entries."
 
 
 def draw(s):
-    face = lambda x, z: (x, -z * .24, z)
-    pouch = [(0, 4), (5, 0), (60, 0), (66, 5), (67, 64), (63, 72),
-             (4, 72), (-1, 66)]
-    panel(s, pouch, face, 8)
-    s.line([face(0, 59), face(67, 59)], EDGE)
-    s.line([face(6, 65), face(60, 65)], DETAIL)
-    seal = lambda x, z: (x, .7 - z * .24, z)
-    panel(s, [(44, 54), (56, 54), (56, 70), (44, 70)], seal, .65)
-    s.line([seal(44, 59), seal(56, 59)], DETAIL, dashed=True)
-    s.line([face(6, 6), face(59, 6), face(61, 9), face(61, 55)], DETAIL)
-
-    label = lambda x, z: (x, 1.6 - z * .24, z)
-    panel(s, [(12, 13), (53, 13), (53, 53), (12, 53)], label, 1)
-    s.line([label(18, 45), label(46, 45)], EDGE)
-    for z, width in ((36, 22), (28, 17), (20, 20)):
-        rect(s, label, 18, z - 1.8, 3.6, 3.6, 1.6, EDGE)
-        s.line([label(25, z), label(25 + width, z)], DETAIL)
-    for za, zb in ((34.2, 29.8), (26.2, 21.8)):
-        s.line([label(19.8, za), label(19.8, zb)], DETAIL)
+    blk(s, 0, 0, 0, 80, 54, 40, 1.5)
+    s.box(-2, -2, 36, 84, 58, 7, 1.5)
+    s.line([(-2, 56, 36), (82, 56, 36)], EDGE)
+    lid = top(-2, -2, 43)
+    # Tamper tape: over the lid and down the front.
+    for u in (36, 46):
+        seg(s, lid, [(u, 0), (u, 58)], BOLD)
+        s.line([(u - 2, 56, 43), (u - 2, 56, 18)], BOLD)
+    for v in range(6, 56, 8):
+        seg(s, lid, [(38, v), (44, v + 3)], DETAIL)
+    for z in (22, 28, 34):
+        s.line([(36, 56, z), (42, 56, z - 3)], DETAIL)
+    seg(s, front(0, 54, 0), [(5, 5), (75, 5)])
+    # Hanging tag on a cord from a grommet.
+    fr = front(0, 56.5, 0)
+    circ(s, fr, 62, 32, 1.4, EDGE)
+    tag = front(52, 58, 4)
+    s.line([(62, 56.5, 32), (64, 58, 27)], DETAIL)
+    slab(s, tag, [(0, 0), (24, 0), (24, 20), (18, 25), (6, 25), (0, 20)], 1)
+    circ(s, tag, 12, 21, 1.3, EDGE)
+    for k, v in enumerate((15, 10, 5)):
+        circ(s, tag, 5, v, 1.2, EDGE, n=12)
+        seg(s, tag, [(8, v), (10, v + 1.5), (12, v - 1), (15, v + 1), (19, v)])
+    seg(s, tag, [(5, 13.8), (5, 6.2)], DETAIL)

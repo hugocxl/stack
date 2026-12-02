@@ -1,14 +1,13 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import warning
-from scenes.redraws._w1 import prompt, terminal_console
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, crt_terminal, seg, warning
 
-DESCRIPTION = "A warning triangle touches the highlighted diagnostic line on a compiler terminal."
+DESCRIPTION = "A boxy terminal highlights one diagnostic line with a wavy underline, a warning triangle standing beside it."
 
 
 def draw(s):
-    terminal_console(s)
-    prompt(s, -25, 0, 37, 4.5)
-    s.line([(-8, 0, 37), (20, 0, 37)], DETAIL)
-    s.line([(-24, 0, 23), (26, 0, 23)], EDGE)
-    s.line([(-24, 0, 15), (-4, 0, 15)], DETAIL)
-    warning(s, 30, 2, 12, 27)
+    scr = crt_terminal(s)
+    for k, w in enumerate((40, 34, 48)):
+        seg(s, scr, [(6, 38 - k*6), (6 + w, 38 - k*6)], DETAIL)
+    seg(s, scr, [(6, 18), (44, 18)], BOLD)
+    seg(s, scr, [(10 + k*2, 15 + (1 if k % 2 else -.4)) for k in range(14)], BOLD)
+    seg(s, scr, [(6, 8), (30, 8)], DETAIL)
+    warning(s, 96, 30, 0, 26)

@@ -1,9 +1,8 @@
-from scenes.redraws._kit import _screen, badge
-from scenes.redraws._sf import handset, screen
+from scenes.redraws._s1 import badge, desk_phone
 
-DESCRIPTION = "A telephone handset carries a clock badge for a scheduled call back."
+DESCRIPTION = "A desk phone's handset lifts off its cradle under a clock badge for a scheduled call back."
 
 
 def draw(s):
-    handset(s, screen())
-    badge(s, "clock", *_screen(0, 0, 0, 26, 22), 14)
+    desk_phone(s, 0, 0, lifted=True)
+    badge(s, "clock", 58, 10, 44, 11)

@@ -1,20 +1,24 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._w1 import clipboard, task_rows
+from math import cos, radians, sin
 
-DESCRIPTION = "A civic form on a standing clipboard has a three-stop progress track along its edge."
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, front, leg, lines, prism, rr, seg, slab, squircle, top
+
+DESCRIPTION = "A civic drop box takes a form through its slot while three status lamps on its front show progress."
 
 
 def draw(s):
-    clipboard(s)
-    s.line([(-21, 0, 32), (-21, 0, 37), (-9, 0, 42), (3, 0, 37),
-            (3, 0, 32), (-21, 0, 32)], EDGE)
-    s.line([(-21, 0, 37), (3, 0, 37)], DETAIL)
-    for x in (-16, -9, -2):
-        s.line([(x, 0, 33), (x, 0, 36)], DETAIL)
-    task_rows(s, (-21, 23, 15), (-21, 15, 12), (-21, 7, 14))
-    x, y = 15, 0
-    for z in (13, 26, 39):
-        s.face([(a, y, b) for a, b in oval(x, z, 3.6, 3.6, count=24)[:-1]], EDGE)
-    s.line([(x, y, 16.6), (x, y, 22.4)], BOLD)
-    s.line([(x, y, 29.6), (x, y, 35.4)], DETAIL)
-    s.line([(a, y, b) for a, b in oval(x, 26, 1.55, 1.55, count=20)], BOLD)
+    for x, y in ((6, 6), (44, 6), (6, 34), (44, 34)):
+        leg(s, x, y, 0, 12, 1.6)
+    blk(s, 0, 0, 12, 50, 40, 50, 1.5)
+    ring = [(25 + 25*cos(radians(a)), 40, 62 + 14*sin(radians(a))) for a in range(0, 181, 6)]
+    prism(s, ring, (0, -40, 0))
+    fr = front(0, 40, 12)
+    rr(s, fr, 9, 40, 32, 5, 1.5, EDGE)
+    rr(s, fr, 5, 4, 40, 30, 2, DETAIL)
+    for k, u in enumerate((15, 25, 35)):
+        circ(s, fr, u, 20, 3, EDGE)
+        if k < 2:
+            circ(s, fr, u, 20, 1.6, BOLD)
+    seg(s, fr, [(15, 20), (35, 20)], DETAIL)
+    seg(s, fr, [(18, 20), (22, 20)], EDGE)
+    form = slab(s, top(13, 34, 54.5), squircle(24, 20, 1), .8, BOLD)
+    lines(s, form, 4, 16, (14, 10, 16), 3.5, DETAIL)

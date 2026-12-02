@@ -1,19 +1,22 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w4 import landscape, paper
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, rbox, rr, seg, slab, squircle, top
 
-DESCRIPTION = "A landscape test print has a calibration strip with differently patterned swatches along its margin."
+DESCRIPTION = "A proof sheet comes out of a printer with a landscape and a calibration strip of swatches along its margin."
 
 
 def draw(s):
-    proof = paper(s, 78, pitch=.84, run=.36, angle=-20, depth=6)
-    proof.slab(rounded(0, 0, 112, 78, 3), 6)
-    landscape(proof, 9, 9, 70, 54)
-    proof.frame(86, 9, 18, 59, 1, EDGE)
-    for v in (24, 38, 52):
-        proof.rows(86, v, (18,), ink=EDGE)
-    for shift in (0, 4):
-        proof.line([(90 + shift, 21), (98 + shift, 13)], DETAIL)
-        proof.rows(90, 29 + shift, (10,))
-        proof.line([(91 + shift, 58), (91 + shift, 64)], DETAIL)
-    proof.line([(91, 42), (99, 48)], DETAIL)
-    proof.line([(99, 42), (91, 48)], DETAIL)
+    rbox(s, (14, 2, 30), (62, 0, 0), (0, -2, 0), (0, -14, 26))
+    blk(s, 0, 0, 0, 90, 58, 30, 3)
+    lid = top(0, 0, 30)
+    seg(s, lid, [(4, 40), (86, 40)], DETAIL)
+    rr(s, lid, 62, 44, 22, 10, 1.5, EDGE)
+    circ(s, lid, 56, 49, 2, DETAIL)
+    seg(s, top(0, 0, 12), [(10, 58), (80, 58)], EDGE)
+    blk(s, 8, 58, 4, 74, 26, 2, 1.5)
+    sheet = slab(s, top(14, 50, 12.6), squircle(62, 40, 1), .6)
+    rr(s, sheet, 5, 4, 52, 24, 1, DETAIL)
+    seg(s, sheet, [(5, 20), (18, 12), (28, 18), (40, 8), (57, 16)], DETAIL)
+    circ(s, sheet, 46, 22, 3, DETAIL)
+    for k in range(8):
+        rr(s, sheet, 5 + k*6.6, 31, 5, 5, .6, BOLD if k == 5 else EDGE)
+        for j in range(k % 4):
+            seg(s, sheet, [(6 + k*6.6, 32 + j*1.2), (9.6 + k*6.6, 32 + j*1.2)])

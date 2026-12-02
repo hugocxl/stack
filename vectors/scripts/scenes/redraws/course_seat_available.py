@@ -1,21 +1,15 @@
-from geometry import rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import upright
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, blk, leg, rbox, seg, top
 
-DESCRIPTION = "A classroom chair has a plus badge at the upper-right corner of its backrest."
+DESCRIPTION = "An empty tablet-arm classroom chair waits with its writing surface swung down, under a plus badge."
 
 
 def draw(s):
-    # The rear legs continue through the seat to support the backrest.
-    s.tube([(1, -2, 0), (7, 4, 34), (7, 1, 63)], 1.75)
-    s.tube([(46, 1, 0), (42, 4, 34), (42, 1, 63)], 1.75)
-    s.tube([(2, 38, 0), (7, 30, 34)], 1.75)
-    s.tube([(47, 38, 0), (42, 30, 34)], 1.75)
-    s.box(0, 0, 31, 49, 35, 4, 5)
-
-    backrest = rounded(1, 54, 47, 23, 6)
-    handle = rounded(16, 65, 17, 5, 2.5)
-    s.face(upright(backrest, -1.5), openings=[upright(handle, -1.5)])
-    s.face(upright(backrest, 1), openings=[upright(handle, 1)])
-
-    badge(s, "plus", 49, 0, 72, 12)
+    for x, y in ((2, 2), (30, 2), (2, 30), (30, 30)):
+        leg(s, x, y, 0, 24, 1.3)
+    blk(s, 0, 0, 24, 32, 32, 3, 2)
+    rbox(s, (0, 0, 27), (32, 0, 0), (0, 3, 0), (0, -4, 30))
+    leg(s, 34, 24, 24, 36, 1.2)
+    s.box(30, 4, 36, 30, 28, 2, 4, BOLD)
+    seg(s, top(30, 4, 38), [(6, 20), (22, 20)], DETAIL)
+    leg(s, 34, 10, 24, 36, 1.2)
+    badge(s, "plus", 36, 0, 64, 10)

@@ -1,15 +1,28 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._sf import left_face, plate
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, cyl, front, leg, seg, slab
 
-DESCRIPTION = "A service doorway has its roller shutter rolled up, with a loading arrow leading in."
+DESCRIPTION = "A hand truck stacked with catering crates rolls toward a loading dock whose roller shutter is raised."
 
 
 def draw(s):
-    wall = left_face(-60, 0, 0)
-    w, h = 64, 60
-    plate(s, wall, [(0, 0), (28, 0), (28, h), (28 + w, h), (28 + w, 0), (120, 0), (120, 90), (0, 90)], 6, (0, -1, 0))
-    s.box(-34, -2, h, w + 4, 10, 12, 4)
-    for v in (63, 67):
-        s.line([(-32 + t, 8.1, v) for t in (0, w)], DETAIL)
-    s.line([(-32, -6, 0), (-32 + w, -6, 0)], DETAIL)
-    s.face([(-12, 40, .2), (-12, 14, .2), (-18, 14, .2), (0, 0, .2), (18, 14, .2), (12, 14, .2), (12, 40, .2)], EDGE)
+    slab(s, front(0, 0, 0), [(0, 0), (110, 0), (110, 96), (0, 96)], 6)
+    blk(s, 0, 0, 0, 110, 40, 24, 1)
+    for x in (8, 94):
+        blk(s, x, 40, 8, 8, 4, 12, 1)
+    wall = front(0, .1, 24)
+    s.face([wall(20, 0), wall(90, 0), wall(90, 56), wall(20, 56)], DETAIL)
+    blk(s, 16, 0, 80, 78, 10, 12, 2)
+    for k in range(4):
+        seg(s, front(16, 10, 80), [(2, 2 + k*2.5), (76, 2 + k*2.5)], DETAIL)
+    for k in range(3):
+        s.line([(20, .2, 24 + 10 + k*14), (90, .2, 24 + 10 + k*14)], DETAIL)
+    x, y = 60, 70
+    s.box(x, y, 0, 26, 8, 2, .6)
+    leg(s, x + 2, y + 1, 2, 62, 1.4)
+    leg(s, x + 24, y + 1, 2, 62, 1.4)
+    s.tube([(x + 2, y + 1, 62), (x + 24, y + 1, 62)], 1.4, EDGE)
+    for k in range(3):
+        blk(s, x + 1, y - 18, 2 + k*16, 24, 18, 15, 1, BOLD if k == 2 else EDGE)
+        seg(s, front(x + 1, y, 2 + k*16), [(6, 10), (18, 10)], DETAIL)
+    for xx in (x + 2, x + 24):
+        from scenes.redraws._s1 import rod_y
+        rod_y(s, y + 4, y + 8, xx, 6, 6)

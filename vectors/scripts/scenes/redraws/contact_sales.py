@@ -1,15 +1,16 @@
-from geometry import EDGE
-from scenes.redraws._sf import BACK, bubble, plate, screen, smooth
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, lines, slab, squircle, tilt, top
+from scenes.redraws._sf import handset
 
-DESCRIPTION = "A thick speech bubble faces the viewer with a telephone handset standing out from its face."
+DESCRIPTION = "A desk card holder props up a stack of sales business cards, the front card printed with a phone handset."
 
 
 def draw(s):
-    at = screen()
-    w, h = 112, 78
-    plate(s, lambda u, v: at(u - w/2, v - h/2 + 6), bubble(w, h, 24, (.24, 14, 16)), 9, BACK)
-    grip = smooth([(-17, 22), (-23, 10), (-17, -6), (-4, -18), (12, -22)], 6)
-    lift = lambda u, v: tuple(c + d for c, d in zip(at(u, v + 6), (2.5, 2.5, 2.5)))
-    s.tube([lift(u, v) for u, v in grip], 3.4, EDGE)
-    for a, b in (((-20, 25), (-13, 19)), ((9, -25), (16, -19))):
-        s.tube([lift(*a), lift(*b)], 5.4, EDGE)
+    blk(s, 0, 0, 0, 70, 30, 6, 2)
+    for k in range(5):
+        at = tilt(5, 20 - k*2.2, 6, 70)
+        slab(s, at, squircle(60, 36, 1.5), .6, BOLD if k == 0 else EDGE)
+    at = tilt(5, 20, 6, 70)
+    handset(s, lambda u, v: at(14 + u, 20 + v), .3)
+    lines(s, at, 28, 26, (24, 18), 5, EDGE)
+    lines(s, at, 28, 14, (20, 26), 4, DETAIL)
+    blk(s, 0, 24, 6, 70, 6, 8, 1.5)

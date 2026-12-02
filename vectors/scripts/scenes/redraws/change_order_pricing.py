@@ -1,18 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import chart_line, closed_outline, currency, desk_sheet, printed_glyph, rule
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, keycaps, lines, rr, seg, slab, squircle, top
 
-DESCRIPTION = "A change order crosses out an original amount and highlights its revised price with a plus and a currency mark."
+DESCRIPTION = "A desk calculator sits beside a change-order slip whose original amount is struck through above its revised total."
 
 
 def draw(s):
-    p = desk_sheet(s, 105, 87)
-    chart_line(s, p, [(14, 66), (14, 78), (35, 78), (35, 66), (25, 66),
-                      (25, 72), (19, 72), (19, 66), (14, 66)], EDGE)
-    rule(s, p, 46, 74, 30, EDGE)
-    rule(s, p, 15, 50, 30)
-    rule(s, p, 65, 50, 20, DETAIL)
-    chart_line(s, p, [(62, 47), (88, 54)], EDGE)
-    closed_outline(s, p, [(12, 16), (94, 16), (94, 38), (12, 38)], EDGE)
-    rule(s, p, 19, 27, 25, EDGE)
-    printed_glyph(s, p, "plus", 64, 27, 6, EDGE)
-    currency(s, p, 81, 27, .98, BOLD)
+    slip = slab(s, top(0, 6, 1), squircle(54, 78, 2), 1)
+    lines(s, slip, 7, 10, (30, 22), 6, EDGE)
+    for k in range(3):
+        seg(s, slip, [(7, 26 + k*8), (30, 26 + k*8)])
+        seg(s, slip, [(38, 26 + k*8), (47, 26 + k*8)])
+    seg(s, slip, [(36, 51), (49, 51)], EDGE)
+    seg(s, slip, [(34, 52.5), (51, 49.5)], EDGE)
+    rr(s, slip, 30, 60, 20, 10, 2, BOLD)
+    seg(s, slip, [(34, 65), (46, 65)], BOLD)
+    blk(s, 64, 0, 0, 48, 74, 7, 4)
+    deck = top(64, 0, 7)
+    rr(s, deck, 6, 5, 36, 14, 1.5, EDGE)
+    seg(s, deck, [(22, 12), (38, 12)], DETAIL)
+    keycaps(s, 70, 24, 7, 4, 5, 7.4, 7, 1.8, 1.6, bold=(3, 4))

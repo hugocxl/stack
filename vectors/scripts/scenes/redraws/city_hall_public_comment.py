@@ -1,13 +1,14 @@
-from geometry import EDGE
-from scenes.redraws._w1 import lectern, upright_profile
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, cyl, lectern, rr, seal, seg
 
-DESCRIPTION = "A speech bubble connects to the gooseneck microphone on a public-hearing lectern."
+DESCRIPTION = "A public-hearing lectern with a civic seal on its front holds a gooseneck microphone bent toward the speaker."
 
 
 def draw(s):
-    lectern(s)
-    outline = [(-16, 66), (-16, 83), (-12, 87), (31, 87), (35, 83),
-               (35, 66), (31, 63), (-2, 63), (-14, 65), (-16, 63)]
-    upright_profile(s, outline, -7, 3)
-    for z, right in ((78, 26), (71, 19)):
-        s.line([(-7, -7, z), (right, -7, z)], EDGE)
+    fr = lectern(s, 0, 0, 50, 34, 58)
+    seal(s, fr, 25, 24, 8, EDGE, ribbons=False)
+    cyl(s, 34, 12, 64, 4, 2)
+    s.tube([(34, 12, 66), (34, 12, 84), (34, 8, 92), (34, 2, 95)], 1.3, BOLD)
+    s.tube([(34, 2, 95), (34, -6, 95)], 2.8, BOLD)
+    s.face([(10, 26, 61.5), (30, 26, 61.5), (30, 6, 67.5), (10, 6, 67.5)], DETAIL)
+    for k in range(3):
+        s.line([(13, 22 - k*5, 62.7 + k*1.5), (27, 22 - k*5, 62.7 + k*1.5)], DETAIL)

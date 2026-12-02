@@ -1,21 +1,19 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface, printed_check
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, front, phone_up, rr, seg, slab, squircle
 
-DESCRIPTION = "A compatibility chart puts a monitor, tablet, and phone above columns of checked and empty cells."
+DESCRIPTION = "A charging dock holds a tablet, a phone and an earbud case side by side, each status light lit to show it fits."
 
 
 def draw(s):
-    matrix = Surface(s, (0, 0, 0), rise=(-.33, .94), across=(.98, -.22))
-    matrix.plate(rounded(0, 0, 108, 81, 6), 8)
-    for x in (40, 68):
-        matrix.stroke([(x, 7), (x, 74)], DETAIL)
-    for v in (28, 50):
-        matrix.rules(10, v, [88], ink=EDGE)
-
-    matrix.rect(14, 58, 22, 14, 2, EDGE)
-    matrix.stroke([(25, 58), (25, 54), (20, 54), (30, 54)], EDGE)
-    matrix.rect(46, 56, 17, 19, 2, EDGE)
-    matrix.rect(78, 55, 11, 21, 2, EDGE)
-    matrix.rules(81, 58, [5], ink=DETAIL)
-    for x, v in ((25, 39), (54, 39), (83, 39), (25, 18), (83, 18)):
-        printed_check(matrix, x, v, 9)
+    blk(s, 0, 0, 0, 130, 40, 10, 4)
+    tab = front(8, 18, 10)
+    slab(s, tab, squircle(56, 74, 5), 4)
+    rr(s, tab, 3, 3, 50, 68, 3, DETAIL)
+    scr = phone_up(s, 72, 20, 10, 28, 54, 4, BOLD)
+    s.box(106, 10, 10, 20, 16, 14, 6)
+    s.line([(106, 26, 18), (126, 26, 18)], DETAIL)
+    fr = front(0, 40, 0)
+    for u in (36, 86, 116):
+        circ(s, fr, u, 5, 1.6, EDGE)
+        seg(s, fr, [(u - 1, 5), (u - .2, 4), (u + 1.2, 6.2)], DETAIL)
+    for x, w in ((6, 60), (70, 32)):
+        seg(s, front(x, 22.5, 10), [(0, .1), (w, .1)], DETAIL)
