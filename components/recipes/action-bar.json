@@ -1,0 +1,56 @@
+{
+  "name": "action-bar",
+  "title": "Action bar",
+  "group": "layout",
+  "summary": "A floating bar of actions for the current selection, at the bottom of the view.",
+  "use": [
+    "Use when people select rows or files and then act on all of them at once."
+  ],
+  "anatomy": [
+    "Ink pill with the lift",
+    "How many are selected",
+    "Ghost actions",
+    "Clear button"
+  ],
+  "options": [
+    {
+      "name": "count",
+      "values": [
+        "number"
+      ],
+      "default": "0",
+      "description": "Selected items; the bar hides at 0."
+    },
+    {
+      "name": "noun",
+      "values": [
+        "[string, string]"
+      ],
+      "default": "item, items",
+      "description": "What is counted."
+    }
+  ],
+  "states": [
+    "hidden",
+    "shown"
+  ],
+  "tokens": [
+    "ink",
+    "canvas",
+    "lift",
+    "radius-pill",
+    "red"
+  ],
+  "rules": [
+    "Three or four actions at most; put the rest in a More menu.",
+    "At most one destructive action, last."
+  ],
+  "accessibility": [
+    "role=toolbar named Selection; the count is announced as it changes.",
+    "The clear button is labelled."
+  ],
+  "platforms": {
+    "react": "ActionBar",
+    "swift": null
+  }
+}

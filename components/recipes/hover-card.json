@@ -1,0 +1,55 @@
+{
+  "name": "hover-card",
+  "title": "Hover card",
+  "group": "navigation",
+  "summary": "A preview of what a link leads to, on hover or keyboard focus.",
+  "use": [
+    "Use to preview a person, a page or a commit for people who want a look before they go.",
+    "Never put the only way to reach something inside it."
+  ],
+  "anatomy": [
+    "The link",
+    "Elevated card after a short delay"
+  ],
+  "options": [
+    {
+      "name": "openDelay",
+      "values": [
+        "number"
+      ],
+      "default": "500",
+      "description": "Milliseconds before it opens."
+    },
+    {
+      "name": "side",
+      "values": [
+        "bottom",
+        "top"
+      ],
+      "default": "bottom",
+      "description": "Where it opens."
+    }
+  ],
+  "states": [
+    "closed",
+    "open"
+  ],
+  "tokens": [
+    "elevated",
+    "lift",
+    "rule",
+    "radius-media",
+    "size-small"
+  ],
+  "rules": [
+    "Nothing in it is interactive; it is a preview, not a menu."
+  ],
+  "accessibility": [
+    "It opens on focus as well as hover and closes on Escape.",
+    "The card describes the link while open."
+  ],
+  "platforms": {
+    "react": "HoverCard",
+    "swift": null
+  }
+}

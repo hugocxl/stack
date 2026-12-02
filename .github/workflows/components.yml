@@ -25,7 +25,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - run: node scripts/build-site.mjs
   swift:
     runs-on: macos-15
     defaults:

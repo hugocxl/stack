@@ -1,0 +1,43 @@
+{
+  "name": "prose",
+  "title": "Prose",
+  "group": "content",
+  "summary": "Rich text from Markdown or a CMS: paragraphs, lists, links, inline code and quotes, in the reading style.",
+  "use": [
+    "Use for long-form text you don't write as components, such as a package's guide."
+  ],
+  "anatomy": [
+    "Paragraphs and lists at the reading rhythm",
+    "Underlined links",
+    "Inline code on the surface"
+  ],
+  "options": [
+    {
+      "name": "html",
+      "values": [
+        "string"
+      ],
+      "default": "none",
+      "description": "Trusted HTML rendered at build time; otherwise children."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "size-reading",
+    "surface",
+    "muted",
+    "rule"
+  ],
+  "rules": [
+    "Only trusted HTML: render Markdown at build time."
+  ],
+  "accessibility": [
+    "Headings inside keep the document outline."
+  ],
+  "platforms": {
+    "react": "Prose",
+    "swift": null
+  }
+}

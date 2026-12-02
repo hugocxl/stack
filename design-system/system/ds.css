@@ -226,6 +226,23 @@
   color: var(--ds-ink);
   pointer-events: none;
   z-index: 0;
+  /* Clear behind the words, full strength where they end: the grid frames the headline. */
+  -webkit-mask-image: linear-gradient(90deg, transparent var(--dsc-grid-clear, 42%), #000 calc(var(--dsc-grid-clear, 42%) + 22%));
+  mask-image: linear-gradient(90deg, transparent var(--dsc-grid-clear, 42%), #000 calc(var(--dsc-grid-clear, 42%) + 22%));
+}
+.ds-hero-banner { container-type: inline-size }
+.ds-hero-banner[data-align=center] .ds-hero-grid {
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 40%, #000 100%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 40%, #000 100%);
+}
+/* On a phone the words take the whole width, so the grid moves to a band under them. */
+@media (max-width: 760px) {
+  .ds-hero-banner { padding-bottom: calc(10rem + var(--ds-space-5)) }
+  .ds-hero-grid, .ds-hero-banner[data-align=center] .ds-hero-grid {
+    top: auto; height: 10rem;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%);
+    mask-image: linear-gradient(180deg, transparent, #000 45%);
+  }
 }
 .ds-hero-banner[data-align=center] { text-align: center }
 .ds-hero-banner[data-align=center] h1,
@@ -301,7 +318,7 @@
   min-height: var(--ds-bar);
   margin-inline: calc(-1 * var(--ds-gutter));
   /* The bar's items line up with the showcase edge on wide screens. */
-  padding-inline: max(clamp(1rem, 3vw, 2rem), calc((100% - var(--ds-showcase)) / 2));
+  padding-inline: max(var(--ds-gutter), calc((100% + 2 * var(--ds-gutter) - var(--ds-showcase)) / 2));
   border-bottom: 1px solid var(--ds-edge);
   background: var(--ds-material);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -325,7 +342,7 @@
   .ds-masthead nav > .ds-menu > summary > .ds-icon:last-child { width: .75rem; height: .75rem }
 }
 @media (max-width: 480px) {
-  .ds-masthead { gap: 0 var(--ds-space-2); padding-inline: var(--ds-space-3) }
+  .ds-masthead { gap: 0 var(--ds-space-2) }
   .ds-masthead nav { gap: 0 var(--ds-space-2) }
   .ds-masthead > nav ~ a:not(.ds-wordmark) { display: none }
   .ds-theme, .ds-sound { margin-inline: 0 }
@@ -374,7 +391,7 @@
   gap: 0 var(--ds-space-5);
   min-height: var(--ds-bar);
   margin-inline: calc(-1 * var(--ds-gutter));
-  padding-inline: max(clamp(1rem, 3vw, 2rem), calc((100% - var(--ds-showcase)) / 2));
+  padding-inline: max(var(--ds-gutter), calc((100% + 2 * var(--ds-gutter) - var(--ds-showcase)) / 2));
   border-bottom: 1px solid var(--ds-rule);
   background: var(--ds-material);
   -webkit-backdrop-filter: saturate(180%) blur(20px);

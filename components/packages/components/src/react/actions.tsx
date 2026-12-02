@@ -1,13 +1,25 @@
-import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { forwardRef, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowUpRightIcon } from "@hugocxl/icons/react/arrow-up-right";
 import { cx, flag, renderIcon } from "./utils.js";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+/**
+ * primary: the one filled action of a view. secondary: a quiet fill. outline: a hairline.
+ * tinted: the action color at low strength. ghost: no frame until hover. plain: text only.
+ * destructive: deletes or ends something. link: an inline action that reads as a link.
+ */
+export type ButtonVariant = "primary" | "secondary" | "outline" | "tinted" | "ghost" | "plain" | "destructive" | "link";
+/** xs 28px, sm 32px, md 40px (the default), lg 44px (beside fields), xl 52px. */
+export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 type ButtonOwnProps = {
   variant?: ButtonVariant;
+  size?: ButtonSize;
   /** An icon from @hugocxl/icons/react, shown before the label. */
   icon?: ReactNode;
+  /** An icon after the label, such as an arrow or a chevron. */
+  iconEnd?: ReactNode;
+  /** Shows a spinner in place of the icon, keeps the width and blocks presses. */
+  loading?: boolean;
   fullWidth?: boolean;
   children?: ReactNode;
 };
@@ -22,14 +34,18 @@ export type ButtonProps = ButtonOwnProps &
 
 /** Starts an action. One primary button per view. */
 export const Button = forwardRef<HTMLButtonElement & HTMLAnchorElement, ButtonProps>(function Button(
-  { variant = "primary", icon, fullWidth, className, children, href, target, rel, type = "button", disabled, ...props },
+  { variant = "primary", size = "md", icon, iconEnd, loading, fullWidth, className, children, href, target, rel, type = "button", disabled, ...props },
   ref,
 ) {
   const shared = {
     className: cx("dsc-button", className),
     "data-variant": variant,
+    "data-size": size === "md" ? undefined : size,
     "data-full-width": flag(fullWidth),
+    "data-loading": flag(loading),
+    "aria-busy": loading || undefined,
   };
+  const lead = loading ? <span className="dsc-spinner" data-size="small" aria-hidden="true" /> : renderIcon(icon);
   if (href !== undefined) {
     return (
       <a
@@ -40,25 +56,32 @@ export const Button = forwardRef<HTMLButtonElement & HTMLAnchorElement, ButtonPr
         target={target}
         rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
         aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : props.tabIndex}
       >
-        {renderIcon(icon)}
+        {lead}
         {children}
+        {renderIcon(iconEnd)}
       </a>
     );
   }
   return (
-    <button {...props} {...shared} ref={ref} type={type} disabled={disabled}>
-      {renderIcon(icon)}
+    <button {...props} {...shared} ref={ref} type={type} disabled={disabled || loading}>
+      {lead}
       {children}
+      {renderIcon(iconEnd)}
     </button>
   );
 });
 
-export type ButtonGroupProps = ComponentPropsWithoutRef<"div"> & { align?: "start" | "end" };
+export type ButtonGroupProps = ComponentPropsWithoutRef<"div"> & {
+  align?: "start" | "end";
+  /** attached joins the buttons into one segmented bar with shared edges. */
+  attached?: boolean;
+};
 
 /** Buttons side by side: secondary first, primary last. */
-export function ButtonGroup({ align = "start", className, ...props }: ButtonGroupProps) {
-  return <div {...props} className={cx("dsc-button-group", className)} data-align={align} />;
+export function ButtonGroup({ align = "start", attached, className, ...props }: ButtonGroupProps) {
+  return <div role={attached ? "group" : undefined} {...props} className={cx("dsc-button-group", className)} data-align={align} data-attached={flag(attached)} />;
 }
 
 export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
@@ -66,16 +89,18 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "chi
   icon: ReactNode;
   /** Required: read by assistive technology and shown as a tooltip. */
   label: string;
-  variant?: "outline" | "ghost";
+  variant?: "outline" | "ghost" | "secondary" | "primary";
+  /** xs 28px, sm 32px, md 40px (the default), lg 44px. */
+  size?: Exclude<ButtonSize, "xl">;
 };
 
-/** An action shown only as an icon, in a 44px circle. */
+/** An action shown only as an icon, in a circle. */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { icon, label, variant = "outline", className, type = "button", title, ...props },
+  { icon, label, variant = "outline", size = "md", className, type = "button", title, ...props },
   ref,
 ) {
   return (
-    <button {...props} ref={ref} type={type} className={cx("dsc-icon-button", className)} data-variant={variant} aria-label={label} title={title ?? label}>
+    <button {...props} ref={ref} type={type} className={cx("dsc-icon-button", className)} data-variant={variant} data-size={size === "md" ? undefined : size} aria-label={label} title={title ?? label}>
       {renderIcon(icon)}
     </button>
   );
@@ -114,3 +139,111 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
     </a>
   );
 });
+
+/* ─── Toggle and ToggleGroup ─────────────────────────────────────────── */
+
+export type ToggleProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "onChange"> & {
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
+  icon?: ReactNode;
+  /** Words on the toggle. Without them, give a label. */
+  children?: ReactNode;
+  /** Required when the toggle shows only an icon. */
+  label?: string;
+  variant?: "ghost" | "outline";
+  size?: "sm" | "md" | "lg";
+};
+
+/** A button that stays pressed: bold, a filter, mute. aria-pressed tells assistive technology. */
+export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
+  { pressed, defaultPressed = false, onPressedChange, icon, children, label, variant = "ghost", size = "md", className, onClick, type = "button", ...props },
+  ref,
+) {
+  const [inner, setInner] = useState(defaultPressed);
+  const on = pressed ?? inner;
+  return (
+    <button
+      {...props}
+      ref={ref}
+      type={type}
+      className={cx("dsc-toggle", className)}
+      data-variant={variant}
+      data-size={size === "md" ? undefined : size}
+      data-icon-only={flag(!children)}
+      aria-pressed={on}
+      aria-label={children ? undefined : label}
+      title={children ? props.title : props.title ?? label}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        if (pressed === undefined) setInner(!on);
+        onPressedChange?.(!on);
+      }}
+    >
+      {renderIcon(icon)}
+      {children}
+    </button>
+  );
+});
+
+export type ToggleGroupItem = { value: string; label: string; icon?: ReactNode; disabled?: boolean; showLabel?: boolean };
+
+export type ToggleGroupProps = {
+  /** Names the group for assistive technology. */
+  label: string;
+  items: ToggleGroupItem[];
+  /** single: at most one on, like alignment. multiple: any number, like bold and italic. */
+  type?: "single" | "multiple";
+  value?: string[];
+  defaultValue?: string[];
+  onValueChange?: (value: string[]) => void;
+  variant?: "ghost" | "outline";
+  size?: "sm" | "md" | "lg";
+  className?: string;
+};
+
+/** A row of toggles that share one frame, with arrow keys between them. */
+export function ToggleGroup({ label, items, type = "multiple", value, defaultValue = [], onValueChange, variant = "outline", size = "md", className }: ToggleGroupProps) {
+  const [inner, setInner] = useState(defaultValue);
+  const current = value ?? inner;
+  const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const set = (next: string[]) => {
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  };
+  const toggle = (item: string) => {
+    const on = current.includes(item);
+    if (type === "single") set(on ? [] : [item]);
+    else set(on ? current.filter((v) => v !== item) : [...current, item]);
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const enabled = refs.current.filter((node): node is HTMLButtonElement => !!node && !node.disabled);
+    const index = enabled.indexOf(document.activeElement as HTMLButtonElement);
+    enabled[(index + step + enabled.length) % enabled.length]?.focus();
+  };
+  return (
+    <div className={cx("dsc-toggle-group", className)} role="group" aria-label={label} data-variant={variant} onKeyDown={onKeyDown}>
+      {items.map((item, index) => (
+        <Toggle
+          key={item.value}
+          ref={(node) => {
+            refs.current[index] = node;
+          }}
+          variant="ghost"
+          size={size}
+          icon={item.icon}
+          label={item.label}
+          disabled={item.disabled}
+          pressed={current.includes(item.value)}
+          onPressedChange={() => toggle(item.value)}
+        >
+          {item.icon && !item.showLabel ? undefined : item.label}
+        </Toggle>
+      ))}
+    </div>
+  );
+}

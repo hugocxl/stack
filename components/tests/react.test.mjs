@@ -186,3 +186,107 @@ test("inputs and overlays", () => {
   assert.match(html(h(C.Toast, { tone: "success", title: "Saved" })), /role="status"/);
   assert.match(html(h(C.Sheet, { open: false, onClose() {}, title: "Filters" })), /<dialog class="dsc-sheet" data-side="end" aria-labelledby/);
 });
+
+test("buttons take eight emphases, five sizes and a loading state", () => {
+  assert.match(html(h(C.Button, { variant: "destructive", size: "lg" }, "Delete")), /data-variant="destructive"[^>]*data-size="lg"/);
+  assert.doesNotMatch(html(h(C.Button, null, "Go")), /data-size/);
+  const loading = html(h(C.Button, { loading: true }, "Saving"));
+  assert.match(loading, /aria-busy="true"/);
+  assert.match(loading, /disabled=""/);
+  assert.match(loading, /class="dsc-spinner"/);
+  assert.match(html(h(C.Button, { href: "/x", disabled: true }, "Go")), /tabindex="-1"/);
+  assert.match(html(h(C.IconButton, { label: "Copy", icon: h("svg"), size: "sm", variant: "secondary" })), /data-variant="secondary"[^>]*data-size="sm"/);
+});
+
+test("toggles say whether they are pressed", () => {
+  assert.match(html(h(C.Toggle, { label: "Bold", icon: h("svg"), defaultPressed: true })), /aria-pressed="true"[^>]*aria-label="Bold"/);
+  const group = html(h(C.ToggleGroup, { label: "Formatting", defaultValue: ["b"], items: [{ value: "b", label: "Bold" }, { value: "i", label: "Italic" }] }));
+  assert.match(group, /role="group" aria-label="Formatting"/);
+  assert.equal((group.match(/aria-pressed="true"/g) ?? []).length, 1);
+});
+
+test("fields take sizes, affixes and the underline variant", () => {
+  const field = html(h(C.TextField, { label: "Width", size: "lg", trailing: "px", variant: "underline" }));
+  assert.match(field, /data-size="lg"/);
+  assert.match(field, /data-variant="underline"/);
+  assert.match(field, /class="dsc-field-affix">px/);
+  assert.match(html(h(C.Checkbox, { label: "All", indeterminate: true })), /aria-checked="mixed"/);
+  assert.match(html(h(C.Switch, { label: "Sounds", size: "sm" })), /data-size="sm"/);
+});
+
+test("number fields are spinbuttons with their limits", () => {
+  const markup = html(h(C.NumberField, { label: "Seats", defaultValue: 3, min: 1, max: 5 }));
+  assert.match(markup, /role="spinbutton"/);
+  assert.match(markup, /aria-valuenow="3"/);
+  assert.match(markup, /aria-valuemin="1"/);
+  assert.match(markup, /aria-label="Increase"/);
+});
+
+test("pickers wire up their popups", () => {
+  const combo = html(h(C.Combobox, { label: "Country", options: [{ value: "es", label: "Spain" }], defaultValue: "es" }));
+  assert.match(combo, /role="combobox"/);
+  assert.match(combo, /aria-expanded="false"/);
+  assert.match(combo, /value="Spain"/);
+  const calendar = html(h(C.Calendar, { defaultValue: new Date(2026, 11, 1) }));
+  assert.match(calendar, /role="grid"/);
+  assert.equal((calendar.match(/role="gridcell"/g) ?? []).length, 42);
+  assert.match(calendar, /aria-pressed="true"/);
+  assert.match(html(h(C.DatePicker, { label: "Due" })), /aria-haspopup="dialog"/);
+});
+
+test("alert dialogs, banners and file drops", () => {
+  assert.match(html(h(C.AlertDialog, { open: false, title: "Delete?", confirmLabel: "Delete", destructive: true, onCancel() {}, onConfirm() {} })), /role="alertdialog"[\s\S]*data-variant="destructive"/);
+  assert.match(html(h(C.Banner, { tone: "warning" }, "Delayed")), /role="alert"/);
+  assert.match(html(h(C.FileDrop, { label: "Files" })), /type="file"/);
+});
+
+test("navigation additions", () => {
+  const sidebar = html(h(C.Sidebar, { label: "Main", sections: [{ items: [{ label: "Home", href: "/", current: true }, { label: "Projects", items: [{ label: "A", href: "/a" }] }] }] }));
+  assert.match(sidebar, /<nav[^>]*aria-label="Main"/);
+  assert.match(sidebar, /aria-current="page"/);
+  assert.match(sidebar, /aria-expanded="false"/);
+  assert.match(html(h(C.PageIndicator, { count: 3, value: 1 })), /aria-label="Pages: 2 of 3"/);
+  assert.match(html(h(C.Tabs, { label: "T", variant: "pill", orientation: "vertical", items: [{ value: "a", label: "A", content: "x" }] })), /aria-orientation="vertical"/);
+});
+
+test("patterns", () => {
+  assert.match(html(h(C.Carousel, { label: "Features" }, h("p", null, "1"), h("p", null, "2"))), /aria-roledescription="carousel"/);
+  assert.match(html(h(C.MessageList, { label: "Chat" }, h(C.Message, { direction: "out" }, "Hi"))), /role="log"[\s\S]*data-direction="out"/);
+  assert.equal(html(h(C.ActionBar, { count: 0, onClear() {} }, "x")), "");
+  assert.match(html(h(C.ActionBar, { count: 2, noun: ["file", "files"], onClear() {} }, "x")), /2 files selected/);
+  assert.match(html(h(C.SplitView, { label: "Resize", start: "a", end: "b" })), /role="separator"[^>]*aria-valuenow="40"/);
+  const reorder = html(h(C.ReorderList, { label: "Steps", items: [{ id: "a", label: "One" }], onReorder() {} }));
+  assert.match(reorder, /aria-label="Move One"/);
+  const selection = html(h(C.SelectionList, { label: "Files", items: [{ id: "a", label: "A" }, { id: "b", label: "B" }], value: ["a"], onValueChange() {} }));
+  assert.match(selection, /aria-checked="mixed"/);
+});
+
+test("charts are labelled figures with a data table", () => {
+  const series = [{ key: "a", label: "A" }, { key: "b", label: "B" }];
+  const data = [{ label: "Mon", a: 1, b: 2 }, { label: "Tue", a: 3, b: 4 }];
+  for (const Chart of [C.LineChart, C.AreaChart, C.BarChart, C.RadarChart]) {
+    const markup = html(h(Chart, { label: "Visits", series, data }));
+    assert.match(markup, /<figure class="dsc-chart[^"]*" aria-label="Visits"/);
+    assert.match(markup, /<table class="dsc-visually-hidden"><caption>Visits<\/caption>/);
+    assert.match(markup, /class="dsc-chart-legend"/);
+  }
+  const pie = html(h(C.PieChart, { label: "Plans", data: [{ label: "Free", value: 3 }, { label: "Pro", value: 1 }] }));
+  assert.match(pie, /75%/);
+  assert.match(html(h(C.Sparkline, { label: "Rising", values: [1, 2, 3] })), /role="img" aria-label="Rising"/);
+});
+
+test("page building blocks render on the server", () => {
+  assert.match(html(h(C.Showcase, null, "x")), /^<div class="dsc-showcase">x<\/div>$/);
+  const section = html(h(C.PageSection, { id: "styles", index: "(01) Styles", title: "Three styles." }, "x"));
+  assert.match(section, /<section id="styles" class="dsc-page-section">/);
+  assert.match(section, /\(01\) Styles/);
+  assert.match(html(h(C.BentoTile, { span: 3, label: "01", meta: "SVG", title: "Icons", href: "/icons/" })), /data-span="3"[\s\S]*dsc-bento-head[\s\S]*href="\/icons\/"/);
+  assert.match(html(h(C.Swatch, { color: "#0071e3" })), /background:#0071e3[\s\S]*<code>#0071e3<\/code>/);
+  assert.match(html(h(C.Inline, { gap: 2, justify: "between" }, "a")), /class="dsc-inline"[^>]*data-justify="between"[^>]*style="--dsc-gap:var\(--ds-space-2\)"/);
+  assert.match(html(h(C.Columns, { min: "10rem" }, "a")), /--dsc-min:10rem/);
+  assert.match(html(h(C.Example, { code: "<Button />" }, h(C.Button, null, "Go"))), /role="tablist"[\s\S]*class="dsc-example-stage"/);
+  const glyphs = html(h(C.GlyphGrid, { label: "Icons", items: [{ name: "bold", glyph: h("svg") }], onSelect() {} }));
+  assert.match(glyphs, /aria-label="Icons"/);
+  assert.match(glyphs, /<button type="button" class="dsc-glyph-cell" aria-label="bold">/);
+  assert.match(html(h(C.Prose, { html: "<p>Hi</p>" })), /^<div class="dsc-prose"><p>Hi<\/p><\/div>$/);
+});

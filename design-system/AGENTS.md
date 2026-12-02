@@ -1,28 +1,33 @@
 # Working on @hugocxl/design-system
 
 The design system shared by every @hugocxl project, published as the npm package
-`@hugocxl/design-system`. The `design-system/` folder of the hugocxl/stack monorepo is the package and its reference page.
+`@hugocxl/design-system`. The `design-system/` folder of the hugocxl/stack monorepo is the package; its reference page is
+hu## Layout
 
-## Layout
-
-- `system/ds.css`: every style and token. The source of truth.
-- `index.html`: the reference page; each component has a live specimen.
-- `DESIGN.md`: the complete definition agents read. Its component markup is copied from the
-  specimens in `index.html` by `pnpm run sync`; never edit those blocks by hand.
+- `DESIGN.md`: the complete definition agents read, and the reference page: the stack website
+  renders it with `@hugocxl/components`. Its component code is copied from `specimens/` by
+  `pnpm run sync`; never edit those blocks by hand.
+- `specimens/<component>.tsx`: one React specimen per component in `DESIGN.md`. The reference page
+  runs each one live beside its code.
+- `system/ds.css`: every token, and the CSS the tokens are exported from. `system/grid.js` is
+  generated from the React HeroGrid engine by `components/scripts/sync-grid.mjs`.
 - `dist/`: token exports (Tailwind v3 and v4, CSS, Sass, JS, JSON) generated from
   `system/ds.css` by `pnpm run build`. Never edit them by hand.
 - `system/plan.schema.json`: the page plan schema. `skills/design-system/SKILL.md`: the agent
   skill (below).
-- Icons and vectors on the reference page come from `@hugocxl/icons` and `@hugocxl/vectors`
-  (`pnpm run sync` copies their artwork).
 
 ## Check before you commit
 
 ```sh
 pnpm install
-npx playwright install --with-deps chromium
 pnpm run sync && pnpm run build
-pnpm test               # DESIGN.md lint, sync and export drift, skill check, browser tests
+pnpm test               # DESIGN.md lint, specimen and export drift, skill check
+```
+
+The reference page's browser tests (tokens, frame, theme, sound, axe) run on the stack website:
+`pnpm build:site && pnpm test:site` at the repository root.
+
+t               # DESIGN.md lint, sync and export drift, skill check, browser tests
 ```
 
 ## The agent skill

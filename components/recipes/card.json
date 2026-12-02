@@ -51,10 +51,36 @@
       "name": "variant",
       "values": [
         "surface",
-        "outline"
+        "outline",
+        "raised"
       ],
       "default": "surface",
-      "description": "Borderless surface or a hairline frame."
+      "description": "Borderless tile, hairline frame, or lifted for cards over other content."
+    },
+    {
+      "name": "media",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "An image or vector edge to edge across the top."
+    },
+    {
+      "name": "action",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "One icon button or menu in the top end corner."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "description": "Padding."
     }
   ],
   "states": [

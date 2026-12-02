@@ -1,0 +1,67 @@
+{
+  "name": "bar-chart",
+  "title": "Bar chart",
+  "group": "instruments",
+  "summary": "Compares amounts across labels, grouped or stacked, upright or lying down.",
+  "use": [
+    "Use for amounts by category: revenue per plan, issues per team.",
+    "Lie it down for long labels or a ranking."
+  ],
+  "anatomy": [
+    "Bars at most 24px thick with a 4px rounded end and a square base",
+    "2px gaps between touching bars and stacked segments",
+    "Baseline, hairline grid, muted labels",
+    "Tooltip and legend"
+  ],
+  "options": [
+    {
+      "name": "stacked",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "One bar per label made of the series."
+    },
+    {
+      "name": "horizontal",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Bars along the horizontal."
+    },
+    {
+      "name": "showValues",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Values at the bar ends, single series only."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover (others dim)"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "blue",
+    "orange",
+    "purple",
+    "green"
+  ],
+  "rules": [
+    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "One axis only; no dual axes.",
+    "A legend for two or more series; text stays in ink and muted, never the series color."
+  ],
+  "accessibility": [
+    "The figure is labelled; a visually hidden table holds every value.",
+    "Hover shows a tooltip; the values never live only there."
+  ],
+  "platforms": {
+    "react": "BarChart",
+    "swift": null
+  }
+}

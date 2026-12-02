@@ -1,107 +1,74 @@
-// Build https://hugocxl.github.io/stack/ into _site/: the stack home page from website/,
-// and one section per library, each built by the package's own site build.
+// Build https://hugocxl.github.io/stack/ into _site/: every page rendered by Astro from
+// website/ with @hugocxl/components, then the files those pages link to.
 //
-//   _site/index.html        website/index.html
-//   _site/design-system/    the design-system reference page, as its old Pages site served it
-//   _site/icons/            icons/_site      (pnpm run build:site in icons/)
-//   _site/vectors/          vectors/_site    (pnpm run build:site in vectors/)
-//   _site/sounds/           sounds/_site     (pnpm run build:site in sounds/, reads SITE_VERSION)
-//   _site/components/       components/_site (pnpm run build:site in components/)
-//   _site/brand/            brand/website/index.html and brand/BRAND.md
+//   _site/                       website/src/pages (Astro)
+//   _site/icons/svg/             the icons' SVG files, by style, and colored copies
+//   _site/vectors/figures/       the vectors' SVG files
+//   _site/sounds/assets/         the sounds' MP3 sprites
+//   _site/components/swift/      the SwiftUI captures shown beside the React examples
+//   _site/design-system/         DESIGN.md, LICENSE, system/, dist/ and skills/ for static use
+//   _site/brand/BRAND.md
 //
-// Usage: SITE_VERSION=<sounds version> node scripts/build-site.mjs
+// Usage: node scripts/build-site.mjs
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "_site");
 const read = (path) => readFileSync(join(root, path), "utf8");
 const notJunk = (path) => !path.endsWith(".DS_Store");
+const run = (command, args, cwd) => {
+  console.log(`\n▸ ${cwd}: ${command} ${args.join(" ")}`);
+  execFileSync(command, args, { cwd: join(root, cwd), stdio: "inherit", env: process.env });
+};
 
-// ─── Sections built by their packages ───────────────────────────────────
-const built = ["icons", "vectors", "sounds", "components"];
-for (const name of built) {
-  console.log(`\n▸ ${name}: pnpm run build:site`);
-  execFileSync("pnpm", ["run", "build:site"], { cwd: join(root, name), stdio: "inherit", env: process.env });
+// ─── Packages the pages import, then the pages ──────────────────────────
+run("pnpm", ["run", "build"], "components");
+run("pnpm", ["run", "build"], "sounds");
+run("pnpm", ["exec", "astro", "build"], "website");
+
+// ─── Icons: every SVG by style, and colored copies for "Assigned" ───────
+const icons = JSON.parse(read("icons/catalog.json"));
+const { defaultColor } = await import(pathToFileURL(join(root, "icons/packages/icons/colors.js")).href);
+for (const style of ["duotone", "solid", "stroke"]) {
+  const from = style === "duotone" ? "icons/icons" : `icons/icons/styles/${style}`;
+  const to = join(out, "icons/svg", style);
+  mkdirSync(to, { recursive: true });
+  for (const file of readdirSync(join(root, from))) if (file.endsWith(".svg")) cpSync(join(root, from, file), join(to, file));
+  const colored = join(out, "icons/svg/colored", style);
+  mkdirSync(colored, { recursive: true });
+  for (const icon of icons.filter((item) => item.defaultColor && item.styles.includes(style))) {
+    const attributes = `color="${defaultColor(icon.name, "light")}" style="color-scheme: light dark; color: ${defaultColor(icon.name)}"`;
+    writeFileSync(join(colored, `${icon.name}.svg`), read(`${from}/${icon.name}.svg`).trim().replace("<svg ", `<svg aria-hidden="true" focusable="false" ${attributes} `) + "\n");
+  }
 }
 
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
-for (const name of built) cpSync(join(root, name, "_site"), join(out, name), { recursive: true, filter: notJunk });
-// Keep icons, vectors and sounds in the combined site on the workspace design-system stylesheet and runtime.
-for (const name of ["icons", "vectors", "sounds"]) {
-  const dest = join(out, name, "system");
-  rmSync(dest, { recursive: true, force: true });
-  cpSync(join(root, "design-system", "system"), dest, {
-    recursive: true,
-    filter: (path) => notJunk(path) && !path.endsWith("interface-guidelines.html"),
-  });
-}
+// ─── Vectors, sounds, Swift captures, brand ─────────────────────────────
+cpSync(join(root, "vectors/figures"), join(out, "vectors/figures"), { recursive: true, filter: notJunk });
+cpSync(join(root, "sounds/packages/sounds/assets"), join(out, "sounds/assets"), { recursive: true, filter: notJunk });
+cpSync(join(root, "components/website/swift"), join(out, "components/swift"), { recursive: true, filter: notJunk });
+cpSync(join(root, "brand/BRAND.md"), join(out, "brand/BRAND.md"));
 
-// The design system served its repository root: the reference page, its assets, DESIGN.md,
-// the system/ folder it documents and the published entry points.
-const designSystem = ["index.html", "preview.css", "preview.js", "DESIGN.md", "LICENSE", "system", "dist", "skills"];
-for (const path of designSystem) {
+// ─── Design system files for static sites and agents ────────────────────
+for (const path of ["DESIGN.md", "LICENSE", "system", "dist", "skills"]) {
   const source = join(root, "design-system", path);
   if (!existsSync(source)) throw new Error(`design-system/${path} is missing`);
   cpSync(source, join(out, "design-system", path), { recursive: true, filter: notJunk });
 }
-// system/sounds.js imports @hugocxl/sounds through an import map that points at the copy the
-// design system installs. Ship that copy with only the recordings the system plays.
-const soundsSource = join(root, "design-system/node_modules/@hugocxl/sounds");
-const soundsOut = join(out, "design-system/node_modules/@hugocxl/sounds");
-// The quoted names in sounds.js that are recordings in the package (other strings, such as the
-// storage key, are not).
-const played = [...read("design-system/system/sounds.js").matchAll(/'([a-z0-9-]+)'/g)]
-  .map((m) => m[1])
-  .filter((name) => existsSync(join(soundsSource, "assets", `${name}.mp3`)));
-cpSync(join(soundsSource, "dist"), join(soundsOut, "dist"), { recursive: true, filter: (path) => notJunk(path) && !path.endsWith(".d.ts") });
-cpSync(join(soundsSource, "package.json"), join(soundsOut, "package.json"));
-for (const file of ["LICENSE", "NOTICE"]) cpSync(join(soundsSource, file), join(soundsOut, file));
-for (const name of new Set(played)) cpSync(join(soundsSource, "assets", `${name}.mp3`), join(soundsOut, "assets", `${name}.mp3`));
 
-// ─── Stack home page ────────────────────────────────────────────────────
-// Artwork comes from this repository's own sources, written as DESIGN.md writes it.
-const inner = (svg) => svg.trim().replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").split("\n").map((line) => line.trim()).join("");
-const icon = (name) =>
-  `<svg class="ds-icon" data-icon="${name}" viewBox="0 0 16 16" fill="none" aria-hidden="true">${inner(read(`icons/icons/styles/stroke/${name}.svg`))}</svg>`;
-const vector = (name) =>
-  read(`vectors/figures/${name}.svg`)
-    .trim()
-    .replace(' xmlns="http://www.w3.org/2000/svg"', ` class="ds-vector" data-vector="${name}"`)
-    .replace(/ color="[^"]*"/, "");
-
-// Real numbers for the home page's stats, read from each library's own catalog.
-const number = new Intl.NumberFormat("en");
-const counts = {
-  icons: JSON.parse(read("icons/catalog.json")).length,
-  vectors: JSON.parse(read("vectors/packages/vectors/dist/catalog.json")).length,
-  sounds: readdirSync(join(root, "sounds/packages/sounds/assets")).filter((file) => file.endsWith(".mp3")).length,
-  components: readdirSync(join(root, "components/recipes"))
-    .filter((file) => file.endsWith(".json"))
-    .filter((file) => JSON.parse(read(`components/recipes/${file}`)).platforms.react).length,
+// ─── Old addresses keep working ─────────────────────────────────────────
+const redirect = (from, to, label) => {
+  mkdirSync(dirname(join(out, from)), { recursive: true });
+  writeFileSync(
+    join(out, from),
+    `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>${label}</title>\n<link rel="canonical" href="https://hugocxl.github.io/stack/${to}">\n<script>location.replace('/stack/${to}' + location.hash);</script>\n<meta http-equiv="refresh" content="0;url=/stack/${to}">\n</head><body><a href="/stack/${to}">${label}</a></body></html>\n`,
+  );
 };
-
-function render(path) {
-  const html = read(path)
-    .replace(/\{\{count ([\w-]+)\}\}/g, (_, name) => {
-      if (!(name in counts)) throw new Error(`${path}: no count for ${name}`);
-      return number.format(counts[name]);
-    })
-    .replace(/\{\{(icon|vector) ([\w-]+)\}\}/g, (_, kind, name) => (kind === "icon" ? icon(name) : vector(name)));
-  const unknown = html.match(/\{\{[^}]*\}\}/);
-  if (unknown) throw new Error(`${path}: unknown template value ${unknown[0]}`);
-  return html;
-}
-writeFileSync(join(out, "index.html"), render("website/index.html"));
-cpSync(join(root, "website/site.css"), join(out, "site.css"));
-
-// ─── Brand ──────────────────────────────────────────────────────────────
-mkdirSync(join(out, "brand"), { recursive: true });
-writeFileSync(join(out, "brand/index.html"), render("brand/website/index.html"));
-cpSync(join(root, "brand/BRAND.md"), join(out, "brand/BRAND.md"));
+redirect("icons/icons.html", "icons/browse.html", "Browse the icons");
+redirect("icons/guide.html", "icons/docs.html", "Read the docs");
 writeFileSync(join(out, ".nojekyll"), "");
 
-console.log(`\nBuilt _site for hugocxl.github.io/stack/ with ${["design-system", ...built, "brand"].join(", ")} and the home page.`);
+const pages = readdirSync(out, { recursive: true }).filter((path) => String(path).endsWith(".html")).length;
+console.log(`\nBuilt _site for hugocxl.github.io/stack/: ${pages} pages from @hugocxl/components, and their assets.`);

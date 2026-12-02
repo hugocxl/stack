@@ -1,0 +1,48 @@
+{
+  "name": "swatch",
+  "title": "Swatch",
+  "group": "content",
+  "summary": "A color chip with its value, for documenting tokens and palettes.",
+  "use": [
+    "Use in token tables and palette docs."
+  ],
+  "anatomy": [
+    "Rounded chip with a hairline",
+    "The value in code"
+  ],
+  "options": [
+    {
+      "name": "color",
+      "values": [
+        "CSS color"
+      ],
+      "default": "none",
+      "description": "The color to show."
+    },
+    {
+      "name": "label",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "the color",
+      "description": "The words after the chip."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "ink",
+    "size-small"
+  ],
+  "rules": [
+    "The value is always written beside the chip."
+  ],
+  "accessibility": [
+    "The chip is decorative; the words carry the value."
+  ],
+  "platforms": {
+    "react": "Swatch",
+    "swift": null
+  }
+}

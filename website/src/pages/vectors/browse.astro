@@ -1,0 +1,13 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { Title } from "@hugocxl/components/react";
+import { VectorBrowser } from "../../sections/vectors/VectorBrowser";
+import { browser, categories, facts } from "../../content/vectors";
+import { subnav } from "./_subnav";
+---
+<Stack title="Browse · @hugocxl/vectors" path="vectors/browse.html" section="vectors" subnav={subnav("browse")} description={`Search ${facts.count} isometric line illustrations by name, category and use case, then copy or download the SVG.`}>
+  <div class="dsc-showcase dsc-opening site-stack">
+    <Title byline={`${facts.count} illustrations in ${facts.categories} categories`}>Browse vectors</Title>
+    <VectorBrowser client:load vectors={browser} categories={categories} />
+  </div>
+</Stack>

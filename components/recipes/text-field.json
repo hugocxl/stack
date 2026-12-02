@@ -2,20 +2,129 @@
   "name": "text-field",
   "title": "Text field",
   "group": "inputs",
-  "summary": "Lets people type a value in an inset well, with its label above and help or an error below.",
-  "use": ["For short values (one line) or longer text (multiline)."],
-  "anatomy": ["Label", "Field in an inset well", "Optional trailing action (icon button)", "Help or error line"],
-  "options": [
-    { "name": "label", "values": ["text"], "default": null, "description": "Required. Sentence case, no colon." },
-    { "name": "placeholder", "values": ["text"], "default": null, "description": "An example value in faint, never the label." },
-    { "name": "help", "values": ["text"], "default": null, "description": "One muted sentence below the field." },
-    { "name": "error", "values": ["text"], "default": null, "description": "Replaces the help with an error dot and the message." },
-    { "name": "multiline", "values": [true, false], "default": false, "description": "Grows with its content." },
-    { "name": "action", "values": ["icon button"], "default": null, "description": "One trailing action, such as submit, clear or reveal." }
+  "summary": "Lets people type a value in a rounded frame, with its label above and help or an error below.",
+  "use": [
+    "For short values (one line) or longer text (multiline)."
   ],
-  "states": ["default", "hover", "focus", "invalid", "disabled"],
-  "tokens": ["rule", "ink", "faint", "muted", "error", "target", "space-3", "space-4"],
-  "rules": ["An error says what to do, not only what is wrong.", "The field is a well: inset, its edge darkening on focus and turning to error when invalid."],
-  "accessibility": ["The label is tied to the field.", "Errors set aria-invalid and are announced."],
-  "platforms": { "react": "TextField", "swift": "DSTextField" }
+  "anatomy": [
+    "Label",
+    "Field in an inset well",
+    "Optional trailing action (icon button)",
+    "Help or error line"
+  ],
+  "options": [
+    {
+      "name": "label",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "Required. Sentence case, no colon."
+    },
+    {
+      "name": "placeholder",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "An example value in faint, never the label."
+    },
+    {
+      "name": "help",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "One muted sentence below the field."
+    },
+    {
+      "name": "error",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "Replaces the help with an error dot and the message."
+    },
+    {
+      "name": "multiline",
+      "values": [
+        true,
+        false
+      ],
+      "default": false,
+      "description": "Grows with its content."
+    },
+    {
+      "name": "action",
+      "values": [
+        "icon button"
+      ],
+      "default": null,
+      "description": "One trailing action, such as submit, clear or reveal."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "36, 44 or 52 px."
+    },
+    {
+      "name": "variant",
+      "values": [
+        "outline",
+        "underline"
+      ],
+      "default": "outline",
+      "description": "A rounded frame, or the quiet hairline for editorial forms."
+    },
+    {
+      "name": "leading",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "An icon or short text inside the frame before the value."
+    },
+    {
+      "name": "trailing",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "An icon or a unit after the value."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "invalid",
+    "disabled"
+  ],
+  "tokens": [
+    "rule",
+    "ink",
+    "faint",
+    "muted",
+    "error",
+    "target",
+    "space-3",
+    "space-4"
+  ],
+  "rules": [
+    "An error says what to do, not only what is wrong.",
+    "The field is a well: inset, its edge darkening on focus and turning to error when invalid."
+  ],
+  "accessibility": [
+    "The label is tied to the field.",
+    "Errors set aria-invalid and are announced."
+  ],
+  "platforms": {
+    "react": "TextField",
+    "swift": "DSTextField"
+  }
 }

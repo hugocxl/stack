@@ -259,36 +259,33 @@ This is the personal design system of @hugocxl: the signature shared by every @h
 
 The foundation is Apple's product pages and [suiss.app/ui](https://suiss.app/ui): a true white page (true black in dark mode), quiet borderless `surface` tiles on a 12px bento gap, Allo type at Apple's sizes, pill controls and one warm orange accent. Every library home opens with a procedural grid hero and continues in numbered sections, `(01) Label` beside a large headline whose second sentence is muted, and ends with a closer band before the footer.
 
-This file and [index.html](index.html) define the system completely. Anything not described here is not part of the system. When you build a page:
+This file defines the system completely, and every page is built from the React components of [`@hugocxl/components`](https://hugocxl.github.io/stack/components/), which put it into code. Anything not described here is not part of the system. When you build a page:
 
 1. Pick a recipe from [Page recipes](#page-recipes). The recipe sets the layout and the order of components.
-2. For each block, copy the component markup from [Components](#components) exactly. Change only text, links, vector and icon names and IDs.
+2. Build each block with its component from [Components](#components): the code under each one is the live specimen on the reference page. Change only text, links, vector and icon names and IDs. Reach for the rest of the library (fields, menus, dialogs, charts, pickers…) the same way, from its recipe.
 3. Check the result against [Do's and Don'ts](#dos-and-donts).
 
-Files: `system/ds.css` (all styles), `system/theme.js` (theme, loaded in the head), `system/ds.js` (copy buttons, loaded as a module), `system/sounds.js` (the sound of every control, loaded as a module; see [Sound](#sounds)), `system/fonts/`, `system/images/gray-folds.png` (field texture) and `system/plan.schema.json` (page plan schema). They ship together in the npm package `@hugocxl/design-system`. The package also ships the tokens alone for other stacks, generated from `system/ds.css`: `@hugocxl/design-system/tailwind` (Tailwind v4), `/tailwind-preset` (Tailwind v3), `/tokens.css` and `/fonts.css` (plain CSS), `pkg:@hugocxl/design-system/scss` (Sass) and `/tokens` or `/tokens.json` (JavaScript). In Tailwind, use the token utilities (`bg-canvas`, `text-ink`, `text-reading`, `p-space-5`, `rounded-media`, `max-w-measure`) and never Tailwind's default palette, sizes or radii. Figures come from [`@hugocxl/vectors`](#vectors), icons from [`@hugocxl/icons`](#icons) and sounds from [`@hugocxl/sounds`](#sounds); no other artwork or audio is part of the system.
+The components render on the server, so any React renderer works; the stack's own pages are static HTML rendered by Astro, with only the interactive parts hydrated. Import `@hugocxl/components/styles.css` once: it brings Allo, every token and every component style. `@hugocxl/components` exports `themeScript`, which sets the theme before the first paint; put it in the head. The design-system package ships the tokens alone for other stacks: `@hugocxl/design-system/tailwind` (Tailwind v4), `/tailwind-preset` (Tailwind v3), `/tokens.css` and `/fonts.css` (plain CSS), `pkg:@hugocxl/design-system/scss` (Sass) and `/tokens` or `/tokens.json` (JavaScript), plus `system/plan.schema.json` (the page plan schema). In Tailwind, use the token utilities (`bg-canvas`, `text-ink`, `text-reading`, `p-space-5`, `rounded-media`, `max-w-measure`) and never Tailwind's default palette, sizes or radii. Figures come from [`@hugocxl/vectors`](#vectors), icons from [`@hugocxl/icons`](#icons) and sounds from [`@hugocxl/sounds`](#sounds); no other artwork or audio is part of the system.
 
-```html
-<!doctype html>
+```tsx
+// A page in any React renderer (Astro shown). Everything visible is a component.
+import "@hugocxl/components/styles.css";
+import { Footer, Masthead, Page, Title, Meta, Section, themeScript } from "@hugocxl/components/react";
+
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Page title</title>
-  <link rel="stylesheet" href="system/ds.css">
-  <script src="system/theme.js"></script>
-  <script type="module" src="system/ds.js"></script>
-  <script type="importmap">{ "imports": { "@hugocxl/sounds": "/node_modules/@hugocxl/sounds/dist/index.js" } }</script>
-  <script type="module" src="system/sounds.js"></script>
-</head>
-<body class="ds" data-layout="plain">
-  <!-- masthead -->
-  <main>
-    <article class="ds-column ds-opening">
-      <!-- hero or title, meta, sections, figures, form … in recipe order -->
-    </article>
-  </main>
-  <!-- footer -->
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Page title</title>
+    <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+  </head>
+  <body>
+    <Page masthead={<Masthead wordmark="Fieldwork" />} footer={<Footer links={[{ label: "© 2026 Hugo Corta" }]} />}>
+      <Title byline="Fieldwork team">Public testing is beginning</Title>
+      <Meta items={["5 October 2026"]} />
+      <Section>…</Section>
+    </Page>
+  </body>
 </html>
 ```
 
@@ -305,8 +302,8 @@ An Apple neutral palette with one warm orange accent. Use colors only through th
 | `rule` | `#d2d2d7` | `#262628` | Hairlines between rows, sections and panes |
 | `surface` | `#f5f5f7` | `#141415` | Tiles, figures, code, fields, the closer band |
 | `edge` | `#f5f5f7` | `#141415` | The edge of a surface; the same as surface, so tiles stay borderless |
-| `accent` | `#ea580c` | `#ff6b2b` | The status dot (`.ds-dot`), annotation leaders, the focus ring, a focused field |
-| `accent-text` | `#c2410c` | `#ff7a3d` | One hero phrase (`.ds-accent`) and annotations (`.ds-note`) |
+| `accent` | `#ea580c` | `#ff6b2b` | The status dot (`Status`), annotation leaders, the focus ring, a focused field |
+| `accent-text` | `#c2410c` | `#ff7a3d` | One hero phrase (the `accent` of `Hero`) and annotations |
 | `action` | `#c2410c` | `#ff6b2b` | The one filled button |
 | `on-action` | `#ffffff` | `#000000` | Words on the filled button |
 | `material` | `#ffffffcc` | `#000000cc` | The fixed nav bars, blurred over the page |
@@ -314,7 +311,7 @@ An Apple neutral palette with one warm orange accent. Use colors only through th
 
 Text in the accent uses the deeper `accent-text`, because `accent` on white is for marks, not words. The filled button uses `action`, the deepest of the three, so its words in `on-action` reach 4.5:1.
 
-**Orange points at things.** The accent marks what the author wants you to look at, and nothing else: one `.ds-accent` phrase of two or three words at the end of the hero headline, one `.ds-dot` before a status label in `meta`, annotations on figures (`.ds-note`), the keyboard focus ring and a faint glow at the top of the page. It never means "clickable": links and both buttons are ink. Never color body text, headings, backgrounds, rules or figures with it, and use at most three annotations per figure.
+**Orange points at things.** The accent marks what the author wants you to look at, and nothing else: one accent phrase of two or three words at the end of the hero headline, one status dot before a label in `meta`, annotations on figures, the keyboard focus ring and a faint glow at the top of the page. It never means "clickable": links and both buttons are ink. Never color body text, headings, backgrounds, rules or figures with it, and use at most three annotations per figure.
 
 ### Hues
 
@@ -335,7 +332,7 @@ The earlier hue names still resolve, so icons colored before keep a color: `teal
 
 Grey is not a hue: an uncolored icon takes the text color, and `neutral` covers the grey status.
 
-- Hues color marks only: an icon (`.ds-icon`) or a dot (`.ds-dot`). Never text, links, buttons, backgrounds, rules, figures or vectors.
+- Hues color marks only: an icon or a dot. Never text, links, buttons, backgrounds, rules, figures or vectors.
 - A hue names a kind of thing, the same one everywhere: a language, a tool, a file type or a brand. Never pick a hue for decoration or variety.
 - The hues are not the accent. `blue` is a file-type and `info` color, and it never replaces `accent`.
 
@@ -351,7 +348,7 @@ Five roles give a hue a meaning. Each is an alias, `--ds-<role>`, so it follows 
 | `info` | `blue` | `#0071e3` | `#0a84ff` | Scheduled, planned, worth knowing |
 | `neutral` | `muted` | `#6e6e73` | `#86868b` | Inactive: draft, paused, archived |
 
-Set `data-status` on a `.ds-dot`, a `.ds-icon` or the form's `.ds-feedback` and it takes the role's color. A `.ds-dot` without `data-status` stays the accent.
+Give `Status`, `Badge`, `Notice` or `Toast` a `tone` and its mark takes the role's color. A `Status` without a tone stays the accent.
 
 | Status label | Role | Mark |
 | --- | --- | --- |
@@ -360,7 +357,7 @@ Set `data-status` on a `.ds-dot`, a `.ds-icon` or the form's `.ds-feedback` and 
 | Down, Failed, Removed, Overdue, Invalid | `error` | dot, or `circle-x` |
 | Planned, Scheduled, Maintenance, Preview | `info` | dot, or `circle-info` |
 | Draft, Paused, Archived, Unlisted | `neutral` | dot |
-| Beta, New (the page's own status in `meta`) | accent | `.ds-dot` without `data-status` |
+| Beta, New (the page's own status in `meta`) | accent | `<Status>` without a tone |
 
 - Color never carries a status alone. The words always name it, and the dot or icon goes before them.
 - Status text stays `ink`, or `muted` where the component already uses it. Only the mark takes the color.
@@ -393,7 +390,7 @@ Set the layout with `data-layout` on `<body class="ds">`. There are two layouts:
 - **`plain`** is the default for every page, home included. The column is centered, and the hero, wide figures and tiles are centered on it. Nothing sits beside the content.
 - **`field`** is an optional signature for a personal home page, such as hugocxl.me, and nowhere else. The column and the hero align to the left gutter and a fixed textured panel fills the right side at `clamp(30vw, 100vw − 2 × gutter − 47.6rem, 40vw)`, inset 12px with the media radius. At 760px and below the field becomes a 12px strip. Never use it on product, library or documentation sites.
 
-The column (`.ds-column`) is 44rem (704px). Wide figures (`.ds-wide`) extend to `min(main width, 56rem)`, and the showcase (`.ds-showcase`) that holds a library home's sections, bento tiles and closer is 75rem. The nav bars are 44px tall, and their items line up with the showcase edge on wide screens. The gutter is `clamp(1rem, 4vw, 2rem)`. The opening padding is `clamp(40px, 6vw, 80px)`.
+Every page shares one frame: the showcase, 75rem (1200px), centred, with the gutter `clamp(1rem, 4vw, 2rem)` outside it on narrow screens. The stack bar, the local nav, the hero's content, a library home's sections, bento tiles and closer, the docs shell and the footer all start and end on the frame's edges, so nothing on any page is wider or narrower than its neighbours. Inside the frame, text keeps to the column (44rem or 704px) and wide figures to `min(main width, 56rem)`; on a docs page both sit at the start of the content beside the sidebar instead of centred. The nav bars are 44px tall. The opening padding is `clamp(40px, 6vw, 80px)`.
 
 Use only these ten spacing steps:
 
@@ -423,7 +420,7 @@ A recipe fixes the layout and the component order. `?` means optional, `+` one o
 | `pricing` | plain | `masthead title section index table? section* button footer` |
 | `contact` | plain | `masthead title section form footer` |
 
-`masthead` goes before `<main>` and `footer` after it. All other components go inside `<article class="ds-column ds-opening">`, in order. The example home page in [index.html](index.html#recipes) is the reference output.
+`masthead` goes before `<main>` and `footer` after it; `Page` places them. All other components go inside the page, in order: in the reading column for every recipe but home, and in a `Showcase` of numbered `PageSection`s after the hero on a home. The stack's own library homes are the reference output.
 
 ## Product interfaces
 
@@ -546,35 +543,32 @@ Radii, as on Apple's pages: a full pill for buttons, icon buttons, chips and the
 
 ## Components
 
-These seventeen components make up the whole vocabulary. Each markup block below is copied from the live specimen in `index.html` by `pnpm run sync`, so it is exactly what the reference renders. Keep every class and attribute.
+These seventeen components make up a page's vocabulary; they are React components from [`@hugocxl/components`](https://hugocxl.github.io/stack/components/), which also has the controls, overlays, charts and app shells a product needs, each from a written recipe. The code under each one is its live specimen on the reference page, copied from `specimens/` by `pnpm run sync`. Change only text, links, vector and icon names and IDs.
 
 ### `masthead`
 
-The stack bar, fixed at the top: 44px tall, on `material` with a 20px blur, so the page reads through it as it scrolls under, its items lined up with the showcase edge. A `rule` hairline appears under it once the page has scrolled; `system/ds.js` sets `data-scrolled`. The wordmark goes home. Then a `nav` of the stack's libraries, each an icon from `@hugocxl/icons` before its words, 13px medium in `muted`, `ink` on hover and when current (`aria-current="page"`); below 920px only the icons show. A site with more items than fit puts them in a **menu**, a `<details class="ds-menu">` whose summary reads like an item with `chevron-down` after its words, and whose panel is an `elevated` card with the lift shadow. At the end of the bar: one page link, the sound switch with the `volume` and `volume-off` icons and the theme button with the `contrast` icon. It is the first element in the body. Leave out the sound switch only on a page that does not load `system/sounds.js`. A library with pages of its own adds the **local nav** (`<nav class="ds-subnav">`) right after it: the library's name in ink, then its pages at the end, the current one marked with `aria-current="page"`.
-
-```html
-<details class="ds-menu">
-  <summary><svg class="ds-icon" data-icon="blocks" …></svg>Libraries<svg class="ds-icon" data-icon="chevron-down" …></svg></summary>
-  <div class="ds-menu-panel">
-    <a href="/icons/"><svg class="ds-icon" data-icon="shapes" …></svg><strong>Icons</strong><small>Label what people can do</small></a>
-  </div>
-</details>
-```
-
-`system/ds.js` closes an open menu on a click outside it and on Escape. Below 640px the items show only their icons (their words stay for screen readers), and below 400px the page link steps out, so the bar always stays one row.
+The stack bar, fixed at the top: 44px tall, on `material` with a 20px blur, so the page reads through it as it scrolls under, its items lined up with the frame. A `rule` hairline appears under it once the page has scrolled. The wordmark goes home; then the site's items, each an icon from `@hugocxl/icons` before its words, 13px medium in `muted`, `ink` on hover and when current; below 920px only the icons show. More items than fit go in `menu`. At the end: one `pageLink`, the sound switch (`sound`) and the theme switch. Leave out `sound` only on a site that plays no sounds. A library with pages of its own adds `subnav` right after it.
 
 <!-- specimen:masthead -->
-```html
-<header class="ds-masthead">
-  <a class="ds-wordmark" href="/">Fieldwork</a>
-  <nav aria-label="Main">
-    <a href="/changelog"><svg class="ds-icon" data-icon="calendar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg>Changelog</a>
-    <a href="/docs"><svg class="ds-icon" data-icon="book-open" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg>Docs</a>
-  </nav>
-  <a href="/download">Download</a>
-  <button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true"><svg class="ds-icon" data-icon="volume" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg><svg class="ds-icon" data-icon="volume-off" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></button>
-  <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"><svg class="ds-icon" data-icon="contrast" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></button>
-</header>
+```tsx
+import { Masthead } from "@hugocxl/components/react";
+import { BookOpenIcon } from "@hugocxl/icons/react/book-open";
+import { CalendarIcon } from "@hugocxl/icons/react/calendar";
+
+export default function Specimen() {
+  return (
+    <Masthead
+      wordmark="Fieldwork"
+      href="/"
+      links={[
+        { label: "Changelog", href: "/changelog", icon: <CalendarIcon /> },
+        { label: "Docs", href: "/docs", icon: <BookOpenIcon /> },
+      ]}
+      pageLink={{ label: "Download", href: "/download" }}
+      sound={{ on: true, onChange: () => {} }}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
@@ -583,252 +577,332 @@ The stack bar, fixed at the top: 44px tall, on `material` with a 20px blur, so t
 The page name in ink with a muted byline. Use it on every recipe except home. The heading fits on one line.
 
 <!-- specimen:title -->
-```html
-<hgroup class="ds-title">
-  <h1>Public testing is beginning</h1>
-  <p>Fieldwork team</p>
-</hgroup>
+```tsx
+import { Title } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return <Title byline="Fieldwork team">Public testing is beginning</Title>;
+}
 ```
 <!-- /specimen -->
 
 ### `hero`
 
-Home only, as a library's opening: the product name as a muted eyebrow, one headline sentence at display size (optionally ending with an accent phrase of two or three words), one muted subhead sentence, then the primary button and a secondary button (`.ds-more`) with the `arrow-right` icon after its words. On a library home it sits in `.ds-hero-banner` over a procedural grid canvas, with a `meta` row after the actions.
+Home only, as a library's opening, inside `HeroGrid`: the product name as a muted eyebrow, one headline sentence at display size ending with an accent phrase of two or three words, one muted subhead sentence, then the primary button and a secondary button with an arrow after its words, and a `Meta` row. The grid behind it moves: layers of marks drift through a noise field and keep clear of the words. One preset per site: `current`, `contour`, `bloom`, `halftone`, `weave`, `rings`, `signal` or `lattice`.
 
 <!-- specimen:hero -->
-```html
-<section class="ds-hero">
-  <p class="ds-eyebrow">Fieldwork</p>
-  <h1>Field notes for teams that ship <span class="ds-accent">every day.</span></h1>
-  <p>Every deploy becomes a note your team reads in a minute.</p>
-  <p class="ds-actions"><a class="ds-button" href="/download">Download for macOS</a><a class="ds-more" href="/docs">View the docs<svg class="ds-icon" data-icon="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></a></p>
-</section>
+```tsx
+import { Hero, HeroGrid, Meta, Status } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <HeroGrid preset="current" seed={74}>
+      <Hero
+        eyebrow="Fieldwork"
+        accent="every deploy."
+        subhead="Notes, checks and releases in one quiet place."
+        primary={{ label: "Get started", href: "/start" }}
+        secondary={{ label: "Read the docs", href: "/docs" }}
+      >
+        A field journal for
+      </Hero>
+      <Meta items={[<Status key="v">Version 2.4</Status>, "macOS and Linux", "MIT license"]} />
+    </HeroGrid>
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `meta`
 
-One to three small grey labels: status, version, date. Only a status label takes `.ds-dot`, and it comes first. The page's own status (Beta, New) uses the accent dot. A state from [Status](#status) sets `data-status` on the dot, as in `<span class="ds-dot" data-status="success" aria-hidden="true"></span>Operational`. Dates use `<time datetime>`.
+One to three small grey labels: status, version, date. Only a status label takes a dot, and it comes first. The page's own status (Beta, New) uses the accent dot; a state uses its status tone.
 
 <!-- specimen:meta -->
-```html
-<ul class="ds-meta">
-  <li class="ds-label"><span class="ds-dot" aria-hidden="true"></span>Beta</li>
-  <li class="ds-label"><time datetime="2026-10-05">5 October 2026</time></li>
-</ul>
+```tsx
+import { Meta, Status } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return <Meta items={[<Status key="s" tone="success">Operational</Status>, <time key="d" dateTime="2026-10-05">5 October 2026</time>, "4 min read"]} />;
+}
 ```
 <!-- /specimen -->
 
 ### `section`
 
-A muted `h2` followed by paragraphs, lists, `code` or `table`. The lead section has no `h2`. Give a section an `id` when the page links to it.
+A muted heading, then paragraphs, lists, code or a table. The lead section has no heading. Supporting sentences go in `Muted`, inline after the main thought.
 
 <!-- specimen:section -->
-```html
-<section class="ds-section" id="what-is-available">
-  <h2>What is available</h2>
-  <p>Initially, testing is limited to the macOS application. <span class="ds-muted">Linux and Windows follow once the first wave is stable.</span></p>
-  <p>Read the <a href="/docs">documentation</a> for setup.</p>
-</section>
+```tsx
+import { Muted, Section } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <Section heading="What is available">
+      <p>
+        Sessions, remote hosts and the command palette ship today. <Muted>Sync arrives with the next release.</Muted>
+      </p>
+      <ul>
+        <li>Sessions survive restarts.</li>
+        <li>Remote hosts connect over SSH.</li>
+      </ul>
+    </Section>
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `figure-wide`
 
-A card: one [vector](#vectors) or, for a product screenshot, an `<img>` on the surface at 3:2 with a hairline edge and 12px corners, and a caption that reads `Fig. NN / Name`. A vector keeps its `title`; an image needs `alt`. Add the pager, with `arrow-left` and `arrow-right` icons, only when the figure cycles.
-
-**Annotations.** Up to three `.ds-note` spans inside `.ds-media` point at details, in the accent with a leader line. Place each with `--x` and `--y` (percentages of the canvas, the leader's start) and `data-side="left"` to put the words before the leader. Keep each to a few words. Annotations hide below 34rem, so they never carry the only copy of a fact.
+One vector from `@hugocxl/vectors` on the surface at 3:2, wider than the column, with its caption: `Fig. 01 / Name`. Add `pager` only when the figure cycles.
 
 <!-- specimen:figure-wide -->
-```html
-<figure class="ds-wide">
-  <div class="ds-media"><svg class="ds-vector" data-vector="how-it-works" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><title>How it works</title><!-- paths from @hugocxl/vectors --></svg><span class="ds-note" style="--x: 66%; --y: 22%">Every deploy, one note</span><span class="ds-note" data-side="left" style="--x: 30%; --y: 74%">Written from the diff</span></div>
-  <figcaption class="ds-caption"><span class="ds-label">Fig. 01 / How it works</span></figcaption>
-</figure>
+```tsx
+import { Figure } from "@hugocxl/components/react";
+import { ProductLaunchVector } from "@hugocxl/vectors/react/product-launch";
+
+export default function Specimen() {
+  return (
+    <Figure caption="Fig. 01 / Product launch">
+      <ProductLaunchVector />
+    </Figure>
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `figure-grid`
 
-Two to four [vectors](#vectors) separated by hairlines. Each has a `Fig 0.N` label, a title of up to four words and one sentence. Set `data-columns` to the item count. The grid stacks when its container is narrower than 34rem.
+Two to four vectors side by side, each with a label, a short name and one muted line, between hairlines.
 
 <!-- specimen:figure-grid -->
-```html
-<ul class="ds-grid ds-wide" data-columns="3">
-  <li>
-    <span class="ds-label">Fig 0.1</span>
-    <svg class="ds-vector" data-vector="modular-design" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><title>Modular design</title><!-- paths from @hugocxl/vectors --></svg>
-    <h3>Purpose-built</h3>
-    <p>Shaped by the practices of teams who ship daily.</p>
-  </li>
-  <li>
-    <span class="ds-label">Fig 0.2</span>
-    <svg class="ds-vector" data-vector="handoff" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><title>Handoff</title><!-- paths from @hugocxl/vectors --></svg>
-    <h3>Shared by people and agents</h3>
-    <p>From the first draft to the merged change.</p>
-  </li>
-  <li>
-    <span class="ds-label">Fig 0.3</span>
-    <svg class="ds-vector" data-vector="fast-performance" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><title>Fast performance</title><!-- paths from @hugocxl/vectors --></svg>
-    <h3>Designed for speed</h3>
-    <p>Less noise, more momentum, every release.</p>
-  </li>
-</ul>
+```tsx
+import { FigureGrid } from "@hugocxl/components/react";
+import { CollaborationVector } from "@hugocxl/vectors/react/collaboration";
+import { FastPerformanceVector } from "@hugocxl/vectors/react/fast-performance";
+import { ModularDesignVector } from "@hugocxl/vectors/react/modular-design";
+
+export default function Specimen() {
+  return (
+    <FigureGrid
+      items={[
+        { label: "Fig 0.1", media: <ModularDesignVector />, title: "Purpose-built", text: "Every part does one job." },
+        { label: "Fig 0.2", media: <CollaborationVector />, title: "Shared by people and agents", text: "The same rules for both." },
+        { label: "Fig 0.3", media: <FastPerformanceVector />, title: "Designed for speed", text: "Nothing waits on the page." },
+      ]}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
-
 ### `index`
 
-Rows divided by hairlines for changelogs, steps, plans and principles. The label is a number (`01`), a date or a price.
+Rows between hairlines: a small label (a date, a number, a kind), a name and one muted line. Changelogs, principles and feature lists.
 
 <!-- specimen:index -->
-```html
-<ol class="ds-index">
-  <li><span class="ds-label"><time datetime="2026-11-12">12 Nov 2026</time></span><div><h3>Persistent sessions</h3><p>Sessions survive restarts and reconnect where you left them.</p></div></li>
-  <li><span class="ds-label"><time datetime="2026-10-28">28 Oct 2026</time></span><div><h3>Remote hosts</h3><p>Connect to any machine running the server.</p></div></li>
-</ol>
+```tsx
+import { List } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <List
+      items={[
+        { label: "12 Nov 2026", title: "Persistent sessions", description: "Sessions survive restarts and reconnect where you left them." },
+        { label: "28 Oct 2026", title: "Remote hosts", description: "Connect to any machine over SSH." },
+      ]}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `table`
 
-Comparisons and specifications. Column headings use `scope="col"` and row headings use `scope="row"`. Always wrap the table in `.ds-table-scroll` with `tabindex="0"` so it can be scrolled by keyboard.
+Comparisons and specifications. Figures align to the end and use tabular numerals; the first cell of a row is its header. The table scrolls on its own on narrow screens.
 
 <!-- specimen:table -->
-```html
-<div class="ds-table-scroll" tabindex="0">
-  <table class="ds-table">
-    <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Hosts</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Personal</th><td>Free</td><td>3</td></tr>
-      <tr><th scope="row">Team</th><td>€12 per seat / month</td><td>Unlimited</td></tr>
-    </tbody>
-  </table>
-</div>
+```tsx
+import { Table } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <Table
+      caption="Plans"
+      columns={[{ label: "Plan" }, { label: "Seats", align: "end" }, { label: "Price", align: "end" }]}
+      rows={[
+        ["Personal", "1", "Free"],
+        ["Team", "10", "$12"],
+      ]}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `button`
 
-The primary button is the single filled action on a page: a pill in `action` with words in `on-action` and 15px medium words. Use `<a>` for navigation and `<button type="button">` for an in-place action. The secondary button beside it, `<a class="ds-more">`, is a pill wash of `secondary` with `ink` words and the `arrow-right` icon after them. Every other action is a link.
+The one filled `Button` of the page and secondary buttons beside it, secondary first. Eight emphases and five sizes exist; a page has one `primary`.
 
 <!-- specimen:button -->
-```html
-<a class="ds-button" href="/download">Download for macOS</a>
+```tsx
+import { Button, ButtonGroup } from "@hugocxl/components/react";
+import { ArrowRightIcon } from "@hugocxl/icons/react/arrow-right";
+
+export default function Specimen() {
+  return (
+    <ButtonGroup>
+      <Button>Create account</Button>
+      <Button variant="secondary" iconEnd={<ArrowRightIcon />}>
+        Read the docs
+      </Button>
+    </ButtonGroup>
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `form`
 
-A visible 14px label, the field (the surface with a `rule` edge and 10px corners that turns `accent` while focused) with an icon submit button (`corner-down-left` to send or `arrow-right` to go, with an `aria-label`), optional help text and a live feedback line.
-
-| State | Result |
-| --- | --- |
-| Idle | Placeholder in `faint`, feedback empty |
-| Invalid submit | Value kept, `aria-invalid="true"` on the input (an `error` border and a wavy `error` underline), `data-status="error"` on the feedback, the fix written in the feedback line |
-| Editing after an error | `aria-invalid` and `data-status` removed, feedback cleared |
-| Pending | Submit disabled, no `data-status`, feedback reads “Sending…” |
-| Success | `data-status="success"` on the feedback, which confirms in one sentence. Focus stays on the input. |
-| Failure | Value kept, `data-status="error"` on the feedback, which explains the failure and how to retry |
-
-With `data-status`, the feedback line starts with a dot in the status color. Its text stays `ink`.
+Fields with a visible label above, one muted help line below and the error in its place. 44px rounded frames; the `underline` variant for long editorial forms. One filled button submits.
 
 <!-- specimen:form -->
-```html
-<form class="ds-form" action="/waitlist" method="post">
-  <label for="waitlist-email">Sign up to secure your place in the waitlist</label>
-  <div class="ds-input">
-    <input type="email" id="waitlist-email" name="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="waitlist-help waitlist-feedback">
-    <button type="submit" aria-label="Join the waitlist"><svg class="ds-icon" data-icon="corner-down-left" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></button>
-  </div>
-  <p class="ds-help" id="waitlist-help">We’ll let you know when the beta is available.</p>
-  <output class="ds-feedback" id="waitlist-feedback" aria-live="polite"></output>
-</form>
+```tsx
+import { Button, Stack, TextField } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <Stack align="start">
+      <TextField label="Email" type="email" placeholder="you@example.com" help="We only write when something ships." />
+      <Button>Subscribe</Button>
+    </Stack>
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `code`
 
-A command or snippet on the surface with a Copy button. `system/ds.js` handles the copy. `tabindex="0"` on `pre` keeps long lines scrollable by keyboard.
+A command or snippet on the surface with a Copy button that confirms the copy.
 
 <!-- specimen:code -->
-```html
-<div class="ds-code"><pre tabindex="0"><code>brew install fieldwork</code></pre><button type="button">Copy</button></div>
+```tsx
+import { CodeBlock } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return <CodeBlock code="brew install fieldwork" />;
+}
 ```
 <!-- /specimen -->
 
 ### `footer`
 
-A hairline, then small `muted` words at both ends, as wide as the showcase. It is the last element in the body, after `</main>`. On @hugocxl's own sites the footer is generic and identical everywhere: `© <year> Hugo Corta` at the start, `GitHub` and `npm` at the end. It never lists projects or pages; the masthead and the closer do that.
+A hairline, then small `muted` words at both ends, as wide as the frame. It is the last element on the page. On @hugocxl's own sites the footer is the same everywhere: `© <year> Hugo Corta` at the start, `GitHub` and `npm` at the end. It never lists projects or pages.
 
 <!-- specimen:footer -->
-```html
-<footer class="ds-footer">
-  <ul><li><a href="/press">Press kit</a></li></ul>
-  <ul><li><a href="/privacy">Privacy</a></li><li><a href="https://x.com/fieldwork">@fieldwork</a></li></ul>
-</footer>
+```tsx
+import { Footer } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <Footer
+      links={[{ label: "© 2026 Hugo Corta" }]}
+      secondary={[
+        { label: "GitHub", href: "https://github.com/hugocxl" },
+        { label: "npm", href: "https://www.npmjs.com/~hugocxl" },
+      ]}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `subnav`
 
-The local nav: a library's own pages on a second 44px bar, sticky under the masthead and on the same material. The library's name leads in `ink` at reading size; its pages follow at the end in `muted`, the current one in `ink` and underlined, marked with `aria-current="page"`. Use it only on a site with two or more pages of its own, right after the masthead.
+A library's own pages, on a second bar under the stack bar: the library's name in ink, then its pages at the end, the current one underlined in ink.
 
 <!-- specimen:subnav -->
-```html
-<nav class="ds-subnav" aria-label="Fieldwork">
-  <a href="/" aria-current="page">Fieldwork</a>
-  <a href="/notes">Notes</a>
-  <a href="/docs">Docs</a>
-</nav>
+```tsx
+import { Subnav } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <Subnav
+      name="Icons"
+      href="/icons/"
+      links={[
+        { label: "Browse", href: "/icons/browse.html", current: true },
+        { label: "Docs", href: "/icons/docs.html" },
+      ]}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `stats`
 
-Figures people check at a glance: a number at title size in 600 over one `muted` line, in columns of at least 12rem between `rule` hairlines. Two to four stats in a row, inside a section. Every number comes from the brief; never round up or invent one.
+Figures people check at a glance: a number at title size over one muted line, between hairlines. Real numbers only.
 
 <!-- specimen:stats -->
-```html
-<ul class="ds-stats">
-  <li><strong>2,462</strong><span>Icons on one 16 px grid</span></li>
-  <li><strong>3</strong><span>Styles: Duotone, Solid and Stroke</span></li>
-  <li><strong>33</strong><span>Categories, from navigation to fitness</span></li>
-</ul>
+```tsx
+import { Stats } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <Stats
+      items={[
+        { value: "2,462", label: "Icons in three styles" },
+        { value: "2,000", label: "Isometric illustrations" },
+        { value: "55", label: "Recorded sounds" },
+      ]}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `links`
 
-The numbered list of where to go next, on the section head's two columns: a `label`, then a name at title size in 600 with one `muted` line, and `arrow-up-right` in a hairline circle at the end. The whole row is the link. `data-size="compact"` drops the label and sets names at heading size, for the closer. Below 820px the label moves above the name.
+Where to go next: rows between hairlines with a large name, one muted line and an arrow. `compact` inside a closer.
 
 <!-- specimen:links -->
-```html
-<ol class="ds-links">
-  <li><a href="/notes"><span class="ds-label">01</span><span><strong>Notes</strong><small>What shipped and why</small></span><svg class="ds-icon" data-icon="arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></a></li>
-  <li><a href="/docs"><span class="ds-label">02</span><span><strong>Docs</strong><small>Connect a repository</small></span><svg class="ds-icon" data-icon="arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></a></li>
-</ol>
+```tsx
+import { LinkList } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <LinkList
+      items={[
+        { title: "Design system", description: "Tokens and page recipes", href: "/design-system/" },
+        { title: "Components", description: "Live, with code", href: "/components/" },
+      ]}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
 ### `closer`
 
-The page's last word before the footer, on a library home: a `surface` band with the bento radius. On the left, a section index, a headline at the section head's size and one `muted` sentence; on the right, two to four compact `links`. It never holds the page's filled button. Below 820px the two halves stack.
+A home page's last word before the footer: a surface band with an index, the next step as a headline and two to four links.
 
 <!-- specimen:closer -->
-```html
-<section class="ds-closer" aria-labelledby="closer-title">
-  <div>
-    <p class="ds-section-index">(04) Next</p>
-    <h2 id="closer-title">Start with your next release.</h2>
-    <p>Connect a repository and the first note arrives with it.</p>
-  </div>
-  <ol class="ds-links" data-size="compact">
-    <li><a href="/docs"><span><strong>Read the docs</strong><small>Connect a repository</small></span><svg class="ds-icon" data-icon="arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></a></li>
-    <li><a href="/notes"><span><strong>See a note</strong><small>A real release, summarised</small></span><svg class="ds-icon" data-icon="arrow-up-right" viewBox="0 0 16 16" fill="none" aria-hidden="true"><!-- paths from @hugocxl/icons --></svg></a></li>
-  </ol>
-</section>
+```tsx
+import { Closer } from "@hugocxl/components/react";
+
+export default function Specimen() {
+  return (
+    <Closer
+      index="(05) Start"
+      title="Start with your next release."
+      description="Install it, then write the first note."
+      links={[
+        { title: "Install", description: "One command", href: "/install" },
+        { title: "Read the docs", description: "Every feature", href: "/docs" },
+      ]}
+    />
+  );
+}
 ```
 <!-- /specimen -->
 
@@ -840,7 +914,7 @@ The system is half of the signature; the other half is three companion libraries
 npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors @hugocxl/sounds
 ```
 
-In the markup above, `<!-- paths from @hugocxl/icons -->` and `<!-- paths from @hugocxl/vectors -->` mark where the SVG's own content goes. Copy it from the package: the JavaScript export of each name is the SVG as a string, and the React components render it directly.
+Import each one as a React component, one name at a time: `import { SearchIcon } from "@hugocxl/icons/react/search"` and `import { ProductLaunchVector } from "@hugocxl/vectors/react/product-launch"`. Components that take an icon (`icon`, `iconEnd`) size and color it for you.
 
 ### Icons
 
@@ -871,9 +945,9 @@ import { BookOpenIcon } from '@hugocxl/icons/react/stroke';
 | Form submit | `corner-down-left` to send, `arrow-right` to go |
 | Search | `search` |
 | External link | `arrow-up-right` |
-| Secondary button (`.ds-more`) | `arrow-right`, after the words |
+| Secondary button (`iconEnd`) | `arrow-right`, after the words |
 
-- One icon per element. Before words it never replaces a word (only `.ds-more` puts its arrow after them); alone it needs an `aria-label`. The sound switch holds both of its icons and shows the one for its state.
+- One icon per element. Before words it never replaces a word (only a secondary button's `iconEnd` puts its arrow after them); alone it needs an `aria-label`. The sound switch holds both of its icons and shows the one for its state.
 - Only in links, the button, meta labels and icon buttons, plus [colored icons](#colored-icons) in index labels and table cells. Never in headings, the statement, body sentences or the footer.
 - Icons carry `aria-hidden="true"`. The React components add it unless they receive an `aria-label`.
 - Never in the accent color, and never draw arrows, ◐ or other symbols as text instead.
@@ -924,7 +998,7 @@ import { ModularDesignVector } from '@hugocxl/vectors/react/modular-design';
 
 ### Sounds
 
-Every control of the system sounds like the thing it is. `system/sounds.js` plays real, multi-sampled recordings from `@hugocxl/sounds`: the press on `pointerdown` and the release on `pointerup`, so a held button sounds held. It needs `@hugocxl/sounds` to resolve, from a bundler (`import "@hugocxl/design-system/sounds.js"`) or the import map in the page head above.
+Every control of the system sounds like the thing it is. A site plays real, multi-sampled recordings from `@hugocxl/sounds`: the press on `pointerdown` and the release on `pointerup`, so a held button sounds held. Wire it once, at the root: the stack's own pages map each control below to its sound by role, and the masthead's `sound` switch turns them all off and remembers the choice under `ds-sound`. (Static pages can still load `system/sounds.js` from the package for the same map.)
 
 | Control | Sound | When |
 | --- | --- | --- |
@@ -950,11 +1024,11 @@ Every control of the system sounds like the thing it is. `system/sounds.js` play
 
 ### Always
 
-- Load `system/ds.css` and `system/theme.js` in the head, and `system/ds.js` and `system/sounds.js` as modules.
+- Import `@hugocxl/components/styles.css` once and put `themeScript` in the head.
 - Set `class="ds"` and the recipe's `data-layout` on the body.
-- Follow the recipe's component order. Copy component markup exactly and change only text, links, vector and icon names and IDs.
+- Follow the recipe's component order. Build every block with its component from `@hugocxl/components`; never hand-write its markup or styles.
 - Write in sentence case. Keep the title to one line and the statement to one sentence.
-- Put supporting sentences in `.ds-muted`, inline after the main thought.
+- Put supporting sentences in `Muted`, inline after the main thought.
 - Keep every vector's `title`, give every icon button an `aria-label`, every image `alt` text and every field a visible label.
 - Check the page at 320, 760, 761 and 1440px wide in both themes.
 
@@ -971,7 +1045,7 @@ Every control of the system sounds like the thing it is. `system/sounds.js` play
 
 ### Brief an agent
 
-Give the agent this file at a pinned commit and a page plan. A page plan is JSON that validates against `system/plan.schema.json`. It names the recipe and layout and lists the blocks in order, with every slot filled. Validate the plan, check its sequence against the recipe, and then render each block from its component markup. The model's freedom stays in the plan, so the same plan and revision always produce the same page.
+Give the agent this file at a pinned commit and a page plan. A page plan is JSON that validates against `system/plan.schema.json`. It names the recipe and layout and lists the blocks in order, with every slot filled. Validate the plan, check its sequence against the recipe, and then render each block with its component. The model's freedom stays in the plan, so the same plan and revision always produce the same page.
 
 ```json
 {
@@ -991,4 +1065,4 @@ Give the agent this file at a pinned commit and a page plan. A page plan is JSON
 
 ### Verify
 
-`pnpm test` lints this file, checks that its markup matches the specimens, and runs browser tests on the reference: computed tokens in both themes, column and figure geometry at 320, 760, 761 and 1440px, the accent budget, keyboard behavior and an axe WCAG 2.2 AA scan. For a generated page, check the same things plus the recipe order. To compare screenshots, fix the browser, viewport, scale, theme, locale and motion settings, and wait for fonts and figures to load.
+`pnpm test` lints this file and checks that its component code matches the specimens; the stack website's tests run in a browser on the reference page and every library page: computed tokens in both themes, column and figure geometry at 320, 760, 761 and 1440px, the accent budget, keyboard behavior and an axe WCAG 2.2 AA scan. For a generated page, check the same things plus the recipe order. To compare screenshots, fix the browser, viewport, scale, theme, locale and motion settings, and wait for fonts and figures to load.

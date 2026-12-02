@@ -3,16 +3,77 @@
   "title": "Switch",
   "group": "inputs",
   "summary": "Turns a setting on or off immediately.",
-  "use": ["For settings that apply the moment they change."],
-  "anatomy": ["Label", "Optional description", "Track (ink when on)", "Thumb"],
-  "options": [
-    { "name": "checked", "values": [true, false], "default": false, "description": "Whether it is on." },
-    { "name": "label", "values": ["text"], "default": null, "description": "Required. Names the setting, not the state." },
-    { "name": "description", "values": ["text"], "default": null, "description": "One muted sentence." }
+  "use": [
+    "For settings that apply the moment they change."
   ],
-  "states": ["default", "hover", "focus", "on", "disabled"],
-  "tokens": ["ink", "canvas", "surface", "rule", "muted", "radius-pill", "target"],
-  "rules": ["The label goes before the switch; the switch sits at the end of the row.", "An inset track, filled with ink when on, under a raised knob."],
-  "accessibility": ["Exposed as a switch with its on or off state."],
-  "platforms": { "react": "Switch", "swift": "DSSwitch" }
+  "anatomy": [
+    "Label",
+    "Optional description",
+    "Track (ink when on)",
+    "Thumb"
+  ],
+  "options": [
+    {
+      "name": "checked",
+      "values": [
+        true,
+        false
+      ],
+      "default": false,
+      "description": "Whether it is on."
+    },
+    {
+      "name": "label",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "Required. Names the setting, not the state."
+    },
+    {
+      "name": "description",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "One muted sentence."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "description": "Track 36 by 22 or 44 by 26 px."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "on",
+    "disabled"
+  ],
+  "tokens": [
+    "ink",
+    "canvas",
+    "surface",
+    "rule",
+    "muted",
+    "radius-pill",
+    "target"
+  ],
+  "rules": [
+    "The label goes before the switch; the switch sits at the end of the row.",
+    "An inset track, filled with ink when on, under a raised knob.",
+    "The thumb is white in both themes, a hair above the track, and stretches while pressed."
+  ],
+  "accessibility": [
+    "Exposed as a switch with its on or off state."
+  ],
+  "platforms": {
+    "react": "Switch",
+    "swift": "DSSwitch"
+  }
 }

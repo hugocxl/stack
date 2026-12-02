@@ -1,0 +1,57 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "group": "navigation",
+  "summary": "A small panel of controls or details anchored to a button.",
+  "use": [
+    "Use for a few controls that belong to one button: filters, sharing, a color.",
+    "Use Menu for a list of actions, Dialog for a task that needs full attention."
+  ],
+  "anatomy": [
+    "Trigger button",
+    "Elevated panel with the lift, below or above it",
+    "Any content"
+  ],
+  "options": [
+    {
+      "name": "side",
+      "values": [
+        "bottom",
+        "top"
+      ],
+      "default": "bottom",
+      "description": "Where it opens."
+    },
+    {
+      "name": "align",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start",
+      "description": "Alignment to the trigger."
+    }
+  ],
+  "states": [
+    "closed",
+    "open"
+  ],
+  "tokens": [
+    "elevated",
+    "lift",
+    "rule",
+    "radius-media"
+  ],
+  "rules": [
+    "It closes on Escape, on a press outside, and returns focus to the trigger."
+  ],
+  "accessibility": [
+    "The panel is role=dialog with a label; the trigger has aria-expanded and aria-controls.",
+    "Focus moves to the first control inside."
+  ],
+  "platforms": {
+    "react": "Popover",
+    "swift": null
+  }
+}

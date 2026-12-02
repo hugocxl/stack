@@ -1,0 +1,49 @@
+{
+  "name": "radar-chart",
+  "title": "Radar chart",
+  "group": "instruments",
+  "summary": "Compares a few things across several qualities at once, as overlapping shapes on a web.",
+  "use": [
+    "Use for one to three profiles across three to eight qualities, such as plan features or skills."
+  ],
+  "anatomy": [
+    "Concentric hairline web and spokes",
+    "Axis names at the rim",
+    "A washed shape and a 2px outline per series",
+    "Tooltip per axis and legend"
+  ],
+  "options": [
+    {
+      "name": "max",
+      "values": [
+        "number"
+      ],
+      "default": "rounded largest value",
+      "description": "The value at the rim."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "blue",
+    "orange",
+    "purple"
+  ],
+  "rules": [
+    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "One axis only; no dual axes.",
+    "A legend for two or more series; text stays in ink and muted, never the series color."
+  ],
+  "accessibility": [
+    "The figure is labelled; a visually hidden table holds every value.",
+    "Hover shows a tooltip; the values never live only there."
+  ],
+  "platforms": {
+    "react": "RadarChart",
+    "swift": null
+  }
+}

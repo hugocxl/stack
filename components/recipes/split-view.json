@@ -1,0 +1,70 @@
+{
+  "name": "split-view",
+  "title": "Split view",
+  "group": "layout",
+  "summary": "Two panes and a divider people drag to share the space.",
+  "use": [
+    "Use for a list beside its detail, or code beside its preview."
+  ],
+  "anatomy": [
+    "Start pane",
+    "Hairline divider with a wide grab area",
+    "End pane"
+  ],
+  "options": [
+    {
+      "name": "orientation",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "description": "Side by side or stacked."
+    },
+    {
+      "name": "defaultSize",
+      "values": [
+        "number"
+      ],
+      "default": "40",
+      "description": "Start pane share in percent."
+    },
+    {
+      "name": "min",
+      "values": [
+        "number"
+      ],
+      "default": "15",
+      "description": "Smallest share."
+    },
+    {
+      "name": "max",
+      "values": [
+        "number"
+      ],
+      "default": "85",
+      "description": "Largest share."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover",
+    "dragging",
+    "focus"
+  ],
+  "tokens": [
+    "rule",
+    "accent",
+    "radius-media"
+  ],
+  "rules": [
+    "A double click on the divider restores the default size."
+  ],
+  "accessibility": [
+    "The divider is role=separator with aria-valuenow, focusable, and moves with the arrow keys (Shift for bigger steps)."
+  ],
+  "platforms": {
+    "react": "SplitView",
+    "swift": null
+  }
+}

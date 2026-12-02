@@ -1,0 +1,69 @@
+{
+  "name": "toggle-group",
+  "title": "Toggle group",
+  "group": "actions",
+  "summary": "A row of toggles in one frame: text alignment, view modes, formatting.",
+  "use": [
+    "Use for two to six related toggles that belong together.",
+    "type single allows one at a time, like alignment; multiple allows any, like bold and italic."
+  ],
+  "anatomy": [
+    "Hairline frame",
+    "Toggles side by side",
+    "Pressed toggles on a quiet fill"
+  ],
+  "options": [
+    {
+      "name": "type",
+      "values": [
+        "single",
+        "multiple"
+      ],
+      "default": "multiple",
+      "description": "How many may be on."
+    },
+    {
+      "name": "variant",
+      "values": [
+        "outline",
+        "ghost"
+      ],
+      "default": "outline",
+      "description": "The frame."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Toggle height."
+    }
+  ],
+  "states": [
+    "rest",
+    "pressed",
+    "focus",
+    "disabled"
+  ],
+  "tokens": [
+    "rule",
+    "ink",
+    "muted",
+    "radius-control"
+  ],
+  "rules": [
+    "Give the group a label.",
+    "Icons need words: as a visible label or as each toggle's label."
+  ],
+  "accessibility": [
+    "role=group with aria-label.",
+    "Arrow keys move focus between toggles; Tab leaves the group."
+  ],
+  "platforms": {
+    "react": "ToggleGroup",
+    "swift": null
+  }
+}

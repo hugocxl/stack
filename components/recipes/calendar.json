@@ -1,0 +1,89 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "group": "inputs",
+  "summary": "A month of days to pick one day or a range from.",
+  "use": [
+    "Use inline when the date is the task, such as booking.",
+    "Use DatePicker inside forms."
+  ],
+  "anatomy": [
+    "Month and year with previous and next buttons",
+    "Weekday initials",
+    "Six weeks of days; today marked with a dot",
+    "Chosen days in the action color, a range between on a quiet fill"
+  ],
+  "options": [
+    {
+      "name": "mode",
+      "values": [
+        "single",
+        "range"
+      ],
+      "default": "single",
+      "description": "One day, or a first and last day."
+    },
+    {
+      "name": "min",
+      "values": [
+        "Date"
+      ],
+      "default": "none",
+      "description": "Earliest day."
+    },
+    {
+      "name": "max",
+      "values": [
+        "Date"
+      ],
+      "default": "none",
+      "description": "Latest day."
+    },
+    {
+      "name": "weekStartsOn",
+      "values": [
+        "0",
+        "1"
+      ],
+      "default": "1",
+      "description": "Sunday or Monday."
+    },
+    {
+      "name": "locale",
+      "values": [
+        "string"
+      ],
+      "default": "reader's",
+      "description": "Month and weekday names."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover",
+    "today",
+    "selected",
+    "in range",
+    "disabled",
+    "outside month"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "faint",
+    "action",
+    "on-action",
+    "radius-control"
+  ],
+  "rules": [
+    "Days outside the month stay pickable, in faint ink.",
+    "Disabled days are struck through as well as dimmed."
+  ],
+  "accessibility": [
+    "role=grid with rows and gridcells; each day button is named by its full date.",
+    "Arrow keys move by day and week, Page keys by month, Shift+Page by year, Home and End to the week's ends."
+  ],
+  "platforms": {
+    "react": "Calendar",
+    "swift": null
+  }
+}

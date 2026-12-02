@@ -1,0 +1,71 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "group": "actions",
+  "summary": "A button that stays pressed until pressed again: bold, a filter, mute.",
+  "use": [
+    "Use for one on/off option that acts at once and reads as a button, such as Bold in a toolbar.",
+    "Use Switch for a setting in a list; use Checkbox in a form."
+  ],
+  "anatomy": [
+    "Rounded button, ghost or hairline",
+    "Optional icon from @hugocxl/icons",
+    "Optional words",
+    "Pressed state on a quiet fill"
+  ],
+  "options": [
+    {
+      "name": "variant",
+      "values": [
+        "ghost",
+        "outline"
+      ],
+      "default": "ghost",
+      "description": "Frame at rest."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "32, 40 or 44 px."
+    },
+    {
+      "name": "pressed",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Controlled state; use defaultPressed for uncontrolled."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover",
+    "pressed",
+    "focus",
+    "disabled"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "rule",
+    "radius-control",
+    "ease"
+  ],
+  "rules": [
+    "The label never changes with the state; aria-pressed says it.",
+    "Icon-only toggles take a label, shown as a tooltip."
+  ],
+  "accessibility": [
+    "Native button with aria-pressed.",
+    "Space and Enter toggle it."
+  ],
+  "platforms": {
+    "react": "Toggle",
+    "swift": null
+  }
+}

@@ -1,0 +1,41 @@
+---
+// Every stack page: the head, the stack bar (an island), the page content and the footer.
+// Everything visible comes from @hugocxl/components; this file only places it.
+import "@hugocxl/components/styles.css";
+import "../styles/site.css";
+import { themeScript } from "@hugocxl/components/react";
+import { StackBar, StackFooter, type ChromeProps } from "../chrome/Chrome";
+import { url } from "../lib/site";
+
+type Props = {
+  title: string;
+  description: string;
+  /** The page's address under /stack/, for the canonical link: "icons/browse.html". */
+  path: string;
+  section: ChromeProps["section"];
+  subnav?: ChromeProps["subnav"];
+  pageLink?: ChromeProps["pageLink"];
+};
+const { title, description, path, section, subnav, pageLink } = Astro.props;
+const base = url("").replace(/\/$/, "");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`https://hugocxl.github.io/stack/${path}`} />
+    <script is:inline set:html={themeScript} />
+  </head>
+  <body>
+    <div class="dsc-page" data-layout="plain">
+      <StackBar client:load base={base} section={section} subnav={subnav} pageLink={pageLink} />
+      <main>
+        <slot />
+      </main>
+      <StackFooter />
+    </div>
+  </body>
+</html>

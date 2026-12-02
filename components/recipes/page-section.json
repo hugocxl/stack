@@ -1,0 +1,57 @@
+{
+  "name": "page-section",
+  "title": "Page section",
+  "group": "blocks",
+  "summary": "A numbered section of a home page: a section head, then its content.",
+  "use": [
+    "Use for each numbered section of a library or product home."
+  ],
+  "anatomy": [
+    "SectionHead with index, title and description",
+    "Content",
+    "The section rhythm above it"
+  ],
+  "options": [
+    {
+      "name": "index",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "\"(01) Styles\"."
+    },
+    {
+      "name": "title",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "The headline; mute its second sentence."
+    },
+    {
+      "name": "description",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "One muted line."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "space-9",
+    "muted"
+  ],
+  "rules": [
+    "Number sections in order; end the page with a Closer."
+  ],
+  "accessibility": [
+    "The title is an h2; give the section an id for links."
+  ],
+  "platforms": {
+    "react": "PageSection",
+    "swift": null
+  }
+}

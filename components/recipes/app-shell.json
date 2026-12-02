@@ -1,0 +1,48 @@
+{
+  "name": "app-shell",
+  "title": "App shell",
+  "group": "layout",
+  "summary": "The frame of an app: a sidebar, a header bar and the content, divided by hairlines.",
+  "use": [
+    "Use for dashboards, editors and settings screens built from the components.",
+    "Use Page with a Masthead for websites."
+  ],
+  "anatomy": [
+    "Sidebar on the surface",
+    "Header bar with a sidebar toggle",
+    "Scrolling content"
+  ],
+  "options": [
+    {
+      "name": "defaultCollapsed",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Start with the sidebar as icons only."
+    }
+  ],
+  "states": [
+    "expanded",
+    "collapsed",
+    "phone drawer"
+  ],
+  "tokens": [
+    "rule",
+    "surface",
+    "canvas",
+    "radius-media"
+  ],
+  "rules": [
+    "On a phone the sidebar becomes a drawer over the content.",
+    "Panes meet at hairlines, with no gaps or shadows."
+  ],
+  "accessibility": [
+    "The toggle is labelled and has aria-expanded.",
+    "Choosing a link in the drawer closes it."
+  ],
+  "platforms": {
+    "react": "AppShell",
+    "swift": null
+  }
+}

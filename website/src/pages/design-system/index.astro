@@ -1,0 +1,12 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { DesignDoc } from "../../sections/design-system/DesignDoc";
+import { parseDoc } from "../../lib/markdown";
+import { read, url, versions } from "../../lib/site";
+const doc = parseDoc(read("design-system/DESIGN.md"));
+---
+<Stack title="@hugocxl/design-system" path="design-system/" section="design-system" pageLink={{ label: "DESIGN.md", href: url("design-system/DESIGN.md") }}
+  description="The @hugocxl design system: tokens, type, layout, page recipes and the components every page is built from, in light and dark."
+  subnav={{ name: "Design system", href: url("design-system/"), current: true, links: [{ label: "Colors", href: "#colors" }, { label: "Components", href: "#components" }, { label: "Recipes", href: "#page-recipes" }, { label: "Components library", href: url("components/") }] }}>
+  <DesignDoc client:load sections={doc.sections} version={versions.designSystem} />
+</Stack>

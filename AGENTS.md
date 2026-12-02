@@ -7,7 +7,9 @@ Monorepo of the `@hugocxl` brand (`brand/`, `@hugocxl/brand`) and libraries, Swi
 ```sh
 pnpm install                  # workspace install (never use npm at root)
 pnpm test                     # every package's tests
-pnpm build:site && pnpm check:site
+pnpm build:site && pnpm check:site   # the website, into _site/
+pnpm test:site                # browser tests on _site/ (Playwright)
+pnpm dev:site                 # the website at http://localhost:4330/stack/
 swift test                    # hugocxlStack Swift package
 ```
 
@@ -18,6 +20,7 @@ swift test                    # hugocxlStack Swift package
 - `.github/workflows/reusable-*.yml` and `templates/` are the single source of truth for all `hugocxl/*` repos. Keep inputs backward-compatible when editing them.
 - Each subpackage has its own `AGENTS.md` for package-specific commands and invariants; read it before changing that folder.
 - Never use bare `git stash` (it is shared across worktrees).
+- The website (`website/`, hugocxl.github.io/stack) is one Astro app that renders every library's pages from `@hugocxl/components`. Pages compose components only: when a page needs something the library lacks, add it to the library (recipe, React, example) rather than writing markup or CSS in the site. Islands (`client:*`) only where a page is interactive. The website is not a library, so it uses the workspace copies.
 
 ## Commits & Releases
 

@@ -1,0 +1,64 @@
+{
+  "name": "glyph-grid",
+  "title": "Glyph grid",
+  "group": "content",
+  "summary": "Icons or characters in square cells, each with its name, as in an icon browser or a specimen.",
+  "use": [
+    "Use for icon browsers, specimens and character sets."
+  ],
+  "anatomy": [
+    "Square cells on a fluid grid",
+    "The glyph at its size",
+    "The name, and an optional second line"
+  ],
+  "options": [
+    {
+      "name": "size",
+      "values": [
+        "16",
+        "24",
+        "32",
+        "48"
+      ],
+      "default": "24",
+      "description": "The glyph's size in pixels."
+    },
+    {
+      "name": "onSelect",
+      "values": [
+        "function"
+      ],
+      "default": "none",
+      "description": "Makes each cell a button."
+    },
+    {
+      "name": "hideNames",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "A compact specimen without names."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover",
+    "focus"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "faint",
+    "radius-control"
+  ],
+  "rules": [
+    "Names are the icon's real name, not a description."
+  ],
+  "accessibility": [
+    "Cells are named by the item; the grid by label."
+  ],
+  "platforms": {
+    "react": "GlyphGrid",
+    "swift": null
+  }
+}

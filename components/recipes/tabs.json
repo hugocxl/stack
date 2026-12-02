@@ -44,6 +44,24 @@
       ],
       "default": null,
       "description": "Names the tab list."
+    },
+    {
+      "name": "variant",
+      "values": [
+        "line",
+        "pill"
+      ],
+      "default": "line",
+      "description": "Underline on a hairline, or a raised pill in a rounded track."
+    },
+    {
+      "name": "orientation",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "description": "Tabs in a row, or in a column beside the panel."
     }
   ],
   "states": [

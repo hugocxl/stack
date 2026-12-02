@@ -1,0 +1,33 @@
+{
+  "name": "stack-website",
+  "private": true,
+  "description": "hugocxl.github.io/stack: every page of the stack, rendered statically with Astro from @hugocxl/components.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@hugocxl/components": "workspace:*",
+    "@hugocxl/icons": "workspace:*",
+    "@hugocxl/sounds": "workspace:*",
+    "@hugocxl/vectors": "workspace:*",
+    "astro": "^7.4.13",
+    "marked": "^15.0.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0",
+    "@playwright/test": "1.65.1",
+    "@axe-core/playwright": "4.14.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

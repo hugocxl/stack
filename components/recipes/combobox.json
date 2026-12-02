@@ -1,0 +1,74 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "group": "inputs",
+  "summary": "Picks one option from a long list by typing to filter it.",
+  "use": [
+    "Use for long lists people search rather than scan: countries, people, repositories.",
+    "Use Select for short lists, RadioGroup for two to six options worth reading."
+  ],
+  "anatomy": [
+    "Label",
+    "Rounded field with the typed query or the chosen option",
+    "Chevron button",
+    "Popover list of options, the chosen one checked",
+    "Help or error"
+  ],
+  "options": [
+    {
+      "name": "options",
+      "values": [
+        "ComboboxOption[]"
+      ],
+      "default": "[]",
+      "description": "value, label, optional description and icon."
+    },
+    {
+      "name": "empty",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "No matches.",
+      "description": "What the list says when nothing matches."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Field height."
+    }
+  ],
+  "states": [
+    "closed",
+    "open",
+    "filtered",
+    "empty",
+    "invalid",
+    "disabled"
+  ],
+  "tokens": [
+    "rule",
+    "elevated",
+    "lift",
+    "ink",
+    "muted",
+    "accent",
+    "radius-media"
+  ],
+  "rules": [
+    "Typing filters by label and description.",
+    "Choosing closes the list and returns focus to the field."
+  ],
+  "accessibility": [
+    "The input has role=combobox, aria-expanded, aria-controls and aria-activedescendant.",
+    "Arrow keys move through options, Enter chooses, Escape closes."
+  ],
+  "platforms": {
+    "react": "Combobox",
+    "swift": null
+  }
+}

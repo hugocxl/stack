@@ -1,0 +1,30 @@
+{
+  "name": "showcase",
+  "title": "Showcase",
+  "group": "layout",
+  "summary": "The 75rem frame every page shares: sections, tiles and closers sit inside it.",
+  "use": [
+    "Use once per home page, after the hero, around its numbered sections and closer."
+  ],
+  "anatomy": [
+    "A centred block 75rem wide"
+  ],
+  "options": [],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "wide",
+    "space-9"
+  ],
+  "rules": [
+    "Nothing on a page is wider or narrower than the frame, except full-bleed heroes."
+  ],
+  "accessibility": [
+    "A plain container; it adds no landmark."
+  ],
+  "platforms": {
+    "react": "Showcase",
+    "swift": null
+  }
+}

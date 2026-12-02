@@ -2,23 +2,71 @@
   "name": "hero-grid",
   "title": "Hero grid",
   "group": "blocks",
-  "summary": "A procedural halftone or geometric noise canvas behind a jumbo hero header, with named presets per page.",
+  "summary": "A moving generative grid behind a jumbo header, after gridplayground.com: layers of dots, bars, triangles and glyphs drift through a noise field.",
   "use": [
     "Use as the opening jumbo header of a showcase or library landing page.",
     "Pick one preset per page (halftone-fade, swiss-cross, pixel-matrix, radar-rings, editorial-grain) so each section has its own calm atmospheric texture."
   ],
   "anatomy": [
-    "Rounded surface container (24px radius, subtle hairline edge)",
-    "Full-bleed procedural canvas (aria-hidden) driven by 2D value noise and spatial fade",
-    "Foreground content slot (eyebrow, display headline, lead copy, pill actions)"
+    "Full-bleed band with a hairline below",
+    "Canvas of layered marks in ink, muted, faint and rule, drifting at about 30 frames a second",
+    "A mask that keeps the grid clear behind the words",
+    "Foreground content: eyebrow, display headline, subhead, actions, meta"
   ],
   "options": [
-    { "name": "preset", "values": ["halftone-fade", "swiss-cross", "pixel-matrix", "radar-rings", "editorial-grain"], "default": "halftone-fade", "description": "Procedural pattern and fade curve." },
-    { "name": "seed", "values": ["number"], "default": 74, "description": "Deterministic noise seed." },
-    { "name": "align", "values": ["start", "center"], "default": "start", "description": "Horizontal alignment of the foreground content." }
+    {
+      "name": "align",
+      "values": [
+        "start",
+        "center"
+      ],
+      "default": "start",
+      "description": "Horizontal alignment of the foreground content."
+    },
+    {
+      "name": "preset",
+      "values": [
+        "current",
+        "contour",
+        "bloom",
+        "halftone",
+        "weave",
+        "rings",
+        "signal",
+        "lattice"
+      ],
+      "default": "current",
+      "description": "The pattern: a system of layers drifting through a noise field. The first names (halftone-fade, swiss-cross, pixel-matrix, radar-rings, editorial-grain) still work."
+    },
+    {
+      "name": "layers",
+      "values": [
+        "GridLayer[]"
+      ],
+      "default": "none",
+      "description": "Your own layers instead of a preset: shape, noise mode, tone, size, gap, cut, scale, zone."
+    },
+    {
+      "name": "seed",
+      "values": [
+        "number"
+      ],
+      "default": "74",
+      "description": "Same seed, same pattern."
+    }
   ],
-  "states": ["animated", "reduced-motion (static frame)", "offscreen-paused"],
-  "tokens": ["surface", "edge", "ink", "radius-media", "space-6"],
+  "states": [
+    "animated",
+    "reduced-motion (static frame)",
+    "offscreen-paused"
+  ],
+  "tokens": [
+    "surface",
+    "edge",
+    "ink",
+    "radius-media",
+    "space-6"
+  ],
   "rules": [
     "The canvas is decorative and must keep aria-hidden=true.",
     "Respect prefers-reduced-motion by rendering a single static frame.",
@@ -28,5 +76,8 @@
     "Canvas carries aria-hidden=true so screen readers skip it.",
     "Low opacity keeps foreground text well above WCAG AA contrast in both themes."
   ],
-  "platforms": { "react": "HeroGrid", "swift": null }
+  "platforms": {
+    "react": "HeroGrid",
+    "swift": null
+  }
 }

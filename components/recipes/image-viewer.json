@@ -1,0 +1,56 @@
+{
+  "name": "image-viewer",
+  "title": "Image viewer",
+  "group": "content",
+  "summary": "Shows images full screen, one at a time, with arrows, swipe and a caption.",
+  "use": [
+    "Use to look at screenshots, photos or figures at full size from a grid of thumbnails."
+  ],
+  "anatomy": [
+    "Full-screen layer on the canvas",
+    "Count and close button",
+    "The image, contained",
+    "Caption",
+    "Previous and next buttons"
+  ],
+  "options": [
+    {
+      "name": "images",
+      "values": [
+        "ViewerImage[]"
+      ],
+      "default": "[]",
+      "description": "src, alt and an optional caption."
+    },
+    {
+      "name": "index",
+      "values": [
+        "number",
+        "null"
+      ],
+      "default": "null",
+      "description": "The image shown; null is closed."
+    }
+  ],
+  "states": [
+    "closed",
+    "open"
+  ],
+  "tokens": [
+    "canvas",
+    "ink",
+    "muted",
+    "radius-media"
+  ],
+  "rules": [
+    "Every image keeps real alt text.",
+    "It wraps from the last image to the first."
+  ],
+  "accessibility": [
+    "A modal dialog named by the count; Escape closes and arrow keys move between images."
+  ],
+  "platforms": {
+    "react": "ImageViewer",
+    "swift": null
+  }
+}

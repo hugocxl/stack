@@ -1,0 +1,87 @@
+{
+  "name": "number-field",
+  "title": "Number field",
+  "group": "inputs",
+  "summary": "A number with minus and plus buttons, for quantities, sizes and counts.",
+  "use": [
+    "Use for small whole or stepped numbers people adjust a little: seats, quantity, font size.",
+    "Use Slider when the position on a range matters more than the exact figure."
+  ],
+  "anatomy": [
+    "Label above",
+    "Rounded frame with minus, the value and plus",
+    "Optional unit inside the frame",
+    "Help or error below"
+  ],
+  "options": [
+    {
+      "name": "min",
+      "values": [
+        "number"
+      ],
+      "default": "none",
+      "description": "Lowest value."
+    },
+    {
+      "name": "max",
+      "values": [
+        "number"
+      ],
+      "default": "none",
+      "description": "Highest value."
+    },
+    {
+      "name": "step",
+      "values": [
+        "number"
+      ],
+      "default": "1",
+      "description": "Change per press."
+    },
+    {
+      "name": "unit",
+      "values": [
+        "string"
+      ],
+      "default": "none",
+      "description": "Unit after the value."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "Field height."
+    }
+  ],
+  "states": [
+    "rest",
+    "focus",
+    "invalid",
+    "at limit",
+    "disabled"
+  ],
+  "tokens": [
+    "rule",
+    "ink",
+    "muted",
+    "accent",
+    "error",
+    "target"
+  ],
+  "rules": [
+    "Typing is allowed; the value is clamped to the limits when the field loses focus.",
+    "The steppers are not in the tab order; the keys do the same work."
+  ],
+  "accessibility": [
+    "role=spinbutton with aria-valuenow, aria-valuemin and aria-valuemax.",
+    "Arrow keys step, Page keys step by ten, Home and End jump to the limits."
+  ],
+  "platforms": {
+    "react": "NumberField",
+    "swift": null
+  }
+}

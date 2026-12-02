@@ -1,0 +1,55 @@
+{
+  "name": "banner",
+  "title": "Banner",
+  "group": "feedback",
+  "summary": "One line across the top of a page or app about the whole product.",
+  "use": [
+    "Use for news that concerns everything on screen: an outage, a release, a trial ending.",
+    "Use Notice for a message about one task."
+  ],
+  "anatomy": [
+    "Full-width strip on the surface, hairline below",
+    "Status icon or dot",
+    "One sentence",
+    "Optional link and dismiss button"
+  ],
+  "options": [
+    {
+      "name": "tone",
+      "values": [
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "default": "neutral",
+      "description": "The mark."
+    }
+  ],
+  "states": [
+    "shown",
+    "dismissed"
+  ],
+  "tokens": [
+    "surface",
+    "rule",
+    "ink",
+    "accent",
+    "info",
+    "warning",
+    "error"
+  ],
+  "rules": [
+    "One banner at a time, above the masthead.",
+    "Keep it to one line on a laptop."
+  ],
+  "accessibility": [
+    "role=status, or alert for warnings and errors.",
+    "The dismiss button is labelled."
+  ],
+  "platforms": {
+    "react": "Banner",
+    "swift": null
+  }
+}

@@ -15,18 +15,6 @@
   ],
   "options": [
     {
-      "name": "tone",
-      "values": [
-        "neutral",
-        "success",
-        "warning",
-        "error",
-        "info"
-      ],
-      "default": "neutral",
-      "description": "The icon and its color."
-    },
-    {
       "name": "title",
       "values": [
         "ReactNode"
@@ -41,6 +29,19 @@
       ],
       "default": null,
       "description": "One ghost button, such as Undo."
+    },
+    {
+      "name": "tone",
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "error",
+        "info",
+        "loading"
+      ],
+      "default": "neutral",
+      "description": "The icon and its color; loading shows a spinner and stays until updated."
     }
   ],
   "states": [
@@ -60,7 +61,9 @@
   ],
   "rules": [
     "At most three on screen; newest last.",
-    "Errors stay until dismissed."
+    "Errors stay until dismissed.",
+    "useToast() returns show(toast) → id, with dismiss(id?), update(id, toast) and promise(promise, messages).",
+    "The region is named Notifications and centres on phones."
   ],
   "accessibility": [
     "Rendered in a polite live region; errors use role=alert."
