@@ -3,16 +3,75 @@
   "title": "Checkbox",
   "group": "inputs",
   "summary": "Turns one option on or off when the choice is applied later, as in a form.",
-  "use": ["For opt-ins and for picking several options from a list."],
-  "anatomy": ["Box (the action role when checked, with a check icon)", "Label", "Optional description"],
-  "options": [
-    { "name": "checked", "values": [true, false], "default": false, "description": "Whether it is on." },
-    { "name": "label", "values": ["text"], "default": null, "description": "Required." },
-    { "name": "description", "values": ["text"], "default": null, "description": "One muted sentence." }
+  "use": [
+    "For opt-ins and for picking several options from a list."
   ],
-  "states": ["default", "hover", "focus", "checked", "disabled"],
-  "tokens": ["action", "on-action", "ink", "muted", "radius-control", "target", "space-3"],
-  "rules": ["Use a switch instead when the change applies at once.", "Off, an inset well; on, a raised cap in the action role with the check."],
-  "accessibility": ["The whole row is the target and toggles with Space."],
-  "platforms": { "react": "Checkbox", "swift": "DSCheckbox" }
+  "anatomy": [
+    "Box (the action role when checked, with a check icon)",
+    "Label",
+    "Optional description"
+  ],
+  "options": [
+    {
+      "name": "checked",
+      "values": [
+        true,
+        false
+      ],
+      "default": false,
+      "description": "Whether it is on."
+    },
+    {
+      "name": "label",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "Required."
+    },
+    {
+      "name": "description",
+      "values": [
+        "text"
+      ],
+      "default": null,
+      "description": "One muted sentence."
+    },
+    {
+      "name": "indeterminate",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Some, not all, of the options below are on: a dash, and aria-checked=mixed."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "checked",
+    "disabled"
+  ],
+  "tokens": [
+    "action",
+    "on-action",
+    "ink",
+    "muted",
+    "radius-control",
+    "target",
+    "space-3"
+  ],
+  "rules": [
+    "Use a switch instead when the change applies at once.",
+    "Off, an inset well; on, a raised cap in the action role with the check.",
+    "The box is a rounded square (5px), never a circle: circles are for radios."
+  ],
+  "accessibility": [
+    "The whole row is the target and toggles with Space."
+  ],
+  "platforms": {
+    "react": "Checkbox",
+    "swift": "DSCheckbox"
+  }
 }

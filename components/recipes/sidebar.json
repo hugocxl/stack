@@ -1,0 +1,55 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "group": "navigation",
+  "summary": "An app's main navigation in a column: sections, nested groups and counts.",
+  "use": [
+    "Use for apps with more destinations than a masthead holds.",
+    "Use DocsShell's sidebar for documentation."
+  ],
+  "anatomy": [
+    "Optional header with the product or workspace",
+    "Sections with muted titles",
+    "Items with an icon, a label and an optional count",
+    "Nested items under a chevron",
+    "Optional footer with the account"
+  ],
+  "options": [
+    {
+      "name": "collapsed",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Icons only, labels as tooltips."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover",
+    "current",
+    "open group",
+    "collapsed"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "faint",
+    "surface",
+    "rule",
+    "radius-control",
+    "size-small"
+  ],
+  "rules": [
+    "One current item, marked in ink on a quiet fill.",
+    "Counts are muted numbers, never colored badges."
+  ],
+  "accessibility": [
+    "A nav landmark with a label; the current item has aria-current=page.",
+    "Groups are buttons with aria-expanded."
+  ],
+  "platforms": {
+    "react": "Sidebar",
+    "swift": null
+  }
+}

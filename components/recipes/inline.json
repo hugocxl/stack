@@ -1,0 +1,73 @@
+{
+  "name": "inline",
+  "title": "Inline",
+  "group": "layout",
+  "summary": "Things side by side that wrap onto the next line: buttons, badges, avatars.",
+  "use": [
+    "Use for a row of related controls or labels.",
+    "Use Stack for a column and Columns for a grid."
+  ],
+  "anatomy": [
+    "A flex row that wraps",
+    "Space steps across and down"
+  ],
+  "options": [
+    {
+      "name": "gap",
+      "values": [
+        "1-8"
+      ],
+      "default": "3",
+      "description": "A space step."
+    },
+    {
+      "name": "align",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "baseline",
+        "stretch"
+      ],
+      "default": "center",
+      "description": "Cross-axis alignment."
+    },
+    {
+      "name": "justify",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "between"
+      ],
+      "default": "start",
+      "description": "Main-axis distribution."
+    },
+    {
+      "name": "nowrap",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Keep one line."
+    }
+  ],
+  "states": [
+    "wrapped",
+    "single line"
+  ],
+  "tokens": [
+    "space-3",
+    "space-5"
+  ],
+  "rules": [
+    "Spacing comes from the space steps only."
+  ],
+  "accessibility": [
+    "Order in the DOM is the reading order."
+  ],
+  "platforms": {
+    "react": "Inline",
+    "swift": null
+  }
+}

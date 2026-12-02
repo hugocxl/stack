@@ -1,0 +1,68 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert dialog",
+  "group": "feedback",
+  "summary": "Interrupts to confirm a choice that is hard to undo.",
+  "use": [
+    "Use before deleting, discarding or ending something that cannot be brought back.",
+    "Use Dialog for tasks; never use an alert dialog for information alone."
+  ],
+  "anatomy": [
+    "Modal card above a dimmed veil",
+    "Optional icon",
+    "Title as a question",
+    "One muted sentence on the consequence",
+    "Cancel and the confirming button, named by what it does"
+  ],
+  "options": [
+    {
+      "name": "destructive",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "The confirming button is red."
+    },
+    {
+      "name": "busy",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "A spinner while the action runs."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "sm",
+      "description": "Width."
+    }
+  ],
+  "states": [
+    "open",
+    "busy"
+  ],
+  "tokens": [
+    "elevated",
+    "lift",
+    "error",
+    "ink",
+    "muted",
+    "radius-media"
+  ],
+  "rules": [
+    "A press on the veil does nothing: the choice must be made.",
+    "The confirming button says what happens, never OK or Yes."
+  ],
+  "accessibility": [
+    "role=alertdialog with aria-labelledby and aria-describedby.",
+    "Focus starts on Cancel; Escape cancels; focus returns to the opener."
+  ],
+  "platforms": {
+    "react": "AlertDialog",
+    "swift": null
+  }
+}

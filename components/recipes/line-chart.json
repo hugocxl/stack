@@ -1,0 +1,62 @@
+{
+  "name": "line-chart",
+  "title": "Line chart",
+  "group": "instruments",
+  "summary": "Change over time for one to four series, with a crosshair that reads every value at a point.",
+  "use": [
+    "Use for trends over continuous time: visits per day, latency per hour.",
+    "Use BarChart for amounts across categories."
+  ],
+  "anatomy": [
+    "Hairline grid and muted axis labels",
+    "2px lines with round joins",
+    "Crosshair and dots on hover",
+    "Tooltip",
+    "Legend for two or more series"
+  ],
+  "options": [
+    {
+      "name": "curve",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Smooth curves instead of straight segments."
+    },
+    {
+      "name": "height",
+      "values": [
+        "number"
+      ],
+      "default": "240",
+      "description": "Plot height."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "blue",
+    "orange",
+    "purple",
+    "green",
+    "elevated",
+    "lift"
+  ],
+  "rules": [
+    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "One axis only; no dual axes.",
+    "A legend for two or more series; text stays in ink and muted, never the series color."
+  ],
+  "accessibility": [
+    "The figure is labelled; a visually hidden table holds every value.",
+    "Hover shows a tooltip; the values never live only there."
+  ],
+  "platforms": {
+    "react": "LineChart",
+    "swift": null
+  }
+}

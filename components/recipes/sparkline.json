@@ -1,0 +1,49 @@
+{
+  "name": "sparkline",
+  "title": "Sparkline",
+  "group": "instruments",
+  "summary": "A trend in a word's space: the shape and the latest point, beside a figure.",
+  "use": [
+    "Use beside a number in a stat, a table row or a card, where the trend matters more than values."
+  ],
+  "anatomy": [
+    "1.5px line",
+    "Optional wash",
+    "Dot on the latest value"
+  ],
+  "options": [
+    {
+      "name": "area",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "A wash under the line."
+    },
+    {
+      "name": "showEnd",
+      "values": [
+        "boolean"
+      ],
+      "default": "true",
+      "description": "Dot on the last value."
+    }
+  ],
+  "states": [
+    "rest"
+  ],
+  "tokens": [
+    "blue"
+  ],
+  "rules": [
+    "No axes or labels: the figure beside it carries the value.",
+    "Its label says what it shows and which way it goes."
+  ],
+  "accessibility": [
+    "role=img with a label such as 'Requests, last 24 hours, rising'."
+  ],
+  "platforms": {
+    "react": "Sparkline",
+    "swift": null
+  }
+}

@@ -24,10 +24,20 @@
       "name": "side",
       "values": [
         "top",
-        "bottom"
+        "bottom",
+        "start",
+        "end"
       ],
       "default": "top",
-      "description": "Where it opens."
+      "description": "Where it shows."
+    },
+    {
+      "name": "delay",
+      "values": [
+        "number"
+      ],
+      "default": "300",
+      "description": "Milliseconds before it shows; 0 for toolbars."
     }
   ],
   "states": [
@@ -44,7 +54,8 @@
     "ease"
   ],
   "rules": [
-    "A few words; no links or buttons inside."
+    "A few words; no links or buttons inside.",
+    "Escape hides it while focus stays on the control."
   ],
   "accessibility": [
     "The trigger is described by the tooltip through aria-describedby.",

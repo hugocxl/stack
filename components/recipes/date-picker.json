@@ -1,0 +1,62 @@
+{
+  "name": "date-picker",
+  "title": "Date picker",
+  "group": "inputs",
+  "summary": "A field that opens a calendar to pick a day or a range.",
+  "use": [
+    "Use in forms for one date or a span, such as a due date or a stay.",
+    "For dates people know by heart, such as a birthday, use three text fields instead."
+  ],
+  "anatomy": [
+    "Label",
+    "Field-shaped button with the date and a calendar icon",
+    "Popover with the Calendar",
+    "Help or error"
+  ],
+  "options": [
+    {
+      "name": "mode",
+      "values": [
+        "single",
+        "range"
+      ],
+      "default": "single",
+      "description": "One day or a range."
+    },
+    {
+      "name": "format",
+      "values": [
+        "Intl.DateTimeFormatOptions"
+      ],
+      "default": "day month year",
+      "description": "How the date reads in the field."
+    }
+  ],
+  "states": [
+    "empty",
+    "chosen",
+    "open",
+    "invalid",
+    "disabled"
+  ],
+  "tokens": [
+    "rule",
+    "elevated",
+    "lift",
+    "ink",
+    "muted",
+    "faint",
+    "radius-media"
+  ],
+  "rules": [
+    "The popover closes when the choice is complete and focus returns to the field."
+  ],
+  "accessibility": [
+    "The trigger has aria-haspopup=dialog and aria-expanded; the popover is a dialog named by the label.",
+    "Focus moves to the chosen day, or today, when it opens."
+  ],
+  "platforms": {
+    "react": "DatePicker",
+    "swift": null
+  }
+}

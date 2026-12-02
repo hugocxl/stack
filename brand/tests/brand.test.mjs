@@ -6,7 +6,8 @@ import { readFileSync, existsSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const brand = read('BRAND.md');
 const skill = read('skills/brand/SKILL.md');
-const site = read('website/index.html');
+// The brand page lives in the stack website, built from @hugocxl/components.
+const site = read('../website/src/pages/brand/index.astro');
 const pkg = JSON.parse(read('package.json'));
 const sections = [...brand.matchAll(/^## (.+)$/gm)].map(match => match[1]);
 const pillars = [...brand.matchAll(/^\| (\d\d) \| ([A-Z][a-z]+) \|/gm)].map(match => match[2]);
@@ -37,7 +38,7 @@ test('the brand points to the design system instead of repeating its tokens', ()
 test('the voice practises what it preaches', () => {
   const avoid = brand.match(/### Words to avoid\n\n(.+)/)[1].match(/\*(.+?)\*/)[1].split(', ');
   assert.ok(avoid.length >= 10);
-  const body = [brand.replace(/### Words to avoid[\s\S]*?\n## /, '\n## ').replace(/\| Write \| Not \|[\s\S]*?\n\n/, ''), skill.replace(/\(revolutionary[^)]*\)/, ''), site.replace(/<table[\s\S]*?<\/table>/g, '').replace(/Never: [^<]*/, '')].join('\n');
+  const body = [brand.replace(/### Words to avoid[\s\S]*?\n## /, '\n## ').replace(/\| Write \| Not \|[\s\S]*?\n\n/, ''), skill.replace(/\(revolutionary[^)]*\)/, ''), site.replace(/<Table[\s\S]*?\/>/g, '').replace(/Never: [^<]*/, '')].join('\n');
   for (const word of avoid) assert.doesNotMatch(body, new RegExp(`\\b${word}\\b`, 'i'), `"${word}" is on the avoid list`);
   assert.doesNotMatch(body.replace(/<[^>]+>/g, ''), /\w!(\s|$)/, 'no exclamation marks');
 });
@@ -48,13 +49,9 @@ test('the skill and the package ship what they point to', () => {
   assert.equal(pkg.exports['./BRAND.md'], './BRAND.md');
 });
 
-test('the website follows the stack: navigation, sound switch and only stack artwork', () => {
-  const masthead = site.match(/<header class="ds-masthead">[\s\S]*?<\/header>/)[0];
-  const hrefs = [...masthead.matchAll(/<a[^>]* href="([^"]+)"/g)].map(match => match[1]);
-  for (const section of ['../', '../design-system/', '../icons/', '../vectors/', '../sounds/', '../brand/']) assert.ok(hrefs.includes(section), `the masthead reaches ${section}`);
-  assert.match(masthead, /<a href="..\/brand\/" aria-current="page">\{\{icon fingerprint\}\}Brand<\/a>/);
-  assert.match(site, /<button class="ds-sound" type="button" data-ds-sound aria-label="Sound" aria-pressed="true">\{\{icon volume\}\}\{\{icon volume-off\}\}<\/button>/);
-  assert.match(site, /<script type="module" src="\.\.\/design-system\/system\/sounds\.js"><\/script>/);
-  assert.doesNotMatch(site.replace(/\{\{(icon|vector) [\w-]+\}\}/g, ''), /<svg|<img/);
-  assert.ok((site.match(/\{\{vector [\w-]+\}\}/g) ?? []).length >= 1, 'the page has a figure');
+test('the website page is built from the stack: its components, vectors and no raw artwork', () => {
+  assert.match(site, /section="brand"/, 'the stack bar marks Brand as current');
+  assert.match(site, /from "@hugocxl\/components\/react"/);
+  assert.doesNotMatch(site, /<svg|<img|class="ds-/, 'no hand-written artwork or design-system markup');
+  assert.ok((site.match(/from "@hugocxl\/vectors\/react\/[\w-]+"/g) ?? []).length >= 1, 'the page has a figure');
 });

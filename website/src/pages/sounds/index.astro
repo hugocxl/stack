@@ -1,0 +1,38 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { BentoGrid, BentoTile, Closer, CodeBlock, Hero, HeroGrid, Meta, Muted, PageSection, Showcase } from "@hugocxl/components/react";
+import { SoundPads } from "../../sections/sounds/Players";
+import { facts, features, meta, pads, tactile, titles } from "../../content/sounds";
+import { url } from "../../lib/site";
+import { subnav } from "./_subnav";
+const base = url("").replace(/\/$/, "");
+---
+<Stack title="@hugocxl/sounds" path="sounds/" section="sounds" subnav={subnav("home")} description={`@hugocxl/sounds is a free set of ${facts.count} multi-sampled tactile button and switch recordings for the web and Swift.`}>
+  <HeroGrid client:visible preset="rings" seed={55}>
+    <Hero eyebrow="@hugocxl/sounds" accent="feel alive." subhead={`${facts.count} professionally recorded, multi-sampled clicks, keys, switches and toggles from Josh W. Comeau's Button Sounds, for the web and Swift.`}
+      primary={{ label: `Listen to all ${facts.count} sounds`, href: url("sounds/listen.html") }} secondary={{ label: "Read the docs", href: url("sounds/docs.html") }}>Real clicks that make every press</Hero>
+    <Meta items={meta} />
+  </HeroGrid>
+  <Showcase>
+    <PageSection id="try" index="(01) Try it" title={titles.try} description="Each press picks a different recording of the same switch, so the tenth click sounds as real as the first.">
+      <BentoGrid>
+        <BentoTile span={8} label="Fig. 01 / Tactile feedback" meta="4 to 8 samples per sound" visual={tactile} />
+        <BentoTile span={4} label="Pads" meta="Press and release">
+          <SoundPads client:visible base={base} pads={pads} />
+        </BentoTile>
+      </BentoGrid>
+    </PageSection>
+    <PageSection id="features" index="(02) Features" title={titles.features}>
+      <BentoGrid>{features.map((tile) => <BentoTile {...tile} />)}</BentoGrid>
+    </PageSection>
+    <PageSection id="install" index="(03) Install" title="Wire an interface in a few lines.">
+      <p class="dsc-prose">The <a href={url("sounds/docs.html")}>docs</a> show every call. <Muted>All audio is from <a href="https://buttons.joshwcomeau.com/">Button Sounds</a> by Josh W. Comeau; see <a href={url("sounds/docs.html#credits-and-license")}>credits and license</a>.</Muted></p>
+      <CodeBlock client:visible code="npm install @hugocxl/sounds" />
+    </PageSection>
+    <Closer index="(04) Next" title="Confirm what the hand did." description="A sound answers a press, a switch or a result. Links that navigate stay silent." links={[
+      { title: "Listen to every sound", description: "Press, release and download", href: url("sounds/listen.html") },
+      { title: "Read the docs", description: "JavaScript, React and Swift", href: url("sounds/docs.html") },
+      { title: "Design system", description: "Which sound goes with which control", href: url("design-system/#icons-vectors-and-sounds") },
+    ]} />
+  </Showcase>
+</Stack>

@@ -1,0 +1,48 @@
+{
+  "name": "area-chart",
+  "title": "Area chart",
+  "group": "instruments",
+  "summary": "Volume over time: a line chart with a wash under each line, stacked when the parts make a whole.",
+  "use": [
+    "Use when the amount under the line matters, or to show parts of a total over time."
+  ],
+  "anatomy": [
+    "Line chart anatomy",
+    "A wash of the series color under each line"
+  ],
+  "options": [
+    {
+      "name": "stacked",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Stack the areas so the top line is the total."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "blue",
+    "orange",
+    "purple",
+    "green"
+  ],
+  "rules": [
+    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "One axis only; no dual axes.",
+    "A legend for two or more series; text stays in ink and muted, never the series color."
+  ],
+  "accessibility": [
+    "The figure is labelled; a visually hidden table holds every value.",
+    "Hover shows a tooltip; the values never live only there."
+  ],
+  "platforms": {
+    "react": "AreaChart",
+    "swift": null
+  }
+}

@@ -31,7 +31,7 @@ for (const { file, recipe } of recipes) {
 
 // 2. React
 const react = await import(pathToFileURL(join(root, "packages/components/dist/react/index.js")).href);
-const helpers = new Set(["ButtonGroup", "ReadoutGrid", "Muted", "Accent", "useTheme", "themeScript", "cx", "Statement", "BentoTile", "AvatarGroup", "ToastProvider", "useToast"]);
+const helpers = new Set(["mountGrid", "gridPresets", "MessageList", "ButtonGroup", "ReadoutGrid", "Muted", "Accent", "useTheme", "themeScript", "cx", "Statement", "BentoTile", "AvatarGroup", "ToastProvider", "useToast"]);
 const reactNames = new Set(recipes.map(({ recipe }) => recipe.platforms.react).filter(Boolean));
 for (const name of reactNames) if (!(name in react)) problems.push(`React: ${name} is not exported`);
 for (const name of Object.keys(react)) {
@@ -39,7 +39,7 @@ for (const name of Object.keys(react)) {
 }
 
 // 3. Website (every web recipe has live examples)
-const examples = readFileSync(join(root, "website/examples.tsx"), "utf8");
+const examples = ["website/examples.tsx", "website/examples-more.tsx"].map((file) => readFileSync(join(root, file), "utf8")).join("\n");
 for (const { recipe } of recipes) {
   if (!recipe.platforms.react) continue;
   const start = examples.search(new RegExp(`^  "?${recipe.name}"?: \\{`, "m"));

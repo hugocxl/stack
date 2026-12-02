@@ -1,0 +1,50 @@
+{
+  "name": "stack-layout",
+  "title": "Stack",
+  "group": "layout",
+  "summary": "Things one under another at one space step.",
+  "use": [
+    "Use to stack fields, cards or sections inside a panel."
+  ],
+  "anatomy": [
+    "A flex column",
+    "One space step between children"
+  ],
+  "options": [
+    {
+      "name": "gap",
+      "values": [
+        "1-8"
+      ],
+      "default": "5",
+      "description": "A space step."
+    },
+    {
+      "name": "align",
+      "values": [
+        "stretch",
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "stretch",
+      "description": "Cross-axis alignment."
+    }
+  ],
+  "states": [
+    "default"
+  ],
+  "tokens": [
+    "space-5"
+  ],
+  "rules": [
+    "One gap per stack; nest stacks for a second rhythm."
+  ],
+  "accessibility": [
+    "Order in the DOM is the reading order."
+  ],
+  "platforms": {
+    "react": "Stack",
+    "swift": null
+  }
+}

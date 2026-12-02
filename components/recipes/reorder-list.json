@@ -1,0 +1,49 @@
+{
+  "name": "reorder-list",
+  "title": "Reorder list",
+  "group": "content",
+  "summary": "A list people put in order by dragging the grip, or with the keyboard.",
+  "use": [
+    "Use for short lists where order matters: steps, priorities, a playlist."
+  ],
+  "anatomy": [
+    "Rows between hairlines",
+    "Grip handle",
+    "Label and optional description",
+    "Position number"
+  ],
+  "options": [
+    {
+      "name": "items",
+      "values": [
+        "ReorderItem[]"
+      ],
+      "default": "[]",
+      "description": "id, label, optional description and icon."
+    }
+  ],
+  "states": [
+    "rest",
+    "grabbed",
+    "dragging"
+  ],
+  "tokens": [
+    "rule",
+    "canvas",
+    "lift",
+    "faint",
+    "ink",
+    "muted"
+  ],
+  "rules": [
+    "Order changes as soon as a row moves; there is no separate save."
+  ],
+  "accessibility": [
+    "Each grip is a button: Space grabs, the arrow keys move, Space drops, Escape cancels.",
+    "Moves are announced with the new position."
+  ],
+  "platforms": {
+    "react": "ReorderList",
+    "swift": null
+  }
+}

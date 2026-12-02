@@ -30,6 +30,7 @@ Requires Node 22+, `pnpm` (pinned in `package.json`), Python 3.12 (for icon/vect
 pnpm install
 pnpm test
 pnpm build:site && pnpm check:site
+pnpm test:site
 swift test
 ```
 

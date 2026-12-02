@@ -1,0 +1,31 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { DocsShell, Meta, Muted, Section, Title } from "@hugocxl/components/react";
+import { Haptics, SoundList, TypingField } from "../../sections/sounds/Players";
+import { facts, haptics, sections } from "../../content/sounds";
+import { url } from "../../lib/site";
+import { subnav } from "./_subnav";
+const base = url("").replace(/\/$/, "");
+---
+<Stack title="Listen · @hugocxl/sounds" path="sounds/listen.html" section="sounds" subnav={subnav("listen")} description={`Play all ${facts.count} @hugocxl/sounds recordings and ${facts.haptics} haptics, try them while typing, and download any MP3 sprite.`}>
+  <DocsShell className="dsc-opening" sidebar={[{ title: "Sounds", items: [...sections.map((s, i) => ({ label: s.heading, href: `#${s.group}`, active: i === 0 })), { label: "Haptics", href: "#haptics" }, { label: "Typing", href: "#typing" }] }]}>
+    <Title byline="Every sound, on press and release">Listen</Title>
+    <Meta items={[`${facts.count} sounds`, `${facts.haptics} haptics`]} />
+    <Section>
+      <p>Press and release any sound to hear both sides of the switch. <Muted>Each click picks a different recorded sample from the sprite, and every MP3 is downloadable directly.</Muted></p>
+    </Section>
+    {sections.map((section) => (
+      <Section id={section.group} heading={section.heading}>
+        <SoundList client:visible base={base} sounds={section.sounds} start={section.start} />
+      </Section>
+    ))}
+    <Section id="haptics" heading="Haptics">
+      <p>Each iOS-style haptic plays its mapped recording, and vibrates on devices that can. <Muted>Use them when you think in feedback rather than in sounds.</Muted></p>
+      <Haptics client:visible base={base} kinds={haptics} />
+    </Section>
+    <Section id="typing" heading="Typing">
+      <p>Keys play <code>hi75-soft</code>, Space plays <code>hi75-space</code>, Enter and Backspace play <code>halo-shift</code>, and every key plays its matching release on <code>keyup</code>.</p>
+      <TypingField client:visible base={base} />
+    </Section>
+  </DocsShell>
+</Stack>

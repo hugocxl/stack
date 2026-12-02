@@ -1,0 +1,12 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { DocBody } from "../../sections/DocBody";
+import { parseDoc } from "../../lib/markdown";
+import { read } from "../../lib/site";
+import { subnav } from "./_subnav";
+const source = "https://github.com/hugocxl/stack/blob/main/vectors";
+const doc = parseDoc(read("vectors/docs/USAGE.md"), (href) => href.replace(/^\.\.\/(.+)$/, `${source}/$1`));
+---
+<Stack title="Docs · @hugocxl/vectors" path="vectors/docs.html" section="vectors" subnav={subnav("docs")} description="Install and use @hugocxl/vectors on the web, in React and React Native, and in SwiftUI, UIKit and AppKit.">
+  <DocBody client:visible title={doc.title} sections={doc.sections} />
+</Stack>

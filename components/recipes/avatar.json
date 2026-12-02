@@ -30,16 +30,6 @@
       "description": "Their photo."
     },
     {
-      "name": "size",
-      "values": [
-        "small",
-        "regular",
-        "large"
-      ],
-      "default": "regular",
-      "description": "28, 36 or 56px."
-    },
-    {
       "name": "status",
       "values": [
         "success",
@@ -50,6 +40,18 @@
       ],
       "default": null,
       "description": "A presence dot."
+    },
+    {
+      "name": "size",
+      "values": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "md",
+      "description": "24, 28, 36, 56 or 72 px. small, regular and large still work."
     }
   ],
   "states": [
@@ -67,7 +69,8 @@
   ],
   "rules": [
     "Never a stock, generated or placeholder face; initials instead.",
-    "Initials are never colored."
+    "Initials are never colored.",
+    "A broken image falls back to the initials."
   ],
   "accessibility": [
     "role=img with the person's name as its label."

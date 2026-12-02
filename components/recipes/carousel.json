@@ -1,0 +1,50 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "group": "content",
+  "summary": "A row of slides people swipe or step through, with snap points, arrows and dots.",
+  "use": [
+    "Use for a few related things of equal weight people browse: features, screenshots, testimonials.",
+    "Never auto-play, and never hide something essential on a later slide."
+  ],
+  "anatomy": [
+    "Scrolling track with snap points",
+    "One or more slides in view, a peek of the next on phones",
+    "Page dots and previous and next buttons"
+  ],
+  "options": [
+    {
+      "name": "perView",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "default": "1",
+      "description": "Slides in view on a wide screen."
+    }
+  ],
+  "states": [
+    "first",
+    "middle",
+    "last"
+  ],
+  "tokens": [
+    "space-4",
+    "radius-media",
+    "ink",
+    "rule"
+  ],
+  "rules": [
+    "Scrolling is native, so trackpads, touch and keyboards work as people expect."
+  ],
+  "accessibility": [
+    "A labelled region with aria-roledescription=carousel; each slide is a group named 'n of m'.",
+    "The track is focusable and scrolls with the arrow keys."
+  ],
+  "platforms": {
+    "react": "Carousel",
+    "swift": null
+  }
+}

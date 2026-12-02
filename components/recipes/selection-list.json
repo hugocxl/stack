@@ -1,0 +1,48 @@
+{
+  "name": "selection-list",
+  "title": "Selection list",
+  "group": "content",
+  "summary": "Rows people pick several of, each with a checkbox; Shift-click picks a run.",
+  "use": [
+    "Use for picking several items from a list to act on them, often with an ActionBar."
+  ],
+  "anatomy": [
+    "Optional select-all row with a count",
+    "Rows with a checkbox, an optional icon, a label, a description and a trailing meta",
+    "Selected rows on a quiet fill"
+  ],
+  "options": [
+    {
+      "name": "selectAll",
+      "values": [
+        "boolean"
+      ],
+      "default": "true",
+      "description": "Shows the select-all row."
+    }
+  ],
+  "states": [
+    "none",
+    "some",
+    "all",
+    "row selected",
+    "row disabled"
+  ],
+  "tokens": [
+    "rule",
+    "action",
+    "on-action",
+    "ink",
+    "muted"
+  ],
+  "rules": [
+    "The select-all box shows a dash when some, not all, are selected."
+  ],
+  "accessibility": [
+    "Native checkboxes inside labels; the select-all box is aria-checked=mixed when partial."
+  ],
+  "platforms": {
+    "react": "SelectionList",
+    "swift": null
+  }
+}

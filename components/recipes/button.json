@@ -3,19 +3,139 @@
   "title": "Button",
   "group": "actions",
   "summary": "Starts an action. The primary button is the one filled action on a view, in the action role.",
-  "use": ["primary for the main action of a view, at most one.", "secondary for the other actions next to it.", "ghost for quiet actions in toolbars and lists."],
-  "anatomy": ["Container", "Optional leading icon", "Label"],
-  "options": [
-    { "name": "variant", "values": ["primary", "secondary", "ghost"], "default": "primary", "description": "How much the action stands out." },
-    { "name": "icon", "values": ["any icon from @hugocxl/icons"], "default": null, "description": "Goes before the label." },
-    { "name": "fullWidth", "values": [true, false], "default": false, "description": "Fill the container, for forms and narrow screens." },
-    { "name": "disabled", "values": [true, false], "default": false, "description": "Shown at 40% opacity and ignores input." },
-    { "name": "href", "values": ["URL"], "default": null, "description": "Web only: renders a link that looks like a button." },
-    { "name": "destructive", "values": [true, false], "default": false, "description": "An action that removes or discards: its words take the error role, on a hairline." }
+  "use": [
+    "primary for the main action of a view, at most one.",
+    "secondary for the other actions next to it.",
+    "ghost for quiet actions in toolbars and lists."
   ],
-  "states": ["default", "hover", "pressed", "focus", "disabled"],
-  "tokens": ["action", "on-action", "ink", "muted", "rule", "surface", "radius-control", "target", "size-control", "space-2", "space-4"],
-  "rules": ["One primary button per view.", "Labels are a verb or a verb and a noun, in sentence case.", "Pressed scales to 96% unless the reader prefers reduced motion.", "A destructive action is never the filled button; its words take the error role.", "Primary and secondary are raised caps that sink when pressed; ghost is flat until pressed."],
-  "accessibility": ["At least 44 × 44pt.", "Focus shows a 2px accent outline."],
-  "platforms": { "react": "Button", "swift": "DSButton" }
+  "anatomy": [
+    "Container",
+    "Optional leading icon",
+    "Label"
+  ],
+  "options": [
+    {
+      "name": "icon",
+      "values": [
+        "any icon from @hugocxl/icons"
+      ],
+      "default": null,
+      "description": "Goes before the label."
+    },
+    {
+      "name": "fullWidth",
+      "values": [
+        true,
+        false
+      ],
+      "default": false,
+      "description": "Fill the container, for forms and narrow screens."
+    },
+    {
+      "name": "disabled",
+      "values": [
+        true,
+        false
+      ],
+      "default": false,
+      "description": "Shown at 40% opacity and ignores input."
+    },
+    {
+      "name": "href",
+      "values": [
+        "URL"
+      ],
+      "default": null,
+      "description": "Web only: renders a link that looks like a button."
+    },
+    {
+      "name": "destructive",
+      "values": [
+        true,
+        false
+      ],
+      "default": false,
+      "description": "An action that removes or discards: its words take the error role, on a hairline."
+    },
+    {
+      "name": "variant",
+      "values": [
+        "primary",
+        "secondary",
+        "outline",
+        "tinted",
+        "ghost",
+        "plain",
+        "destructive",
+        "link"
+      ],
+      "default": "primary",
+      "description": "Emphasis: one primary per view; destructive for deleting; link reads inline."
+    },
+    {
+      "name": "size",
+      "values": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "md",
+      "description": "28, 32, 40, 44 or 52 px; lg sits beside fields."
+    },
+    {
+      "name": "loading",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "A spinner in place of the icon; presses are blocked."
+    },
+    {
+      "name": "iconEnd",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "An icon after the words, such as an arrow."
+    }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "pressed",
+    "focus",
+    "disabled"
+  ],
+  "tokens": [
+    "action",
+    "on-action",
+    "ink",
+    "muted",
+    "rule",
+    "surface",
+    "radius-control",
+    "target",
+    "size-control",
+    "space-2",
+    "space-4"
+  ],
+  "rules": [
+    "One primary button per view.",
+    "Labels are a verb or a verb and a noun, in sentence case.",
+    "Pressed scales to 96% unless the reader prefers reduced motion.",
+    "A destructive action is never the filled button; its words take the error role.",
+    "Primary and secondary are raised caps that sink when pressed; ghost is flat until pressed.",
+    "Press scales to 96% on a 200 ms spring; plain and link do not move.",
+    "Disabled is 50% opacity and out of the pointer path."
+  ],
+  "accessibility": [
+    "At least 44 × 44pt.",
+    "Focus shows a 2px accent outline."
+  ],
+  "platforms": {
+    "react": "Button",
+    "swift": "DSButton"
+  }
 }

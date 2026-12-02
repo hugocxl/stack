@@ -1,0 +1,13 @@
+/* Demo scaffolding for the live examples only: a frame to show a sidebar in, a drop zone,
+   thumbnails. Pages never use these; every value is a design-system token. */
+.site-panel { display: flex; flex-direction: column; gap: var(--ds-space-5); width: 100% }
+.site-demo-bar { overflow: hidden; border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-field); background: var(--ds-canvas) }
+.site-demo-bar .dsc-subnav { position: static; margin: 0; padding-inline: var(--ds-space-4); border-bottom: 0 }
+.site-flush.dsc-closer { margin-top: 0; background: var(--ds-canvas) }
+.site-card-figure { color: var(--ds-ink) }
+.site-card-figure > svg { display: block; width: 100%; max-width: 12rem; height: auto; margin-inline: auto; aspect-ratio: 4 / 3 }
+.site-skeleton { display: flex; gap: var(--ds-space-4); width: 100%; max-width: 28rem }
+.site-thumb { width: 7rem; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-media); background: var(--ds-canvas); cursor: zoom-in }
+.site-thumb img { display: block; width: 100%; height: 100%; object-fit: cover }
+.site-sidebar-frame { width: 15rem; height: 22rem; border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.site-drop-zone { display: grid; place-items: center; min-height: 8rem; padding: var(--ds-space-5); border: 1px dashed var(--ds-rule); border-radius: inherit; color: var(--ds-muted); font-size: var(--ds-size-small); text-align: center }

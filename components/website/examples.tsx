@@ -1,71 +1,75 @@
 // Live examples for every recipe: the React specimen, its code, and the Swift code that
 // draws the same thing (the Swift captures come from DSGallery in Sources/Components).
 import { useEffect, useState, type ReactNode } from "react";
+import "./examples.css";
 import {
   Accordion,
+  Avatar,
+  AvatarGroup,
+  Badge,
   BentoGrid,
   BentoTile,
+  Breadcrumb,
   Button,
   ButtonGroup,
+  Card,
   Checkbox,
+  Closer,
   CodeBlock,
+  Columns,
+  CommandMenu,
   Dialog,
   Divider,
   DocsShell,
+  EmptyState,
   Figure,
   FigureGrid,
   Footer,
   Hero,
   HeroGrid,
   IconButton,
+  Inline,
+  Kbd,
   Knob,
   Link,
+  LinkList,
   List,
   Masthead,
+  Menu,
   Meta,
   Meter,
   Muted,
   Notice,
+  OtpField,
+  Pagination,
   Progress,
   RadioGroup,
   Readout,
   ReadoutGrid,
+  SearchField,
   Section,
+  SectionHead,
   SegmentedControl,
   Select,
-  SlideSwitch,
+  Sheet,
+  Skeleton,
   Slider,
+  SlideSwitch,
+  SpecList,
+  Spinner,
+  Stack,
+  Stats,
   Status,
+  Steps,
+  Subnav,
   Switch,
   Table,
+  Tabs,
   Text,
   TextField,
   ThemeToggle,
-  Title,
-  Avatar,
-  AvatarGroup,
-  Badge,
-  Breadcrumb,
-  Card,
-  Closer,
-  CommandMenu,
-  EmptyState,
-  Kbd,
-  LinkList,
-  Menu,
-  OtpField,
-  Pagination,
-  SearchField,
-  SectionHead,
-  Sheet,
-  Skeleton,
-  SpecList,
-  Spinner,
-  Stats,
-  Steps,
-  Subnav,
-  Tabs,
   Timeline,
+  Title,
   Toast,
   Tooltip,
   useToast,
@@ -259,13 +263,13 @@ function CommandMenuDemo() {
   const run = (label: string) => () => setLast(label);
   return (
     <>
-      <div className="site-row">
+      <Inline>
         <Button variant="secondary" icon={<CommandIcon />} onClick={() => setOpen(true)}>
           Open the command menu
         </Button>
         <Kbd keys={["⌘", "K"]} />
         {last && <Status tone="success">Ran “{last}”</Status>}
-      </div>
+      </Inline>
       <CommandMenu
         open={open}
         onClose={() => setOpen(false)}
@@ -284,14 +288,14 @@ function CommandMenuDemo() {
 function ToastDemo() {
   const toast = useToast();
   return (
-    <div className="site-row">
+    <Inline>
       <Button variant="secondary" onClick={() => toast({ tone: "success", title: "Project archived.", description: "You can restore it for 30 days." })}>
         Archive project
       </Button>
       <Button variant="ghost" onClick={() => toast({ tone: "error", title: "Couldn’t reach the server.", description: "Check your connection and try again.", duration: Infinity })}>
         Show an error
       </Button>
-    </div>
+    </Inline>
   );
 }
 
@@ -347,10 +351,10 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Set up once",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <ThemeToggle />
             <Text tone="muted">Switches this whole page between light and dark.</Text>
-          </div>
+          </Inline>
         ),
         react: code`
           // main.tsx
@@ -412,11 +416,11 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Variants",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <Button icon={<ArrowRightIcon />}>Get started</Button>
             <Button variant="secondary">Read the docs</Button>
             <Button variant="ghost" icon={<PencilIcon />}>Edit</Button>
-          </div>
+          </Inline>
         ),
         react: code`
           <Button icon={<ArrowRightIcon />}>Get started</Button>
@@ -427,10 +431,10 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "States and links",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <Button disabled>Disabled</Button>
             <Button variant="secondary" href="#/link">A link that looks like a button</Button>
-          </div>
+          </Inline>
         ),
         react: code`
           <Button disabled>Disabled</Button>
@@ -473,12 +477,12 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Outline and ghost",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <IconButton label="Previous" icon={<ArrowLeftIcon />} />
             <IconButton label="Next" icon={<ArrowRightIcon />} />
             <IconButton variant="ghost" label="Close" icon={<CloseIcon />} />
             <IconButton variant="ghost" label="More" icon={<EllipsisIcon />} />
-          </div>
+          </Inline>
         ),
         react: code`
           <IconButton label="Previous" icon={<ArrowLeftIcon />} />
@@ -503,10 +507,10 @@ export const examples: Record<string, RecipeExamples> = {
             <Text>
               Read the <Link href="#/">documentation</Link> for setup.
             </Text>
-            <div className="site-row">
+            <Inline>
               <Link variant="standalone" icon={<BookOpenIcon />} href="#/">Changelog</Link>
               <Link variant="standalone" external href="https://github.com/hugocxl/stack">GitHub</Link>
-            </div>
+            </Inline>
           </>
         ),
         react: code`
@@ -750,16 +754,16 @@ export const examples: Record<string, RecipeExamples> = {
         title: "Dots and icons",
         render: () => (
           <>
-            <div className="site-row">
+            <Inline>
               <Status>Beta</Status>
               <Status tone="success">Operational</Status>
               <Status tone="warning">Degraded</Status>
-            </div>
-            <div className="site-row">
+            </Inline>
+            <Inline>
               <Status tone="error" mark="icon">Down</Status>
               <Status tone="info" mark="icon">Scheduled</Status>
               <Status tone="neutral">Draft</Status>
-            </div>
+            </Inline>
             <Status tone="success" mark="icon" appearance="text">All systems operational</Status>
           </>
         ),
@@ -901,12 +905,12 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "A bank of knobs",
         render: () => (
-          <div className="site-row" style={{ gap: "var(--ds-space-5)" }}>
+          <Inline style={{ gap: "var(--ds-space-5)" }}>
             <Knob label="Tone" defaultValue={30} />
             <Knob label="Drive" defaultValue={72} />
             <Knob label="Space" defaultValue={50} />
             <Knob label="Mix" defaultValue={18} />
-          </div>
+          </Inline>
         ),
         react: code`
           <Knob label="Tone" defaultValue={30} />
@@ -918,11 +922,11 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Sizes and readings",
         render: () => (
-          <div className="site-row" style={{ gap: "var(--ds-space-6)", alignItems: "flex-end" }}>
+          <Inline style={{ gap: "var(--ds-space-6)", alignItems: "flex-end" }}>
             <Knob size="small" label="Pan" min={-50} max={50} defaultValue={0} format={(v) => (v === 0 ? "C" : v < 0 ? `L${-v}` : `R${v}`)} />
             <Knob label="Gain" min={-24} max={24} step={0.5} defaultValue={0} format={(v) => `${v > 0 ? "+" : ""}${v.toFixed(1)} dB`} />
             <Knob size="large" label="Tempo" min={60} max={200} defaultValue={128} format={(v) => `${v} BPM`} />
-          </div>
+          </Inline>
         ),
         react: code`
           <Knob size="small" label="Pan" min={-50} max={50} defaultValue={0}
@@ -980,7 +984,7 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Vertical and horizontal",
         render: () => (
-          <div className="site-row" style={{ gap: "var(--ds-space-7)", alignItems: "flex-start" }}>
+          <Inline style={{ gap: "var(--ds-space-7)", alignItems: "flex-start" }}>
             <SlideSwitch
               label="Output"
               defaultValue="cue"
@@ -1000,7 +1004,7 @@ export const examples: Record<string, RecipeExamples> = {
                 { value: "hi", label: "Hi" },
               ]}
             />
-          </div>
+          </Inline>
         ),
         react: code`
           <SlideSwitch label="Output" defaultValue="cue" options={[
@@ -1546,33 +1550,63 @@ export const examples: Record<string, RecipeExamples> = {
   "hero-grid": {
     examples: [
       {
-        title: "Halftone fade preset",
+        title: "Current: pixels, contours and triangles",
         fill: true,
         render: () => (
-          <HeroGrid preset="halftone-fade" seed={74}>
-            <Text variant="label">Procedural header</Text>
-            <Title byline="Noise-driven halftone canvas that adapts to light and dark themes.">Jumbo hero grid</Title>
+          <HeroGrid preset="current" seed={2147}>
+            <Text variant="label">Preset: current</Text>
+            <Title byline="Five layers drift through one noise field.">Jumbo hero grid</Title>
           </HeroGrid>
         ),
         react: code`
-          <HeroGrid preset="halftone-fade" seed={74}>
-            <Text variant="label">Procedural header</Text>
-            <Title byline="Noise-driven halftone canvas.">Jumbo hero grid</Title>
+          <HeroGrid preset="current" seed={2147}>
+            <Text variant="label">Preset: current</Text>
+            <Title byline="Five layers drift through one noise field.">Jumbo hero grid</Title>
           </HeroGrid>
         `,
       },
       {
-        title: "Swiss cross preset",
+        title: "Bloom, contour and signal",
         fill: true,
         render: () => (
-          <HeroGrid preset="swiss-cross" seed={42}>
-            <Text variant="label">Preset: swiss-cross</Text>
-            <Title byline="Diagonal architectural cross field for design-system headers.">Design tokens</Title>
+          <Stack>
+            <HeroGrid preset="bloom" seed={31}>
+              <Title byline="Three cuts of one field nest into blooms.">Bloom</Title>
+            </HeroGrid>
+            <HeroGrid preset="contour" seed={19}>
+              <Title byline="Isolines at three scales, like a survey map.">Contour</Title>
+            </HeroGrid>
+            <HeroGrid preset="signal" seed={42}>
+              <Title byline="A field of crosses with a winding line of slashes.">Signal</Title>
+            </HeroGrid>
+          </Stack>
+        ),
+        react: code`
+          <HeroGrid preset="bloom" seed={31}>
+            <Title>Bloom</Title>
+          </HeroGrid>
+        `,
+      },
+      {
+        title: "Your own layers",
+        fill: true,
+        render: () => (
+          <HeroGrid
+            seed={7}
+            layers={[
+              { shape: "square", mode: "drift", tone: "rule", size: 12, gap: 0, cut: 40, scale: 90 },
+              { shape: "dot", mode: "snakes", tone: "ink", size: 6, gap: 3, cut: 68, scale: 140 },
+            ]}
+          >
+            <Title byline="Shape, noise, tone, size, gap, cut and scale per layer.">Custom</Title>
           </HeroGrid>
         ),
         react: code`
-          <HeroGrid preset="swiss-cross" seed={42}>
-            <Title>Design tokens</Title>
+          <HeroGrid seed={7} layers={[
+            { shape: "square", mode: "drift", tone: "rule", size: 12, gap: 0, cut: 40, scale: 90 },
+            { shape: "dot", mode: "snakes", tone: "ink", size: 6, gap: 3, cut: 68, scale: 140 },
+          ]}>
+            <Title>Custom</Title>
           </HeroGrid>
         `,
       },
@@ -1835,7 +1869,7 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "From words or an icon",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <Menu
               label="Sort"
               items={[
@@ -1854,7 +1888,7 @@ export const examples: Record<string, RecipeExamples> = {
                 { label: "Delete", icon: <TrashIcon />, destructive: true, onSelect: () => {} },
               ]}
             />
-          </div>
+          </Inline>
         ),
         react: code`
           <Menu ariaLabel="More" icon={<EllipsisIcon />} items={[
@@ -1914,13 +1948,13 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Labels, status and filters",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <Badge>TypeScript</Badge>
             <Badge tone="success">Live</Badge>
             <Badge tone="warning">Degraded</Badge>
             <Badge icon={<FolderIcon />}>12 files</Badge>
             <Controlled initial={true}>{(shown, setShown) => (shown ? <Badge onRemove={() => setShown(false)}>Design</Badge> : <Button variant="ghost" onClick={() => setShown(true)}>Add the filter back</Button>)}</Controlled>
-          </div>
+          </Inline>
         ),
         react: code`
           <Badge>TypeScript</Badge>
@@ -1936,11 +1970,11 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Keys and shortcuts",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <Kbd keys="Esc" />
             <Kbd keys={["⌘", "K"]} />
             <Kbd keys={["⇧", "⌘", "P"]} />
-          </div>
+          </Inline>
         ),
         react: code`
           <Kbd keys="Esc" />
@@ -1954,12 +1988,12 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Initials, sizes and a group",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <Avatar name="Ana Lima" size="small" />
             <Avatar name="Li Wei" status="success" />
             <Avatar name="Sam Okafor" size="large" />
             <AvatarGroup people={[{ name: "Ana Lima" }, { name: "Li Wei" }, { name: "Sam Okafor" }, { name: "Mara Jensen" }, { name: "Tomás Ruiz" }, { name: "Yuki Sato" }]} max={4} />
-          </div>
+          </Inline>
         ),
         react: code`
           <Avatar name="Li Wei" status="success" />
@@ -1975,12 +2009,12 @@ export const examples: Record<string, RecipeExamples> = {
         title: "Surface and outline",
         fill: true,
         render: () => (
-          <div className="site-cards">
+          <Columns min="16rem">
             <Card label="integration.ts" meta="Beta" title="GitHub" description="Write a note for every merged pull request." href="#/card">
               <div className="site-card-figure"><HandoffVector /></div>
             </Card>
             <Card variant="outline" label="Plan" meta="Monthly" title="Team" description="Unlimited notes for up to ten people." footer={<Button variant="secondary">Choose Team</Button>} />
-          </div>
+          </Columns>
         ),
         react: code`
           <Card label="integration.ts" meta="Beta" title="GitHub" description="Write a note for every merged pull request." href="/integrations/github">
@@ -2074,13 +2108,13 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Alone and in a button",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <Spinner />
             <Button variant="secondary" disabled>
               <Spinner size="small" label="Saving" />
               Saving
             </Button>
-          </div>
+          </Inline>
         ),
         react: code`
           <Spinner />
@@ -2115,10 +2149,10 @@ export const examples: Record<string, RecipeExamples> = {
       {
         title: "Names an icon button",
         render: () => (
-          <div className="site-row">
+          <Inline>
             <Tooltip content="Share · ⌘S"><IconButton label="Share" icon={<ShareIcon />} /></Tooltip>
             <Tooltip content="Download" side="bottom"><IconButton label="Download" icon={<DownloadIcon />} /></Tooltip>
-          </div>
+          </Inline>
         ),
         react: code`
           <Tooltip content="Share · ⌘S">

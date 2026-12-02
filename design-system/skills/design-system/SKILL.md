@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Use @hugocxl/design-system for the look of every @hugocxl website, page and interface — type, color, spacing, layout, page recipes and the thirteen components. Covers reading the full definition (DESIGN.md), planning a page, rendering components exactly, and using the tokens from plain HTML, Tailwind, CSS, Sass or JavaScript. Use it whenever you create, style or review a page, a screen or a component.
+description: Use @hugocxl/design-system for the look of every @hugocxl website, page and interface — type, color, spacing, layout, page recipes and the components every page is built from with @hugocxl/components. Covers reading the full definition (DESIGN.md), planning a page, building it from the React components, and using the tokens from Tailwind, CSS, Sass or JavaScript. Use it whenever you create, style or review a page, a screen or a component.
 ---
 
 # @hugocxl/design-system
@@ -20,7 +20,7 @@ system. Read it before building or changing any page. It ships in the package:
 - Otherwise: `../../DESIGN.md` from this skill's directory
 
 Its YAML front matter holds every token value. Its body holds the colors, type scale, layout,
-page recipes, the markup of each component, and the rules.
+page recipes, each component with its React code, and the rules.
 
 ## Build a page
 
@@ -29,8 +29,9 @@ page recipes, the markup of each component, and the rules.
 2. **Write a page plan** for anything beyond a trivial page: JSON that validates against
    `@hugocxl/design-system/plan.schema.json`, naming the recipe, the layout and every block
    with its content. Check the block order against the recipe.
-3. **Render each block** by copying the component's markup from DESIGN.md exactly. Change only
-   text, links, IDs and the names of vectors and icons.
+3. **Build each block** with its React component from `@hugocxl/components`, as its code in
+   DESIGN.md shows. Change only text, links, IDs and the names of vectors and icons. Never
+   hand-write a component's markup or styles; if the library lacks a block, say so.
 4. **Fill figures and icons** from `@hugocxl/vectors` and `@hugocxl/icons` (see their skills),
    never from anything else.
 5. **Verify** at 320, 760, 761 and 1440 px wide in both themes.
@@ -41,12 +42,12 @@ input is missing, ask for it.
 ## Install
 
 ```sh
-npm install @hugocxl/design-system @hugocxl/icons @hugocxl/vectors @hugocxl/sounds
+npm install @hugocxl/design-system @hugocxl/components @hugocxl/icons @hugocxl/vectors @hugocxl/sounds
 ```
 
 | Stack | Use |
 | --- | --- |
-| Static HTML (the reference) | Serve `system/` from the package. Load `system/ds.css` and `system/theme.js` in the head, and `system/ds.js` and `system/sounds.js` (with an import map for `@hugocxl/sounds`) as modules. Body: `class="ds"` and the recipe's `data-layout`. |
+| React (the reference; Astro, Next.js, Vite) | `import "@hugocxl/components/styles.css"` once, put `themeScript` from `@hugocxl/components/react` in the head, and build every page from the components. They render on the server; hydrate only the interactive ones. |
 | Tailwind v4 | `@import "@hugocxl/design-system/tailwind";` |
 | Tailwind v3 | `presets: [require('@hugocxl/design-system/tailwind-preset')]` |
 | Plain CSS | `@hugocxl/design-system/fonts.css` and `@hugocxl/design-system/tokens.css` (custom properties `--ds-<role>`) |
@@ -69,6 +70,11 @@ beside a headline whose second sentence is muted), `stats` and `links` where the
 `closer` with the next steps, then the `footer`. Copy each from DESIGN.md. In React, the same
 pieces are `Subnav`, `HeroGrid` with `Hero`, `SectionHead`, `Stats`, `LinkList` and `Closer`
 from `@hugocxl/components`.
+
+The hero grid moves: layers of marks drift through a noise field (`data-ds-grid` presets
+`current`, `contour`, `bloom`, `halftone`, `weave`, `rings`, `signal`, `lattice`; one per site).
+Every page shares one 75rem frame: the bars, the hero's content, the sections, the docs shell and
+the footer all start and end on its edges. Never give a block its own max-width outside it.
 
 ## Rules that matter most
 

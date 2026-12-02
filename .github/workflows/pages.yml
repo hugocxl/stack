@@ -30,8 +30,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Each section shows the newest published design system and icons, as the separate sites did.
-      - run: pnpm --filter icons-workspace --filter vectors-workspace --filter sounds-workspace update --latest @hugocxl/design-system
-      - run: pnpm --filter vectors-workspace update --latest @hugocxl/icons
       - name: Build the website
         env:
           SITE_VERSION: ${{ inputs.sounds-version }}
@@ -40,6 +38,8 @@ jobs:
           export SITE_VERSION
           pnpm build:site
       - run: pnpm check:site
+      - run: pnpm --filter stack-website exec playwright install --with-deps chromium
+      - run: pnpm test:site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

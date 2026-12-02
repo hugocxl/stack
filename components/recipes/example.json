@@ -1,0 +1,68 @@
+{
+  "name": "example",
+  "title": "Example",
+  "group": "content",
+  "summary": "A live specimen on a stage, with its code one tab away. The block of every docs page.",
+  "use": [
+    "Use on documentation pages to show a component working beside the code that draws it."
+  ],
+  "anatomy": [
+    "Optional heading",
+    "Preview and Code tabs (plus more, such as Swift)",
+    "The specimen on the surface stage"
+  ],
+  "options": [
+    {
+      "name": "code",
+      "values": [
+        "string"
+      ],
+      "default": "none",
+      "description": "The code under Code."
+    },
+    {
+      "name": "more",
+      "values": [
+        "{ label, code }[]"
+      ],
+      "default": "[]",
+      "description": "More code tabs."
+    },
+    {
+      "name": "fill",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "Stretch the specimen to the stage."
+    },
+    {
+      "name": "defaultView",
+      "values": [
+        "preview",
+        "code"
+      ],
+      "default": "preview",
+      "description": "The first tab shown."
+    }
+  ],
+  "states": [
+    "preview",
+    "code"
+  ],
+  "tokens": [
+    "surface",
+    "radius-media",
+    "space-6"
+  ],
+  "rules": [
+    "The specimen is the real component, never a screenshot."
+  ],
+  "accessibility": [
+    "Tabs follow the tabs pattern; code blocks have a copy button."
+  ],
+  "platforms": {
+    "react": "Example",
+    "swift": null
+  }
+}

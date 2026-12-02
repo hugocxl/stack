@@ -42,6 +42,26 @@
       ],
       "default": null,
       "description": "Shows a remove button."
+    },
+    {
+      "name": "variant",
+      "values": [
+        "outline",
+        "secondary",
+        "solid",
+        "plain"
+      ],
+      "default": "outline",
+      "description": "Hairline, quiet fill, ink for counts that must be seen, or no frame."
+    },
+    {
+      "name": "size",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "default": "md",
+      "description": "20 or 24 px."
     }
   ],
   "states": [

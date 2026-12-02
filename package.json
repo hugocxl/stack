@@ -6,7 +6,9 @@
   "scripts": {
     "test": "pnpm -r --workspace-concurrency=1 --if-present test",
     "build:site": "node scripts/build-site.mjs",
-    "check:site": "node scripts/check-site.mjs"
+    "check:site": "node scripts/check-site.mjs",
+    "dev:site": "pnpm --filter @hugocxl/components build && pnpm --filter stack-website dev",
+    "test:site": "pnpm --filter stack-website test:browser"
   },
   "engines": {
     "node": ">=22"

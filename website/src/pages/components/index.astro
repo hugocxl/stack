@@ -1,0 +1,15 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { ComponentsHome } from "../../sections/components/ComponentsHome";
+import { counts, url } from "../../lib/site";
+const base = url("").replace(/\/$/, "");
+---
+<Stack
+  title="@hugocxl/components"
+  path="components/"
+  section="components"
+  description={`The @hugocxl design system as ${counts.components} React components: one recipe per component, built for React and Swift.`}
+  subnav={{ name: "Components", href: url("components/"), current: true, links: [{ label: "Library", href: "#catalog" }, { label: "Docs", href: url("components/button.html") }, { label: "Install", href: "#install" }] }}
+>
+  <ComponentsHome client:load base={base} />
+</Stack>

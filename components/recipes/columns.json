@@ -1,0 +1,47 @@
+{
+  "name": "columns",
+  "title": "Columns",
+  "group": "layout",
+  "summary": "Equal columns that fit the width and fold on narrow screens.",
+  "use": [
+    "Use for fields side by side, card grids and swatches."
+  ],
+  "anatomy": [
+    "A grid of equal tracks no narrower than min"
+  ],
+  "options": [
+    {
+      "name": "min",
+      "values": [
+        "CSS length"
+      ],
+      "default": "15rem",
+      "description": "The narrowest a column gets."
+    },
+    {
+      "name": "gap",
+      "values": [
+        "1-8"
+      ],
+      "default": "5",
+      "description": "A space step."
+    }
+  ],
+  "states": [
+    "several columns",
+    "one column"
+  ],
+  "tokens": [
+    "space-5"
+  ],
+  "rules": [
+    "Never set a column count; let min decide."
+  ],
+  "accessibility": [
+    "Reading order follows the DOM, row by row."
+  ],
+  "platforms": {
+    "react": "Columns",
+    "swift": null
+  }
+}

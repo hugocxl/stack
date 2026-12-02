@@ -1,0 +1,12 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { DocBody } from "../../sections/DocBody";
+import { parseDoc } from "../../lib/markdown";
+import { read } from "../../lib/site";
+import { subnav } from "./_subnav";
+const github = "https://github.com/hugocxl/stack/blob/main/sounds/";
+const doc = parseDoc(read("sounds/docs/USAGE.md"), (href) => href.replace(/^\.\.\/(.+)$/, `${github}$1`));
+---
+<Stack title="Docs · @hugocxl/sounds" path="sounds/docs.html" section="sounds" subnav={subnav("docs")} description="How to play @hugocxl/sounds in JavaScript, React and Swift: press, release, haptics and settings.">
+  <DocBody client:visible title={doc.title} sections={doc.sections} />
+</Stack>

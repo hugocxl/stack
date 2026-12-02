@@ -1,0 +1,13 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { DocsShell, Title } from "@hugocxl/components/react";
+import { IconBrowser } from "../../sections/icons/IconBrowser";
+import { browser, facts } from "../../content/icons";
+import { subnav } from "./_subnav";
+---
+<Stack title="Browse · @hugocxl/icons" path="icons/browse.html" section="icons" subnav={subnav("browse")} description={`Search and browse all ${facts.count} icons in @hugocxl/icons, in Duotone, Solid and Stroke. Preview, copy or download any icon.`}>
+  <div class="dsc-showcase dsc-opening site-stack">
+    <Title byline={`${facts.count} icons in ${facts.styles} styles`}>Browse</Title>
+    <IconBrowser client:load icons={browser.icons} categories={browser.categories} />
+  </div>
+</Stack>

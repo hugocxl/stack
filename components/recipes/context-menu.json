@@ -1,0 +1,50 @@
+{
+  "name": "context-menu",
+  "title": "Context menu",
+  "group": "navigation",
+  "summary": "Actions for the thing under the pointer, on right click or long press.",
+  "use": [
+    "Use as a shortcut to actions that also live elsewhere, such as a row's More menu.",
+    "Never hide an action only here."
+  ],
+  "anatomy": [
+    "A focusable area",
+    "Elevated menu at the pointer",
+    "Items with icons and shortcuts, separators, a destructive item last"
+  ],
+  "options": [
+    {
+      "name": "items",
+      "values": [
+        "ContextMenuItem[]"
+      ],
+      "default": "[]",
+      "description": "label, icon, shortcut, destructive, disabled, onSelect; or a separator."
+    }
+  ],
+  "states": [
+    "closed",
+    "open",
+    "item active",
+    "item disabled"
+  ],
+  "tokens": [
+    "elevated",
+    "lift",
+    "rule",
+    "error",
+    "radius-media"
+  ],
+  "rules": [
+    "It stays inside the window.",
+    "Destructive items are red and go last, after a separator."
+  ],
+  "accessibility": [
+    "Shift+F10 and the menu key open it from the keyboard.",
+    "role=menu with menuitems; arrows move, Enter chooses, Escape closes and returns focus."
+  ],
+  "platforms": {
+    "react": "ContextMenu",
+    "swift": null
+  }
+}

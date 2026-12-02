@@ -8,9 +8,8 @@ The personal brand of @hugocxl, published as the npm package `@hugocxl/brand`. I
 - `BRAND.md`: the complete definition (positioning, pillars, voice, naming, wordmark, imagery,
   sound, writing formats, checklist). The source of truth.
 - `skills/brand/SKILL.md`: the agent skill other projects read; it points to `BRAND.md`.
-- `website/index.html`: hugocxl.github.io/stack/brand/, built by the monorepo's
-  `scripts/build-site.mjs` with the design system, icons and vectors (`{{icon name}}`,
-  `{{vector name}}`).
+- The page hugocxl.github.io/stack/brand/ lives in the stack website,
+  `website/src/pages/brand/index.astro`, built from `@hugocxl/components` and vectors.
 - `tests/`: `node --test` checks of `BRAND.md`, the skill and the website.
 
 ## Invariants

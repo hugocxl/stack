@@ -1,0 +1,13 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { DocBody } from "../../sections/DocBody";
+import { parseDoc } from "../../lib/markdown";
+import { read } from "../../lib/site";
+import { subnav } from "./_subnav";
+const github = "https://github.com/hugocxl/stack/blob/main/icons/";
+const doc = parseDoc(read("icons/docs/USAGE.md"), (href) =>
+  href.replace(/^\.\.\/docs\/CATALOG\.md$/, `${github}docs/CATALOG.md`).replace(/^\.\.\/(.+)$/, `${github}$1`).replace(/^(LICENSE|NOTICE|THIRD_PARTY_LICENSES\.md)$/, `${github}$1`));
+---
+<Stack title="Docs · @hugocxl/icons" path="icons/docs.html" section="icons" subnav={subnav("docs")} description="How to add @hugocxl/icons to a website or app: SVG, JavaScript, React, React Native and Swift.">
+  <DocBody client:visible title={doc.title} sections={doc.sections} />
+</Stack>

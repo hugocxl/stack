@@ -130,11 +130,15 @@ export type TabsProps = {
   onValueChange?: (value: string) => void;
   /** Names the tab list for screen readers. */
   label: string;
+  /** line underlines the current tab on a hairline; pill raises it in a rounded track. */
+  variant?: "line" | "pill";
+  /** vertical puts the tabs in a column beside the panel. */
+  orientation?: "horizontal" | "vertical";
   className?: string;
 };
 
-/** Switches between views of the same thing, on a hairline with the current tab underlined in ink. */
-export function Tabs({ items, value, defaultValue, onValueChange, label, className }: TabsProps) {
+/** Switches between views of the same thing in one place. Arrow keys move between tabs. */
+export function Tabs({ items, value, defaultValue, onValueChange, label, variant = "line", orientation = "horizontal", className }: TabsProps) {
   const id = useId();
   const [inner, setInner] = useState(defaultValue ?? items[0]?.value);
   const current = value ?? inner;
@@ -147,7 +151,8 @@ export function Tabs({ items, value, defaultValue, onValueChange, label, classNa
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const at = items.findIndex((item) => item.value === current);
     const position = enabled.indexOf(at);
-    const keys: Record<string, number> = { ArrowRight: position + 1, ArrowLeft: position - 1, Home: 0, End: enabled.length - 1 };
+    const [next, previous] = orientation === "vertical" ? ["ArrowDown", "ArrowUp"] : ["ArrowRight", "ArrowLeft"];
+    const keys: Record<string, number> = { [next]: position + 1, [previous]: position - 1, Home: 0, End: enabled.length - 1 };
     if (!(event.key in keys)) return;
     event.preventDefault();
     const target = enabled[(keys[event.key] + enabled.length) % enabled.length];
@@ -155,8 +160,8 @@ export function Tabs({ items, value, defaultValue, onValueChange, label, classNa
     refs.current[target]?.focus();
   };
   return (
-    <div className={cx("dsc-tabs", className)}>
-      <div className="dsc-tabs-list" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+    <div className={cx("dsc-tabs", className)} data-variant={variant} data-orientation={orientation}>
+      <div className="dsc-tabs-list" role="tablist" aria-label={label} aria-orientation={orientation} onKeyDown={onKeyDown}>
         {items.map((item, index) => {
           const selected = item.value === current;
           return (
@@ -434,5 +439,127 @@ export function CommandMenu({ open, onClose, items, placeholder = "Search for an
         ))}
       </div>
     </dialog>
+  );
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────────── */
+
+export type SidebarItem = {
+  label: ReactNode;
+  href?: string;
+  onSelect?: () => void;
+  icon?: ReactNode;
+  /** A count or a short word at the end, such as unread items. */
+  badge?: ReactNode;
+  current?: boolean;
+  /** Nested items, shown under it while it is open. */
+  items?: SidebarItem[];
+  defaultOpen?: boolean;
+};
+export type SidebarSection = { title?: ReactNode; items: SidebarItem[] };
+
+export type SidebarProps = Omit<ComponentPropsWithoutRef<"nav">, "children"> & {
+  /** Names the navigation for assistive technology. */
+  label: string;
+  sections: SidebarSection[];
+  /** The product or workspace at the top. */
+  header?: ReactNode;
+  /** The account or settings at the bottom. */
+  footer?: ReactNode;
+  /** Icons only, with each label as a tooltip. */
+  collapsed?: boolean;
+};
+
+function SidebarRow({ item, collapsed, depth }: { item: SidebarItem; collapsed?: boolean; depth: number }) {
+  const [open, setOpen] = useState(item.defaultOpen ?? !!item.items?.some((child) => child.current));
+  const id = useId();
+  const content = (
+    <>
+      {renderIcon(item.icon)}
+      <span className="dsc-sidebar-label">{item.label}</span>
+      {item.badge !== undefined && <span className="dsc-sidebar-badge">{item.badge}</span>}
+    </>
+  );
+  const title = collapsed && typeof item.label === "string" ? item.label : undefined;
+  return (
+    <li>
+      {item.items ? (
+        <button type="button" className="dsc-sidebar-item" aria-expanded={open} aria-controls={id} title={title} onClick={() => setOpen(!open)}>
+          {content}
+          <ChevronDownIcon className="dsc-icon dsc-sidebar-chevron" />
+        </button>
+      ) : item.href !== undefined ? (
+        <a className="dsc-sidebar-item" href={item.href} aria-current={item.current ? "page" : undefined} title={title}>
+          {content}
+        </a>
+      ) : (
+        <button type="button" className="dsc-sidebar-item" aria-current={item.current ? "page" : undefined} title={title} onClick={item.onSelect}>
+          {content}
+        </button>
+      )}
+      {item.items && open && !collapsed && (
+        <ul id={id} className="dsc-sidebar-list" data-depth={depth + 1}>
+          {item.items.map((child, index) => (
+            <SidebarRow key={index} item={child} depth={depth + 1} />
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+/** An app's main navigation in a column: sections of destinations, nested groups, counts. */
+export function Sidebar({ label, sections, header, footer, collapsed, className, ...props }: SidebarProps) {
+  return (
+    <nav {...props} className={cx("dsc-sidebar", className)} aria-label={label} data-collapsed={collapsed ? "" : undefined}>
+      {header && <div className="dsc-sidebar-header">{header}</div>}
+      <div className="dsc-sidebar-body">
+        {sections.map((section, index) => (
+          <div className="dsc-sidebar-section" key={index}>
+            {section.title && !collapsed && <p className="dsc-sidebar-title">{section.title}</p>}
+            <ul className="dsc-sidebar-list" data-depth={0}>
+              {section.items.map((item, i) => (
+                <SidebarRow key={i} item={item} collapsed={collapsed} depth={0} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {footer && <div className="dsc-sidebar-footer">{footer}</div>}
+    </nav>
+  );
+}
+
+/* ─── PageIndicator ──────────────────────────────────────────────────── */
+
+export type PageIndicatorProps = {
+  /** How many pages. */
+  count: number;
+  /** The current page, from 0. */
+  value: number;
+  /** Makes each dot a button that goes to its page. */
+  onValueChange?: (page: number) => void;
+  /** Names what is paged, such as "Slides". */
+  label?: string;
+  className?: string;
+};
+
+/** Dots for the pages of a carousel or onboarding, the current one long. */
+export function PageIndicator({ count, value, onValueChange, label = "Pages", className }: PageIndicatorProps) {
+  if (!onValueChange) {
+    return (
+      <div className={cx("dsc-page-indicator", className)} role="img" aria-label={`${label}: ${value + 1} of ${count}`}>
+        {Array.from({ length: count }, (_, i) => (
+          <span key={i} className="dsc-page-dot" data-current={i === value ? "" : undefined} />
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className={cx("dsc-page-indicator", className)} role="group" aria-label={label}>
+      {Array.from({ length: count }, (_, i) => (
+        <button key={i} type="button" className="dsc-page-dot" data-current={i === value ? "" : undefined} aria-label={`${i + 1} of ${count}`} aria-current={i === value ? "step" : undefined} onClick={() => onValueChange(i)} />
+      ))}
+    </div>
   );
 }

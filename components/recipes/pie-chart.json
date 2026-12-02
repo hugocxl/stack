@@ -1,0 +1,50 @@
+{
+  "name": "pie-chart",
+  "title": "Pie chart",
+  "group": "instruments",
+  "summary": "Parts of one whole as a ring, with the total in the middle and each part in the legend.",
+  "use": [
+    "Use for two to five parts of one whole, such as plan mix.",
+    "Use a bar chart to compare parts precisely."
+  ],
+  "anatomy": [
+    "Ring with 2px gaps between parts",
+    "Total and its label in the middle; the hovered part's value and share instead while pointing",
+    "Legend with each value and share"
+  ],
+  "options": [
+    {
+      "name": "centerLabel",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "Total",
+      "description": "Words under the total."
+    }
+  ],
+  "states": [
+    "rest",
+    "hover"
+  ],
+  "tokens": [
+    "ink",
+    "muted",
+    "rule",
+    "blue",
+    "orange",
+    "purple",
+    "green"
+  ],
+  "rules": [
+    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "One axis only; no dual axes.",
+    "A legend for two or more series; text stays in ink and muted, never the series color."
+  ],
+  "accessibility": [
+    "Every value and share is in the legend as text."
+  ],
+  "platforms": {
+    "react": "PieChart",
+    "swift": null
+  }
+}

@@ -1,0 +1,12 @@
+/* The website adds no look of its own: every value is a design-system token, and every block is
+   a component from @hugocxl/components. These rules only reset the document. */
+html { background: var(--ds-canvas) }
+body { margin: 0 }
+.dsc-page { overflow-x: clip }
+/* Icon artwork fetched as SVG files fills the cell the components give it. */
+.site-art, .site-art > svg { display: block; width: 100%; height: 100% }
+.site-preview { display: grid; place-items: center; aspect-ratio: 3 / 2; border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.site-preview > .site-art { width: 6rem; height: 6rem }
+.dsc-media > .site-art { width: auto; height: 82%; aspect-ratio: 4 / 3 }
+.dsc-card-media > .site-art { aspect-ratio: 4 / 3; height: auto; padding: var(--ds-space-4); color: var(--ds-ink) }
+.site-stack { display: flex; flex-direction: column; gap: var(--ds-space-7) }

@@ -23,21 +23,23 @@
       "description": "Whether it is open."
     },
     {
-      "name": "side",
-      "values": [
-        "end",
-        "bottom"
-      ],
-      "default": "end",
-      "description": "Which edge."
-    },
-    {
       "name": "actions",
       "values": [
         "ReactNode"
       ],
       "default": null,
       "description": "Buttons, primary last."
+    },
+    {
+      "name": "side",
+      "values": [
+        "start",
+        "end",
+        "top",
+        "bottom"
+      ],
+      "default": "end",
+      "description": "The edge it slides from; bottom shows a grab handle."
     }
   ],
   "states": [

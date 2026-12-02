@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from "react";
+import { useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRightIcon } from "@hugocxl/icons/react/arrow-up-right";
 import { CheckIcon } from "@hugocxl/icons/react/check";
 import { CloseIcon } from "@hugocxl/icons/react/close";
@@ -15,12 +15,16 @@ export type BadgeProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
   /** Shows a remove button, for filter chips. */
   onRemove?: () => void;
   removeLabel?: string;
+  /** outline is a hairline pill; secondary is a quiet fill; solid is ink, for a count that must be seen; plain has no frame. */
+  variant?: "outline" | "secondary" | "solid" | "plain";
+  /** sm 20px, md 24px (the default). */
+  size?: "sm" | "md";
 };
 
 /** A short label on a pill: a kind, a count, a filter. Color only ever on its dot. */
-export function Badge({ children, tone, icon, onRemove, removeLabel, className, ...props }: BadgeProps) {
+export function Badge({ children, tone, icon, onRemove, removeLabel, variant = "outline", size = "md", className, ...props }: BadgeProps) {
   return (
-    <span {...props} className={cx("dsc-badge", className)} data-tone={tone}>
+    <span {...props} className={cx("dsc-badge", className)} data-tone={tone} data-variant={variant === "outline" ? undefined : variant} data-size={size === "md" ? undefined : size}>
       {tone && <span className="dsc-status-dot" aria-hidden="true" />}
       {renderIcon(icon)}
       {children}
@@ -67,7 +71,8 @@ export type AvatarProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
   /** The person's name: the alt text, and the initials when there is no image. */
   name: string;
   src?: string;
-  size?: "small" | "regular" | "large";
+  /** xs 24px, sm 28px, md 36px (the default), lg 56px, xl 72px. small, regular and large still work. */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | "small" | "regular" | "large";
   /** A status dot on the corner. */
   status?: StatusTone;
 };
@@ -81,10 +86,13 @@ const initials = (name: string) =>
     .join("");
 
 /** A person: their photo, or their initials on the surface. Never a stock or generated face. */
-export function Avatar({ name, src, size = "regular", status, className, ...props }: AvatarProps) {
+const avatarSize = (size: AvatarProps["size"]) => ({ small: "sm", regular: "md", large: "lg" } as Record<string, string>)[size ?? "md"] ?? size;
+
+export function Avatar({ name, src, size = "md", status, className, ...props }: AvatarProps) {
+  const [failed, setFailed] = useState(false);
   return (
-    <span {...props} className={cx("dsc-avatar", className)} data-size={size} role="img" aria-label={name} title={name}>
-      {src ? <img src={src} alt="" /> : <span aria-hidden="true">{initials(name)}</span>}
+    <span {...props} className={cx("dsc-avatar", className)} data-size={avatarSize(size)} role="img" aria-label={name} title={name}>
+      {src && !failed ? <img src={src} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true">{initials(name)}</span>}
       {status && <span className="dsc-avatar-status" data-tone={status} aria-hidden="true" />}
     </span>
   );
@@ -98,7 +106,7 @@ export type AvatarGroupProps = Omit<ComponentPropsWithoutRef<"span">, "children"
 };
 
 /** A few people overlapping, then how many more. */
-export function AvatarGroup({ people, max = 4, size = "regular", className, ...props }: AvatarGroupProps) {
+export function AvatarGroup({ people, max = 4, size = "md", className, ...props }: AvatarGroupProps) {
   const shown = people.slice(0, max);
   const rest = people.length - shown.length;
   return (
@@ -107,7 +115,7 @@ export function AvatarGroup({ people, max = 4, size = "regular", className, ...p
         <Avatar key={index} name={person.name} src={person.src} size={size} />
       ))}
       {rest > 0 && (
-        <span className="dsc-avatar" data-size={size} data-more="" aria-label={`${rest} more`}>
+        <span className="dsc-avatar" data-size={avatarSize(size)} data-more="" aria-label={`${rest} more`}>
           <span aria-hidden="true">+{rest}</span>
         </span>
       )}
@@ -128,14 +136,22 @@ export type CardProps = Omit<ComponentPropsWithoutRef<"article">, "title"> & {
   href?: string;
   /** Buttons or links at the bottom. */
   footer?: ReactNode;
-  /** surface is the borderless bento tile; outline is a hairline frame on the canvas. */
-  variant?: "surface" | "outline";
+  /** surface is the borderless bento tile; outline is a hairline frame on the canvas; raised lifts it off the canvas, for cards over other content. */
+  variant?: "surface" | "outline" | "raised";
+  /** An image or vector that runs edge to edge across the top. */
+  media?: ReactNode;
+  /** One icon button or menu in the top end corner, such as More. */
+  action?: ReactNode;
+  /** sm tightens the padding, for dense grids. */
+  size?: "sm" | "md";
 };
 
 /** A self-contained group on a borderless surface: a label, content, a title and one muted line. */
-export function Card({ label, meta, title, description, href, footer, variant = "surface", className, children, ...props }: CardProps) {
+export function Card({ label, meta, title, description, href, footer, variant = "surface", media, action, size = "md", className, children, ...props }: CardProps) {
   return (
-    <article {...props} className={cx("dsc-card", className)} data-variant={variant} data-link={flag(href)}>
+    <article {...props} className={cx("dsc-card", className)} data-variant={variant} data-link={flag(href)} data-size={size === "md" ? undefined : size}>
+      {media && <div className="dsc-card-media">{media}</div>}
+      {action && <span className="dsc-card-action">{action}</span>}
       {(label || meta) && (
         <div className="dsc-card-head">
           <span>{label}</span>
@@ -387,5 +403,24 @@ export function Closer({ index, title, description, links, actions, className, .
       </div>
       <LinkList items={links} size="compact" />
     </section>
+  );
+}
+
+/* ─── Swatch ─────────────────────────────────────────────────────────── */
+
+export type SwatchProps = Omit<ComponentPropsWithoutRef<"span">, "color"> & {
+  /** Any CSS color, such as a token value "#1d1d1f" or "var(--ds-ink)". */
+  color: string;
+  /** The words after the chip: the value or the token's name. Defaults to the color. */
+  label?: ReactNode;
+};
+
+/** A color chip with its value, for documenting tokens and palettes. */
+export function Swatch({ color, label, className, ...props }: SwatchProps) {
+  return (
+    <span {...props} className={cx("dsc-swatch", className)}>
+      <span className="dsc-swatch-chip" style={{ background: color }} aria-hidden="true" />
+      <code>{label ?? color}</code>
+    </span>
   );
 }

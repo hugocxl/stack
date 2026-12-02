@@ -1,0 +1,22 @@
+---
+import Stack from "../../layouts/Stack.astro";
+import { ComponentDoc } from "../../sections/components/ComponentDoc";
+import { ordered } from "../../sections/components/data";
+import { url } from "../../lib/site";
+
+export function getStaticPaths() {
+  return ordered.map((recipe) => ({ params: { name: recipe.name } }));
+}
+const { name } = Astro.params;
+const recipe = ordered.find((item) => item.name === name)!;
+const base = url("").replace(/\/$/, "");
+---
+<Stack
+  title={`${recipe.title} · @hugocxl/components`}
+  path={`components/${name}.html`}
+  section="components"
+  description={recipe.summary}
+  subnav={{ name: "Components", href: url("components/"), links: [{ label: "Library", href: url("components/#catalog") }, { label: "Docs", href: url("components/button.html"), current: true }, { label: "Install", href: url("components/#install") }] }}
+>
+  <ComponentDoc client:load base={base} name={name} />
+</Stack>

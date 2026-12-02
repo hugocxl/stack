@@ -1,0 +1,62 @@
+{
+  "name": "file-drop",
+  "title": "File drop",
+  "group": "inputs",
+  "summary": "Takes files by dropping them or by browsing, and lists what was chosen.",
+  "use": [
+    "Use for uploads in a form: attachments, an avatar, a CSV to import.",
+    "Say the kinds and the largest size in the help."
+  ],
+  "anatomy": [
+    "Label",
+    "Dashed drop area with an upload icon and words",
+    "Help or error",
+    "List of chosen files, each with its size and a remove button"
+  ],
+  "options": [
+    {
+      "name": "accept",
+      "values": [
+        "string"
+      ],
+      "default": "any",
+      "description": "File kinds the input takes."
+    },
+    {
+      "name": "multiple",
+      "values": [
+        "boolean"
+      ],
+      "default": "false",
+      "description": "More than one file."
+    }
+  ],
+  "states": [
+    "rest",
+    "drag over",
+    "focus",
+    "invalid",
+    "disabled"
+  ],
+  "tokens": [
+    "rule",
+    "surface",
+    "ink",
+    "muted",
+    "accent",
+    "error",
+    "radius-media"
+  ],
+  "rules": [
+    "The whole area is one label for a real file input, so a click browses.",
+    "Never upload on drop without showing the list first."
+  ],
+  "accessibility": [
+    "A native input type=file, visually hidden, named by the label.",
+    "Each remove button names its file."
+  ],
+  "platforms": {
+    "react": "FileDrop",
+    "swift": null
+  }
+}
