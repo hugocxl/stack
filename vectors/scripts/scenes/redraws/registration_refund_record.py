@@ -1,18 +1,15 @@
-from geometry import DETAIL, EDGE
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w3 import ticket
+from scenes.redraws._s2 import line, rows
+from scenes.redraws._s7 import ticket_dispenser
 
-DESCRIPTION = "A perforated event ticket carries a two-coin emblem and a curved return-arrow badge."
+DESCRIPTION = "A ticket dispenser issues a refund slip while two coins sit in its return cup, a curved return badge beside it."
 
 
 def draw(s):
-    face = ticket(s, marks=False)
-    face.oval(35, 27, 12, 12, EDGE)
-    face.stroke([(39, 31), (33, 32), (31, 30), (31, 28), (38, 26),
-                 (39, 24), (37, 22), (31, 23)], EDGE)
-    face.stroke([(35, 20), (35, 34)], DETAIL)
-    face.stroke([(27, 18), (27, 14), (32, 10), (39, 10), (45, 14), (47, 19), (47, 27)], EDGE)
-    face.rules(53, 33, [12, 9, 11])
-    for x in (81, 86, 92, 97):
-        face.stroke([(x, 27), (x, 39)], EDGE)
-    badge(s, "refresh", 98, 0, 7, 13)
+    slip = ticket_dispenser(s)
+    rows(s, slip, 5, 8, (16, 10), 4, EDGE)
+    s.box(14, 30, 2, 28, 10, 6, 2)
+    s.disk(24, 36, 8, 4.5, 4.5, 1.6, BOLD)
+    s.disk(31, 35, 8, 4.5, 4.5, 1.6, EDGE)
+    badge(s, "back", 66, 30, 20, 11)

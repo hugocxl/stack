@@ -1,15 +1,26 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import currency_mark, standing_card
+from math import cos, radians, sin
 
-DESCRIPTION = "A standing quote request form has a currency amount field and an outward send arrow badge."
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._kit import badge
+from scenes.redraws._s2 import Plane, line, plate, rrect
+
+DESCRIPTION = "A desk calculator with a sloped display shows an amount above its key grid, an outward arrow badge sending the quote."
 
 
 def draw(s):
-    form = standing_card(s, 81, 83, angle=-23, lean=.57, depth=6)
-    form.rows(11, 68, (43,), ink=EDGE)
-    form.rows(11, 56, (58, 42), step=-9)
-    form.frame(11, 13, 52, 23, 3, EDGE)
-    currency_mark(form, 24, 24)
-    form.rows(36, 21, (17,))
-    badge(s, "arrow", *form.at(71, 27), 15)
+    s.box(0, 0, 0, 64, 92, 10, 6)
+    for c in range(4):
+        for r in range(5):
+            ink = BOLD if (c, r) == (3, 0) else EDGE
+            h = 18 if (c, r) == (3, 0) else 9
+            if (c, r) == (3, 1):
+                continue
+            s.box(6 + c*14, 72 - r*13 - (9 if (c, r) == (3, 0) else 0) + 0, 10, 10, h, 2.4, 1.5, ink)
+    a = radians(20)
+    screen = Plane((4, 26, 10), (1, 0, 0), (0, -cos(a), sin(a)), (0, sin(a), cos(a)))
+    plate(s, screen, 0, 0, 56, 22, 5, 3)
+    rrect(s, screen, 4, 4, 48, 14, 1.5, EDGE)
+    for k in range(5):
+        line(s, screen, [(18 + k*6, 7), (18 + k*6, 15)], BOLD if k >= 3 else DETAIL)
+    line(s, screen, [(14, 7), (14, 9)], DETAIL)
+    badge(s, "arrow", 76, 58, 18, 12)

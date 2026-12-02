@@ -1,14 +1,23 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import knee_mark, standing_card
+from math import cos, radians, sin
 
-DESCRIPTION = "A standing physiotherapy appointment card displays a knee joint diagram and carries a clock badge."
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._kit import badge
+from scenes.redraws._s2 import circle, side
+
+DESCRIPTION = "A hinged knee brace stands upright with padded thigh and shin cuffs, a bold kneecap ring and side hinges, with a clock badge for the next session."
 
 
 def draw(s):
-    card = standing_card(s, 67, 84, angle=-24, lean=.44, depth=5)
-    knee_mark(card, 31, 46, 1.16, BOLD)
-    card.line([(9, 17), (57, 17)])
-    card.rows(13, 10, (17,), ink=EDGE)
-    card.rows(42, 10, (11,), ink=EDGE)
-    badge(s, "clock", *card.at(65, 70), 17)
+    s.ring(0, 0, 0, 22, 18, 16, 3)
+    s.ellipse(0, 0, 8, 22, 18, DETAIL, 0, 180)
+    for x in (-23, 23):
+        s.box(x - 2, -3, 14, 4, 6, 70, 1.5)
+    s.ring(0, 0, 70, 25, 20, 18, 3)
+    s.ellipse(0, 0, 79, 25, 20, DETAIL, 0, 180)
+    hinge = side(25, 0, 49)
+    s.face([hinge.at(6*cos(radians(a)), 6*sin(radians(a))) for a in range(0, 360, 12)], EDGE)
+    circle(s, hinge, 0, 0, 2, EDGE)
+    # Kneecap ring on the front of the brace.
+    front = [(9*cos(radians(a)), 20, 49 + 11*sin(radians(a))) for a in range(0, 360, 10)]
+    s.tube(front + front[:1], 2.2, BOLD)
+    badge(s, "clock", 40, 10, 96, 12)

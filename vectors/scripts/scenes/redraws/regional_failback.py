@@ -1,21 +1,16 @@
-from math import pi, sin
+from math import cos, radians, sin
 
-from geometry import BOLD
-from scenes.redraws._kit import arrow
-from scenes.redraws._w1 import server_unit
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s7 import rack
 
-DESCRIPTION = "A curved arrow returns from the right rack server to an identical rack server on the left."
+DESCRIPTION = "A bold curved arrow arcs back from the right server rack to an identical rack on the left as service fails back."
 
 
 def draw(s):
-    server_unit(s, 17, -12, width=36, depth=27, height=24)
-    server_unit(s, -49, 21, width=36, depth=27, height=24)
-
-    path = []
-    for step in range(31):
-        progress = step / 30
-        x = 38 - 73 * progress
-        y = -23 + 36 * progress
-        z = 25 + 34 * sin(pi * progress) ** 1.7
-        path.append((x, y, z))
-    arrow(s, path, BOLD, head=10)
+    rack(s, 0, 0, units=4)
+    rack(s, 96, 0, units=4)
+    cx, top = 74, 82
+    arc = [(cx + 48*cos(radians(a)), 23, top + 26*sin(radians(a))) for a in range(10, 171, 8)]
+    s.line(arc, BOLD)
+    tip = arc[-1]
+    s.line([(tip[0] + 1, 23, tip[2] + 7), tip, (tip[0] + 7, 23, tip[2] - 1)], BOLD)

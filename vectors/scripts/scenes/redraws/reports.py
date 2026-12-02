@@ -1,15 +1,16 @@
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import paper
+from scenes.redraws._s2 import line, rows
+from scenes.redraws._s7 import in_tray, tray_front
 
-DESCRIPTION = "A stack of report pages carries a four-bar chart entirely on the top sheet."
+DESCRIPTION = "A stack of report pages sits in a desk tray, the top sheet carrying a raised four-bar chart beside its ruled summary."
 
 
 def draw(s):
-    for level in range(3):
-        top = paper(s, 2 * level, -4.5 * level, 1.8 * level, 78, 87, fold=10)
-    s.line([(17, 7, top), (48, 7, top)], EDGE)
-    s.line([(17, 15, top), (38, 15, top)], DETAIL)
-    s.line([(17, 27, top), (17, 66, top), (73, 66, top)], EDGE)
-    for x, length in ((23, 12), (36, 21), (49, 17), (62, 33)):
-        s.line([(x, 66, top), (x, 66 - length, top), (x + 8, 66 - length, top),
-                (x + 8, 66, top)], BOLD)
+    top = in_tray(s)
+    line(s, top, [(6, 74), (34, 74)], EDGE)
+    rows(s, top, 6, 66, (50, 44, 52), 6, DETAIL)
+    for i, h in enumerate((12, 20, 16, 30)):
+        x = 14 + i*14
+        s.box(x, 18, 9.4, 10, 12, h, 1, BOLD if i == 3 else EDGE)
+    rows(s, top, 6, 10, (40,), 6, DETAIL)
+    tray_front(s)

@@ -1,25 +1,21 @@
-from math import cos, radians, sin
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s7 import rod_y
 
-from geometry import EDGE, oval
+DESCRIPTION = "A cash tray is divided into three compartments of unequal size, each holding coin stacks in proportion to its share, the largest share in bold."
 
-DESCRIPTION = "Three unequal pie-chart segments show how resources are divided."
+
+def stack(s, x, y, n, ink=EDGE):
+    for i in range(n):
+        s.disk(x, y, 4 + i*3, 7, 7, 3, ink if i == n - 1 else EDGE)
 
 
 def draw(s):
-    for start, stop in ((190, 280), (280, 341), (341, 550)):
-        # Join contiguous visible rim edges to keep each curved side seamless.
-        middle = radians((start + stop) / 2)
-        x, y = 4.5 * cos(middle), 4.5 * sin(middle)
-        arc = oval(x, y, 37, 37, start + 1, stop - 1, 52)
-        rim = [(x, y), *arc]
-        edges = list(zip(rim, rim[1:] + rim[:1]))
-        visible = [b[1] - a[1] > b[0] - a[0] for a, b in edges]
-        for index, (a, _) in enumerate(edges):
-            if not visible[index] or visible[index - 1]:
-                continue
-            chain = [a]
-            while visible[index % len(edges)]:
-                chain.append(edges[index % len(edges)][1])
-                index += 1
-            s.face([(*point, 0) for point in chain] + [(*point, 13) for point in reversed(chain)], EDGE)
-        s.face([(*point, 13) for point in rim], EDGE)
+    s.box(0, 0, 0, 130, 70, 4, 3)
+    s.box(0, 0, 4, 130, 3, 18, 1)
+    s.box(0, 0, 4, 3, 70, 18, 1, DETAIL)
+    for x in (70, 104):
+        s.box(x, 3, 4, 2.5, 64, 14, .8, DETAIL)
+    for x, y, n in ((18, 20, 7), (40, 20, 6), (18, 48, 6), (40, 48, 7), (88, 22, 4), (88, 48, 3), (117, 34, 2)):
+        stack(s, x, y, n, BOLD if x in (18, 40) else EDGE)
+    s.box(127, 0, 4, 3, 70, 18, 1)
+    s.box(0, 67, 4, 130, 3, 10, 1)

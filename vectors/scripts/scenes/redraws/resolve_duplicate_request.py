@@ -1,19 +1,15 @@
-from geometry import BOLD
-from scenes.redraws._w2 import face_arrow, request_card
+from geometry import BOLD, DETAIL, EDGE, GUIDE
+from scenes.redraws._s2 import front, line, rows
+from scenes.redraws._s7 import card_file
 
-DESCRIPTION = "A single curved merge arrow points from one tabbed request card to a lower matching card."
+DESCRIPTION = "A duplicate request card hovers dashed above an index file, a bold arrow merging it down into its matching raised card."
 
 
 def draw(s):
-    def plane(x, z):
-        return .72*x, -.28*x - .51*z, .92*z
-
-    def original(x, z):
-        return plane(x, z + 26)
-
-    def retained(x, z):
-        return plane(x + 76, z)
-
-    request_card(s, original, 56, 56)
-    request_card(s, retained, 56, 56)
-    face_arrow(s, plane, [(41, 85), (63, 84), (78, 79), (91, 70), (99, 55)], BOLD, head=10)
+    card = card_file(s, cards=6, raised=0, raised_by=18)
+    rows(s, card, 6, 32, (30, 22), 6, EDGE)
+    ghost = front(5, 8, 100)
+    line(s, ghost, [(0, 0), (60, 0), (60, 30), (0, 30), (0, 0)], GUIDE, dashed=True)
+    rows(s, ghost, 6, 22, (30, 22), 6, GUIDE)
+    s.line([(35, 8, 96), (35, 8, 70)], BOLD)
+    s.line([(30, 8, 75), (35, 8, 70), (40, 8, 75)], BOLD)

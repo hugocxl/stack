@@ -1,18 +1,23 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w5 import key_mark, panel, rect
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import ground, line, rrect
 
-DESCRIPTION = "A service credential shows a terminal prompt and one bracketed permission beside an engraved key."
+DESCRIPTION = "An engraved service key hangs on a ring with a credential tag that carries a terminal prompt and one bracketed permission."
 
 
 def draw(s):
-    face = lambda x, z: (x, -z * .48, z)
-    panel(s, rounded(0, 0, 69, 43, 5), face, 7)
-    rect(s, face, 7, 24, 20, 12, 2.5, EDGE)
-    s.line([face(11, 33), face(15, 30), face(11, 27)], EDGE)
-    s.line([face(18, 27), face(23, 27)], EDGE)
-    s.line([face(34, 32), face(58, 32)], DETAIL)
-    s.line([face(7, 19), face(62, 19)], DETAIL)
-    s.line([face(x, z) for x, z in [(11, 14), (7, 14), (7, 6), (11, 6)]], EDGE)
-    s.line([face(x, z) for x, z in [(37, 14), (41, 14), (41, 6), (37, 6)]], EDGE)
-    s.line([face(14, 10), face(34, 10)], EDGE)
-    key_mark(s, face, 49, 10, .59)
+    s.ring(0, 0, 0, 18, 18, 2.4, 3)
+    # The key, lying flat: bow, shank and teeth.
+    s.ring(26, 4, 0, 12, 12, 5, 6)
+    s.box(36, 0, 0, 62, 8, 5, 1.5)
+    for x, d in ((70, 6), (78, 4), (86, 7), (94, 5)):
+        s.box(x, 8, 0, 4, d, 5, .5)
+    s.line([(40, 4, 5.02), (94, 4, 5.02)], DETAIL)
+    # Credential tag.
+    s.box(-14, 22, 0, 52, 34, 4, 4, EDGE)
+    t = ground(-14, 56, 4)
+    s.ring(-6, 50, 0, 3, 3, 4.1, 1)
+    line(s, t, [(8, 24), (12, 20), (8, 16)], BOLD)
+    line(s, t, [(15, 16), (24, 16)], BOLD)
+    line(s, t, [(10, 10), (8, 10), (8, 4), (10, 4)], EDGE)
+    line(s, t, [(36, 10), (38, 10), (38, 4), (36, 4)], EDGE)
+    line(s, t, [(13, 7), (33, 7)], DETAIL)

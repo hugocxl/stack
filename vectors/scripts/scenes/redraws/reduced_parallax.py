@@ -1,12 +1,17 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._sf import display
+from math import sin
 
-DESCRIPTION = "A display shows a near ridge and a faint far ridge locked together, with a slash badge."
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._kit import badge
+from scenes.redraws._s7 import ridge
+
+DESCRIPTION = "A diorama box holds a near hill cut-out and a faint far ridge pinned together by one rod, so the layers cannot slide apart, with a slash badge."
 
 
 def draw(s):
-    face = display(s, 108, 70, stand=False)
-    s.line([face(u, v) for u, v in [(6, 30), (28, 50), (44, 38), (66, 56), (102, 34)]], DETAIL)
-    s.line([face(u, v) for u, v in [(6, 14), (30, 34), (52, 22), (76, 40), (102, 18)]], EDGE)
-    badge(s, "slash", 104, 0, 66, 12)
+    s.box(0, 0, 0, 120, 70, 5, 3)
+    s.face([(0, 0, 5), (120, 0, 5), (120, 0, 70), (0, 0, 70)], DETAIL)
+    ridge(s, 14, lambda u: 38 + 12*sin(u/9) + 8*sin(u/23), 4, 116, 3, DETAIL, DETAIL, base=5, dashed=True)
+    ridge(s, 46, lambda u: 22 + 10*sin(u/14 + 1), 4, 116, 4, EDGE, BOLD, base=5)
+    s.tube([(100, 14, 18), (100, 52, 18)], 1.4)
+    s.box(120, 0, 0, 3, 70, 70, 1)
+    badge(s, "slash", 108, 2, 84, 12)

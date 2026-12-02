@@ -1,23 +1,29 @@
-from geometry import BOLD, EDGE, oval, rounded
-from scenes.redraws._w3 import Surface
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import front, line, plate, rrect
 
-DESCRIPTION = "Two rows on a locale display swap comma and point separators between aligned groups of digit positions."
+DESCRIPTION = "A split-flap locale display shows two rows of digit flaps, the separator flaps swapping a comma and a point between matching groups."
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.22, .98), back=(0, -.98, -.22),
-                   across=(.96, -.28))
-    face.plate(rounded(0, 0, 106, 91, 6), 11)
-    world = face.viewer_axes(24, 73)
-    for r in (4, 8):
-        face.stroke([world(x, v) for x, v in oval(0, 0, r, 8)], EDGE)
-    face.stroke([world(-8, 0), world(8, 0)], EDGE)
-    face.rules(40, 73, [41], ink=EDGE)
-    for v in (35, 9):
-        face.rect(8, v, 90, 20, 3, EDGE)
-        for x, height in ((15, 7), (32, 10), (42, 7), (52, 9), (72, 8), (82, 11)):
-            face.stroke([(x, v + 7), (x, v + 7 + height), (x + 5, v + 7 + height)], EDGE)
-        point, comma = (64, 25) if v == 35 else (25, 64)
-        face.oval(point, v + 7, 1.65, 1.65, BOLD)
-        face.stroke([(comma + 1.5, v + 10), (comma + 1.5, v + 7),
-                     (comma - 1.5, v + 4)], BOLD)
+    s.box(-4, -4, 0, 148, 30, 4, 2, DETAIL)
+    s.box(0, 0, 4, 140, 22, 70, 4)
+    f = front(0, 22, 4)
+    rrect(s, f, 5, 5, 130, 60, 3, DETAIL)
+    for row, v in enumerate((38, 10)):
+        u = 10
+        for k in range(8):
+            if k in (2, 5):
+                w = 7
+            else:
+                w = 13
+            plate(s, front(u, 22, 4 + v), 0, 0, w, 20, 1.2, 1.2, EDGE)
+            p = front(u, 23.3, 4 + v)
+            line(s, p, [(0.5, 10), (w - .5, 10)], DETAIL)
+            if k in (2, 5):
+                comma = (k == 2) == (row == 0)
+                if comma:
+                    line(s, p, [(4, 6), (2.5, 1)], BOLD)
+                else:
+                    line(s, p, [(2.5, 3), (4.5, 3), (4.5, 5), (2.5, 5), (2.5, 3)], BOLD)
+            u += w + 2
+    s.box(130, 6, 74, 6, 6, 10, 1, DETAIL)

@@ -1,19 +1,15 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, chart_marker, rule, upright_face
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import line, rows
+from scenes.redraws._s7 import binder
 
-DESCRIPTION = "A bound answer packet has three source tabs on its edge with a citation rule leading to each one."
+DESCRIPTION = "A bound answer packet lies open, its three cited lines each ruled out to one of the source tab dividers on its edge."
 
 
 def draw(s):
-    def point(x, z):
-        return .85*x, -.15*x - .22*z, z
-
-    for z in (18, 39, 60):
-        upright_face(s, point, rounded(62, z - 7, 29, 14, 3), 3, EDGE)
-    upright_face(s, point, rounded(0, 0, 76, 86, 4), 11, EDGE)
-    chart_line(s, point, [(7, 4), (7, 81)], DETAIL)
-    rule(s, point, 15, 74, 36, EDGE)
-    for z, length in ((60, 40), (39, 33), (18, 37)):
-        rule(s, point, 15, z, length, EDGE)
-        chart_marker(s, point, 63, z, 2.4, EDGE)
-        rule(s, point, 67, z, 18, DETAIL)
+    page = binder(s, tabs=3, bold_tab=0)
+    line(s, page, [(8, 70), (34, 70)], EDGE)
+    for i, v in enumerate((56, 39, 22)):
+        rows(s, page, 8, v + 4, (40,), 5)
+        line(s, page, [(8, v), (30, v)], BOLD if i == 2 else EDGE)
+        tab_v = 76 - (10 + i*28) - 5
+        line(s, page, [(32, v), (44, v), (52, tab_v), (56, tab_v)], BOLD if i == 2 else DETAIL)

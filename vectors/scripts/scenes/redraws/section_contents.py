@@ -1,14 +1,17 @@
-from geometry import EDGE
-from scenes.redraws._w4 import nav_article
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import line
+from scenes.redraws._s7 import binder
 
-DESCRIPTION = "A bound contents page lines up three section headings with dotted leaders and right-aligned page markers."
+DESCRIPTION = "An open ring binder shows a contents page with three section headings, dotted leaders and right-aligned page marks beside its tab dividers."
 
 
 def draw(s):
-    face = nav_article(s)
-    for v, width, marker in ((66, 23, 5), (43, 16, 6), (20, 25, 7)):
-        face.rows(15, v, (width,), ink=EDGE)
-        for u in range(15 + width + 4, 56, 4):
-            face.rows(u, v, (1.2,), ink=EDGE)
-        face.frame(69 - marker, v - 2.4, marker, 4.8, 1, EDGE)
-        face.rows(15, v - 7, (width*.63,))
+    page = binder(s, tabs=3, bold_tab=1)
+    line(s, page, [(8, 68), (30, 68)], EDGE)
+    for i, v in enumerate((52, 36, 20)):
+        ink = BOLD if i == 1 else EDGE
+        line(s, page, [(8, v), (8 + (20, 24, 16)[i], v)], ink)
+        for k in range(6):
+            u = 32 + k*3
+            line(s, page, [(u, v), (u + .8, v)], DETAIL)
+        line(s, page, [(52, v), (55, v)], ink)

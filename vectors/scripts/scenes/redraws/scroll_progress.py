@@ -1,17 +1,17 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import Surface, attached_panel, landscape
-from scenes.redraws.external_link_handoff import browser
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import line, rows, rrect
+from scenes.redraws._s7 import monitor
 
-DESCRIPTION = "An article window has a raised scroll thumb partway down the right-hand track."
+DESCRIPTION = "A desktop monitor shows a long article with a scroll track along its right edge, the bold thumb raised partway down."
 
 
 def draw(s):
-    article = browser(s, 83, 90, angle=-7, lean=.23)
-    article.rows(11, 66, (37,), ink=EDGE)
-    article.rows(11, 58, (29,))
-    photo = Surface(s, lambda u, v: article.at(11 + u, 49 - v))
-    landscape(photo, 0, 0, 47, 21)
-    article.rows(11, 18, (45, 39), step=-8)
-    article.frame(70, 6, 7, 65, 3.5, EDGE)
-    thumb = attached_panel(article, .8)
-    thumb.slab(rounded(69, 33, 9, 19, 4.5), 3, BOLD)
+    screen = monitor(s, 116, 78)
+    line(s, screen, [(10, 58), (50, 58)], EDGE)
+    rrect(s, screen, 10, 32, 40, 20, 1.5, DETAIL)
+    line(s, screen, [(14, 36), (24, 46), (32, 40), (46, 48)], DETAIL)
+    rows(s, screen, 58, 56, (32, 28, 34, 24, 30, 26, 32), 6.5)
+    rows(s, screen, 10, 24, (40, 34, 38), 6.5)
+    rrect(s, screen, 98, 4, 6, 60, 3, DETAIL)
+    p = screen.at(99, 30)
+    s.box(p[0], p[1] - .5, p[2], 4, 3, 16, 2, BOLD)

@@ -1,22 +1,20 @@
-from geometry import BOLD, EDGE, oval, rounded
-from scenes.redraws._w3 import Surface
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import circle, front, line, plate
 
-DESCRIPTION = "A metal hook catches the end of an event line beneath code brackets on a script editor."
+DESCRIPTION = "A metal hook screwed to a wall plate engraved with code brackets catches the looped end of an event cord."
 
 
 def draw(s):
-    code = Surface(s, (0, 0, 0), across=(.97, -.24))
-    code.plate(rounded(0, 0, 101, 82, 5), 9)
-    code.rules(0, 67, [101], ink=EDGE)
-    code.oval(9, 74, 1.5, 1.5, EDGE)
-    code.oval(16, 74, 1.5, 1.5, EDGE)
-    code.stroke([(24, 57), (12, 49), (24, 41)], EDGE)
-    code.stroke([(41, 57), (32, 41)], EDGE)
-    code.stroke([(48, 57), (60, 49), (48, 41)], EDGE)
-    code.rules(13, 28, [53], ink=EDGE)
-    code.rules(23, 16, [31])
-    code.oval(74, 28, 5, 5, EDGE)
-
-    hook = Surface(s, code.point(81, 9, -8), across=(.707, -.707))
-    curve = [(0, 30), (0, 11), *oval(10, 11, 10, 10, 180, 391, 32)]
-    s.tube([hook.point(x, v) for x, v in curve], 2.3, BOLD)
+    plate(s, front(0, 0, 0), 0, 0, 100, 70, 5, 4)
+    f = front(0, 0, 0)
+    line(s, f, [(34, 56), (26, 50), (34, 44)], EDGE)
+    line(s, f, [(46, 42), (54, 58)], EDGE)
+    line(s, f, [(66, 56), (74, 50), (66, 44)], EDGE)
+    for u in (8, 92):
+        circle(s, f, u, 8, 2.5, DETAIL)
+        circle(s, f, u, 62, 2.5, DETAIL)
+    s.disk(50, 0, 26, 7, 0, 0)
+    circle(s, f, 50, 26, 6, EDGE)
+    s.tube([(50, 0, 26), (50, 18, 26), (50, 22, 22), (50, 22, 14), (50, 17, 10), (50, 12, 13)], 2.4, BOLD)
+    s.tube([(50, 13, 12), (50, 18, 4), (50, 24, -12), (50, 26, -34)], .9, EDGE)
+    s.disk(50, 26, -40, 3, 3, 6, EDGE)

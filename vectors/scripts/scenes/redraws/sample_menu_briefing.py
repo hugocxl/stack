@@ -1,12 +1,18 @@
-from geometry import EDGE
-from scenes.redraws._w5 import clipboard, course_rows, place_setting, printed_stroke
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import circle, line, rows
+from scenes.redraws._s7 import clipboard
 
-DESCRIPTION = "A catering clipboard holds a sample menu with a place-setting emblem and three course rows."
+DESCRIPTION = "A catering clipboard holds a sample menu with a place-setting header and three course rows, the main course in bold."
 
 
 def draw(s):
-    face = clipboard(s, 58, 62)
-    place_setting(s, face, 28, 40, 8.5)
-    for z in (27, 18, 9):
-        printed_stroke(s, face, [(12, z), (15, z)], EDGE)
-    course_rows(s, face, 20, 27, (24, 19, 22))
+    sheet = clipboard(s)
+    circle(s, sheet, 34, 72, 7, EDGE)
+    circle(s, sheet, 34, 72, 4, DETAIL)
+    line(s, sheet, [(22, 66), (22, 78)], EDGE)
+    line(s, sheet, [(46, 66), (46, 78)], EDGE)
+    for i, v in enumerate((54, 38, 22)):
+        ink = BOLD if i == 1 else EDGE
+        line(s, sheet, [(8, v), (8 + (34, 44, 30)[i], v)], ink)
+        line(s, sheet, [(8, v - 5), (40, v - 5)], DETAIL)
+        line(s, sheet, [(56, v), (62, v)], DETAIL)

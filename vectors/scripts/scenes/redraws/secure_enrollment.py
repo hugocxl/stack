@@ -1,13 +1,18 @@
-from geometry import DETAIL
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import device, shield_mark
+from scenes.redraws._s2 import line, rrect
+from scenes.redraws._s7 import phone_dock
 
-DESCRIPTION = "A smartphone setup screen shows a shield, a progress strip, and an attached plus badge."
+DESCRIPTION = "A docked smartphone shows a setup shield above a three-step progress strip, with a plus badge as the device enrols."
 
 
 def draw(s):
-    face = device(s)
-    shield_mark(s, face, 19, 40, 23)
-    for x, end in ((10, 15), (17, 22), (24, 29)):
-        s.line([face(x, 22), face(end, 22)], DETAIL)
-    badge(s, "plus", *face(37, 19), 11)
+    screen = phone_dock(s)
+    line(s, screen, [(19, 64), (11, 61), (11, 52), (14, 46), (19, 43), (24, 46), (27, 52), (27, 61), (19, 64)], BOLD)
+    line(s, screen, [(15, 53), (18, 50), (23, 56)], EDGE)
+    for k in range(3):
+        rrect(s, screen, 4 + k*10.5, 30, 9, 4, 2, BOLD if k < 2 else DETAIL)
+    line(s, screen, [(6, 20), (32, 20)], DETAIL)
+    line(s, screen, [(6, 14), (26, 14)], DETAIL)
+    p = screen.at(38, 76, 4)
+    badge(s, "plus", p[0], p[1], p[2], 11)

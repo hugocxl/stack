@@ -1,21 +1,16 @@
-from geometry import EDGE, oval, rounded
-from scenes.redraws._w3 import Surface, cover_cap
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import circle, line, rrect
+from scenes.redraws._s7 import clipboard, magnifier_flat
 
-DESCRIPTION = "A magnifier overlaps the applicant rows on a scholarship application with a mortarboard letterhead."
+DESCRIPTION = "A magnifier lies across the applicant rows of a scholarship application on a clipboard under its mortarboard letterhead."
 
 
 def draw(s):
-    page = Surface(s, (0, 45, 2), rise=(-.42, .91), back=(0, -.91, -.42))
-    page.plate(rounded(0, 0, 77, 93, 3), 7)
-    cover_cap(page, 24, 72, 29)
-    page.rules(43, 76, [23], ink=EDGE)
-    page.rules(43, 66, [17])
-    page.rules(10, 54, [57], ink=EDGE)
-    for v in (45, 33, 21):
-        page.rect(10, v - 3, 7, 6, 1, EDGE)
-        page.rules(25, v, [38 if v != 33 else 31])
-    lens = Surface(s, (0, 49, 4), rise=page.rise, back=page.back)
-    s.tube([lens.point(69, 35), lens.point(84, 21)], 3)
-    outside = [lens.point(x, v) for x, v in oval(54, 46, 20, 19, count=48)[:-1]]
-    inside = [lens.point(x, v) for x, v in oval(54, 46, 16, 15, count=48)[:-1]]
-    s.face(outside, EDGE, openings=[inside])
+    sheet = clipboard(s)
+    line(s, sheet, [(26, 80), (34, 84), (42, 80), (34, 76), (26, 80)], EDGE)
+    line(s, sheet, [(30, 78), (30, 74), (38, 74), (38, 78)], EDGE)
+    line(s, sheet, [(14, 68), (54, 68)], DETAIL)
+    for i, v in enumerate((56, 44, 32, 20)):
+        circle(s, sheet, 11, v, 2.5, BOLD if i == 1 else DETAIL)
+        line(s, sheet, [(18, v), (18 + (36, 28, 40, 24)[i], v)], BOLD if i == 1 else DETAIL)
+    magnifier_flat(s, sheet, 40, 44, 13, handle=(1, -1), length=26)

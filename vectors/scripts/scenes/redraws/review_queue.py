@@ -1,20 +1,13 @@
-from geometry import EDGE
+from geometry import BOLD, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w2 import folded_sheet, rule
+from scenes.redraws._s2 import line, rows
+from scenes.redraws._s7 import card_file
 
-DESCRIPTION = "Three folded review sheets stand in a stepped stack with a plus badge on the incoming sheet."
+DESCRIPTION = "Review cards stand in a file box, the incoming card raised at the back of the line with a plus badge."
 
 
 def draw(s):
-    def plane(x, z):
-        return .42*x, -.58*x - .32*z, .93*z
-
-    for offset in (0, 15, 30):
-        def point(x, z):
-            return plane(x + offset, z + 21 - offset*.7)
-
-        folded_sheet(s, point, 63, 78, fold=11, depth=4)
-        rule(s, point, 11, 59, 29, EDGE)
-        rule(s, point, 11, 46, 41)
-        rule(s, point, 11, 32, 32)
-    badge(s, "plus", *point(62, 63), 13)
+    card = card_file(s, cards=6, raised=0, raised_by=20)
+    rows(s, card, 6, 32, (30, 22, 26), 6, EDGE)
+    p = card.at(60, 40, 2)
+    badge(s, "plus", p[0], p[1], p[2] + 4, 12)

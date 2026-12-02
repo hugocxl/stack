@@ -1,15 +1,16 @@
-from geometry import EDGE
-from scenes.redraws._w4 import nav_phone, search_control, search_mark
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import circle, line, rrect
+from scenes.redraws._s7 import phone_dock
 
-DESCRIPTION = "Three suggested query rows drop directly below the search field on a handheld screen."
+DESCRIPTION = "A docked smartphone shows a search field with three suggested query rows dropping below it, the first highlighted in bold."
 
 
 def draw(s):
-    face = nav_phone(s, width=72, height=89, angle=-19)
-    search_control(face, 9, 60, 54, 13, query=23)
-    face.frame(10, 12, 52, 48, 3, EDGE)
-    for i, (v, width) in enumerate(((52, 33), (36, 26), (20, 31))):
-        search_mark(face, 17, v + 1, 2.5)
-        face.rows(25, v, (width,), ink=EDGE)
-        if i < 2:
-            face.line([(12, v - 8), (60, v - 8)])
+    screen = phone_dock(s)
+    rrect(s, screen, 3, 58, 32, 9, 4.5, EDGE)
+    circle(s, screen, 8, 62.5, 2, EDGE)
+    line(s, screen, [(12, 62.5), (20, 62.5)], EDGE)
+    for i, v in enumerate((48, 38, 28)):
+        rrect(s, screen, 3, v - 4, 32, 8, 1.5, BOLD if i == 0 else DETAIL)
+        circle(s, screen, 7.5, v, 1.4, EDGE if i == 0 else DETAIL)
+        line(s, screen, [(11, v), (11 + (16, 12, 18)[i], v)], EDGE if i == 0 else DETAIL)

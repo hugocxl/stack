@@ -1,19 +1,24 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._kit import _strokes, badge
-from scenes.redraws._w5 import rect
+from math import cos, radians, sin
 
-DESCRIPTION = "A bordered erasure certificate shows a crossed-out hard drive and a check badge at its lower corner."
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._kit import badge
+from scenes.redraws._s2 import circle, ground, line
+
+DESCRIPTION = "An opened hard drive shows its platter scored through by a bold erasure stroke beside the actuator arm, with a check badge certifying the wipe."
 
 
 def draw(s):
-    s.box(-5, -73, 0, 5, 73, 54, 1)
-    face = lambda x, z: (0, -x, z)
-    rect(s, face, 5, 5, 63, 44, 1.5, DETAIL)
-    rect(s, face, 12, 26, 31, 18, 2.6)
-    s.line([face(x, z) for x, z in oval(23, 35, 6, 6, count=28)], EDGE)
-    s.line([face(23, 35), face(28, 32), face(37, 32)], DETAIL)
-    for stroke in _strokes("slash", 18):
-        s.line([face(28 + x, 35 + z) for x, z in stroke], BOLD)
-    for z, length in ((19, 39), (12, 31)):
-        s.line([face(12, z), face(12 + length, z)], DETAIL)
-    badge(s, "check", *face(67, 10), 12)
+    s.box(0, 0, 0, 80, 110, 12, 4)
+    s.face([(4, 4, 12), (76, 4, 12), (76, 106, 12), (4, 106, 12)], DETAIL)
+    top = ground(0, 110, 12)
+    s.disk(40, 40, 12, 32, 32, 2.5)
+    s.ellipse(40, 40, 14.5, 22, 22, DETAIL)
+    s.disk(40, 40, 14.5, 6, 6, 2)
+    s.line([(18, 64, 14.6), (64, 18, 14.6)], BOLD)
+    s.disk(64, 86, 12, 7, 7, 5)
+    s.box(46, 58, 17, 4, 30, 2, 1)
+    s.line([(48, 58, 19), (48, 50, 19)], EDGE)
+    for x, y in ((8, 8), (72, 8), (8, 102), (72, 102)):
+        s.ellipse(x, y, 12.02, 2, 2, DETAIL)
+    line(s, top, [(10, 10), (30, 10)], DETAIL)
+    badge(s, "check", 90, 30, 30, 12)

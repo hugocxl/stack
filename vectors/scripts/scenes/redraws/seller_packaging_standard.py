@@ -1,18 +1,18 @@
-from geometry import DETAIL, EDGE
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w1 import software_package
+from scenes.redraws._s2 import circle, front, line
+from scenes.redraws._s7 import carton
 
-DESCRIPTION = "A check badge marks a shipping carton with neatly taped seams."
+DESCRIPTION = "A roll of packing tape rests on a carton whose seams are taped neatly along the top and down both ends, with a check badge for the packaging standard."
 
 
 def draw(s):
-    software_package(s, 0, 0, 0, 1.32, show_code=False)
-    half_width, front, top = 38.28, 27.72, 47.52
-    for y in (-24, 24):
-        s.line([(-half_width, y - 2.2, top), (half_width, y - 2.2, top),
-                (half_width, y - 2.2, top - 10)], DETAIL)
-        s.line([(-half_width, y + 2.2, top), (half_width, y + 2.2, top),
-                (half_width, y + 2.2, top - 10)], DETAIL)
-    s.line([(-6.6, front, top - 7.92), (-6.6, front, 33), (0, front, 35),
-            (6.6, front, 33), (6.6, front, top - 7.92)], EDGE)
-    badge(s, "check", 38, -13, 45, 12)
+    f = carton(s, 0, 0, 0, 80, 56, 44)
+    s.box(-0.4, 23, 0, .4, 10, 44, .2, DETAIL)
+    s.box(80, 23, 0, .4, 10, 44, .2, DETAIL)
+    for y in (12, 44):
+        s.line([(4, y, 44.02), (76, y, 44.02)], DETAIL)
+    # Tape gun on the lid.
+    s.ring(60, 30, 44, 12, 12, 7, 4.5)
+    s.ellipse(60, 30, 51, 9, 9, DETAIL)
+    badge(s, "check", 10, 28, 64, 12)

@@ -1,20 +1,25 @@
-from geometry import DETAIL, EDGE, rounded
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import panel, rect
+from scenes.redraws._s2 import circle, line, rows, rrect
+from scenes.redraws._s7 import monitor
 
-DESCRIPTION = "A workspace window has a persistent navigation sidebar and a closed lock badge on its top corner."
+DESCRIPTION = "A desktop monitor shows a workspace with a persistent navigation sidebar and a grid of panels, a closed lock badge on its top corner."
 
 
 def draw(s):
-    face = lambda x, z: (x - z * .32, -x * .37, z)
-    panel(s, rounded(0, 0, 71, 52, 4), face, 6)
-    s.line([face(1, 42), face(70, 42)], EDGE)
-    s.line([face(21, 5), face(21, 42)], EDGE)
-    for x in (6, 11, 16):
-        s.line([face(x, 47), face(x + 1, 47)], EDGE)
-    for z in (14, 22, 30):
-        s.line([face(6, z), face(15, z)], DETAIL)
-    rect(s, face, 28, 26, 35, 9, 1, DETAIL)
-    for x in (28, 47):
-        rect(s, face, x, 9, 16, 12, 1, EDGE)
-    badge(s, "lock", *face(67, 48), 13)
+    screen = monitor(s, 116, 76)
+    w, h = 108, 66
+    line(s, screen, [(0, h - 9), (w, h - 9)], DETAIL)
+    for k in range(3):
+        circle(s, screen, 5 + k*4, h - 4.5, 1, DETAIL)
+    line(s, screen, [(28, 0), (28, h - 9)], EDGE)
+    for i in range(6):
+        v = h - 17 - i*8
+        rrect(s, screen, 4, v - 2, 4, 4, 1, BOLD if i == 1 else DETAIL)
+        line(s, screen, [(11, v), (24 if i % 2 else 20, v)], BOLD if i == 1 else DETAIL)
+    for c in range(2):
+        for r in range(2):
+            u, v = 33 + c*37, 4 + r*25
+            rrect(s, screen, u, v, 33, 21, 2, EDGE)
+            rows(s, screen, u + 4, v + 15, (20, 14), 5)
+    badge(s, "lock", 112, 10, 92, 13)

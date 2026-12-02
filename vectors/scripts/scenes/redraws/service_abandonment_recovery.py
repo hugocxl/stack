@@ -1,20 +1,21 @@
-from geometry import BOLD, EDGE, oval
-from scenes.redraws._kit import arrow
-from scenes.redraws._w4 import clinic_clipboard, printed_glyph
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import line, rrect
+from scenes.redraws._s7 import clipboard
 
-DESCRIPTION = "A partially completed booking checklist on a clipboard has a curved arrow returning to its first unfilled field."
+DESCRIPTION = "A booking checklist on a clipboard has two completed fields, and a bold curved arrow loops back to the first empty one."
 
 
 def draw(s):
-    board = clinic_clipboard(s)
-    board.frame(12, 23, 17, 16, 2, EDGE)
-    board.line([(12, 29), (29, 29)], EDGE)
-    for u in (16, 25):
-        board.line([(u, 21), (u, 26)], EDGE)
-    board.rows(36, 29, (23, 17), step=7)
-    for v in (49, 63, 77):
-        board.frame(13, v - 3, 7, 7, 1)
-        board.rows(26, v + 1, (21 if v == 49 else 15,))
-    printed_glyph(board, "check", 16.5, 49, 5, EDGE, down=True)
-    curve = oval(59, 66, 15, 13, 89, -143, count=32)
-    arrow(s, [board.at(u, v) for u, v in curve], BOLD, head=7)
+    sheet = clipboard(s)
+    line(s, sheet, [(8, 82), (36, 82)], EDGE)
+    for i, v in enumerate((66, 50, 34, 18)):
+        rrect(s, sheet, 8, v - 3, 6, 6, 1, EDGE if i < 2 else (BOLD if i == 2 else DETAIL))
+        if i < 2:
+            line(s, sheet, [(9, v), (10.5, v - 1.5), (13, v + 2)], EDGE)
+        rrect(s, sheet, 18, v - 4, 34, 8, 2, EDGE if i < 2 else (BOLD if i == 2 else DETAIL))
+        if i < 2:
+            line(s, sheet, [(21, v), (40, v)], DETAIL)
+    from math import cos, radians, sin
+    arc = [(56 + 10*cos(radians(a)), 26 + 10*sin(radians(a))) for a in range(-90, 91, 10)]
+    line(s, sheet, [(48, 16)] + arc[::-1][::-1] if False else [(50, 16)] + arc + [(54, 36)], BOLD)
+    line(s, sheet, [(57, 39), (53, 36), (57, 33)], BOLD)

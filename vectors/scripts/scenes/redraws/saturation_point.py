@@ -1,20 +1,27 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._w2 import level_face
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import circle, front, line, plate
 
-DESCRIPTION = "A laboratory thermometer reaches the end of its graduated scale."
+DESCRIPTION = "A laboratory thermometer on a stand has its mercury column reaching the last mark at the top of its graduated scale."
 
 
 def draw(s):
-    s.box(-21, -17, 0, 42, 34, 7, 4)
-    def point(x, z):
-        return level_face(x, z, 1)
-
-    bulb = oval(0, 21, 14, 14, 120, 420, 44)
-    cap = oval(0, 81, 7, 7, 0, 180, 20)
-    shape = [*bulb, *cap]
-    s.face([level_face(x + 3, z + 2, -3) for x, z in shape])
-    s.face([point(x, z) for x, z in shape])
-    s.tube([point(0, 21), point(0, 80)], 2.8, BOLD)
-    for z in (37, 48, 59, 70, 81):
-        s.line([point(12, z), point(28 if z == 81 else 22, z)],
-               EDGE if z == 81 else DETAIL)
+    s.box(-24, -16, 0, 48, 32, 6, 4)
+    s.box(-6, -4, 6, 12, 8, 6, 2, DETAIL)
+    back = front(-12, 2, 10)
+    plate(s, back, 0, 0, 24, 104, 3, 6)
+    s.disk(0, 4, 20, 9, 9, 0)
+    tube = front(0, 6, 0)
+    # The glass tube, its bulb and the mercury column.
+    s.face([tube.at(u, v) for u, v in ((-4, 26), (4, 26), (4, 108), (2.5, 111), (-2.5, 111), (-4, 108))], EDGE)
+    circle(s, tube, 0, 20, 9, EDGE)
+    s.face([tube.at(u, v) for u, v in __import__("geometry").oval(0, 20, 9, 9, count=48)], EDGE)
+    circle(s, tube, 0, 20, 5.5, BOLD)
+    line(s, tube, [(0, 26), (0, 102)], BOLD)
+    line(s, tube, [(-1.2, 102), (1.2, 102)], BOLD)
+    scale = front(-12, 5, 10)
+    for i in range(16):
+        v = 22 + i*5
+        line(s, scale, [(3, v), (8 if i % 4 else 10, v)], EDGE if i == 15 else DETAIL)
+        line(s, scale, [(16 if i % 4 else 14, v), (21, v)], DETAIL)
+    line(s, scale, [(1, 97), (23, 97)], BOLD)
+    s.box(-14, -2, 54, 28, 6, 4, 1.5, DETAIL)
