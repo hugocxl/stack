@@ -1,11 +1,12 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w1 import prompt, terminal_console
+from scenes.redraws._s1 import BOLD, DETAIL, crt_terminal, seg
 
-DESCRIPTION = "A freestanding terminal displays a large command prompt followed by a short entered command."
+DESCRIPTION = "A boxy terminal with a deep body and its own keyboard shows a prompt chevron and a short typed command."
 
 
 def draw(s):
-    terminal_console(s)
-    prompt(s, -26, 0, 30, 9, BOLD)
-    s.line([(-9, 0, 33), (8, 0, 33)], EDGE)
-    s.line([(13, 0, 33), (22, 0, 33)], EDGE)
+    scr = crt_terminal(s)
+    seg(s, scr, [(6, 34), (11, 30), (6, 26)], BOLD)
+    seg(s, scr, [(15, 26), (34, 26)], BOLD)
+    seg(s, scr, [(38, 26), (38, 32)], BOLD)
+    for k, w in enumerate((40, 30, 46)):
+        seg(s, scr, [(6, 18 - k*5), (6 + w, 18 - k*5)], DETAIL)

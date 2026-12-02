@@ -1,18 +1,17 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import closed_outline, folded_sheet, rule
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, clipboard, pencil, rr, seg
 
-DESCRIPTION = "A proposal sheet has a single outlined insertion between its existing lines, with a plus badge at the insertion."
+DESCRIPTION = "A proposal on a clipboard has one new line inserted at a caret between its existing lines, with a plus badge."
 
 
 def draw(s):
-    def point(x, z):
-        return .88*x, -.12*x - .45*z, .89*z
-
-    folded_sheet(s, point, 80, 95, depth=7)
-    rule(s, point, 13, 77, 33, EDGE)
-    for z, length in ((62, 54), (53, 45), (24, 51), (15, 36)):
-        rule(s, point, 13, z, length)
-    closed_outline(s, point, rounded(11, 31, 57, 14, 2.5), EDGE)
-    rule(s, point, 17, 38, 34, EDGE)
-    badge(s, "plus", *point(74, 38), 15)
+    sheet = clipboard(s, 0, 0)
+    seg(s, sheet, [(6, 8), (34, 8)], EDGE)
+    for k, w in enumerate((40, 36, 42)):
+        seg(s, sheet, [(6, 18 + k*7), (6 + w, 18 + k*7)])
+    rr(s, sheet, 4, 38, 44, 10, 2, BOLD)
+    seg(s, sheet, [(8, 43), (38, 43)], BOLD)
+    seg(s, sheet, [(12, 51), (15, 47), (18, 51)], BOLD)
+    for k, w in enumerate((44, 30, 38, 24)):
+        seg(s, sheet, [(6, 55 + k*6), (6 + w, 55 + k*6)])
+    pencil(s, (70, 30, 2.2), (82, 92, 2.2))
+    badge(s, "plus", 58, 86, 14, 10)

@@ -1,17 +1,19 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w4 import Surface, landscape
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, front, lines, rr, seg, slab, squircle, tilt
 
-DESCRIPTION = "Two branches from a source article point to smaller copies of its layout."
+DESCRIPTION = "A news rack shows the same front page in three pockets, the source copy in bold and its syndicated copies beside it."
 
 
 def draw(s):
-    plane = Surface(s, lambda u, v: (u*.95, -u*.45 + v*.28, 75 - v*.82))
-    for u, v, w, h in ((0, 15, 63, 76), (113, -9, 44, 49), (113, 59, 44, 49)):
-        plane.slab(rounded(u, v, w, h, 2), 4)
-        plane.rows(u + w*.13, v + h*.15, (w*.55,), ink=BOLD if u == 0 else EDGE)
-        landscape(plane, u + w*.13, v + h*.25, w*.74, h*.40)
-        plane.rows(u + w*.13, v + h*.77, (w*.62, w*.46), step=h*.10)
-    plane.line([(63, 53), (81, 53), (81, 15), (81, 84)], EDGE)
-    for v in (15, 84):
-        arrow(s, [plane.at(81, v), plane.at(109, v)], EDGE, head=6)
+    blk(s, 0, 0, 0, 108, 30, 6, 1.5)
+    blk(s, 0, 0, 6, 108, 6, 70, 1)
+    for k in range(3):
+        x = 4 + k*34
+        ink = BOLD if k == 0 else EDGE
+        at = tilt(x + 2, 22, 6, 72)
+        page = slab(s, at, squircle(28, 44, .5), 1.2, ink)
+        seg(s, page, [(3, 38), (25, 38)], ink)
+        rr(s, page, 3, 20, 13, 13, .5, DETAIL)
+        lines(s, page, 18, 32, (7, 7, 6), 4, DETAIL)
+        lines(s, page, 3, 15, (22, 18, 22), 4, DETAIL)
+        s.face([(x, 26, 6), (x + 32, 26, 6), (x + 32, 26, 22), (x, 26, 22)], EDGE)
+        s.face([(x + 32, 18, 6), (x + 32, 26, 6), (x + 32, 26, 22), (x + 32, 18, 22)], EDGE)

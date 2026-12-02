@@ -1,15 +1,20 @@
-from geometry import EDGE
-from scenes.redraws._w3 import Surface, speech_outline
+from math import cos, radians, sin
 
-DESCRIPTION = "A moderator shield pin overlaps the corner of a forum speech bubble."
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, cyl, rod_x, rod_y
+
+DESCRIPTION = "A moderator's gavel rests on its round sound block, ready to call a discussion to order."
+
+
+def ring_x(s, x, y, z, r, ink=DETAIL):
+    s.line([(x, y + r*cos(radians(a)), z + r*sin(radians(a))) for a in range(-80, 181, 8)], ink)
 
 
 def draw(s):
-    bubble = Surface(s, (0, 0, 0), rise=(-.15, .98), back=(0, -.98, -.15))
-    bubble.plate(speech_outline(0, 9, 83, 58), 7)
-    bubble.rules(13, 49, [38, 31, 22], gap=10, ink=EDGE)
-    pin = Surface(s, (0, 7, 0))
-    pin.plate([(72, 41), (93, 34), (93, 20), (89, 9), (82, 3), (72, -3),
-               (62, 3), (55, 9), (51, 20), (51, 34)], 4)
-    pin.stroke([(72, 34), (86, 29), (86, 20), (83, 12), (72, 4), (61, 12),
-                (58, 20), (58, 29)], EDGE, closed=True)
+    cyl(s, 0, 0, 0, 26, 5)
+    cyl(s, 0, 0, 5, 22, 3)
+    rod_y(s, -2, 56, 12, 18, 2.6, EDGE)
+    rod_y(s, 54, 60, 12, 18, 3.4, EDGE)
+    rod_x(s, -6, 30, -2, 18, 9, BOLD)
+    for x in (2, 22):
+        ring_x(s, x, -2, 18, 9.2, BOLD)
+    rod_x(s, 30, 33, -2, 18, 7, BOLD)

@@ -1,20 +1,18 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w2 import closed_outline, desk_sheet, rule, speech_bubble
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, lines, open_book, pencil, rr, seg, slab, squircle, top
 
-DESCRIPTION = "A speech bubble points directly to an outlined passage on a folded-corner document."
+DESCRIPTION = "An open book carries a sticky note on one passage and index flags along its top edge, with a pencil beside it."
 
 
 def draw(s):
-    point = desk_sheet(s, 83, 95)
-    rule(s, point, 11, 77, 38, EDGE)
-    for z, length in ((63, 51), (54, 45), (30, 57), (20, 43), (11, 47)):
-        rule(s, point, 11, z, length)
-    closed_outline(s, point, rounded(8, 35, 62, 13, 2), EDGE)
-    rule(s, point, 13, 41, 40, EDGE)
-
-    def comment(x, z):
-        return point(x + 53, z + 51)
-
-    speech_bubble(s, comment, 59, 31, depth=4, tail=.22)
-    rule(s, comment, 9, 20, 37, EDGE)
-    rule(s, comment, 9, 11, 28, EDGE)
+    for u in (14, 26, 38):
+        s.box(u, -10, 1.4, 8, 14, .5, .8, EDGE)
+    left, right = open_book(s, 0, 0, 0, 120, 78)
+    for k in range(10):
+        seg(s, left, [(7, 10 + k*6.5), (7 + (46, 40, 48, 30, 44, 38, 46, 34, 42, 20)[k], 10 + k*6.5)])
+    for k in range(10):
+        seg(s, right, [(6, 10 + k*6.5), (6 + (44, 40, 46, 26, 42, 36, 30, 44, 38, 22)[k], 10 + k*6.5)])
+    rr(s, left, 5, 34, 44, 11, 1, EDGE)
+    x, y, z = right(16, 40)
+    note = slab(s, top(x, y, z + 1), squircle(28, 26, .5), .5, BOLD)
+    lines(s, note, 4, 8, (18, 14, 20), 5, EDGE)
+    pencil(s, (100, 90, 1), (136, 76, 1), 2)

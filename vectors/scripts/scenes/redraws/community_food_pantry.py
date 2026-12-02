@@ -1,42 +1,49 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import printed_stroke, rect
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, cyl, rr, seg, side, top
+
+DESCRIPTION = "A community pantry cupboard stands with both doors open on shelves of cans, cartons and jars."
 
 
-DESCRIPTION = "An open pantry cupboard displays labeled staple-food cans and folded-top cartons on two shelves."
-
-
-def can(s, x, y, z, radius=6.3):
-    s.disk(x, y, z, radius, radius, 17)
-    s.ellipse(x, y, z + 17, radius - 1.7, radius - 1.7, DETAIL)
-    for height in (4.5, 12):
-        s.ellipse(x, y, z + height, radius, radius, DETAIL, start=17, end=74)
+def can(s, x, y, z, ink=EDGE):
+    cyl(s, x, y, z, 5, 12, ink)
+    s.ellipse(x, y, z + 9, 5, 5, DETAIL, -45, 135)
+    s.ellipse(x, y, z + 3, 5, 5, DETAIL, -45, 135)
 
 
 def carton(s, x, y, z):
-    s.box(x, y, z, 12, 10, 16, .9)
-    s.face([(x, y + 10, z + 16), (x + 12, y + 10, z + 16),
-            (x + 12, y + 5, z + 22), (x, y + 5, z + 22)])
-    s.face([(x + 12, y, z + 16), (x + 12, y + 10, z + 16),
-            (x + 12, y + 5, z + 22)], DETAIL)
-    s.line([(x, y + 5, z + 22), (x + 12, y + 5, z + 22)], EDGE)
-    rect(s, lambda u, v: (u, y + 10, v), x + 3, z + 5, 6, 5, .8, DETAIL)
+    blk(s, x, y, z, 10, 8, 14, .8)
+    s.face([(x, y + 4, z + 18), (x + 10, y + 4, z + 18), (x + 10, y + 8, z + 14), (x, y + 8, z + 14)], EDGE)
+    s.face([(x + 10, y, z + 14), (x + 10, y + 8, z + 14), (x + 10, y + 4, z + 18)], EDGE)
 
 
 def draw(s):
-    s.box(0, 0, 0, 51, 4, 72, 2)
-    s.box(0, 3, 0, 4, 30, 70, 1.2)
-    s.box(0, 3, 3, 51, 30, 4, 1)
-    s.box(0, 3, 34, 51, 30, 4, 1)
-    can(s, 11, 22, 7)
-    carton(s, 20, 20, 7)
-    can(s, 37, 24, 7, radius=5.1)
-    carton(s, 8, 19, 38)
-    can(s, 28, 23, 38)
-    can(s, 41, 26, 38, radius=4.8)
-    s.box(47, 3, 0, 4, 30, 70, 1.2)
-    s.box(0, 0, 68, 51, 33, 4, 1.3)
-    door = lambda x, z: (-.43 * x, 33 + .9 * x, z)
-    outline = [(0, 3), (30, 3), (30, 68), (0, 68)]
-    s.face([door(x, z) for x, z in outline], EDGE)
-    rect(s, door, 4, 8, 22, 55, 1.8, DETAIL)
-    printed_stroke(s, door, [(23, 29), (23, 40)], EDGE)
+    W, D, H = 72, 32, 96
+    s.face([(0, 0, 0), (W, 0, 0), (W, 0, H), (0, 0, H)], EDGE)
+    s.face([(0, 0, 0), (0, D, 0), (0, D, H), (0, 0, H)], EDGE)
+    for z in (0, 32, 64):
+        blk(s, 0, 0, z, W, D, 3, .5)
+        zz = z + 3
+        if z == 0:
+            for k, x in enumerate((8, 20, 32)):
+                can(s, x, 12, zz)
+            carton(s, 46, 10, zz)
+            carton(s, 58, 14, zz)
+        elif z == 32:
+            for k, x in enumerate((10, 22)):
+                s.disk(x, 14, zz, 6, 6, 16)
+                cyl(s, x, 14, zz + 16, 4.5, 4)
+            for x in (40, 52, 64):
+                can(s, x, 16, zz, BOLD if x == 52 else EDGE)
+        else:
+            carton(s, 6, 10, zz)
+            for x in (30, 42):
+                can(s, x, 16, zz)
+            blk(s, 52, 8, zz, 16, 14, 8, 1)
+    s.face([(W, 0, 0), (W, D, 0), (W, D, H), (W, 0, H)], EDGE)
+    blk(s, -2, -2, H, W + 4, D + 4, 3, 1)
+    blk(s, -2, -2, -6, W + 4, D + 4, 6, 1)
+    s.face([(0, D, 0), (0, D + 34, 0), (0, D + 34, H), (0, D, H)], EDGE)
+    seg(s, side(0, D + 34, 0), [(4, 4), (30, 4), (30, H - 4), (4, H - 4), (4, 4)], DETAIL)
+    s.face([(W, D, 0), (W, D + 34, 0), (W, D + 34, H), (W, D, H)], EDGE)
+    door = side(W, D + 34, 0)
+    rr(s, door, 4, 4, 26, H - 8, 2, DETAIL)
+    seg(s, door, [(26, 44), (26, 54)], EDGE)

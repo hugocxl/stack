@@ -1,14 +1,24 @@
-from geometry import DETAIL, EDGE
+from math import cos, radians, sin
 
-DESCRIPTION = "A timeline rail has three evenly spaced event ticks and a flag on the last milestone."
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, front, leg, prism, seg, slab, top
+
+DESCRIPTION = "A path runs past three carved milestone stones, the last one planted with a flag."
+
+
+def stone(s, x, y, ink=EDGE):
+    blk(s, x, y, 0, 16, 10, 20, .8, ink)
+    ring = [(x + 8 + 8*cos(radians(a)), y + 10, 20 + 8*sin(radians(a))) for a in range(0, 181, 10)]
+    prism(s, ring, (0, -10, 0), ink)
+    fr = front(x, y + 10, 0)
+    seg(s, fr, [(4, 18), (12, 18)], DETAIL)
+    seg(s, fr, [(4, 13), (12, 13)], DETAIL)
 
 
 def draw(s):
-    s.box(0, 0, 0, 106, 24, 13, 5)
-    s.line([(15, 12, 13), (91, 12, 13)], EDGE)
-    for x in (15, 53, 91):
-        s.disk(x, 12, 13, 6.5, 6.5, 3, EDGE)
-        s.line([(x, 24, 1), (x, 24, 10)], DETAIL)
-    s.tube([(91, 12, 15), (91, 12, 64)], 1.7)
-    s.face([(91, 12, 62), (118, 12, 56), (110, 12, 49), (118, 12, 42),
-            (91, 12, 47)], EDGE)
+    path = slab(s, top(-10, 26, .8), [(0, 0), (150, 0), (150, 22), (0, 22)], .8)
+    for u in range(4, 146, 12):
+        seg(s, path, [(u, 11), (u + 5, 11)], DETAIL)
+    for k, x in enumerate((0, 50, 100)):
+        stone(s, x, 10, BOLD if k == 2 else EDGE)
+    leg(s, 120, 12, 0, 62, 1.2)
+    slab(s, front(121, 12, 46), [(0, 0), (22, 0), (16, 8), (22, 16), (0, 16)], .8, BOLD)

@@ -1,16 +1,14 @@
-from geometry import rounded
-from scenes.redraws._kit import glyph
-from scenes.redraws._w4 import Surface, landscape, upright
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, arrow, blk, circ, rr, seg, slab, squircle, top
 
-DESCRIPTION = "A tabbed folder holds a photo print and bears a download arrow on its front."
+DESCRIPTION = "A zipped portfolio case lies on its side with a photo print sliding out of its open end toward the client."
 
 
 def draw(s):
-    upright(s, [(0, 0), (96, 0), (96, 61), (40, 61), (34, 71), (4, 71), (0, 66)],
-            0, 4)
-    upright(s, rounded(44, 22, 44, 56, 3), 7, 3)
-    print_face = Surface(s, lambda u, v: (u, 7, 73 - v))
-    landscape(print_face, 49, 0, 34, 21)
-    upright(s, [(0, 0), (96, 0), (96, 47), (92, 52), (4, 52), (0, 47)], 16, 4)
-    s.face([(96, 0, 0), (96, 16, 0), (96, 16, 5), (96, 0, 5)])
-    glyph(s, "down", 48, 16, 27, 22)
+    blk(s, 0, 0, 0, 100, 74, 6, 4)
+    lid = top(0, 0, 6)
+    rr(s, lid, 3, 3, 94, 68, 3, DETAIL, dashed=True)
+    s.tube([(30, 74, 4), (34, 82, 4), (66, 82, 4), (70, 74, 4)], 1.8, EDGE)
+    photo = slab(s, top(64, 10, 3.6), squircle(58, 46, .5), .5, BOLD)
+    seg(s, photo, [(4, 10), (18, 24), (30, 16), (44, 34), (54, 22)], DETAIL)
+    circ(s, photo, 44, 12, 4, DETAIL)
+    arrow(s, [(126, 34, 0), (148, 34, 0)], EDGE, 6)

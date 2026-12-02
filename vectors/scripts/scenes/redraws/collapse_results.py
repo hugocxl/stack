@@ -1,7 +1,7 @@
 from geometry import BOLD, EDGE
-from scenes.redraws._w4 import standing_card
+from scenes.redraws._s1 import DETAIL, blk, rbox, seg, top
 
-DESCRIPTION = "A compact results list has three result rows beneath a header with a prominent upward collapse chevron."
+DESCRIPTION = "A collapsible storage crate has its two long walls folded flat inward, the last end wall folding down in bold."
 
 
 def disclosure(face, u, v, *, up, size=8):
@@ -12,11 +12,20 @@ def disclosure(face, u, v, *, up, size=8):
                (u + size, v - sign*spread/2)], BOLD)
 
 
+
 def draw(s):
-    list_face = standing_card(s, 84, 69, angle=-2, lean=.17, depth=7)
-    list_face.rows(10, 55, (30,), ink=EDGE)
-    list_face.rows(0, 44, (84,), ink=EDGE)
-    disclosure(list_face, 69, 55, up=True)
-    for v, length in ((34, 44), (22, 35), (10, 40)):
-        list_face.frame(11, v - 2.5, 5, 5, 1, EDGE)
-        list_face.rows(23, v, (length,))
+    from scenes.redraws._s1 import tray
+    blk(s, 0, 0, 0, 90, 56, 4, 2)
+    s.face([(0, 0, 4), (90, 0, 4), (90, 0, 34), (0, 0, 34)], EDGE)
+    s.face([(0, 0, 4), (0, 56, 4), (0, 56, 34), (0, 0, 34)], EDGE)
+    for k in range(1, 7):
+        s.line([(k*13, .1, 10), (k*13, .1, 28)], DETAIL)
+        s.line([(.1, k*8, 10), (.1, k*8, 28)], DETAIL)
+    s.face([(90, 0, 4), (90, 56, 4), (90, 56, 34), (90, 0, 34)], EDGE)
+    for k in range(1, 7):
+        s.line([(90.1, k*8, 10), (90.1, k*8, 28)], DETAIL)
+    s.line([(0, 56, 4), (90, 56, 4)], EDGE)
+    rbox(s, (0, 56, 0), (90, 0, 0), (0, 30, 0), (0, 0, 2.4), BOLD)
+    deck = top(0, 56, 2.4)
+    for k in range(1, 7):
+        seg(s, deck, [(k*13, 6), (k*13, 24)], DETAIL)

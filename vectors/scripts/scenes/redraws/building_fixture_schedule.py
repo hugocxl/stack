@@ -1,27 +1,34 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, upright_face
+from scenes.redraws._s1 import (BOLD, DETAIL, EDGE, blk, cyl, front, lines, rr, seg, slab, squircle, top)
 
-DESCRIPTION = "A faucet heads a two-column fixture table on a thick tabbed specification binder."
+DESCRIPTION = "A bathroom vanity with a basin and a bold faucet carries a fixture-schedule tag hung from its spout."
 
 
 def draw(s):
-    def p(x, z):
-        return .73*x, -.27*x - .32*z, .94*z
-
-    # The spine and projecting divider index signal a durable specification binder.
-    upright_face(s, p, [(0, 0), (112, 0), (112, 81), (0, 81)], 10)
-    upright_face(s, p, [(102, 47), (117, 47), (117, 62), (102, 62)], 4)
-    upright_face(s, p, list(rounded(0, 0, 108, 84, 3)), 3)
-    chart_line(s, p, [(10, 2), (10, 82)], EDGE)
-    chart_line(s, p, [(21, 56), (21, 63), (23, 69), (29, 74), (37, 74),
-                      (43, 70), (44, 64), (38, 64), (37, 68), (29, 68), (28, 56)], EDGE)
-    chart_line(s, p, [(16, 56), (33, 56)], EDGE)
-    chart_line(s, p, [(54, 69), (86, 69)], DETAIL)
-    chart_line(s, p, [(54, 61), (74, 61)], DETAIL)
-    closed_outline(s, p, [(19, 15), (94, 15), (94, 47), (19, 47)], EDGE)
-    chart_line(s, p, [(64, 47), (64, 15)], DETAIL)
-    for z in (26, 37):
-        chart_line(s, p, [(19, z), (94, z)], DETAIL)
-    for z in (20, 31, 42):
-        chart_line(s, p, [(25, z), (49, z)], DETAIL)
-        chart_line(s, p, [(70, z), (85, z)], DETAIL)
+    blk(s, 0, 0, 0, 84, 44, 44, 1.5)
+    fr = front(0, 44, 0)
+    for u in (4, 43):
+        rr(s, fr, u, 4, 37, 34, 1.5, EDGE)
+    for u in (37, 47):
+        seg(s, fr, [(u, 24), (u, 32)], EDGE)
+    blk(s, -3, -3, 44, 90, 50, 4, 2)
+    deck = top(0, 0, 48)
+    # Basin: an oval bowl cut into the counter.
+    from geometry import oval
+    rim = oval(42, 26, 22, 14, count=64)
+    s.face([deck(u, v) for u, v in rim], EDGE)
+    s.line([deck(u, v) for u, v in oval(42, 26, 18, 10.5, count=64)], DETAIL)
+    s.line([(42 + a, 26 + b, 40) for a, b in oval(0, 0, 2.5, 2.5, count=16)], DETAIL)
+    # Faucet: a column, a spout over the bowl, and two handles.
+    s.tube([(42, 7, 48), (42, 7, 66), (42, 10, 70), (42, 17, 70), (42, 19, 66)], 2.3, BOLD)
+    for x in (30, 54):
+        cyl(s, x, 7, 48, 3.2, 5)
+        s.tube([(x, 7, 53), (x, 7, 56)], 1.4, EDGE)
+    # Schedule tag hanging from the spout on a cord.
+    s.line([(42, 19, 66), (42, 22, 54)], DETAIL)
+    tag = front(30, 22, 25)
+    slab(s, tag, [(0, 0), (24, 0), (24, 25), (16, 30), (8, 30), (0, 25)], 1.2)
+    from scenes.redraws._s1 import circ
+    circ(s, tag, 12, 26, 1.4, EDGE)
+    for k, v in enumerate((19, 13, 7)):
+        rr(s, tag, 4, v - 1.5, 3, 3, .6, EDGE)
+        seg(s, tag, [(9, v), (20 - 4*(k % 2), v)])

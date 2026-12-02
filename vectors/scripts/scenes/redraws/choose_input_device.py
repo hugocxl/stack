@@ -1,22 +1,25 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._kit import badge
-from scenes.systems_shapes import bezel
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, cyl, leg, turned
 
-DESCRIPTION = "A microphone input picker shows two microphone rows with a check badge beside the selected row."
+DESCRIPTION = "A studio microphone on a desk stand is checked as the chosen input beside a slim gooseneck microphone."
 
 
 def draw(s):
-    s.face([(35, 0, 0), (35, 0, 48), (35, -19, 0)], EDGE)
-    s.box(-37, -6, 0, 74, 6, 48, 2)
-    for height, scale, active in ((31, 1.45, True), (11, .85, False)):
-        ink = EDGE if active else DETAIL
-        bezel(s, -30, 0, height - 7 * scale, 60, 14 * scale, ink, 2)
-        bezel(s, -21 - 2 * scale, 0, height - scale, 4 * scale, 7 * scale, ink, 2 * scale)
-        cradle = oval(-21, height, 3.6 * scale, 3.8 * scale, 180, 360, 15)
-        s.line([(x, 0, z) for x, z in cradle], ink)
-        stem = height - 5.4 * scale
-        s.line([(-21, 0, height - 3.8 * scale), (-21, 0, stem)], ink)
-        if active:
-            s.line([(-23.5, 0, stem), (-18.5, 0, stem)], ink)
-        s.line([(-12, 0, height), (15 if active else 10, 0, height)], ink)
-    badge(s, "check", 34, 0, 34, 11)
+    # Gooseneck mic, behind and to the left.
+    cyl(s, 0, 0, 0, 12, 3)
+    pts = [(0, 0, 3), (0, 0, 30), (2, 0, 42), (7, 0, 49), (13, 0, 52)]
+    s.tube(pts, 1.5, EDGE)
+    for k in range(2, 8):
+        s.line([(0 - 1.6, 0, 3 + k*3), (1.6, 0, 3 + k*3)], DETAIL)
+    s.tube([(13, 0, 52), (24, 0, 52)], 3.2, EDGE)
+    # Studio mic on its stand.
+    cyl(s, 56, 30, 0, 18, 3)
+    leg(s, 56, 30, 3, 34, 2)
+    s.tube([(48, 30, 34), (48, 30, 42)], 1.3, EDGE)
+    s.tube([(64, 30, 34), (64, 30, 42)], 1.3, EDGE)
+    s.tube([(48, 30, 34), (64, 30, 34)], 1.3, EDGE)
+    turned(s, [(.2, 26), (6, 27), (9, 31), (10, 40), (10, 58), (9, 66), (6, 70), (.2, 71)], 56, 30, 0, BOLD)
+    for z in (45, 50, 55):
+        s.ellipse(56, 30, z, 10, 10, DETAIL, -60, 150)
+    for z in (60, 64):
+        s.ellipse(56, 30, z, 9.5 - (z - 60)*.4, 9.5 - (z - 60)*.4, DETAIL, -60, 150)
+    badge(s, "check", 80, 40, 30, 10)

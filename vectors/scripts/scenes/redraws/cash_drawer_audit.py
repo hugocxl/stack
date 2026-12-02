@@ -1,7 +1,7 @@
 from geometry import DETAIL, EDGE, oval
 from scenes.redraws._w5 import coin_stack, rect
 
-DESCRIPTION = "A magnifying glass frames the coins and notes in the open drawer of a cash register."
+DESCRIPTION = "A magnifying glass held over the drawer frames the coins and notes in the open drawer of a cash register."
 
 
 def draw(s):
@@ -23,6 +23,6 @@ def draw(s):
     lens = lambda x, y: (x, y, 22 - .30 * (y - 50))
     outer = oval(34, 53, 21, 18, count=54)
     inner = oval(34, 53, 17.4, 14.4, count=54)
-    s.tube([lens(50, 62), (66, 69, 16), (75, 73, 14)], 3.2)
+    s.tube([lens(34, 70), (34, 88, 10.6)], 3.2)
     s.face([lens(x, y) for x, y in outer], EDGE,
            openings=[[lens(x, y) for x, y in inner]])

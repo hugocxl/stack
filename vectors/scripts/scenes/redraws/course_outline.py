@@ -1,20 +1,17 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, cover_cap
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, lines, rr, seg, slab, squircle, top
 
-DESCRIPTION = "A standing syllabus binder organizes three lesson headings beside sequential edge tabs."
+DESCRIPTION = "An open ring binder holds a syllabus with lesson dividers whose tabs step down its right edge."
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.2, .98), back=(0, -.98, -.2))
-    face.plate(rounded(0, 0, 77, 95, 5), 12)
-    for v in (49, 32, 15):
-        tab = Surface(s, face.point(0, 0, 3), rise=face.rise, back=face.back)
-        tab.plate(rounded(71, v - 4, 15, 9, 2), 2)
-    face.rect(9, 6, 63, 83, 2, EDGE)
-    cover_cap(face, 25, 75, 24)
-    face.rules(39, 75, [25], ink=BOLD)
-    face.stroke([(15, 56), (65, 56)])
-    for v, width in ((47, 33), (30, 25), (13, 29)):
-        face.oval(19, v + 2, 2.7, 2.7, EDGE)
-        face.rules(27, v + 2, [width], ink=EDGE)
-        face.rules(27, v - 4, [width * .71])
+    s.box(0, 0, 0, 64, 88, 2, 2)
+    s.box(66, 0, 0, 64, 88, 2, 2)
+    stack = slab(s, top(72, 4, 8), squircle(52, 80, 1), 6)
+    for k, v in enumerate((14, 34, 54)):
+        ink = BOLD if k == 1 else EDGE
+        blk(s, 124, 4 + v, 4 + k*1.5, 8, 12, .8, .6, ink)
+    lines(s, stack, 8, 70, (36, 30, 38, 24, 34, 28, 36, 20, 30, 34, 24), 6, DETAIL)
+    rr(s, stack, 6, 44, 40, 8, 1, BOLD)
+    for v in (18, 44, 70):
+        s.tube([(70, v, 2), (68, v, 9), (64, v, 12), (60, v, 9), (60, v, 4)], 1.4, EDGE)
+    lines(s, top(0, 0, 2), 10, 74, (30, 24), 6, DETAIL)

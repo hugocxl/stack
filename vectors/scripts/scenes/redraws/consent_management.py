@@ -1,16 +1,21 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._w5 import rect
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, circ, front, rbox, rr, seg, slab, squircle
 
-DESCRIPTION = "A desktop preferences screen shows three category rows with separate switches in on and off positions."
+DESCRIPTION = "A wall plate holds three toggle switches for separate consent categories, two on and one switched off in bold."
 
 
 def draw(s):
-    s.box(20, -11, 0, 26, 21, 4, 5)
-    s.box(29, -7, 4, 8, 5, 20, 1)
-    s.box(0, -7, 19, 66, 10, 47, 3.5)
-    face = lambda x, z: (x, 3, z)
-    rect(s, face, 4, 23, 58, 39, 2, DETAIL)
-    for z, width, knob in ((32, 13, 42), (43, 18, 52), (54, 15, 52)):
-        s.line([face(11, z), face(11 + width, z)], EDGE)
-        rect(s, face, 37, z - 3.8, 20, 7.6, 3.8, EDGE)
-        s.line([face(x, h) for x, h in oval(knob, z, 2.4, 2.4, count=24)], EDGE)
+    slab(s, front(0, 0, 0), squircle(120, 60, 5), 4)
+    for k, on in enumerate((True, False, True)):
+        u = 14 + k*36
+        ink = BOLD if not on else EDGE
+        at = front(0, 0.1, 0)
+        rr(s, at, u, 12, 20, 34, 3, EDGE)
+        rr(s, at, u + 6, 22, 8, 14, 2, DETAIL)
+        z = 29
+        if on:
+            rbox(s, (u + 7, 0, z), (6, 0, 0), (0, 14, 6), (0, 0, -3), ink)
+        else:
+            rbox(s, (u + 7, 0, z), (6, 0, 0), (0, 14, -6), (0, 0, 3), ink)
+        circ(s, at, u + 10, 6, 1.2, DETAIL, n=12)
+        if on:
+            circ(s, at, u + 10, 6, .6, EDGE, n=10)

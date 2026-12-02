@@ -1,15 +1,20 @@
-from geometry import DETAIL
-from scenes.redraws._kit import badge
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, blk, cyl, front, rr, seg, slots
 
-DESCRIPTION = "A commercial refrigerator has a pull handle, a vented base, and a check badge on its door."
+DESCRIPTION = "A commercial reach-in refrigerator shows stocked shelves through its two glass doors, with a check badge."
 
 
 def draw(s):
-    for x, y in ((5, 4), (39, 4), (5, 27), (39, 27)):
-        s.box(x, y, 0, 4, 4, 5, 1)
-    s.box(0, 0, 4, 48, 34, 65, 3)
-    s.box(1, 33, 14, 46, 4, 53, 2.5)
-    s.tube([(8, 37, 29), (8, 40, 29), (8, 40, 47), (8, 37, 47)], 1.3)
-    for z in (7, 10, 13):
-        s.line([(9, 34, z), (39, 34, z)], DETAIL)
-    badge(s, "check", 43, 38, 51, 12)
+    blk(s, 0, 0, 0, 90, 50, 120, 2)
+    fr = front(0, 50, 0)
+    slots(s, fr, 8, 4, 74, 3, 3)
+    for k in range(2):
+        u = 3 + k*43
+        rr(s, fr, u, 14, 41, 102, 2, EDGE)
+        rr(s, fr, u + 4, 18, 33, 94, 1.5, DETAIL)
+        seg(s, fr, [(u + (36 if k == 0 else 5), 50), (u + (36 if k == 0 else 5), 80)], BOLD if k == 0 else EDGE)
+        for v in (44, 72, 98):
+            seg(s, fr, [(u + 4, v), (u + 37, v)], DETAIL)
+            for i in range(4):
+                rr(s, fr, u + 7 + i*8, v + 1, 5, 9 - (i % 2)*3, 1, DETAIL)
+    blk(s, -1, -1, 120, 92, 52, 6, 2)
+    badge(s, "check", 90, 52, 108, 11)

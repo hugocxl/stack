@@ -1,13 +1,19 @@
-from geometry import DETAIL
-from scenes.redraws._kit import badge
-from scenes.redraws._sf import carton
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, blk, circ, rr, seg, top
 
-DESCRIPTION = "A small release carton goes out ahead of a row of full-size cartons, carrying a check badge."
+DESCRIPTION = "A release console's faders sit at zero except one canary channel pushed up its first steps."
 
 
 def draw(s):
-    s.line([(-90, 30, 0), (70, 30, 0)], DETAIL, dashed=True)
-    for x in (-86, -46):
-        carton(s, x, 4, 0, 34, 28, 30)
-    carton(s, 20, 12, 0, 22, 18, 18)
-    badge(s, "check", 31, 21, 36, 10)
+    blk(s, 0, 0, 0, 96, 70, 10, 3)
+    deck = top(0, 0, 10)
+    for k in range(4):
+        u = 14 + k*22
+        seg(s, deck, [(u, 10), (u, 56)], DETAIL)
+        for v in range(12, 56, 6):
+            seg(s, deck, [(u + 3, v), (u + 5, v)], DETAIL)
+        circ(s, deck, u, 63, 2.2, DETAIL)
+        level = 34 if k == 0 else 52
+        ink = BOLD if k == 0 else EDGE
+        s.box(u - 7, level - 4, 10, 14, 8, 6, 1.5, ink)
+        s.line([(u - 7, level, 16), (u + 7, level, 16)], DETAIL)
+    rr(s, deck, 4, 4, 88, 2, 1, DETAIL)

@@ -1,21 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, cyl, rr, seg, top
 
-DESCRIPTION = "One caption block starts on a bold playhead that also crosses the audio waveform below it."
+DESCRIPTION = "An editing console's jog wheel sits below a timeline screen where one caption cue starts on the bold playhead."
 
 
 def draw(s):
-    timeline = Surface(s, (0, 0, 0), rise=(-.5, .87), back=(0, -.87, -.5))
-    timeline.plate(rounded(0, 0, 120, 65, 5), 13)
-    timeline.rect(7, 8, 106, 49, 3, EDGE)
-    timeline.rules(7, 32, [106], ink=EDGE)
-    timeline.stroke([(43, 52), (95, 52), (97, 50), (97, 39),
-                     (95, 37), (43, 37)], EDGE)
-    timeline.rules(50, 44, [37], ink=EDGE)
-    timeline.rules(12, 21, [95], ink=DETAIL)
-    for i, h in enumerate((3, 6, 4, 9, 6, 3, 7, 5, 10, 4, 5, 8, 4, 7, 4, 2)):
-        x = 13 + i * 6
-        if x != 43:
-            timeline.stroke([(x, 21 - h), (x, 21 + h)], EDGE)
-    timeline.stroke([(38, 60), (48, 60), (43, 54)], BOLD, closed=True)
-    timeline.stroke([(43, 54), (43, 10)], BOLD)
+    blk(s, 0, 0, 0, 104, 70, 9, 3)
+    deck = top(0, 0, 9)
+    rr(s, deck, 6, 5, 92, 28, 2, EDGE)
+    wave = [(10 + k*2, 13 + (3.5 if k % 2 else -3.5)*(.4 + .6*abs(((k*7) % 11) - 5)/5)) for k in range(41)]
+    seg(s, deck, wave, DETAIL)
+    for u, w, ink in ((10, 18, DETAIL), (46, 24, BOLD), (76, 16, DETAIL)):
+        rr(s, deck, u, 22, w, 6, 1.2, ink)
+    seg(s, deck, [(46, 7), (46, 31)], BOLD)
+    for j in range(2):
+        for i in range(3):
+            rr(s, deck, 8 + i*11, 42 + j*11, 8, 7, 1.5, EDGE)
+    cyl(s, 72, 52, 9, 15, 4)
+    s.ellipse(72, 52, 13, 11, 11, DETAIL)
+    cyl(s, 79, 48, 13, 2.4, 1.5)

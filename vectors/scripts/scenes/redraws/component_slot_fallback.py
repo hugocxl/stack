@@ -1,20 +1,16 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, GUIDE, baseplate, brick
 
-DESCRIPTION = "A recessed interface slot contains a dashed placeholder with a sun and mountain outline."
+DESCRIPTION = "A baseplate has one open slot filled by a dashed placeholder brick until the real part arrives."
 
 
 def draw(s):
-    slot = Surface(s, (0, 0, 0), rise=(-.43, .9), back=(0, -.9, -.43),
-                   across=(.98, -.2))
-    outline = rounded(0, 0, 98, 67, 7)
-    opening = rounded(10, 9, 78, 49, 5)
-    slot.plate(outline, 9)
-    s.layers.pop()
-    s.face([slot.point(*p, 5) for p in opening], EDGE)
-    s.face([slot.point(*p) for p in outline], EDGE,
-           openings=[[slot.point(*p) for p in opening]])
-    slot.stroke([(20, 17), (78, 17), (78, 49), (20, 49), (20, 17)],
-                EDGE, dashed=True)
-    slot.stroke([(27, 23), (39, 36), (48, 28), (58, 39), (72, 23)], EDGE)
-    slot.oval(69, 39, 3, 3, EDGE)
+    baseplate(s, 0, 0, 8, 6, skip={(i, j) for i in (3, 4, 5) for j in (2, 3)})
+    brick(s, 0, 0, 3.2, 3, 2)
+    brick(s, 48, 32, 3.2, 2, 2)
+    brick(s, 0, 32, 3.2, 2, 2)
+    x, y, z, w, d, h = 24, 16, 3.2, 24, 16, 9.6
+    near = [(x, y + d, z + h), (x + w, y + d, z + h), (x + w, y, z + h), (x, y, z + h), (x, y + d, z + h)]
+    s.line(near, BOLD, dashed=True)
+    s.line([(x, y + d, z), (x + w, y + d, z), (x + w, y, z)], BOLD, dashed=True)
+    for px, py in ((x, y + d), (x + w, y + d), (x + w, y)):
+        s.line([(px, py, z), (px, py, z + h)], BOLD, dashed=True)

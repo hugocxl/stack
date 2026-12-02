@@ -1,33 +1,26 @@
-from geometry import EDGE
-from scenes.redraws._sf import turned
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, cyl, leg
 
-DESCRIPTION = "A jointed four-legged armature stands with one front leg raised at its pivots."
-
-
-def ball(s, p, r):
-    x, y, z = p
-    turned(s, [(.4, -r), (r*.72, -r*.72), (r, 0), (r*.72, r*.72), (.4, r)], x, y, z, steps=3)
+DESCRIPTION = "A jointed four-legged armature stands on a display base, one front leg raised at its ball joints."
 
 
-def limb(s, hip, knee, foot):
-    s.tube([hip, knee], 2.6, EDGE)
-    s.tube([knee, foot], 2.2, EDGE)
-    ball(s, knee, 3.6)
-    if foot[2] < 5:
-        turned(s, [(4.5, 0), (4.5, 2.4)], foot[0], foot[1], 0, steps=1)
-    else:
-        ball(s, foot, 3)
+def joint(s, x, y, z, ink=EDGE, r=3.2):
+    cyl(s, x, y, z - r*.6, r, r*1.2, ink)
 
 
 def draw(s):
-    back = [((-24, -11, 38), (-26, -11, 20), (-24, -11, 3)), ((22, -11, 38), (20, -11, 20), (22, -11, 3))]
-    front = [((-24, 11, 38), (-28, 11, 20), (-26, 11, 3)), ((22, 11, 38), (36, 11, 44), (44, 11, 32))]
-    for hip, knee, foot in back:
-        limb(s, hip, knee, foot)
-        ball(s, hip, 4.2)
-    s.tube([(-26, 0, 40), (24, 0, 40)], 7.5, EDGE)
-    s.tube([(26, 0, 44), (40, 0, 56)], 2.8, EDGE)
-    ball(s, (46, 0, 60), 7)
-    for hip, knee, foot in front:
-        limb(s, hip, knee, foot)
-        ball(s, hip, 4.2)
+    blk(s, -10, -14, 0, 120, 44, 5, 2)
+    leg(s, 50, 8, 5, 30, 1.8)
+    for x, y in ((10, 0), (10, 16)):
+        s.tube([(x, y, 5), (x, y, 22), (x + 4, y, 40)], 1.6)
+        joint(s, x, y, 22)
+    s.tube([(10, 8, 42), (86, 8, 44)], 4, EDGE)
+    for x in (10, 86):
+        joint(s, x, 8, 43, EDGE, 5)
+    s.tube([(86, 0, 44), (86, 0, 24), (84, 0, 5)], 1.6)
+    joint(s, 86, 0, 24)
+    s.tube([(86, 16, 44), (98, 16, 34), (110, 16, 40)], 1.8, BOLD)
+    joint(s, 98, 16, 34, BOLD)
+    s.tube([(10, 8, 42), (2, 8, 56)], 1.6)
+    s.tube([(86, 8, 44), (94, 8, 58)], 2, EDGE)
+    cyl(s, 98, 8, 56, 7, 8)
+    s.tube([(98, 8, 60), (110, 8, 60)], 3, EDGE)

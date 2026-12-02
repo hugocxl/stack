@@ -1,22 +1,13 @@
-from math import cos, radians, sin
+from scenes.redraws._s1 import BOLD, DETAIL, baseplate, brick
 
-from geometry import EDGE, oval, rounded
-from scenes.redraws._w3 import Surface, component_art
-
-DESCRIPTION = "Two open ends of a broken chain separate at the corner of a thick component tile."
+DESCRIPTION = "A two-by-two brick lifts off a studded baseplate, leaving its four studs bare beside the bricks still attached."
 
 
 def draw(s):
-    tile = Surface(s, (0, 0, 0), rise=(-.48, .88), back=(0, -.88, -.48),
-                   across=(.96, -.28))
-    tile.plate(rounded(0, 0, 72, 65, 8), 9)
-    component_art(tile, 34, 29, 38, 34, EDGE)
-
-    links = Surface(s, tile.point(64, 58, -5))
-    place = links.viewer_axes(0, 0)
-    c, q = cos(radians(31)), sin(radians(31))
-    # Open capsules face one another across an air gap.
-    loop = [(4, 5), *oval(14, 0, 5, 5, 90, -90, 22), (4, -5)]
-    for sign in (-1, 1):
-        points = [place(sign * (c * u - q * v), sign * (q * u + c * v)) for u, v in loop]
-        s.tube([links.point(*p) for p in points], 1.8, EDGE)
+    baseplate(s, 0, 0, 8, 6)
+    brick(s, 0, 0, 3.2, 4, 2)
+    brick(s, 48, 16, 3.2, 2, 4)
+    brick(s, 8, 32, 3.2, 3, 2)
+    for x, y in ((36, 26), (44, 34)):
+        s.line([(x, y, 6), (x, y, 26)], DETAIL, dashed=True)
+    brick(s, 32, 22, 28, 2, 2, BOLD)

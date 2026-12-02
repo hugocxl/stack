@@ -1,21 +1,22 @@
-from shapely.geometry import Polygon
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, circ, frame, seg, tilt
 
-from geometry import DETAIL, EDGE
-from scenes.redraws._w4 import closed_book, landscape
-
-DESCRIPTION = "A curling wrapper corner exposes part of a landscape on a hardback cover."
+DESCRIPTION = "A cloth is drawn back from a canvas on an easel, its lifted corner revealing part of a landscape painting."
 
 
 def draw(s):
-    cover = closed_book(s, angle=-24)
-    fold = [(25, 0), (76, 63)]
-    revealed = Polygon([fold[0], (76, 0), fold[1]])
-    landscape(cover, 30, 7, 39, 45, clip=revealed)
-    cover.slab([(3, 0), *fold, (76, 99), (3, 99)], 1, DETAIL)
-
-    curl = [cover.at(*fold[0])]
-    for u, v, lift in ((17, 4, 5), (13, 10, 10), (15, 17, 14), (22, 24, 16),
-                       (32, 31, 15), (47, 42, 11), (61, 53, 5)):
-        x, y, z = cover.at(u, v)
-        curl.append((x, y, z + lift))
-    s.face([*curl, cover.at(*fold[1])], EDGE)
+    at = tilt(0, 20, 0, 78)
+    for x in (12, 76):
+        s.tube([(x, 26, 0), at(x, 112)], 1.8, EDGE)
+    s.tube([(44, -10, 0), at(44, 96)], 1.6, EDGE)
+    canvas = tilt(4, 18.5, 20, 78)
+    inner = frame(s, canvas, 80, 64, 3)
+    seg(s, inner, [(30, 2), (46, 16), (56, 8), (66, 20), (74, 12)], EDGE)
+    circ(s, inner, 66, 6, 3, DETAIL)
+    cloth = tilt(3, 23, 19, 78)
+    drape = [(-2, 66), (84, 66), (84, 34), (50, 16), (26, -2), (-2, -2)]
+    s.face([cloth(u, v) for u, v in drape], BOLD)
+    for u in (14, 30, 46):
+        seg(s, cloth, [(u, 64), (u - 4, 6 + u*.2)], DETAIL)
+    fold = tilt(3, 25, 19, 78)
+    s.face([fold(84, 34), fold(50, 16), fold(74, 12)], EDGE)
+    s.box(0, 18, 18, 88, 8, 2, 1)

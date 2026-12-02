@@ -1,21 +1,21 @@
-from geometry import EDGE, oval
-from scenes.redraws._w2 import chart_line, upright_face
+from math import cos, radians, sin
 
-DESCRIPTION = "A single input branches into three category bins marked with a circle, triangle, and square."
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, cyl, prism, top
+
+DESCRIPTION = "A shape-sorter box has round, triangular and square holes, and a cube hovers over its matching square slot."
+
+
+def tri(cx, cy, r):
+    return [(cx + r*cos(radians(a)), cy + r*sin(radians(a))) for a in (90, 210, 330)]
 
 
 def draw(s):
-    def point(x, z):
-        return .64*x, -.36*x, z
-
-    def bin_(x, z, outline):
-        upright_face(s, lambda u, v: point(u + x, v + z), outline, 5)
-
-    chart_line(s, point, [(56, 66), (56, 46), (17, 46), (17, 24)], EDGE)
-    chart_line(s, point, [(56, 46), (56, 26)], EDGE)
-    chart_line(s, point, [(56, 46), (95, 46), (95, 24)], EDGE)
-    bin_(56, 72, [(0, 12), (15, 4), (15, -5), (0, -13),
-                  (-15, -5), (-15, 4)])
-    bin_(17, 16, oval(0, 0, 12, 12, count=36)[:-1])
-    bin_(56, 15, [(-13, -11), (13, -11), (0, 14)])
-    bin_(95, 16, [(-11, -11), (11, -11), (11, 11), (-11, 11)])
+    blk(s, 0, 0, 0, 90, 56, 34, 3)
+    lid = top(0, 0, 34)
+    s.face([lid(u, v) for u, v in __import__('geometry').oval(20, 28, 10, 10, count=48)], DETAIL)
+    s.face([lid(u, v) for u, v in [(39, 36), (47, 18), (55, 36)]], DETAIL)
+    s.face([lid(u, v) for u, v in [(64, 19), (82, 19), (82, 37), (64, 37)]], BOLD)
+    cyl(s, 10, 78, 0, 9, 14)
+    prism(s, [(40, 84, 0), (60, 84, 0), (50, 84, 17)], (0, -16, 0))
+    blk(s, 65, 20, 52, 16, 16, 16, 1.5, BOLD)
+    s.line([(73, 28, 50), (73, 28, 36)], DETAIL, dashed=True)

@@ -1,15 +1,23 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import chart_line, chart_marker, face_arrow, landscape_frame, rule
+from math import cos, radians, sin
 
-DESCRIPTION = "Two inward arrows compress the sides of a landscape print around a centered mountain."
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, rbox, seg, slab, top
+
+DESCRIPTION = "A paper guillotine's raised blade arm lines up to trim the sides of a landscape print without touching its peak."
 
 
 def draw(s):
-    point = landscape_frame(s, ink=DETAIL)
-    for x in (29, 81):
-        chart_line(s, point, [(x, 12), (x, 74)], EDGE)
-    chart_marker(s, point, 65, 58, 5, EDGE)
-    chart_line(s, point, [(34, 28), (54, 54), (75, 28)], EDGE)
-    rule(s, point, 34, 24, 41)
-    for start, end in ((-7, 28), (117, 82)):
-        face_arrow(s, point, [(start, 44), (end, 44)], BOLD, head=10)
+    blk(s, 0, 0, 0, 100, 80, 5, 1.5)
+    deck = top(0, 0, 5)
+    for k in range(1, 8):
+        seg(s, deck, [(k*12, 2), (k*12, 6)], DETAIL)
+        seg(s, deck, [(2, k*10), (6, k*10)], DETAIL)
+    photo = slab(s, top(14, 14, 5.6), [(0, 0), (76, 0), (76, 52), (0, 52)], .6)
+    seg(s, photo, [(0, 16), (18, 30), (38, 44), (52, 28), (64, 34), (76, 22)], DETAIL)
+    circ(s, photo, 62, 42, 4, DETAIL)
+    for u in (10, 66):
+        seg(s, photo, [(u, 0), (u, 52)], DETAIL, dashed=True)
+    a = radians(34)
+    rbox(s, (100, 2, 5), (4, 0, 0), (0, 86*cos(a), 86*sin(a)), (0, 0, 3), BOLD)
+    hx, hy, hz = 102, 2 + 86*cos(a), 5 + 86*sin(a)
+    s.tube([(hx, hy - 6, hz - 3), (hx + 12, hy - 6, hz - 3)], 3, BOLD)
+    s.box(96, 0, 5, 8, 8, 8, 2)

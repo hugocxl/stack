@@ -1,14 +1,26 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import chart_line, chart_marker, filmstrip
+from math import cos, radians, sin
 
-DESCRIPTION = "A filmstrip contains two landscape clips with a star badge marking the second one."
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, circ, cyl, rr, seg, slab, top
+
+DESCRIPTION = "A film reel unspools a strip across the table, one frame of the strip marked with a star badge."
 
 
 def draw(s):
-    point = filmstrip(s, gap=6)
-    chart_line(s, point, [(11, 22), (23, 36), (30, 28), (40, 38), (53, 25)], EDGE)
-    chart_marker(s, point, 38, 44, 4, EDGE)
-    chart_line(s, point, [(62, 22), (75, 29), (86, 27), (98, 37), (108, 30)], EDGE)
-    chart_marker(s, point, 77, 44, 4, EDGE)
-    badge(s, "star", *point(112, 57), 12)
+    cyl(s, 0, 0, 0, 34, 2)
+    cyl(s, 0, 0, 10, 34, 2)
+    s.disk(0, 0, 2, 26, 26, 8)
+    hub = top(0, 0, 12)
+    circ(s, hub, 0, 0, 5, EDGE)
+    for a in range(0, 360, 60):
+        u, v = 18*cos(radians(a)), 18*sin(radians(a))
+        circ(s, hub, u, v, 6, DETAIL)
+    strip = top(10, 24, .6)
+    slab(s, strip, [(0, 0), (110, 0), (110, 22), (0, 22)], .6)
+    for k in range(5):
+        u = 6 + k*21
+        rr(s, strip, u, 5, 17, 12, 1, BOLD if k == 3 else DETAIL)
+        for v in (2, 19.5):
+            for d in (2, 8, 14):
+                rr(s, strip, u + d - 1, v - .7, 2.4, 1.4, .4, DETAIL)
+    seg(s, top(10, 24, 1.2), [(70, 14), (76, 8), (82, 12), (88, 6)], BOLD)
+    badge(s, "star", 92, 40, 16, 10)

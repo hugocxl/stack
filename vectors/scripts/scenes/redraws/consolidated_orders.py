@@ -1,14 +1,15 @@
-from scenes.redraws._w1 import intake_arrow, open_carton_back, open_carton_front
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk
+from scenes.redraws._sf import open_carton
 
-DESCRIPTION = "Two incoming paths merge into one downward arrow inside an open shipping carton."
+DESCRIPTION = "One open shipping carton holds three smaller order boxes packed together for a single delivery."
 
 
 def draw(s):
-    carton = (-31, 31, -24, 24, 28)
-    open_carton_back(s, *carton)
-    branch = [(-25, -4, 64), (-23, -4, 56), (-17, -4, 52),
-              (-8, -4, 50), (-3, -4, 47), (0, -4, 42)]
-    path = [(25, -4, 89), (23, -4, 79), (17, -4, 69), (8, -4, 58),
-            (3, -4, 50), (0, -4, 42), (0, -4, 32)]
-    intake_arrow(s, path, head=11, branch=branch)
-    open_carton_front(s, *carton)
+    front_walls = open_carton(s, 0, 0, 0, 80, 56, 36)
+    blk(s, 4, 4, 0, 30, 24, 30, 1)
+    s.line([(19, 4, 30), (19, 28, 30), (19, 28, 24)], DETAIL)
+    blk(s, 38, 6, 0, 36, 22, 26, 1)
+    blk(s, 10, 32, 0, 40, 20, 42, 1, BOLD)
+    s.line([(30, 32, 42), (30, 52, 42), (30, 52, 36)], DETAIL)
+    blk(s, 54, 32, 0, 22, 20, 22, 1)
+    front_walls()

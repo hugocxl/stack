@@ -1,18 +1,16 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import glyph
-from scenes.redraws._w2 import chart_line, laptop, rule
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, arrow, blk, tray
 
-DESCRIPTION = "A code editor shows an arrow from uneven source lines to neatly aligned code blocks."
+DESCRIPTION = "A messy stack of uneven code blocks on the left is rebuilt as neatly aligned rows in a tray on the right."
+
+
+def aligned(s, floor, w, d, h):
+    x, y, z = floor(0, 0)
+    for k, length in enumerate((40, 28, 34, 22, 40)):
+        blk(s, x + 3, y + 3 + k*10, z, length, 8, 6, 1, BOLD if k == 2 else EDGE)
 
 
 def draw(s):
-    point = laptop(s, 126, 79)
-    for x in (13, 75):
-        chart_line(s, point, [(x + 6, 66), (x, 62), (x + 6, 58)], EDGE)
-        chart_line(s, point, [(x + 12, 66), (x + 18, 62), (x + 12, 58)], EDGE)
-    for row, x, width in ((50, 17, 22), (42, 25, 21), (34, 15, 27), (26, 31, 12)):
-        rule(s, point, x, row, width, EDGE)
-    for row, x, width in ((50, 79, 33), (42, 86, 20), (34, 86, 24), (26, 79, 33)):
-        rule(s, point, x, row, width, EDGE)
-    chart_line(s, point, [(80, 46), (80, 30)], DETAIL)
-    glyph(s, "arrow", 59, 0, 42, 12)
+    for k, (dx, length) in enumerate(((0, 30), (8, 18), (-4, 34), (6, 24), (2, 14))):
+        blk(s, dx + 6, 14, k*7, length, 10, 7, 1)
+    arrow(s, [(40, 30, 0), (56, 30, 0)], EDGE, 5)
+    tray(s, 60, 0, 0, 50, 58, 7, 2, aligned)

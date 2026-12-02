@@ -1,17 +1,22 @@
-from geometry import DETAIL, EDGE, rounded
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, cyl, front, leg, rod_x, rr, seg, slab, squircle
 
-DESCRIPTION = "A framed classroom whiteboard stands on two feet with a capped marker resting on its ledge."
+DESCRIPTION = "A mobile classroom whiteboard on castored feet holds a marker and eraser on its ledge below a sketched diagram."
 
 
 def draw(s):
-    for y in (15, 89):
-        s.box(-12, y - 2, 0, 49, 7, 4, 2)
-        s.box(5, y, 4, 7, 4, 42, 1)
-    s.box(1, 4, 37, 12, 96, 56, 3)
-    frame = [(14, y, z) for y, z in rounded(9, 42, 86, 46, 2)]
-    s.line(frame + frame[:1], EDGE)
-    s.line([(14, 82, 77), (14, 52, 77)], DETAIL)
-    s.line([(14, 81, 69), (14, 60, 69)], DETAIL)
-    s.box(11, 12, 35, 13, 79, 5, 1)
-    s.tube([(19, 33, 42), (19, 57, 42)], 2)
-    s.tube([(19, 29, 42), (19, 35, 42)], 2.4)
+    for x in (0, 110):
+        blk(s, x - 3, -16, 4, 6, 32, 3, 1.5)
+        for y in (-14, 14):
+            cyl(s, x, y, 0, 2.4, 4)
+        leg(s, x, 0, 7, 96, 1.8)
+    board = front(2, 1, 32)
+    slab(s, board, squircle(106, 62, 2), 3)
+    rr(s, board, 3, 3, 100, 56, 1, DETAIL)
+    for u, v in ((20, 40), (52, 22), (82, 42)):
+        rr(s, board, u - 10, v - 6, 20, 12, 2, EDGE)
+    seg(s, board, [(30, 40), (42, 24)], DETAIL)
+    seg(s, board, [(62, 24), (72, 40)], DETAIL)
+    seg(s, board, [(12, 14), (36, 14)], DETAIL)
+    blk(s, 6, 1, 28, 98, 8, 2, 1)
+    rod_x(s, 30, 52, 6, 32, 1.8, BOLD)
+    s.box(64, 2, 30, 18, 6, 5, 1.5)

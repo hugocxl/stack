@@ -1,21 +1,20 @@
-from geometry import BOLD, oval
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, front, leg, rr, seg, slab, squircle
 from scenes.redraws.car_park_height_limit import car
 
-DESCRIPTION = "A rental car has a large toothed key resting diagonally against its roofline."
+DESCRIPTION = "A rental car waits beside a key-drop post whose open box holds its tagged key on a hook."
 
 
 def draw(s):
+    leg(s, 92, -6, 0, 50, 2)
+    blk(s, 82, -12, 0, 20, 12, 2, 1)
+    blk(s, 80, -14, 50, 24, 16, 26, 1.5)
+    box = front(80, 2, 50)
+    s.face([box(3, 3), box(21, 3), box(21, 23), box(3, 23)], DETAIL)
+    s.face([(80, 2, 53), (80, 22, 53), (80, 22, 73), (80, 2, 73)], EDGE)
+    s.tube([(92, -2, 70), (92, 2, 70)], .8, EDGE)
+    s.line([(92, 2, 70), (92, 3, 64)], EDGE)
+    tag = front(88, 3, 50)
+    slab(s, tag, squircle(9, 12, 1.5), 1, BOLD)
+    seg(s, tag, [(2, 4), (7, 4)], DETAIL)
+    seg(s, tag, [(2, 7), (6, 7)], DETAIL)
     car(s)
-
-    def point(u, v, depth=0):
-        return 37 + .66*u + .75*v, 21 - .30*u + depth, 38 + .75*u - .66*v
-
-    bow = oval(0, 0, 8, 8, 25, 335, 42)
-    outline = [*bow, (32, -3.38), (35, -.3), (32, 3.38),
-               (28, 3.38), (28, 6.6), (24, 6.6), (24, 3.38),
-               (20, 3.38), (20, 6.6), (16, 6.6), (16, 3.38)]
-    hole = oval(-1, 0, 3.4, 3.4, count=29)[:-1]
-    s.face([point(u, v, -2.1) for u, v in outline],
-           openings=[[point(u, v, -2.1) for u, v in hole]])
-    s.face([point(u, v) for u, v in outline], BOLD,
-           openings=[[point(u, v) for u, v in hole]])

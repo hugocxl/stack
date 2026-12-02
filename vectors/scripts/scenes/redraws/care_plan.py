@@ -1,19 +1,21 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import Surface
-from scenes.redraws._w5 import clipboard
-from scenes.redraws.evening_routine import printed_glyph
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, blk, circ, rbox, top, tray
 
-DESCRIPTION = "A medical clipboard shows a cross in its header above three scheduled care rows."
+DESCRIPTION = "A seven-day pill organizer has one compartment lid flipped open over the day's capsules."
 
 
 def draw(s):
-    page = Surface(s, clipboard(s, 69, 91))
-    printed_glyph(page, "plus", 21, 65, 13, BOLD)
-    page.rows(38, 69, (19, 15), step=-7, ink=EDGE)
-    page.line([(10, 53), (59, 53)], DETAIL)
-    for z, width in ((42, 29), (29, 25), (16, 31)):
-        page.frame(13, z - 4, 10, 8, 1, EDGE)
-        page.rows(13, z + 1, (10,), ink=DETAIL)
-        for x in (15, 21):
-            page.line([(x, z + 2), (x, z + 5)], EDGE)
-        page.rows(29, z + 2, (width, width - 8), step=-5, ink=DETAIL)
+    w, d, h = 15, 20, 10
+    for i in range(7):
+        x = i*(w + 1)
+        if i == 3:
+            rbox(s, (x, 0, h), (w, 0, 0), (0, -2, 0), (0, 3, 16), BOLD)
+            def pills(s, floor, fw, fd, fh):
+                for (u, v) in ((3, 5), (8, 11), (4, 13)):
+                    px, py, pz = floor(u, v)
+                    s.box(px, py, pz, 6, 3, 2.4, 1.2)
+            tray(s, x, 0, 0, w, d, h, 1.4, pills)
+        else:
+            blk(s, x, 0, 0, w, d, h, 1.5)
+            s.box(x - .3, -.3, h, w + .6, d + .6, 1.6, 1.5)
+            for k in range(i + 1):
+                circ(s, top(x, 0, h + 1.6), 3 + (k % 4)*3, 6 + (k//4)*4, .8, DETAIL, n=10)

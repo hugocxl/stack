@@ -1,17 +1,27 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w1 import barcode, price_tag
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, badge, blk, circ, leg, rod_x, seg, side, slab
 
-DESCRIPTION = "A looped consignment tag bears an inventory barcode and an attached plus badge."
+DESCRIPTION = "Garments hang along a clothes rail, the newest consignment tagged at the front with a plus badge."
+
+SHIRT = [(0, 0), (26, 0), (26, 34), (32, 30), (36, 38), (26, 46), (20, 46), (18, 43), (8, 43), (6, 46),
+         (0, 46), (-10, 38), (-6, 30), (0, 34)]
 
 
 def draw(s):
-    eye = price_tag(s, -41, 0, 0, 78)
-    x, y, z = eye
-    s.tube([eye, (x - 12, y - 1, z + 2), (x - 20, y - 6, z + 5),
-            (x - 23, y - 14, z + 10), (x - 20, y - 20, z + 13),
-            (x - 14, y - 21, z + 13), (x - 7, y - 10, z + 7), eye], .8, EDGE)
-    barcode(s, -12, 0, 7, 39, 15)
-    for height, width in ((31, 20), (26, 15)):
-        s.line([(-12, 0, height), (-12 + width, 0, height)], DETAIL)
-    badge(s, "plus", -4, -7, 41, 13)
+    for x in (0, 110):
+        blk(s, x - 3, -18, 0, 6, 36, 3, 1.5)
+        leg(s, x, 0, 3, 96, 1.6)
+    rod_x(s, 0, 110, 0, 96, 1.6)
+    for k in range(6):
+        x = 24 + k*12
+        ink = BOLD if k == 5 else EDGE
+        s.tube([(x, 0, 96), (x, 0, 92)], .7, DETAIL)
+        s.line([(x, -16, 86), (x, 0, 92), (x, 16, 86)], EDGE)
+        at = side(x, 13, 38)
+        slab(s, lambda u, v, at=at: at(u, v), SHIRT, 1, ink)
+        if k == 5:
+            seg(s, at, [(10, 43), (13, 40), (16, 43)], DETAIL)
+            s.line([(x + 1, -6, 70), (x + 1, -10, 58)], DETAIL)
+            slab(s, side(x + 1, -6, 44), [(0, 0), (10, 0), (10, 14), (5, 17), (0, 14)], .6, BOLD)
+            for v in (4, 6, 8, 10):
+                seg(s, side(x + 1.7, -6, 44), [(2, v), (8, v)], DETAIL)
+    badge(s, "plus", 96, 18, 40, 10)

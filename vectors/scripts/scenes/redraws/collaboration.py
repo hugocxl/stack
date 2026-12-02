@@ -1,20 +1,28 @@
-from math import cos, radians, sin
+from scenes.redraws._s1 import BOLD, DETAIL, EDGE, slab, top
 
-from geometry import DETAIL
-from scenes.redraws._sf import ground, plate
-
-DESCRIPTION = "Two thick jigsaw pieces slide together, one knob meeting its matching socket."
-
-S, K = 52, 9
+DESCRIPTION = "A jigsaw puzzle lies nearly assembled on its board while the last piece drops into the one gap."
 
 
-def knob(sign, base):
-    return [(base + sign*(K*.35 + K*cos(radians(a))), S/2 + K*sin(radians(a))) for a in range(-130, 131, 12)]
+def piece(i, j, p=16, knob=3.2):
+    """Piece outline with alternating knobs along its right and front edges."""
+    from math import cos, radians, sin
+    x, y = i*p, j*p
+    out = [(x, y), (x + p, y)]
+    sgn = 1 if (i + j) % 2 else -1
+    out += [(x + p, y + p*.35)] + [(x + p + sgn*(knob + knob*cos(radians(a))), y + p/2 + knob*sin(radians(a)))
+                                   for a in range(-150, 151, 30)] + [(x + p, y + p*.65), (x + p, y + p)]
+    out += [(x + p*.65, y + p)] + [(x + p/2 + knob*cos(radians(a)), y + p - sgn*(knob + knob*sin(radians(a))))
+                                   for a in range(-60, 241, 30)][::-1] + [(x + p*.35, y + p), (x, y + p)]
+    return out
 
 
 def draw(s):
-    left = [(0, 0), (S, 0), (S, S*.32)] + knob(1, S)[::1] + [(S, S*.68), (S, S), (0, S)]
-    socket = [(K*.35 + K*cos(radians(a)), S/2 + K*sin(radians(a))) for a in range(130, -131, -12)]
-    right = [(0, 0), (S, 0), (S, S), (0, S), (0, S*.68)] + socket + [(0, S*.32)]
-    plate(s, ground(-S - 6, -S/2, 8), left, 8, (0, 0, -1))
-    plate(s, ground(6, -S/2, 8), right, 8, (0, 0, -1))
+    s.box(-6, -6, 0, 92, 76, 3, 2)
+    board = top(0, 0, 3)
+    gap = (3, 2)
+    for j in range(4):
+        for i in range(5):
+            if (i, j) != gap:
+                slab(s, top(0, 0, 4.4), piece(i, j), 1.4)
+    slab(s, top(0, 0, 26), piece(*gap), 1.4, BOLD)
+    s.line([(3*16 + 8, 2*16 + 8, 6), (3*16 + 8, 2*16 + 8, 24)], DETAIL, dashed=True)
