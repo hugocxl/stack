@@ -1,20 +1,18 @@
-from geometry import EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w4 import front_surface
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, Frame, barcode, front, rod, side
 
-DESCRIPTION = "A notched queue ticket has a perforated stub and an attached clock badge."
+DESCRIPTION = "A take-a-number dispenser pushes a numbered queue ticket out of its slot, with a clock badge on its face."
 
 
 def draw(s):
-    ticket = front_surface(s, angle=-22, z=6, lean=.66)
-    outline = [(0, 8), (5, 4), (10, 7), (15, 4), (20, 7), (25, 4),
-               (30, 7), (35, 4), (40, 7), (45, 4), (50, 8), (50, 26),
-               (46, 29), (46, 35), (50, 38), (50, 77), (46, 81), (4, 81),
-               (0, 77), (0, 38), (4, 35), (4, 29), (0, 26)]
-    ticket.slab(outline, 6)
-    ticket.line([(7, 32), (43, 32)], EDGE, dashed=True)
-    ticket.frame(9, 46, 32, 22, 2, EDGE)
-    ticket.rows(15, 60, (20,), ink=EDGE)
-    ticket.rows(16, 52, (14,))
-    ticket.rows(11, 19, (20,))
-    badge(s, "clock", *ticket.at(46, 77), 13)
+    s.box(0, 0, 0, 70, 60, 26, 4)
+    rod(s, (35, 30, 26), (35, 30, 70), 4)
+    s.box(4, 6, 70, 62, 48, 48, 10)
+    face = front(s, 4, 54, 70)
+    face.circle(31, 30, 12, DETAIL)
+    face.rect(14, 6, 34, 5, 2, EDGE)
+    tongue = Frame(s, (18, 54, 76), (1, 0, 0), (0, 1, 0))
+    tongue.plate([(0, 0), (26, 0), (26, 34), (22, 38), (18, 34), (14, 38), (10, 34), (6, 38), (2, 34), (0, 36)], 1, BOLD)
+    tongue.line([(2, 12), (24, 12)], DETAIL, dashed=True)
+    barcode(tongue, 4, 16, 18, 8)
+    badge(s, "clock", 68, 60, 108, 11)

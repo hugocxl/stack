@@ -1,15 +1,17 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._w5 import folded_point, mapped_route
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, accordion, route
 
-DESCRIPTION = "An accordion-fold map shows a walking route from a hiking-shoe marker to a circled endpoint."
+DESCRIPTION = "An accordion-fold map lies open with a dotted walking route running across its folds from a start marker to a circled endpoint."
 
 
 def draw(s):
-    mapped_route(s)
-    origin = lambda x, z: (x, 4, z)
-    s.face([origin(x, z) for x, z in oval(8, 13, 12, 12, count=36)[:-1]])
-    shoe = [(-3, 6), (1, 6), (2, 2), (7, -1), (8, -3), (7, -5),
-            (-7, -5), (-7, -2), (-5, 1), (-5, 6), (-3, 6)]
-    s.line([origin(8 + x, 13 + z) for x, z in shoe], EDGE)
-    s.line([origin(2, 11), origin(14, 11)], DETAIL)
-    s.face([folded_point(x, z) for x, z in oval(65, 29, 4.3, 4.3, count=24)[:-1]], EDGE)
+    frames, at = accordion(s, 0, 0, 0, 4, 40, 100, 8)
+    for f in frames:
+        f.line([(4, 80), (36, 72)], GUIDE)
+        f.line([(10, 12), (30, 40)], GUIDE)
+    pts = [(12, 22), (30, 30), (52, 48), (72, 44), (92, 62), (120, 70), (142, 78)]
+    route(at, pts, BOLD, dashed=True)
+    f, (u, v) = at(*pts[0])
+    f.at(0, 0, 0).key(u - 5, v - 5, 10, 10, 2.4, 5)
+    f, (u, v) = at(*pts[-1])
+    f.circle(u, v, 8, BOLD)
+    f.circle(u, v, 2.2, BOLD)

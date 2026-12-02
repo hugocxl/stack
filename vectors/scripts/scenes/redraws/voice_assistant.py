@@ -1,17 +1,15 @@
-from geometry import BOLD, DETAIL, EDGE, oval, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, speech_bubble
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, turned
 
-DESCRIPTION = "A dimensional speech bubble holds a large microphone capsule with a curved yoke and stand."
+DESCRIPTION = "A cylindrical smart speaker has a fabric-ribbed body and a glowing light ring around its top controls."
 
 
 def draw(s):
-    def point(x, z):
-        return .63*x, -.37*x, z
-
-    speech_bubble(s, point, 102, 72, tail=.27, depth=8)
-    closed_outline(s, point, rounded(42, 32, 18, 27, 9), BOLD)
-    chart_line(s, point, [(35, 41), *oval(51, 36, 16, 13, 180, 360, 28), (67, 41)], EDGE)
-    chart_line(s, point, [(51, 23), (51, 13)], EDGE)
-    chart_line(s, point, [(41, 13), (61, 13)], EDGE)
-    for z in (43, 48):
-        chart_line(s, point, [(43, z), (48, z)], DETAIL)
+    R, H = 34, 96
+    turned(s, [(R - 3, 0), (R, 3), (R, H - 6), (R - 2, H - 1), (R - 6, H), (.01, H)])
+    for z in range(10, H - 10, 6):
+        s.ellipse(0, 0, z, R, R, GUIDE, -45, 135)
+    s.ellipse(0, 0, H, R - 6, R - 6, BOLD)
+    s.ellipse(0, 0, H, R - 10, R - 10, DETAIL)
+    for a, b in ((-8, 0), (8, 0), (0, 8), (0, -8)):
+        s.ellipse(a, b, H, 2.4, 2.4, DETAIL)
+    s.ellipse(0, 0, H, 3, 3, EDGE)

@@ -1,9 +1,8 @@
-from geometry import EDGE
+from scenes.redraws._s9 import BOLD
 from scenes.redraws.update_paused import software_package
 
-DESCRIPTION = "A software package has a code mark on its lid and a downward arrow pointing into its install slot."
+DESCRIPTION = "An open software carton with a code mark on its side has its bold install disc settling back down into it, ready to install."
 
 
 def draw(s):
-    front = software_package(s)
-    front.arrow([(42, 30), (42, 11)], EDGE, head=7)
+    software_package(s, 16, BOLD)

@@ -1,24 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import Surface, landscape
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, accordion
 
-DESCRIPTION = "An open saddle-stitched zine has two visible staples, a bold masthead, and a two-page image-and-text grid."
+DESCRIPTION = "An open saddle-stitched zine shows two staples on its fold, a bold masthead and an image-and-text grid across its two pages."
 
 
 def draw(s):
-    pages = []
-    for u0, u1, rise in ((0, 62, -.12), (62, 124, .12)):
-        page = Surface(s, lambda u, v, rise=rise: (u, v*.64, (82 - v)*.39 + 3 + (u - 62)*rise))
-        page.slab([(u0, 0), (u1, 0), (u1, 82), (u0, 82)], 3)
-        pages.append(page)
-    left, right = pages
-    left.rows(9, 12, (42,), ink=BOLD)
-    left.rows(9, 21, (31,), ink=EDGE)
-    landscape(left, 9, 30, 44, 31)
-    left.rows(9, 70, (39, 32), step=6)
-    right.rows(70, 13, (39,), ink=EDGE)
-    for u, widths in ((70, (19, 18, 20, 15, 20, 17)), (95, (20, 17, 20, 16, 19, 13))):
-        right.rows(u, 29, widths, step=7)
-    right.rows(70, 76, (20,), ink=DETAIL)
-    right.line([(62, 1), (62, 81)], EDGE)
-    for v in (18, 63):
-        right.outline([(60.5, v), (63.5, v), (63.5, v + 6), (60.5, v + 6)], EDGE)
+    (left, right), _ = accordion(s, 0, 0, 0, 2, 70, 92, 8)
+    left.rect(8, 70, 54, 12, 1.5, BOLD)
+    left.rect(8, 30, 54, 34, 1.5, EDGE)
+    left.line([(8, 30), (26, 50), (36, 40), (48, 56), (62, 38)], DETAIL)
+    left.circle(18, 56, 3, DETAIL)
+    left.rules(8, 22, [54, 40], 6)
+    right.rules(8, 82, [24, 20, 24, 18, 22, 16, 24], 6, DETAIL)
+    right.rect(36, 44, 26, 38, 1.5, EDGE)
+    right.rect(8, 8, 54, 26, 1.5, DETAIL)
+    right.line([(8, 8), (24, 24), (34, 16), (46, 30), (62, 14)], DETAIL)
+    for v in (22, 70):
+        right.line([(0, v - 6), (0, v + 6)], BOLD)
+        left.line([(70, v - 6), (70, v + 6)], DETAIL)

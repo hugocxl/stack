@@ -1,21 +1,16 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import Surface, paper, stethoscope_mark
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, cylinder, front, rod
 
-DESCRIPTION = "A standing therapy progress record shows a stethoscope above a rising path ending in a check badge."
+DESCRIPTION = "Stepping stones rise one by one toward the tallest stone, which carries a milestone flag."
 
 
 def draw(s):
-    page = paper(s, 76, angle=-22, pitch=.87, run=.49, depth=5)
-    rear = Surface(s, lambda u, v: (page.at(u, 0)[0], page.at(u, 0)[1] - .46*v,
-                                   page.at(u, 0)[2]*(1 - v/76)))
-    rear.slab(rounded(0, 0, 99, 76, 2), 3)
-    page.slab(rounded(0, 0, 99, 76, 4), 5)
-    stethoscope_mark(Surface(s, lambda u, v: page.at(u, -v)), 22, -15, .73)
-    page.rows(42, 13, (38, 27), step=6)
-    page.line([(10, 29), (90, 29)], DETAIL)
-    page.line([(13, 37), (13, 66), (90, 66)], DETAIL)
-    page.line([(21, 59), (41, 51), (59, 54), (78, 46)], EDGE)
-    for u, v in ((21, 59), (41, 51), (59, 54)):
-        page.oval(u, v, 2.6, 2.6, EDGE)
-    badge(s, "check", *page.at(82, 44), 11.5)
+    stones = [(-10, 96, 4), (26, 86, 10), (50, 58, 16), (62, 26, 23), (92, 4, 31)]
+    for i, (x, y, h) in enumerate(reversed(stones)):
+        cylinder(s, x, y, 0, 15, h, BOLD if i == 0 else EDGE)
+    for x, y, h in stones[:-1]:
+        s.ellipse(x, y, h, 9, 9, DETAIL)
+    x, y, h = stones[-1]
+    rod(s, (x, y, h), (x, y, h + 58), 1.3)
+    flag = front(s, x, y, h + 34)
+    flag.plate([(0, 0), (30, 12), (0, 24)], 1.2, BOLD)
+    flag.line([(5, 7), (14, 12)], DETAIL)

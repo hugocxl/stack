@@ -1,16 +1,20 @@
-from geometry import DETAIL, EDGE, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import panel, parcel_mark, rect
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, front, rod, top
 
-DESCRIPTION = "A wide certificate has a framed source parcel, two record lines, and a check badge beside the source record."
+DESCRIPTION = "A taped shipping carton carries a provenance certificate tag tied to its side, the tag's source line bold beside a check badge."
 
 
 def draw(s):
-    face = lambda x, z: (x, -.31 * z, z)
-    panel(s, rounded(0, 0, 74, 53, 3), face, 5)
-    rect(s, face, 5, 5, 64, 43, 2, DETAIL)
-    rect(s, face, 10, 12, 30, 26, 1.5, DETAIL)
-    parcel_mark(s, face, 25, 25, .79)
-    for z, length, ink in ((35, 18, EDGE), (28, 13, DETAIL), (21, 10, DETAIL)):
-        s.line([face(44, z), face(44 + length, z)], ink)
-    badge(s, "check", *face(65, 17), 13)
+    s.box(0, 0, 0, 90, 70, 60, 1.5)
+    s.line([(45, 0, 60), (45, 70, 60)], DETAIL)
+    front(s, 0, 70, 0).line([(45, 60), (45, 48)], DETAIL)
+    face = front(s, 0, 70, 0)
+    face.rect(10, 10, 26, 14, 1.5, DETAIL)
+    s.line([(90, 50, 46), (92, 56, 30), (96, 62, 20)], EDGE)
+    tag = front(s, 70, 96, 2)
+    tag.plate([(0, 0), (56, 0), (56, 34), (6, 34), (0, 28)], 1.2)
+    tag.circle(6, 26, 2, DETAIL)
+    tag.rect(14, 18, 10, 10, 1.5, EDGE)
+    tag.line([(30, 24), (50, 24)], BOLD)
+    tag.rules(14, 10, [36, 28], 5)
+    badge(s, "check", 132, 96, 22, 11)

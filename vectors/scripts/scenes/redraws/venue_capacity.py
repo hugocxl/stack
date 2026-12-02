@@ -1,16 +1,22 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import standing_card
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, front
 
-DESCRIPTION = "A standing theater seating chart shows three rows of seats split by a center aisle beneath a capacity bracket."
+DESCRIPTION = "Three stepped rows of theatre seats are split by a center aisle, every seat taken up to the full count."
+
+
+def seat(s, x, y, z, ink=EDGE):
+    s.box(x, y + 12, z, 14, 4, 18, 1.5, ink)
+    s.box(x, y, z + 6, 14, 14, 4, 1.5, ink)
 
 
 def draw(s):
-    chart = standing_card(s, 98, 76, angle=-19, lean=.48, depth=6)
-    chart.line([(10, 10), (88, 10)], DETAIL)
-    chart.line([(31, 10), (36, 15), (62, 15), (67, 10)], EDGE)
-    for v in (22, 36, 50):
-        for u in (15, 32, 56, 73):
-            chart.outline([(u, v), (u+10, v), (u+10, v+6), (u+9, v+6),
-                           (u+9, v+10), (u+1, v+10), (u+1, v+6), (u, v+6)], EDGE)
-            chart.line([(u+1, v+5), (u+9, v+5)], DETAIL)
-    chart.line([(15, 63), (15, 68), (83, 68), (83, 63)], BOLD)
+    rows = 3
+    for r in range(rows):
+        y, z = -r*24, r*10
+        s.box(-6, y - 6, 0, 154, 24, z + 4, 1)
+    for r in reversed(range(rows)):
+        y, z = -r*24, r*10 + 4
+        for k in range(8):
+            x = k*17 + (14 if k >= 4 else 0)
+            seat(s, x, y - 2, z, BOLD if (r, k) == (0, 5) else EDGE)
+    s.line([(-6, 24, 0), (148, 24, 0)], GUIDE)
+    s.line([(66, 22, 4), (66, -60, 24)], GUIDE, dashed=True)

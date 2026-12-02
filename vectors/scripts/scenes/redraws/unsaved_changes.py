@@ -1,8 +1,9 @@
-from geometry import EDGE
+from geometry import BOLD, DETAIL, EDGE, GUIDE, rounded
+from scenes.redraws._s9 import rod, top
 from scenes.redraws._kit import warning
 from scenes.redraws.replace_file_failed import file_page
 
-DESCRIPTION = "A folded document with a pencil across its lower half carries a warning triangle."
+DESCRIPTION = "A floppy disk lies with its shutter and blank label beside a pencil that has just been writing, and a warning triangle stands in front of it."
 
 
 def pencil(page):
@@ -30,7 +31,24 @@ def edited_document(s):
     return page
 
 
+
+def floppy(s, x=0, y=0):
+    """A 3.5-inch floppy disk lying flat, its metal shutter and paper label on top."""
+    d = top(s, x, y + 90, 0)
+    d.plate([(0, 0), (90, 0), (90, 84), (84, 90), (0, 90)], 3.4)
+    sh = d.at(0, 0, 0).raised([(22, 64), (68, 64), (68, 90), (22, 90)], .8)
+    sh.rect(50, 70, 10, 16, 1, DETAIL)
+    lab = d.at(0, 0, 0).raised([(12, 4), (78, 4), (78, 52), (12, 52)], .5)
+    lab.rules(18, 42, [54, 54, 54, 54], 8, GUIDE)
+    d.rect(4, 4, 5, 6, 1, DETAIL)
+    d.rect(81, 4, 5, 6, 1, DETAIL)
+    return lab
+
+
 def draw(s):
-    page = edited_document(s)
-    x, y, z = page.point(56, 52)
-    warning(s, x + 11, y - 1, z - 7, 31)
+    lab = floppy(s)
+    lab.line([(18 + k*1.6, 34 + (2 if k % 3 == 0 else -1 if k % 3 == 1 else 0)) for k in range(20)], BOLD)
+    rod(s, (54, 18, 6), (110, 18, 6), 3, EDGE)
+    rod(s, (110, 18, 6), (116, 18, 6), 3.4, DETAIL)
+    s.line([(54, 15, 6), (46, 18, 5), (54, 21, 6)], EDGE)
+    warning(s, 112, 96, 0, 34)

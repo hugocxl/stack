@@ -1,21 +1,21 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import bezier_path, front_surface, upright
+from scenes.redraws._kit import _screen
+from scenes.redraws._sf import lip, turned
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE
 
-DESCRIPTION = "An hourglass shows its remaining sand as a marked level in the upper bulb and a stream falling below."
+DESCRIPTION = "A turned hourglass between three posts shows its remaining sand as a bold level in the upper bulb and a thin stream falling into the lower one."
+
+TOP = 112
 
 
 def draw(s):
-    angle = -36
-    glass = front_surface(s, angle=angle, y=2)
-    left = bezier_path((-27, 6),
-                       ((-30, 22), (-25, 33), (-16, 40)),
-                       ((-9, 46), (-4, 48), (-4, 53)),
-                       ((-4, 58), (-12, 61), (-19, 69)),
-                       ((-25, 76), (-28, 83), (-27, 91)))
-    right = [(-u, v) for u, v in reversed(left)]
-    upright(s, left + right, 2, 6, angle=angle)
-    for z, h in ((0, 7), (89, 7)):
-        s.disk(0, 0, z, 31, 24, h)
-    glass.line([(-16, 66), (-9, 64), (0, 63), (9, 64), (16, 66)], BOLD)
-    glass.line([(0, 47), (0, 28)], DETAIL, dashed=True)
-    glass.line([(-27, 15), (-15, 17), (0, 24), (15, 17), (27, 15)], EDGE)
+    from math import cos, radians, sin
+    turned(s, [(30, 0), (30, 7)], steps=1)
+    s.tube([(24*cos(radians(225)), 24*sin(radians(225)), 7), (24*cos(radians(225)), 24*sin(radians(225)), TOP)], 2, EDGE)
+    turned(s, [(.5, 7), (15, 9), (18, 20), (16, 36), (6, 54), (2.4, 59.5), (6, 65), (16, 83), (18, 99), (15, 110), (.5, TOP)], steps=5)
+    lip(s, 0, 0, 76, 11.5, BOLD, -35, 125)
+    lip(s, 0, 0, 30, 15, DETAIL, -30, 120)
+    lip(s, 0, 0, 16, 16, DETAIL, -30, 120)
+    s.line([(0, 0, 57), (0, 0, 18)], DETAIL)
+    turned(s, [(30, TOP), (30, TOP + 7)], steps=1)
+    for a in (120, 330):
+        s.tube([(24*cos(radians(a)), 24*sin(radians(a)), 7), (24*cos(radians(a)), 24*sin(radians(a)), TOP)], 2, EDGE)

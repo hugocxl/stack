@@ -1,16 +1,19 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w2 import folded_sheet, rule
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, front, side, top, arrow2
 
-DESCRIPTION = "A folded output document sends a bold arrow outward from its last row."
+DESCRIPTION = "A tool unit feeds a finished output sheet onto its tray, a bold arrow printed along the sheet's last row."
 
 
 def draw(s):
-    def point(x, z):
-        return .79*x, -.21*x - .21*z, z
-
-    folded_sheet(s, point, 67, 88, depth=6)
-    for z, length in ((68, 29), (55, 43), (43, 38), (31, 28)):
-        rule(s, point, 11, z, length, EDGE)
-    start = point(38, 21)
-    arrow(s, [start, (start[0] + 29, start[1] - 29, start[2])], BOLD, head=12)
+    s.box(0, 0, 0, 56, 60, 52, 4)
+    face = side(s, 56, 60, 0)
+    face.rect(8, 34, 44, 4, 1.5, DETAIL)
+    face.circle(48, 46, 2.5, DETAIL)
+    face.circle(40, 46, 2.5, DETAIL)
+    for i in range(3):
+        front(s, 0, 60, 0).line([(10, 12 + 8*i), (30, 12 + 8*i)], DETAIL)
+    tray = top(s, 56, 54, 32)
+    tray.plate([(0, 0), (62, 0), (62, 48), (0, 48)], 2)
+    sheet = tray.at(4, 4, 0)
+    sheet.plate([(0, 0), (62, 0), (62, 40), (0, 40)], .8)
+    sheet.rules(8, 33, [40, 46, 30], 6)
+    arrow2(sheet, [(8, 9), (56, 9)], BOLD, 6)

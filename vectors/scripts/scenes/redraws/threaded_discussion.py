@@ -1,16 +1,13 @@
-from geometry import EDGE
-from scenes.redraws.community_forum import balloon
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, bubble, front
 
-DESCRIPTION = "Three progressively indented speech balloons are joined by two elbow-shaped reply connectors."
+DESCRIPTION = "Three speech balloons step in from the left on a wall panel, joined by two elbow reply connectors."
 
 
 def draw(s):
-    replies = ((0, 77, 78), (22, 35, 67), (44, -7, 56))
-    for (x, z, width), (reply_x, reply_z, _) in zip(replies, replies[1:]):
-        tail = x + width * .15
-        s.line([(tail, 0, z - 28 * .33), (tail, 0, reply_z + 14),
-                (reply_x, 0, reply_z + 14)], EDGE)
-
-    for x, z, width in replies:
-        face = balloon(s, (x, 0, z), width, 28, depth=3)
-        face.rules(13, 17, [width - 30], ink=EDGE)
+    wall = front(s, 0, 0, 0)
+    wall.plate([(0, 0), (130, 0), (130, 120), (0, 120)], 4)
+    for i, (x, v) in enumerate(((10, 82), (34, 46), (58, 10))):
+        b = wall.at(x, v, 0).raised(bubble(62, 26, 6, .2), 5, BOLD if i == 2 else EDGE)
+        b.rules(8, 18, [40, 30], 6)
+        if i < 2:
+            wall.line([(x + 8, v - 9), (x + 8, v - 36 + 13), (x + 22, v - 36 + 13)], DETAIL)

@@ -1,20 +1,23 @@
-from geometry import EDGE
+from geometry import rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, cover_cap
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, lean, top
 
-DESCRIPTION = "A curled tuition receipt has a mortarboard letterhead and a check badge beside its boxed total."
+DESCRIPTION = "A card payment terminal prints a tuition receipt with a mortarboard letterhead and a boxed total, and carries a check badge."
 
 
 def draw(s):
-    s.tube([(0, -4, 88), (61, -4, 88)], 5)
-    receipt = Surface(s, (0, 5, 5), rise=(-.09, 1), back=(0, -1, -.09))
-    tail = [(x, 0 if i % 2 == 0 else 4) for i, x in enumerate(range(0, 61, 6))]
-    receipt.plate(tail + [(60, 83), (0, 83)], 2.5)
-    cover_cap(receipt, 28, 67, 28)
-    for v, width in ((50, 24), (41, 18), (32, 22)):
-        receipt.rules(7, v, [width])
-        receipt.rules(44, v, [9], ink=EDGE)
-    receipt.rect(8, 10, 44, 12, 1, EDGE)
-    receipt.rules(13, 16, [12])
-    receipt.rules(36, 16, [10], ink=EDGE)
-    badge(s, "check", *receipt.point(57, 17), 13)
+    s.solid(rounded(0, 0, 64, 110, 10), 0, 14, top=rounded(0, 4, 64, 102, 10))
+    t = top(s, 0, 104, 14)
+    t.rect(8, 50, 48, 30, 3, EDGE)
+    for j in range(4):
+        for i in range(3):
+            t.key(10 + i*16, 6 + j*11, 12, 7, 1.4, 2)
+    t.rect(10, 88, 44, 4, 2, DETAIL)
+    r = lean(s, 10, 8, 14, 8)
+    r.plate([(0, 0), (44, 0), (44, 76)] + [(44 - 4*k, 76 + (3 if k % 2 else 0)) for k in range(12)], .8)
+    r.loop([(14, 62), (22, 66), (30, 62), (22, 58)], EDGE)
+    r.line([(16, 58), (16, 61)], EDGE)
+    r.line([(28, 58), (28, 61)], EDGE)
+    r.rules(6, 48, [32, 26, 32], 6)
+    r.rect(6, 18, 32, 9, 1.5, BOLD)
+    badge(s, "check", 60, 10, 70, 11)

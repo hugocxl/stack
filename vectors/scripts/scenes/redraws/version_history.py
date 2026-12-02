@@ -1,28 +1,16 @@
-from geometry import EDGE, oval
 from scenes.redraws._kit import badge
-from scenes.redraws._w2 import face_arrow, folded_sheet, rule
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "A backward-curving arrow wraps around the clock badge on a stepped stack of document revisions."
+DESCRIPTION = "Five saved revisions stand in a desk file sorter, each with an index tab further along, and a clock badge on the newest."
 
 
 def draw(s):
-    def front(x, z):
-        return .64*x, -.36*x - .56*z, .82*z
-
-    for offset in (20, 10, 0):
-        def revision(x, z):
-            a, b, c = front(x, z)
-            return a - offset*.23, b - offset*.22, c + offset
-
-        folded_sheet(s, revision, 72, 84, fold=12, depth=4)
-    rule(s, front, 11, 65, 38, EDGE)
-    for z, length in ((50, 29), (38, 30), (26, 26), (14, 33)):
-        rule(s, front, 11, z, length)
-
-    cx, cy, cz = front(78, 43)
-
-    def orbit(x, z):
-        return cx + x*.57735027, cy - x*.57735027, cz + z*1.15470054
-
-    face_arrow(s, orbit, oval(0, 0, 24, 24, -68, 155, 44), EDGE, head=7)
-    badge(s, "clock", cx, cy, cz, 17)
+    s.box(0, 0, 0, 100, 110, 8, 2)
+    from scenes.redraws._s9 import Frame
+    for k in range(5):
+        y = 10 + k*20
+        f = Frame(s, (6, y, 8), (1, 0, 0), (0, 0, 1))
+        f.plate([(0, 0), (88, 0), (88, 70), (8 + k*14 + 22, 70), (6 + k*14 + 22, 76), (8 + k*14, 76), (6 + k*14, 70), (0, 70)], 1, BOLD if k == 4 else EDGE)
+        f.rules(8, 56, [60, 50], 6, GUIDE)
+    s.box(0, 100, 0, 100, 10, 30, 1)
+    badge(s, "clock", 92, 104, 70, 11)

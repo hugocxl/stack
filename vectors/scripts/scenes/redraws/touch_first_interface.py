@@ -1,16 +1,16 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._w3 import interface_phone
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "A large fingerprint and two contact ripples mark the primary touch target on a phone screen."
+DESCRIPTION = "A tablet lies flat with a large round touch target at its centre and two contact ripples spreading from it."
 
 
 def draw(s):
-    phone = interface_phone(s)
-    phone.rules(10, 65, [15], ink=EDGE)
-    phone.rules(10, 59, [25])
-    phone.oval(23, 35, 15, 17, EDGE)
-    for r, drop in ((10, 4), (7, 7), (4, 8)):
-        arch = oval(23, 37, r, r, -25, 180, 32)
-        phone.stroke([*arch, (23 - r - 1, 37 - drop)], BOLD)
-    for start, end in ((56, 124), (236, 304)):
-        phone.stroke(oval(23, 35, 17, 22, start, end, 20), DETAIL)
+    tab = top(s, 0, 100, 0)
+    tab.plate([(x, y) for x, y in __import__("geometry").rounded(0, 0, 140, 100, 9)], 5)
+    tab.rect(6, 6, 128, 88, 4, DETAIL)
+    tab.rules(16, 82, [34, 26], 6, GUIDE)
+    for i in range(3):
+        tab.rect(16 + i*12, 14, 8, 8, 2, GUIDE)
+    tab.circle(84, 46, 31, DETAIL)
+    tab.circle(84, 46, 22, EDGE)
+    target = tab.key(84 - 13, 46 - 13, 26, 26, 1.6, 13)
+    target.circle(84, 46, 6, BOLD)

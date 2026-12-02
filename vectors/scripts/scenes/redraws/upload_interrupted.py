@@ -1,8 +1,7 @@
-from scenes.redraws._kit import badge
-from scenes.redraws.upload_in_progress import upload_cloud
+from scenes.redraws.upload_complete import cloud
 
-DESCRIPTION = "A cloud with an upload arrow carries an X badge at its upper edge."
+DESCRIPTION = "A thick cloud with a raised upload arrow has its progress track stopped partway, with an X badge."
 
 
 def draw(s):
-    badge(s, "x", *upload_cloud(s), 16)
+    cloud(s, .46, "x")

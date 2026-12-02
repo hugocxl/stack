@@ -1,15 +1,19 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import browser_page, closed_outline, rule
+from scenes.redraws._sf import padlock
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, front, rod
 
-DESCRIPTION = "A browser permission dialog shows two action buttons with a lock badge beside them."
+DESCRIPTION = "A toolbox with a carry handle is held shut by a padlock through the hasp on its lid seam."
 
 
 def draw(s):
-    point = browser_page(s, 104, 76, depth=12)
-    closed_outline(s, point, rounded(13, 13, 78, 41, 3), EDGE)
-    rule(s, point, 21, 44, 37, EDGE)
-    rule(s, point, 21, 35, 53)
-    for x in (34, 62):
-        closed_outline(s, point, rounded(x, 18, 21, 9, 2), EDGE)
-    badge(s, "lock", 101, 2, 27, 12)
+    W, D, H = 130, 56, 58
+    s.box(0, 0, 0, W, D, H, 3)
+    s.box(-2, -2, H, W + 4, D + 4, 12, 3)
+    rod(s, (30, D/2, H + 12), (30, D/2, H + 28), 3)
+    rod(s, (100, D/2, H + 12), (100, D/2, H + 28), 3)
+    rod(s, (28, D/2, H + 28), (102, D/2, H + 28), 4)
+    face = front(s, 0, D, 0)
+    face.line([(0, H), (W, H)], DETAIL)
+    for x in (8, W - 18):
+        face.rect(x, H - 10, 10, 14, 1, DETAIL)
+    face.rect(W/2 - 8, H - 4, 16, 10, 1.5, EDGE)
+    padlock(s, W/2 - 13, D + 8, H - 34, 26, 22, 7)

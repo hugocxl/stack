@@ -1,23 +1,15 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w3 import Surface, interface_monitor, printed_glyph, visibility_art
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, hatch, monitor
+from scenes.redraws.theme_applied import page
 
-DESCRIPTION = "A desktop display previews a moon-themed webpage with rounded cards and an eye control in its title bar."
+DESCRIPTION = "A desktop display previews the dark theme on the right half of its page, with a raised eye key in the title bar."
 
 
 def draw(s):
-    screen = interface_monitor(s, w=116, h=80)
-    screen.rules(6, 60, [104], ink=EDGE)
-    screen.rules(12, 68, [11], ink=EDGE)
-    screen.rect(30, 65, 39, 6, 2)
-    printed_glyph(screen, "moon", 32, 36, 21)
-    for x, v in ((48, 46), (23, 53)):
-        screen.stroke([(x - 2, v), (x + 2, v)])
-        screen.stroke([(x, v - 2), (x, v + 2)])
-    screen.rules(53, 47, [40], ink=EDGE)
-    screen.rules(53, 37, [32, 25], gap=6)
-    for x in (15, 47, 79):
-        screen.rect(x, 11, 24, 11, 5, EDGE)
-
-    control = Surface(s, screen.point(87, 60, -4), across=screen.across)
-    control.plate(rounded(0, 0, 33, 23, 5), 3)
-    visibility_art(control, 16.5, 11.5, 10)
+    screen = monitor(s, 0, 0, 0, 110, 72)
+    w, h = 102, 64
+    page(screen, w, h, w/2)
+    screen.line([(w/2, 0), (w/2, h - 9)], EDGE)
+    key = screen.key(w - 22, h - 8, 16, 7, 2.2, 2)
+    key.line([(w - 19 + a, h - 4.5 + .55*b) for a, b in
+              [(0, 0), (2, 2.2), (5, 3), (8, 2.2), (10, 0), (8, -2.2), (5, -3), (2, -2.2), (0, 0)]], BOLD)
+    key.circle(w - 14, h - 4.5, 1.1, BOLD)

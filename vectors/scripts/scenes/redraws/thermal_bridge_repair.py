@@ -1,30 +1,29 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w2 import chart_line
+from math import sin
 
-DESCRIPTION = "A continuous insulation layer crosses the face of a stud in a cutaway wall."
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, front
+
+DESCRIPTION = "A cutaway wall shows studs with batts between them and a continuous insulation board being fitted over the middle stud."
 
 
 def draw(s):
-    s.box(0, -14, 0, 78, 12, 57, 1)
-    for x in (2, 36, 70):
-        s.box(x, -2, 4, 7, 12, 48, .75)
-    for z in (0, 52):
-        s.box(0, -2, z, 78, 12, 5, .75)
-
-    def face(x, z):
-        return x, 10.1, z
-
-    for x in (11, 45):
-        for z in (29, 43):
-            chart_line(s, face, [(x, z - 2), (x + 5, z + 2), (x + 10, z + 2),
-                                 (x + 16, z - 2), (x + 23, z + 1)], DETAIL)
-
-    s.box(-1, 10, 2, 80, 10, 20, 1, EDGE)
-
-    def insulation(x, z):
-        return x, 20.1, z
-
-    chart_line(s, insulation, [(x, 12 + offset) for x, offset in
-                               ((4, 0), (12, 4), (21, 4), (30, -4), (39, -4),
-                                (48, 4), (57, 4), (66, -4), (73, 0))], EDGE)
-    s.line([(79.05, 19, 12), (79.05, 16, 15), (79.05, 13, 9), (79.05, 10, 12)], DETAIL)
+    W, H = 132, 92
+    s.box(0, 0, 0, W, 5, H, .5)                       # sheathing
+    studs = (4, 62, 120)
+    for i in range(len(studs) - 1):                   # batts between the studs
+        a, b = studs[i] + 8, studs[i + 1]
+        bay = front(s, 0, 26, 0)
+        s.box(a, 5, 0, b - a, 20, H, .5, DETAIL)
+        for k in range(7):
+            z = 8 + k*12
+            bay.line([(a + 2 + t, z + 3*sin(t/4)) for t in range(0, int(b - a) - 3)], GUIDE)
+    for x in studs:
+        s.box(x, 5, 0, 8, 24, H, .5)
+    board = front(s, 0, 35, 0)
+    board.plate([(0, 0), (54, 0), (54, H), (0, H)], 6)
+    board.line([(0, H/2), (54, H/2)], DETAIL)
+    fit = front(s, 46, 56, 0)                         # the new board, pulled forward
+    fit.plate([(0, 0), (40, 0), (40, H), (0, H)], 6, BOLD)
+    for v in (H*.25, H*.75):
+        fit.circle(6, v, 1.4, DETAIL)
+        fit.circle(34, v, 1.4, DETAIL)
+    s.line([(66, 30, 0), (66, 50, 0)], GUIDE, dashed=True)

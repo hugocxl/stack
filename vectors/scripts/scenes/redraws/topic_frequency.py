@@ -1,24 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, lean, side
 
-DESCRIPTION = "A small receipt printer feeds out a tally with three topic rows and unequal bars."
+DESCRIPTION = "A small receipt printer feeds out a tally with three topic rows and bars of unequal length."
 
 
 def draw(s):
-    s.box(0, 0, 0, 106, 45, 24, 5)
-    s.line([(9, 23, 24), (97, 23, 24)], DETAIL)
-    s.line([(9, 30, 24), (97, 30, 24)], EDGE)
-    s.ellipse(94, 37, 24, 2.5, 2.5, DETAIL)
-
-    def p(x, z):
-        return x, 27 - .23*z, 24 + z
-
-    edge = [(13, 0), (13, 64), (20, 68), (26, 64), (32, 68), (38, 64),
-            (44, 68), (50, 64), (56, 68), (62, 64), (68, 68), (74, 64),
-            (80, 68), (86, 64), (86, 0)]
-    s.face([p(x, z) for x, z in edge], EDGE)
-    for z, length in ((50, 44), (32, 22), (14, 32)):
-        bubble = [(21, z + 4), (31, z + 4), (31, z - 3), (25, z - 3),
-                  (22, z - 6), (22, z - 3), (21, z - 3), (21, z + 4)]
-        s.line([p(x, v) for x, v in bubble], EDGE)
-        s.face([p(36, z - 3), p(36 + length, z - 3), p(36 + length, z + 4),
-                p(36, z + 4)], BOLD if length == 44 else EDGE)
+    W, D, H = 96, 58, 30
+    s.box(0, 0, 0, W, D, H, 6)
+    slip = lean(s, 14, 26, H, 12)
+    teeth = [(68 - 4*i, 88 + (2.5 if i % 2 else 0)) for i in range(18)]
+    slip.plate([(0, 0), (68, 0), (68, 88), *teeth[1:], (0, 88)], .8)
+    for i, (n, ink) in enumerate(((50, BOLD), (30, EDGE), (18, EDGE))):
+        v = 68 - i*18
+        slip.rect(6, v - 2, 6, 6, 1, DETAIL)
+        slip.rect(16, v - 2, n, 6, 1.2, ink)
+    slip.rules(6, 14, [56, 40], 5)
+    s.box(10, 22, H, 76, 8, 2, 1)
+    face = side(s, W, D, 0)
+    face.circle(12, 15, 3, DETAIL)
+    face.rect(22, 12, 26, 5, 2, DETAIL)

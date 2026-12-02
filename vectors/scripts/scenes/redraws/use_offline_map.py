@@ -1,20 +1,18 @@
-from geometry import DETAIL
-from scenes.redraws._kit import _screen, _strokes, badge
-from scenes.redraws._w5 import map_stroke, standing_map
+from scenes.redraws._kit import badge
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, accordion, route
 
-DESCRIPTION = "An accordion-fold street map carries a slashed Wi-Fi badge."
+DESCRIPTION = "An accordion-fold street map lies open with a block grid and a marked destination, and carries a slashed Wi-Fi badge."
 
 
 def draw(s):
-    standing_map(s)
-    for street in ([(5, 15), (21, 15), (29, 23), (44, 23), (53, 17), (70, 17)],
-                   [(6, 32), (24, 31), (35, 35), (50, 35), (68, 30)],
-                   [(14, 5), (14, 15), (18, 24), (17, 38)],
-                   [(31, 5), (34, 14), (33, 23), (39, 37)],
-                   [(58, 5), (60, 18), (58, 30), (62, 38)]):
-        map_stroke(s, street, DETAIL)
-
-    x, y, z, r = 70, -8, 40, 15
-    badge(s, "wifi", x, y, z, r)
-    for stroke in _strokes("slash", r*.86):
-        s.tube([_screen(x, y, z, u, v) for u, v in stroke], .85)
+    frames, at = accordion(s, 0, 0, 0, 4, 38, 100, 8)
+    for f in frames:
+        for v in (22, 50, 78):
+            f.line([(0, v), (38, v)], DETAIL)
+        f.line([(19, 0), (19, 100)], GUIDE)
+    route(at, [(4, 8), (60, 36), (100, 62), (150, 92)], EDGE)
+    f, (u, v) = at(100, 64)
+    f.circle(u, v, 6, BOLD)
+    f.circle(u, v, 2, BOLD)
+    badge(s, "wifi", 150, 100, 18, 12)
+    s.line([(141, 100.05, 9), (159, 100.05, 27)], BOLD)

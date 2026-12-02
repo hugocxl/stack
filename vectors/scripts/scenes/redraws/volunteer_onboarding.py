@@ -1,14 +1,15 @@
-from geometry import EDGE
-from scenes.redraws._w3 import desk_calendar, printed_check, printed_glyph
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, clipboard
 
-DESCRIPTION = "A ring-bound volunteer checklist has a heart-marked name badge in its header and three checked rows."
+DESCRIPTION = "A volunteer onboarding clipboard carries a heart-marked name badge clipped at its header above three checked rows."
 
 
 def draw(s):
-    page = desk_calendar(s, w=80, h=86)
-    page.rect(17, 62, 45, 13, 2.5, EDGE)
-    printed_glyph(page, "heart", 26, 69, 5.5)
-    page.rules(34, 69, [21], ink=EDGE)
-    for v, width in ((44, 32), (31, 28), (18, 34)):
-        printed_check(page, 18, v, 6.5)
-        page.rules(31, v, [width], ink=EDGE)
+    paper = clipboard(s, 0, 0, 0, 86, 112)
+    name = paper.raised([(18, 64), (68, 64), (68, 88), (18, 88)], 1.4, BOLD)
+    heart = [(0, -4), (-5, 1), (-5, 3.5), (-3, 5), (-1, 4.5), (0, 3), (1, 4.5), (3, 5), (5, 3.5), (5, 1), (0, -4)]
+    name.line([(28 + x, 76 + y) for x, y in heart], BOLD)
+    name.rules(38, 80, [24, 18], 6)
+    for v in (48, 32, 16):
+        paper.rect(10, v - 5, 10, 10, 2, EDGE)
+        paper.glyph("check", 15, v, 4, EDGE)
+        paper.rules(26, v + 2, [40, 28], 5)

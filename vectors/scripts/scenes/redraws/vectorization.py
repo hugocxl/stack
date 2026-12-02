@@ -1,27 +1,22 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, chart_marker, upright_face
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "An image tile shows a stepped pixel edge turning into a smooth curve with two square Bézier anchors."
+DESCRIPTION = "On an image tile, a stepped pixel edge on one half turns into a smooth curve with two square Bézier anchors on the other."
 
 
 def draw(s):
-    def point(x, z):
-        return .68*x, -.32*x - .23*z, z
-
-    upright_face(s, point, rounded(0, 0, 103, 72, 5), 9)
-    stairs = [(11, 19), (22, 19), (22, 28), (33, 28), (33, 37), (44, 37)]
-    chart_line(s, point, stairs, BOLD)
-    controls = ((44, 37), (58, 37), (71, 58), (90, 58))
-    curve = []
-    for i in range(25):
-        t = i/24
-        v = 1 - t
-        weights = (v**3, 3*v*v*t, 3*v*t*t, t**3)
-        curve.append(tuple(sum(weight*coord for weight, coord in zip(weights, axis))
-                           for axis in zip(*controls)))
-    chart_line(s, point, curve, BOLD)
-    for anchor, handle in ((controls[0], controls[1]), (controls[3], controls[2])):
-        chart_line(s, point, [anchor, handle], DETAIL)
-        chart_marker(s, point, *handle, 1.5, EDGE)
-        x, z = anchor
-        s.face([point(a, b) for a, b in rounded(x - 3, z - 3, 6, 6, .5)], EDGE)
+    tile = top(s, 0, 100, 0)
+    tile.plate([(0, 0), (140, 0), (140, 100), (0, 100)], 6)
+    tile.line([(70, 6), (70, 94)], GUIDE, dashed=True)
+    steps = [(8, 20), (20, 20), (20, 32), (32, 32), (32, 46), (44, 46), (44, 60), (56, 60), (56, 72), (70, 72)]
+    for i in range(0, len(steps) - 1, 2):
+        (a, b), (c, d) = steps[i], steps[i + 1]
+        tile.rect(a, b - 12, 12, 12, 0, GUIDE)
+    tile.line(steps, EDGE)
+    from scenes.redraws._s9 import arc_pts
+    curve = [(70 + t, 72 - 52*(t/60)**1.6 + 0) for t in range(0, 61, 2)]
+    curve = [(70 + 60*t, 72 + (20 - 72)*(3*t*t - 2*t**3) + 30*t*(1 - t)) for t in [k/30 for k in range(31)]]
+    tile.line(curve, BOLD)
+    for (ax, ay), (hx, hy) in (((70, 72), (90, 76)), ((130, 20), (112, 16))):
+        tile.line([(ax, ay), (hx, hy)], DETAIL)
+        tile.circle(hx, hy, 1.8, DETAIL)
+        tile.key(ax - 3.5, ay - 3.5, 7, 7, 2, .6)

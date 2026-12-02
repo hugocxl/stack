@@ -1,17 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import front_surface, upright
-from scenes.redraws._w5 import pin_outline
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, front, rod, turned
 
-DESCRIPTION = "A standing map pin contains a water bottle beneath a dispensing spout and droplet."
+DESCRIPTION = "A wall-mounted refill station fills a capped water bottle standing on its drip grille, a droplet falling from the spout."
 
 
 def draw(s):
-    upright(s, pin_outline(0, 54, 30), 0, 7, angle=-33)
-    pin = front_surface(s, angle=-33)
-    pin.outline([(-7, 27), (-10, 30), (-10, 46), (-8, 50), (-4, 53), (-4, 57),
-                 (4, 57), (4, 53), (8, 50), (10, 46), (10, 30), (7, 27)], EDGE)
-    pin.rows(-9, 37, (18,), ink=DETAIL)
-    pin.line([(-17, 69), (-5, 69), (-3, 67), (-3, 65), (3, 65),
-              (3, 70), (0, 74), (-17, 74)], EDGE)
-    pin.line([(-9, 74), (-9, 78), (-15, 78), (-4, 78)], EDGE)
-    pin.outline([(0, 63), (-1.3, 61), (-.8, 59.5), (.8, 59.5), (1.3, 61)], BOLD)
+    W, D = 80, 40
+    s.box(0, 0, 0, W, 10, 150, 2)
+    s.box(0, 0, 110, W, D, 40, 4)
+    s.box(4, 0, 20, W - 8, D, 8, 2)
+    for k in range(6):
+        s.line([(10 + k*12, 4, 28), (10 + k*12, D - 4, 28)], DETAIL)
+    f = front(s, 0, D, 110)
+    f.rect(8, 22, 26, 12, 2, DETAIL)
+    f.circle(62, 28, 4, EDGE)
+    rod(s, (40, 22, 110), (40, 22, 102), 3)
+    turned(s, [(9, 0), (10, 4), (10, 40), (8, 46), (5, 50), (5, 56), (.01, 56)], 40, 22, 28)
+    s.ellipse(40, 22, 48, 10, 10, BOLD, -45, 135)
+    s.ellipse(40, 22, 40, 10, 10, DETAIL, -45, 135)
+    turned(s, [(.01, 0), (2, 1), (2.6, 3), (1.6, 5.4), (.01, 7)], 40, 22, 90, BOLD)

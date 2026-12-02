@@ -1,15 +1,15 @@
-from geometry import EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w4 import clinic_clipboard, printed_glyph
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, clipboard
 
-DESCRIPTION = "A clipboard lists three implementation milestones and carries a check badge at the final row."
+DESCRIPTION = "A clipboard lists three implementation milestones with ticked boxes, the final one bold, and carries a check badge at its last row."
 
 
 def draw(s):
-    page = clinic_clipboard(s)
-    for v, width in ((33, 32), (51, 24), (69, 21)):
-        page.frame(13, v - 4, 8, 8, 1, EDGE)
-        page.rows(28, v, (width,), ink=EDGE)
-        if v != 69:
-            printed_glyph(page, "check", 17, v, 4.5, down=True)
-    badge(s, "check", *page.at(66, 72), 12.5)
+    paper = clipboard(s, 0, 0, 0, 86, 112)
+    paper.rect(10, 80, 40, 8, 1.5, DETAIL)
+    for i, v in enumerate((62, 42, 22)):
+        ink = BOLD if i == 2 else EDGE
+        paper.rect(10, v - 5, 10, 10, 2, ink)
+        paper.glyph("check", 15, v, 4, ink)
+        paper.rules(26, v + 2, [40, 30], 5)
+    badge(s, "check", 90, 10, 22, 12)

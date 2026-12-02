@@ -1,19 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
 from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "Two dashed focus outlines lead along a pair of arrows to a solid focus outline on the active tile."
+DESCRIPTION = "Three keycap tiles sit on a control tray; dashed focus rings trace the first two and a bold solid ring holds the active third, joined by arrows."
 
 
 def draw(s):
-    panel = Surface(s, (0, 0, 0), across=(.22, -.98), back=(-.98, -.22, 0))
-    panel.plate(rounded(0, 0, 106, 78, 6), 13)
-    panel.rules(9, 67, [25], ink=EDGE)
-    for x, v, active in ((8, 36, False), (43, 36, False), (69, 7, True)):
-        panel.rect(x + 4, v + 4, 16, 15, 2, DETAIL)
-        panel.rules(x + 8, v + 11.5, [8])
-        panel.stroke(rounded(x, v, 24, 23, 3), BOLD if active else EDGE,
-                     closed=True, dashed=not active)
-    arrow(s, [panel.point(34, 48), panel.point(41, 48)], EDGE, head=4)
-    move = [(69, 47), (76, 46), (81, 41), (81, 33)]
-    arrow(s, [panel.point(x, v) for x, v in move], EDGE, head=4)
+    tray = top(s, 0, 70, 0)
+    tray.plate(__import__("geometry").rounded(0, 0, 170, 70, 6), 6)
+    for i in range(3):
+        x = 12 + i*54
+        last = i == 2
+        tray.rect(x - 4, 16, 44, 38, 7, BOLD if last else DETAIL, dashed=not last)
+        k = tray.key(x, 20, 36, 30, 5, 4, BOLD if last else EDGE)
+        k.rules(x + 6, 40, [20, 14], 5, DETAIL)
+    for i in range(2):
+        x = 12 + i*54 + 40
+        tray.line([(x + 1, 35), (x + 10, 35)], EDGE)
+        tray.line([(x + 7, 38), (x + 10, 35), (x + 7, 32)], EDGE)

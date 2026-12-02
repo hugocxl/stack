@@ -1,17 +1,18 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w3 import Surface, browser_window
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, browser, monitor
 
-DESCRIPTION = "A blank brand plate slides into a recessed logo holder on a browser masthead."
+DESCRIPTION = "A blank brand plate slides down into the recessed logo holder of a web page's masthead on a desktop display."
 
 
 def draw(s):
-    page = browser_window(s, 111, 77)
-    page.rect(9, 38, 48, 16, 3, EDGE)
-    page.rules(12, 42, [42])
-    page.stroke([(48, 46), (51, 49), (54, 46), (51, 43)], EDGE, closed=True)
-    page.rules(70, 46, [14, 26], gap=6)
-    page.stroke([(1, 32), (110, 32)])
-    page.rect(10, 7, 39, 19, 2)
-    page.rules(58, 22, [38, 31, 36], gap=6)
-    label = Surface(s, page.point(-7, 42, -5), across=page.across)
-    label.plate(rounded(0, 0, 51, 12, 2), 4)
+    g = monitor(s, 0, 0, 0, 120, 78)
+    w, h = 112, 70
+    browser(g, w, h, sidebar=False)
+    g.rect(4, 42, w - 8, 16, 2, DETAIL)
+    g.rect(8, 45, 30, 10, 2, EDGE, dashed=True)
+    g.rules(46, 52, [20, 16, 18], 0)
+    for i, x in enumerate((46, 68, 90)):
+        g.line([(x, 50), (x + 16, 50)], DETAIL)
+    g.rules(8, 34, [70, 60, 76, 40], 6, GUIDE)
+    plate = g.at(0, 0, 4)
+    plate.plate([(8, 62), (38, 62), (38, 72), (8, 72)], 2.4, BOLD)
+    g.line([(23, 60), (23, 57)], DETAIL)

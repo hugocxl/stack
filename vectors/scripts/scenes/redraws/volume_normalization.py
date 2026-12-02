@@ -1,18 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, lean
 
-DESCRIPTION = "Two audio level meters reach the same bold target rule inside one stereo meter."
+DESCRIPTION = "On a mixing console, six channel faders are slid to the same bold target level across their slots."
 
 
 def draw(s):
-    meter = Surface(s, (0, 0, 0), rise=(-.24, .97), back=(0, -.97, -.24))
-    meter.plate(rounded(0, 0, 92, 73, 5), 21)
-    meter.rect(8, 8, 76, 57, 3, EDGE)
-    for x, levels in ((23, (13, 21, 29, 37)), (55, (13, 25, 35))):
-        meter.rect(x - 2, 10, 18, 50, 2, DETAIL)
-        for low, high in zip(levels, (*levels[1:], 45)):
-            meter.rect(x, low, 14, high - low - 2, 1, EDGE)
-        meter.rules(x + 1, 54, [12], ink=DETAIL)
-    meter.rules(13, 47, [66], ink=BOLD)
-    for x in (13, 79):
-        meter.stroke([(x, 44), (x, 50)], BOLD)
+    s.box(0, -50, 0, 150, 60, 12, 4)
+    deck = lean(s, 0, 10, 12, 62)
+    deck.plate([(0, 0), (150, 0), (150, 70), (0, 70)], 4)
+    level = 34
+    for i in range(6):
+        x = 16 + i*23
+        deck.rect(x - 1.5, 8, 3, 54, 1.5, DETAIL)
+        for k in range(0, 9):
+            deck.line([(x + 5, 10 + k*6), (x + 8, 10 + k*6)], GUIDE)
+        deck.key(x - 6, level - 4, 12, 8, 3, 1.5)
+    deck.line([(4, level), (146, level)], BOLD, dashed=True)
+    for i in range(6):
+        deck.circle(16 + i*23, 2, 1.2, DETAIL)

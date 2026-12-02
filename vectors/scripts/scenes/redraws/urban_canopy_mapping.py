@@ -1,20 +1,22 @@
-from geometry import DETAIL
-from scenes.redraws._w1 import tree_crown
-from scenes.systems_shapes import bezel
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, rod, top, turned
 
-DESCRIPTION = "Three tree crowns mark a planted corridor on a standing street map sign."
+DESCRIPTION = "Three street trees line a city block model, each with its canopy footprint mapped as a dashed ring on the pavement."
 
 
 def draw(s):
-    for x in (-28, 28):
-        s.box(x - 3, -5, 0, 6, 9, 34, 1)
-    s.box(-45, -6, 21, 90, 12, 59, 3)
-    bezel(s, -41, 6, 25, 82, 51, DETAIL)
-    for z in (36, 62):
-        s.line([(-38, 6, z), (38, 6, z)], DETAIL)
-    for x in (-25, 20):
-        s.line([(x, 6, 28), (x, 6, 72)], DETAIL)
-    s.line([(-38, 6, 49), (20, 6, 49)], DETAIL)
-    s.line([(32, 6, 36), (32, 6, 61)], DETAIL)
-    for x, z, size in ((-23, 50, 9), (0, 53, 12), (24, 48, 10)):
-        tree_crown(s, x, 6, z, size, outline=True)
+    block = top(s, 0, 110, 0)
+    block.plate([(0, 0), (150, 0), (150, 110), (0, 110)], 6)
+    block.line([(0, 34), (150, 34)], DETAIL)
+    block.line([(0, 20), (150, 20)], GUIDE)
+    for x, w, d, h in ((90, 50, 36, 34), (12, 58, 36, 22), (8, 34, 28, 46)):
+        pass
+    s.box(10, 10, 0, 44, 40, 30, 1.5)
+    s.box(60, 10, 0, 34, 40, 46, 1.5)
+    s.box(100, 10, 0, 42, 40, 22, 1.5)
+    for i, x in enumerate((28, 75, 122)):
+        y = 82
+        ring = top(s, 0, 0, 0)
+        s.ellipse(x, y, 0, 20, 20, BOLD if i == 1 else DETAIL)
+        rod(s, (x, y, 0), (x, y, 20), 2.2)
+        turned(s, [(.01, 14), (10, 16), (15, 24), (15, 32), (11, 40), (.01, 44)], x, y, 6,
+               BOLD if i == 1 else EDGE)
