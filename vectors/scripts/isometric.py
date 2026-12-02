@@ -61,17 +61,35 @@ def _flush():
         _length["turned"] += length
     elif zeros >= 2:
         _length["axis"] += length
+    elif zeros == 1 and abs(n[2]) >= AXIS and _spun(points, n):
+        _length["turned"] += length
     elif zeros == 1 and abs(n[2]) >= AXIS:
         _length["tilted"] += length              # tilted about one horizontal axis: fine
     else:
         _length["turned"] += length
 
 
+def _plane_basis(n):
+    """Two in-plane directions that an unspun outline's edges follow: the plane's own axes.
+
+    On an axis plane they are the two scene axes in it; on a plane tilted about one horizontal
+    axis they are that axis and the line of steepest slope."""
+    zeros = [abs(c) < AXIS for c in n]
+    if sum(zeros) >= 2:
+        drop = max(range(3), key=lambda i: abs(n[i]))
+        return [tuple(1.0 if j == i else 0.0 for j in range(3)) for i in range(3) if i != drop]
+    hinge = (1.0, 0.0, 0.0) if zeros[0] else (0.0, 1.0, 0.0)
+    slope = (n[1]*hinge[2] - n[2]*hinge[1], n[2]*hinge[0] - n[0]*hinge[2], n[0]*hinge[1] - n[1]*hinge[0])
+    return [hinge, slope]
+
+
 def _spun(points, n):
-    """True when an outline on an axis plane is a rectangle or polygon spun within the plane:
-    all its long edges share one angle (mod 90 degrees) that is off the plane's axes."""
-    drop = max(range(3), key=lambda i: abs(n[i]))
-    a, b = [i for i in range(3) if i != drop]
+    """True when an outline is a rectangle or polygon spun within its plane: all its long edges
+    share one angle (mod 90 degrees) that is off the plane's own axes."""
+    e1, e2 = _plane_basis(n)
+    flat = [(sum(p[i]*e1[i] for i in range(3)), sum(p[i]*e2[i] for i in range(3))) for p in points]
+    points = [(u, v, 0.0) for u, v in flat]
+    a, b = 0, 1
     angles = []
     start = 0
     for i in range(1, len(points) + 1):

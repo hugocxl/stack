@@ -4,12 +4,22 @@
 
 ### Changed
 
+- Draw every one of the 2,000 vectors as a true isometric drawing, at the bar of
+  Hairline: every surface lies on an isometric plane or tilts about one horizontal
+  axis, nothing is turned in plan, and nothing faces the viewer flat. Plate thickness
+  runs along each plate's own normal.
+- Redraw about 1,450 vectors that were flat cards, sheets or boxes with a symbol
+  printed on them as real, detailed objects (a parcel locker bank, a typewriter, a
+  breaker panel, a card terminal), with sibling states sharing one object.
+- State badges and warning triangles stand upright on the isometric x-z plane, with
+  their glyph printed on their face.
+- `pnpm run validate` now rejects any figure with a turned, spun or viewer-facing
+  surface (`scripts/isometric.py`).
 - Draw all 2,000 vectors with an SF Symbols line language: a fine 1.05 px
   non-scaling stroke, three opacity tiers (1 and .9, .55, .32), continuous corners,
   edges that join their silhouettes, round-capped dashes measured on the canvas, and
   one stroke of clearance around badges, slashes and interlocking links.
-- Warning triangles face the viewer like badges instead of lying in a side plane, and
-  the notification bell has a smooth flared profile.
+- The notification bell has a smooth flared profile.
 - Redraw every figure that failed an SF-grade review as a single designed object
   built from a few confident solids, among them success confirmation, sign-in,
   offline mode, trial period, monitoring, automation, collaboration and
