@@ -1,16 +1,8 @@
-from geometry import EDGE
-from scenes.redraws._w4 import filter_key, nav_funnel
+from scenes.redraws._s3 import funnel_stand, token
 
-DESCRIPTION = "A folded-corner file pictogram clips to the upper rim of a filter funnel."
-
-
-def file_mark(face, u, v):
-    face.outline([(u - 8, v - 10), (u + 8, v - 10), (u + 8, v + 3),
-                  (u + 2, v + 10), (u - 8, v + 10)], EDGE)
-    face.line([(u + 2, v + 10), (u + 2, v + 3), (u + 8, v + 3)], EDGE)
-    face.rows(u - 4, v, (7, 8), step=-5)
+DESCRIPTION = "A filter funnel on a lab stand drains into a beaker as a small tabbed folder drops into its mouth as the criterion."
 
 
 def draw(s):
-    nav_funnel(s)
-    filter_key(s, file_mark)
+    x, y, z = funnel_stand(s, fill=14)
+    token(s, "folder", x, y, z + 8)

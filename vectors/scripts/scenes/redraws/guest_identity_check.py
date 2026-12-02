@@ -1,16 +1,24 @@
-from geometry import EDGE, oval
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import standing_card
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, circle, fz, rrect, seg
 
-DESCRIPTION = "An identification card shows a fingerprint panel and an attached verification check badge."
+DESCRIPTION = "An open passport lies face-down on a document scanner, the photo page lit by the scan bar."
 
 
 def draw(s):
-    card = standing_card(s, 96, 63, angle=-34, lean=.34, depth=5)
-    card.frame(38, 52, 20, 5, 2, EDGE)
-    card.frame(9, 10, 34, 37, 3)
-    for radius, start, end in ((12, -40, 210), (8.5, -74, 225), (5, -80, 205)):
-        card.line(oval(26, 28, radius, radius*1.23, start, end, count=32), EDGE)
-    card.rows(52, 40, (32,), ink=EDGE)
-    card.rows(52, 30, (24, 29), step=-9)
-    badge(s, "check", *card.at(91, 13), 14)
+    W, D = 110, 76
+    s.box(0, 0, 0, W, D, 14, 4)
+    top = fz(0, 0, 14)
+    rrect(s, top, 8, 8, W - 16, D - 22, 2, EDGE)
+    for k in range(3):
+        circle(s, top, W - 30 + k*8, D - 7, 1.6, BOLD if k == 0 else DETAIL)
+    # The open passport: two leaves, the photo page down on the glass.
+    s.box(18, 14, 14, 36, 48, 2, 1.5)
+    s.box(56, 14, 14, 36, 48, 2, 1.5)
+    page = fz(56, 14, 16)
+    rrect(s, page, 4, 6, 12, 15, 1, DETAIL)
+    for v in (8, 12, 16, 20):
+        seg(s, page, (19, v), (32, v))
+    for v in (32, 36, 40):
+        seg(s, page, (4, v), (32, v))
+    left = fz(18, 14, 16)
+    circle(s, left, 18, 24, 7, DETAIL)
+    s.box(10, 30, 14.2, W - 20, 3, 1, .5, ink=BOLD)

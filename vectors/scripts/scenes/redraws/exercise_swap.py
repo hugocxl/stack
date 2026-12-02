@@ -1,17 +1,28 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w4 import Surface, dumbbell_mark, front_surface
-from scenes.redraws.evening_routine import printed_glyph
+from scenes.redraws._kit import coin
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, oval
 
-DESCRIPTION = "A standing workout card shows a dumbbell and two opposing swap arrows on its attached side tab."
+DESCRIPTION = "A two-tier dumbbell rack has one dumbbell lifted out of its cradle on the top shelf."
+
+
+def dumbbell(s, x, z, r, y0=-5, y1=15, ink=EDGE):
+    coin(s, x, y0 + 3, z, r, depth=3, ink=ink)
+    s.tube([(x, y0 + 3, z), (x, y1 - 3, z)], r*.28, ink)
+    coin(s, x, y1, z, r, depth=3, ink=ink)
+    s.line([(x + a, y1 + .02, z + b) for a, b in oval(0, 0, r*.35, r*.35, count=30)], DETAIL)
 
 
 def draw(s):
-    face = front_surface(s, angle=-33, z=5, lean=.38)
-    face.slab(rounded(0, 0, 76, 58, 4), 5)
-    face.frame(7, 7, 62, 44, 2, DETAIL)
-    dumbbell_mark(face, 35, 36, 19, EDGE)
-    face.rows(16, 16, (21, 8), step=-5)
-    tab = Surface(s, lambda u, v: (face.at(u, v)[0], face.at(u, v)[1] + 2, face.at(u, v)[2]))
-    tab.slab(rounded(63, 9, 26, 29, 5), 4)
-    printed_glyph(tab, "arrow", 76, 29, 10, BOLD)
-    printed_glyph(tab, "back", 76, 18, 10, EDGE)
+    s.box(-52, -8, 0, 6, 26, 36, 1.2)
+    s.box(-46, -6, 10, 92, 22, 3, 1)
+    for x in (-36, -18, 0, 18, 36):
+        dumbbell(s, x, 18.5, 5.5)
+    s.box(46, -8, 0, 6, 26, 36, 1.2)
+    s.box(-52, -8, 36, 104, 26, 4, 1.2)
+    s.line([(-50, 18, 37.5), (50, 18, 37.5)], DETAIL)
+    for x in (-38, -20, 20, 38):
+        dumbbell(s, x, 47, 7)
+    # The empty cradle of the lifted dumbbell.
+    for y in (-2, 12):
+        s.line([(-5, y, 40), (0, y, 37.5), (5, y, 40)], DETAIL)
+    s.line([(0, 5, 52), (0, 5, 66)], GUIDE, dashed=True)
+    dumbbell(s, 0, 76, 7, ink=BOLD)

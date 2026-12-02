@@ -1,19 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import face_arrow, rule, speech_bubble
-from scenes.redraws.meeting_notes import notes_sheet
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, fz, rrect, seg, tilt
 
-DESCRIPTION = "Speaker bubbles label the lines of a transcript as a download arrow leads off its lower corner."
+DESCRIPTION = "A compact printer feeds a ruled sheet of meeting notes out through its top slot."
 
 
 def draw(s):
-    point = notes_sheet(s)
-    for z, widths in ((48, (45, 33)), (20, (37, 23))):
-        def label(x, v):
-            return point(x + 12, v + z)
-
-        speech_bubble(s, label, 14, 11, tail=.27, depth=0, ink=EDGE)
-        for offset, length in zip((9, 2), widths):
-            rule(s, point, 32, z + offset, length, DETAIL)
-
-    face_arrow(s, point, [(88, 42), (99, 42), (107, 35), (107, 1)], BOLD, head=9)
-    s.line([point(94, 6), point(94, -7), point(120, -7), point(120, 6)], EDGE)
+    W, D, H = 84, 56, 30
+    s.box(0, 0, 0, W, D, H, 4)
+    top = fz(0, 0, H)
+    rrect(s, top, 8, 8, W - 16, 10, 1.5, DETAIL)
+    front = fy(0, D, 0)
+    rrect(s, front, 10, 6, W - 20, 8, 1.5, DETAIL)
+    rrect(s, front, W - 18, 20, 8, 4, 1, BOLD)
+    seg(s, front, (10, 22), (30, 22))
+    # The sheet rises from the slot and leans back.
+    sheet = tilt(12, 13, H, 70)
+    s.face([sheet(u, v) for u, v in [(0, 0), (60, 0), (60, 52), (0, 52)]], EDGE)
+    for k, v in enumerate(range(44, 6, -6)):
+        seg(s, sheet, (6, v), (6 + (44 if k % 3 else 30), v), BOLD if k == 0 else DETAIL)

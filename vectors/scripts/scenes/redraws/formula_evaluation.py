@@ -1,27 +1,27 @@
-from shapely.geometry import MultiPoint
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fz, keycap, rrect, seg
 
-from geometry import BOLD, DETAIL, EDGE, project, rounded
-from scenes.redraws._w2 import chart_marker
-
-DESCRIPTION = "A calculator shows a dot addition problem and its three-dot result above a bank of keys."
+DESCRIPTION = "A desk calculator lies flat with its display above a grid of keys, the equals key highlighted."
 
 
 def draw(s):
-    def point(x, v):
-        return x*.55, -x*.45 - v*.71, 7 + v*.45
-
-    front = [point(x, v) for x, v in rounded(0, 0, 73, 92, 5)]
-    back = [(x, y - 2, z - 7) for x, y, z in front]
-    hull = MultiPoint([project(vertex) for vertex in front + back]).convex_hull
-    s.layers.append((hull.boundary, hull, EDGE))
-    s.line(front + front[:1], EDGE)
-    s.face([point(x, v) for x, v in rounded(9, 53, 55, 30, 3)])
-    for v in (12, 25, 38):
-        for x in (10, 29, 48):
-            s.face([point(u, w) for u, w in rounded(x, v, 14, 8, 2)], DETAIL)
-    for x, v in ((22, 74), (42, 74), (51, 74), (36, 62), (45, 62), (54, 62)):
-        chart_marker(s, point, x, v, 2.5, EDGE)
-    s.line([point(29, 74), point(35, 74)], BOLD)
-    s.line([point(32, 71), point(32, 77)], BOLD)
-    s.line([point(20, 60), point(27, 60)], EDGE)
-    s.line([point(20, 64), point(27, 64)], EDGE)
+    w, d = 58, 86
+    s.box(0, 0, 0, w, d, 7, 4)
+    top = fz(0, 0, 7)
+    rrect(s, top, 5, 5, w - 10, 20, 2, EDGE)
+    rrect(s, top, 8, 8, w - 16, 14, 1.2, DETAIL)
+    for k in range(4):
+        seg(s, top, (w - 14 - k*7, 13), (w - 14 - k*7, 18), DETAIL)
+        seg(s, top, (w - 14 - k*7, 18), (w - 10.5 - k*7, 18), DETAIL)
+    kw, gap = 10.5, 2.5
+    for j in range(5):
+        for i in range(4):
+            x, y = 5 + i*(kw + gap), 30 + j*(kw + gap)
+            last = (i, j) == (3, 4)
+            keycap(s, x, y, 7, kw, kw, 2.4, BOLD if last else EDGE)
+            k = fz(x + kw/2, y + kw/2, 9.4)
+            if i == 3 and j == 1:
+                seg(s, k, (-2.5, 0), (2.5, 0)); seg(s, k, (0, -2.5), (0, 2.5))
+            if i == 3 and j == 2:
+                seg(s, k, (-2.5, 0), (2.5, 0))
+            if last:
+                seg(s, k, (-2.5, -1.2), (2.5, -1.2), BOLD); seg(s, k, (-2.5, 1.2), (2.5, 1.2), BOLD)

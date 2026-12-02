@@ -1,6 +1,6 @@
 from geometry import BOLD, DETAIL, EDGE
 
-DESCRIPTION = "A notched rail ticket shows a streamlined train with three speed lines."
+DESCRIPTION = "A platform ticket validator on a post has a rail ticket pushed into its stamping slot."
 
 
 def ticket(s, w=84, d=47):
@@ -28,9 +28,20 @@ def bullet_train(s):
 
 
 def draw(s):
-    ticket(s)
-    bullet_train(s)
-    for y, x in ((17, 9), (22.5, 5), (28, 11)):
-        s.line([(x, y, 2.5), (16, y, 2.5)], EDGE)
-    for x in (72, 76):
-        s.line([(x, 15, 2.5), (x, 31, 2.5)], DETAIL)
+    """A platform validator stamps the ticket pushed into its slot."""
+    from scenes.redraws._s3 import fy, panel, rrect, seg
+    from scenes.redraws._sf import left_face
+    s.box(-8, -8, 0, 40, 40, 4, 2)
+    s.box(4, 4, 4, 16, 16, 66, 2)
+    s.box(-6, -6, 70, 36, 30, 38, 4)
+    face = fy(-6, 24, 70)
+    rrect(s, face, 6, 18, 24, 14, 2, EDGE)
+    rrect(s, face, 8, 20, 20, 10, 1, DETAIL)
+    for k in range(3):
+        seg(s, face, (10 + k*6, 24), (13 + k*6, 24), BOLD)
+    rrect(s, face, 5, 6, 26, 4, 1.5, EDGE)
+    card = left_face(8, 24.5, 65)
+    panel(s, card, 20, 13, .8, 1, BOLD)
+    s.line([card(15, 2), card(15, 11)], DETAIL, dashed=True)
+    s.line([card(3, 9), card(10, 9)], DETAIL)
+    s.line([card(3, 5), card(8, 5)], DETAIL)

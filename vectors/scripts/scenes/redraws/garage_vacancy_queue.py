@@ -1,7 +1,7 @@
 from geometry import BOLD, DETAIL, rounded
 from scenes.redraws._kit import badge
 
-DESCRIPTION = "A posted parking sign carries a clock badge at its upper corner."
+DESCRIPTION = "A garage entrance barrier holds its striped boom down across the lane beside a parking sign with a clock badge."
 
 
 def parking_letter(s, transform):
@@ -16,9 +16,22 @@ def post(s, x, y, h, *, width=4):
 
 
 def draw(s):
-    post(s, 20, -2, 53)
-    s.box(0, -4, 31, 41, 5, 36, 2)
-    inset = rounded(4, 34, 33, 30, 2)
-    s.line([(x, 1, z) for x, z in inset + inset[:1]], DETAIL)
-    parking_letter(s, lambda x, z: (19 + x * .85, 1, 48 + z * .85))
-    badge(s, "clock", 43, 2, 66, 11.5)
+    """A barrier gate at a garage entrance: the boom is down while cars queue, a P sign beside it."""
+    from scenes.redraws._s3 import EDGE, fy, rrect, seg
+    # Ticket column and barrier housing.
+    s.box(0, 0, 0, 22, 18, 46, 2)
+    f = fy(0, 18, 0)
+    rrect(s, f, 4, 26, 14, 12, 1.5, DETAIL)
+    rrect(s, f, 6, 16, 10, 3, 1, EDGE)
+    s.box(-2, -2, 46, 26, 22, 3, 1)
+    s.box(34, 0, 0, 20, 18, 40, 2)
+    # The boom arm lies down across the lane along +y.
+    s.box(40, 18, 30, 8, 96, 4, 2, ink=BOLD)
+    for k in range(5):
+        s.line([(48, 26 + k*20, 30.5), (48, 34 + k*20, 33.5)], DETAIL)
+    s.box(40, 108, 0, 8, 6, 28, 1)
+    # The P sign on its post, set back.
+    post(s, 90, -10, 70)
+    s.box(76, -12, 70, 30, 4, 30, 2)
+    parking_letter(s, lambda x, z: (91 + x*.8, -8, 85 + z*.8))
+    badge(s, "clock", 108, -6, 96, 10)

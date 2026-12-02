@@ -1,17 +1,22 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._w5 import folded_point, location_pin, map_stroke, standing_map
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, fy, oval, seg, turned
 
-DESCRIPTION = "A folded neighborhood map shows a large location pin beside a marked current-position dot."
+DESCRIPTION = "A beacon post stands among city blocks, its coverage ring drawn on the streets around it."
 
 
 def draw(s):
-    standing_map(s)
-    for road in ([(4, 28), (26, 28), (40, 32), (69, 32)],
-                 [(5, 11), (18, 11), (26, 16), (50, 16), (70, 11)],
-                 [(13, 4), (13, 18), (19, 29), (19, 39)],
-                 [(37, 4), (37, 17), (31, 28), (31, 39)],
-                 [(61, 5), (58, 17), (58, 37)]):
-        map_stroke(s, road, DETAIL)
-    s.line([folded_point(x, z) for x, z in oval(28.7, 23, 3.3, 3.3, count=24)], EDGE)
-    s.line([folded_point(x, z) for x, z in oval(28.7, 23, .9, .9, count=14)], EDGE)
-    location_pin(s, lambda x, z: (x, 6, z), 64, 39, 11)
+    s.box(-70, -60, 0, 140, 120, 3, 3)
+    ring = [(a, b, 3) for a, b in oval(0, 0, 46, 46, count=120)]
+    blocks = [(-62, -52, 36, 30, 22), (-18, -52, 36, 30, 12), (26, -52, 36, 30, 28),
+              (-62, -14, 36, 26, 14), (26, -14, 36, 26, 10),
+              (-62, 20, 36, 32, 18), (-18, 24, 36, 28, 8), (26, 20, 36, 32, 20)]
+    s.line(ring, BOLD)
+    for x, y, w, d, h in blocks:
+        s.box(x, y, 3, w, d, h, 1)
+        f = fy(x, y + d, 3)
+        for k in range(1, int(w // 8) + 1):
+            seg(s, f, (k*8 - 4, 3), (k*8 - 4, h - 3), DETAIL)
+    for r in (12, 26):
+        s.line([(a, b, 3) for a, b in oval(0, 0, r, r, count=80)], GUIDE)
+    s.solid(oval(0, 0, 4, 4, count=30)[:-1], 3, 3, crease=False)
+    s.tube([(0, 0, 6), (0, 0, 52)], 1.4, BOLD)
+    turned(s, [(.1, -8), (8, 0), (.1, 8)], 0, 0, 60, ink=BOLD, steps=3)

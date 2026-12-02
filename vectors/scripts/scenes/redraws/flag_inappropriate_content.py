@@ -1,14 +1,23 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import Surface
-from scenes.redraws.peer_feedback import conversation
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, panel, rrect, seg
+from scenes.redraws._sf import left_face
 
-DESCRIPTION = "A raised report flag attaches to the top corner of a speech bubble."
+DESCRIPTION = "A row of photo prints hangs from clips on a wire, with a small review flag clipped onto one print."
 
 
 def draw(s):
-    bubble = Surface(s, (0, 0, 0))
-    conversation(bubble, 0, 6, 78, 50, depth=7)
-    s.tube([(67, 3, 48), (67, 3, 88)], 1.5, EDGE)
-    flag = Surface(s, (67, 3, 0))
-    flag.plate([(0, 67), (12, 71), (25, 68), (37, 72),
-                (30, 79), (37, 89), (25, 85), (12, 88), (0, 84)], 1.6, BOLD)
+    for x in (-4, 168):
+        s.box(x, -2, 0, 4, 4, 78, .8)
+    s.tube([(0, 0, 72), (168, 0, 72)], .8)
+    for k in range(4):
+        x = 6 + k*41
+        at = left_face(x, 0, 30)
+        panel(s, at, 36, 36, .6, .8)
+        rrect(s, at, 3, 9, 30, 24, .6, DETAIL)
+        s.line([at(5, 11), at(14, 22), at(20, 16), at(25, 22), at(31, 11)], DETAIL)
+        s.box(x + 15, -1, 64, 6, 3, 10, .6)
+    # The flag clips onto the third print.
+    x = 6 + 2*41 + 30
+    s.box(x - 2, .5, 60, 5, 3, 8, .6, ink=BOLD)
+    s.line([(x, 2, 68), (x, 2, 90)], BOLD)
+    flag = left_face(x, 2, 78)
+    panel(s, flag, 16, 12, .6, .5, BOLD)

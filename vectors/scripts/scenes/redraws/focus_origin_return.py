@@ -1,23 +1,27 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import Surface, browser_window, printed_glyph
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, keycap
 
-DESCRIPTION = "An arrow curves from a closing dialog back to the doubly outlined button on the browser page beneath it."
+DESCRIPTION = "A mechanical keyboard with full rows of keycaps has its tall return key pressed down."
 
 
 def draw(s):
-    page = browser_window(s, 110, 83)
-    page.rules(10, 58, [42], ink=EDGE)
-    page.rules(10, 47, [31, 23], gap=7)
-    page.rect(67, 8, 33, 17, 4, EDGE)
-    page.rect(72, 12, 23, 9, 2, BOLD)
-
-    dialog = Surface(s, page.point(22, 31, -6), across=page.across)
-    dialog.plate(rounded(0, 0, 63, 31, 4), 5)
-    printed_glyph(dialog, "x", 53, 22, 6, EDGE)
-    dialog.rules(7, 21, [25], ink=EDGE)
-    dialog.rules(7, 11, [34])
-
-    route = [page.point(u, v, -8) for u, v in
-             ((83, 50), (96, 49), (105, 44), (107, 38), (101, 30), (94, 27))]
-    arrow(s, route, BOLD, head=9)
+    W, D = 170, 60
+    s.box(0, 0, 0, W, D, 7, 3)
+    k, g = 9, 1.8
+    for j in range(5):
+        y = 4 + j*(k + g)
+        x = 4 + (0, 4, 6, 9, 0)[j]
+        n = (13, 12, 11, 10, 3)[j]
+        for i in range(n):
+            w = k
+            if j == 4 and i == 1:
+                w = 6*(k + g) - g
+            if j == 4 and i == 2:
+                x += 5*(k + g)
+            keycap(s, x, y, 7, w, k, 3)
+            x += w + g
+    # The return key: an L across two rows, pressed lower than its neighbours.
+    x = 4 + 13*(k + g) + 2
+    keycap(s, x, 4 + (k + g), 7, 15, 2*k + g, 1.2, BOLD)
+    s.line([(x + 10, 4 + 1.5*(k + g) + 2, 8.3), (x + 10, 4 + 2.5*(k + g), 8.3), (x + 4, 4 + 2.5*(k + g), 8.3)], BOLD)
+    for j in (0, 3):
+        keycap(s, x, 4 + j*(k + g), 7, 15, k, 3)

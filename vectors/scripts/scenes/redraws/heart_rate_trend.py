@@ -1,14 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import desktop_display, printed_glyph
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fz, rrect, seg
 
-DESCRIPTION = "A heart beside the vertical axis identifies the continuous pulse trace on a desktop monitor."
+DESCRIPTION = "A fitness watch lies flat with its strap open, a heart-rate trace sweeping across its screen."
 
 
 def draw(s):
-    chart = desktop_display(s, width=111, height=66, angle=-24)
-    chart.line([(29, 52), (29, 12), (98, 12)], EDGE)
-    for v in (24, 36, 48):
-        chart.line([(26, v), (29, v)], DETAIL)
-    printed_glyph(chart, "heart", 17, 38, 11, EDGE)
-    chart.line([(33, 26), (42, 26), (49, 36), (54, 21), (63, 50),
-                (70, 34), (77, 34), (82, 40), (88, 30), (98, 38)], BOLD)
+    # Strap halves along y.
+    s.box(14, -50, 0, 28, 46, 3, 3)
+    for k in range(6):
+        s.line([(28 - 1.6, -42 + k*6, 3), (28 + 1.6, -42 + k*6, 3)], DETAIL)
+    s.box(14, 42, 0, 28, 50, 3, 3)
+    s.box(16, 82, 3, 24, 6, 3, 1)
+    # Case and screen.
+    s.box(4, -8, 0, 48, 54, 12, 9)
+    s.box(52, 12, 4, 4, 8, 6, 2)
+    top = fz(4, -8, 12)
+    rrect(s, top, 5, 5, 38, 44, 7, EDGE)
+    s.line([top(10, 30), top(16, 30), top(19, 22), top(23, 38), top(27, 26), top(30, 30), top(38, 30)], BOLD)
+    seg(s, top, (12, 14), (28, 14))
+    seg(s, top, (12, 40), (22, 40))

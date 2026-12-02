@@ -1,17 +1,20 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import spiral_notebook
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, rrect, seg
 
-DESCRIPTION = "A wire-bound article outline steps inward through three progressively smaller heading styles."
+DESCRIPTION = "Three nesting wooden crates of decreasing size sit stacked, the largest at the base and its lid label bold."
+
+
+def crate(s, x, y, z, w, d, h, ink=EDGE):
+    s.box(x, y, z, w, d, h, 1, ink=ink)
+    f = fy(x, y + d, z)
+    for v in (h*.33, h*.66):
+        seg(s, f, (2, v), (w - 2, v))
+    side = lambda u, v: (x + w, y + d - u, z + v)
+    for v in (h*.33, h*.66):
+        s.line([side(2, v), side(d - 2, v)], DETAIL)
+    rrect(s, f, w/2 - w*.18, h*.4, w*.36, h*.2, .8, ink if ink == BOLD else DETAIL)
 
 
 def draw(s):
-    page = spiral_notebook(s, w=83, h=84)
-    for x, v, size, length, ink in (
-        (15, 66, 13, 40, BOLD), (26, 44, 10, 31, EDGE), (38, 24, 7, 23, EDGE)
-    ):
-        page.stroke([(x, v - size / 2), (x, v + size / 2)], ink)
-        page.stroke([(x + size * .65, v - size / 2),
-                     (x + size * .65, v + size / 2)], ink)
-        page.rules(x, v, [size * .65], ink=ink)
-        page.rules(x + size + 4, v + 2, [length], ink=ink)
-        page.rules(x + size + 4, v - 4, [length * .72])
+    crate(s, 0, 0, 0, 110, 70, 30, BOLD)
+    crate(s, 14, 10, 30, 80, 50, 24)
+    crate(s, 28, 20, 54, 50, 32, 18)

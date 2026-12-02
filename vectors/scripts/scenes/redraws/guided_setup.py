@@ -1,16 +1,25 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._w1 import laptop
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, fy, seg
 
-DESCRIPTION = "A laptop shows three connected setup steps with the middle step highlighted."
+DESCRIPTION = "A guide carriage rides a rail with evenly spaced detents above a component taking shape stage by stage below it."
 
 
 def draw(s):
-    y = laptop(s, -38, 0, w=76, h=52, depth=32)
-    s.line([(-23, y, 35), (23, y, 35)], EDGE)
-    for x in (-23, 0, 23):
-        radius = 7.5 if x == 0 else 5
-        s.face([(a, y, b) for a, b in oval(x, 35, radius, radius, count=24)[:-1]],
-               BOLD if x == 0 else EDGE)
-    s.line([(a, y, b) for a, b in oval(0, 35, 3.4, 3.4, count=24)], EDGE)
-    for x in (-23, 0, 23):
-        s.line([(x - 4.5, y, 20), (x + 4.5, y, 20)], DETAIL)
+    s.box(0, 0, 0, 150, 40, 5, 2)
+    for x in (4, 140):
+        s.box(x, 2, 5, 6, 8, 80, 1)
+    s.box(4, 2, 85, 142, 8, 8, 1)
+    f = fy(4, 10, 85)
+    for k in range(1, 7):
+        seg(s, f, (k*20, 1), (k*20, 7), EDGE)
+    # Component stages on the bed.
+    for k in range(3):
+        x = 22 + k*40
+        s.box(x, 14, 5, 26, 20, 6, 1)
+        if k >= 1:
+            s.box(x + 4, 18, 11, 18, 12, 6, 1)
+        if k >= 2:
+            s.box(x + 9, 21, 17, 8, 6, 8, 1, ink=BOLD)
+    # The carriage sits in the third detent and drops a guide toward the newest part.
+    s.box(108, 0, 80, 20, 16, 18, 2, ink=BOLD)
+    s.box(114, 8, 50, 8, 8, 30, 1)
+    s.line([(118, 24, 50), (118, 24, 28)], GUIDE, dashed=True)

@@ -1,19 +1,24 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import landscape, paper
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, fz, oval, rrect, seg, turned
 
-DESCRIPTION = "A mounted contact sheet shows six photographs with the lower middle frame outlined."
+DESCRIPTION = "A lightbox on the desk carries strips of film frames, with a loupe standing over one frame."
 
 
 def draw(s):
-    sheet = paper(s, 77, pitch=.68, run=.61, angle=-15, depth=6)
-    sheet.slab(rounded(0, 0, 112, 77, 3), 6)
-    for row, v in enumerate((9, 44)):
-        for column, u in enumerate((9, 42, 75)):
-            if (row + column) % 2:
-                sheet.frame(u, v, 27, 25)
-                sheet.oval(u + 8, v + 8, 2, 2, EDGE)
-                sheet.line([(u, v + 22), (u + 12, v + 14), (u + 18, v + 18),
-                            (u + 27, v + 10)], EDGE)
-            else:
-                landscape(sheet, u, v, 27, 25)
-    sheet.frame(39, 41, 33, 31, 3, BOLD)
+    W, D = 130, 86
+    s.box(0, 0, 0, W, D, 10, 3)
+    top = fz(0, 0, 10)
+    rrect(s, top, 6, 6, W - 12, D - 12, 2, DETAIL)
+    f = fy(0, D, 0)
+    seg(s, f, (8, 5), (40, 5))
+    for j in range(3):
+        y = 12 + j*24
+        strip = fz(12, y, 10.2)
+        s.face([strip(u, v) for u, v in [(0, 0), (104, 0), (104, 18), (0, 18)]], EDGE)
+        for k in range(26):
+            seg(s, strip, (2 + k*4, 1), (3.4 + k*4, 1))
+            seg(s, strip, (2 + k*4, 17), (3.4 + k*4, 17))
+        for i in range(5):
+            rrect(s, strip, 3 + i*20, 3.5, 17, 11, 1, DETAIL)
+            s.line([strip(5 + i*20, 5), strip(11 + i*20, 11), strip(14 + i*20, 8), strip(18 + i*20, 12)], DETAIL)
+    rrect(s, fz(12, 36, 10.4), 43, 3.5, 17, 11, 1, BOLD)
+    turned(s, [(9, 0), (9, 2), (7, 16), (7.5, 20), (8, 22)], 63.5, 45, 10.2, ink=BOLD)

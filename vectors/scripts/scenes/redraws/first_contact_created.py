@@ -1,19 +1,28 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._kit import badge
-from scenes.redraws._w1 import portrait_mark, upright_profile
+from math import cos, radians, sin
 
-DESCRIPTION = "A ring-bound address book displays a contact card with a portrait, a name line and a plus badge."
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, circle, drum_x, fx, panel, seg
+from scenes.redraws._sf import right_face
+
+DESCRIPTION = "A rotary card file fans its contact cards around a drum, a new card standing raised at the top."
 
 
 def draw(s):
-    s.box(-33, -8, 0, 66, 8, 48, 2)
-    tabs = [(-30, 3), (-30, 51), (28, 51), (28, 36), (35, 36),
-            (35, 25), (28, 25), (28, 17), (35, 17), (35, 7), (28, 7), (28, 3)]
-    upright_profile(s, tabs, 2, 2)
-    for z in (12, 25, 38):
-        ring = [(x, y, z) for x, y in oval(-31, 0, 5.5, 4.7, -105, 56, 20)]
-        s.tube(ring, 1.15)
-    portrait_mark(s, -8, 2, 26, 11.5)
-    s.line([(8, 2, 31), (23, 2, 31)], EDGE)
-    s.line([(8, 2, 22), (19, 2, 22)], DETAIL)
-    badge(s, "plus", 28, 2, 49, 11)
+    # Base and two side cheeks with the knob axle along x.
+    s.box(0, -30, 0, 80, 60, 6, 3)
+    s.box(4, -10, 6, 6, 20, 34, 1.5)
+    s.tube([(10, 0, 38), (70, 0, 38)], 2)
+    # Cards stand radially on the drum, each in a y-z plane.
+    for k, a in enumerate(range(160, 19, -10)):
+        ang = radians(a)
+        y0, z0 = 6*cos(ang), 38 + 6*sin(ang)
+        y1, z1 = 30*cos(ang), 38 + 30*sin(ang)
+        ink = BOLD if a == 90 else EDGE
+        ext = 8 if a == 90 else 0
+        y1, z1 = (32 + ext)*cos(ang), 38 + (32 + ext)*sin(ang)
+        s.face([(14, y0, z0), (66, y0, z0), (66, y1, z1), (14, y1, z1)], ink)
+        if a == 90:
+            for k2, z in enumerate((70, 66, 62)):
+                s.line([(20, 0, z), (20 + (30 if k2 else 40), 0, z)], DETAIL)
+    s.box(70, -10, 6, 6, 20, 34, 1.5)
+    end = drum_x(s, 76, 84, 0, 38, 6)
+    circle(s, end, 0, 0, 3, DETAIL)

@@ -1,18 +1,17 @@
-from geometry import EDGE
-from scenes.redraws._w4 import closed_book
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fz, rrect, seg
 
-DESCRIPTION = "An illustrated feature cover shows a lighthouse and waves above a short headline."
+DESCRIPTION = "A pen drawing tablet lies flat with a sketch on its active area and its stylus raised over a bold stroke."
 
 
 def draw(s):
-    cover = closed_book(s, angle=-11, width=83, height=101, depth=9)
-    cover.frame(14, 10, 60, 57, 3, EDGE)
-    cover.oval(59, 24, 5, 5)
-    cover.outline([(33, 51), (36, 31), (45, 31), (48, 51)], EDGE)
-    cover.outline([(34, 31), (34, 27), (40.5, 21), (47, 27), (47, 31)], EDGE)
-    cover.line([(35, 41), (46, 41)], EDGE)
-    for v in (51, 58):
-        cover.line([(15, v), (25, v - 2), (34, v), (44, v + 2), (53, v), (63, v - 2),
-                    (73, v)])
-    cover.rows(15, 77, (47,), ink=EDGE)
-    cover.rows(15, 85, (35, 27), step=6)
+    W, D = 130, 86
+    s.box(0, 0, 0, W, D, 5, 5)
+    top = fz(0, 0, 5)
+    rrect(s, top, 22, 8, W - 30, D - 16, 2, EDGE)
+    for k in range(4):
+        rrect(s, top, 6, 10 + k*14, 10, 10, 2, DETAIL)
+    s.line([top(32, 66), top(48, 30), top(62, 48), top(76, 24), top(92, 52)], DETAIL)
+    s.line([top(92, 52), top(108, 34)], BOLD)
+    # Stylus: a slim tube leaning from the stroke's end.
+    s.tube([(108, 34, 7), (126, 70, 64)], 2.2)
+    s.tube([(108, 34, 7), (111, 40, 16)], 1.2, BOLD)

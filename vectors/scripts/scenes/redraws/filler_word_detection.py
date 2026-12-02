@@ -1,15 +1,32 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, desk_sheet, magnifier, rule
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, circle, fy, fz, oval, rrect, seg
 
-DESCRIPTION = "A magnifier picks out a short isolated token in a transcript beneath a speech waveform."
+DESCRIPTION = "A reel-to-reel tape deck runs its tape past the head, where one short stretch of tape is marked bold."
+
+
+def reel(s, x, y, z):
+    s.disk(x, y, z, 26, 26, 3)
+    for r in (20, 8):
+        s.line([(x + a, y + b, z + 3) for a, b in oval(0, 0, r, r, count=72)], DETAIL)
+    for a in (0, 120, 240):
+        from math import cos, radians, sin
+        s.line([(x + 9*cos(radians(a)), y + 9*sin(radians(a)), z + 3), (x + 19*cos(radians(a)), y + 19*sin(radians(a)), z + 3)], DETAIL)
+    s.disk(x, y, z + 3, 3, 3, 4)
 
 
 def draw(s):
-    point = desk_sheet(s, 112, 82, fold=11)
-    peaks = [0, 2, -5, 7, -8, 6, -3, 0, 0, 4, -5, 0, 0, 0, 5, -6, 9, -5, 2, 0]
-    chart_line(s, point, [(11 + 4.6*i, 62 + peak) for i, peak in enumerate(peaks)], EDGE)
-    for z, x, width in ((39, 12, 24), (39, 49, 11), (39, 71, 26), (22, 12, 68)):
-        rule(s, point, x, z, width, EDGE if x == 49 else DETAIL)
-    closed_outline(s, point, rounded(45, 33, 19, 12, 2), EDGE)
-    x, y, z = point(55, 39)
-    magnifier(s, x, y + 1, z, 18, direction=(.77, -.64))
+    W, D = 140, 86
+    s.box(0, 0, 0, W, D, 12, 4)
+    top = fz(0, 0, 12)
+    rrect(s, top, 6, 6, W - 12, D - 30, 2, DETAIL)
+    for k in range(5):
+        rrect(s, top, 20 + k*14, D - 18, 10, 8, 1.5, DETAIL)
+    circle(s, top, W - 20, D - 14, 6, EDGE)
+    reel(s, 34, 32, 12)
+    reel(s, 106, 32, 12)
+    # The tape path runs down past the head block between the reels.
+    s.box(62, 52, 12, 16, 8, 8, 1.5)
+    s.line([(34 - 26*.0, 32 + 26, 16), (62, 60, 16)], EDGE)
+    s.line([(62, 60.2, 16), (78, 60.2, 16)], BOLD)
+    s.line([(78, 60, 16), (106, 32 + 26, 16)], EDGE)
+    for x in (56, 84):
+        s.disk(x, 60, 12, 2.6, 2.6, 7)

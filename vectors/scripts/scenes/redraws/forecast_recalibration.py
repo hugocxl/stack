@@ -1,17 +1,27 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import chart_line, chart_marker, laptop
+from math import cos, radians, sin
 
-DESCRIPTION = "A refresh badge sits at the point where a dashed forecast bends away from its former course."
+from scenes.redraws._kit import coin
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, oval
+
+DESCRIPTION = "An aneroid barometer on a desk stand has its brass set-needle turned to a new reading beside the indicator hand."
 
 
 def draw(s):
-    p = laptop(s, 127, 75)
-    s.line([p(13, 69), p(13, 17), p(113, 17)], EDGE)
-    pivot = (61, 43)
-    chart_line(s, p, [(17, 27), (29, 33), (41, 29), (50, 40), pivot], BOLD)
-    chart_line(s, p, [pivot, (85, 38), (113, 32)], DETAIL, dash=(3, 3.5))
-    chart_line(s, p, [pivot, (80, 54), (100, 57), (113, 66)], EDGE, dash=(4.7, 3.3))
-    chart_marker(s, p, *pivot, 3, BOLD)
-    s.line([p(61, 17), p(61, 39)], DETAIL, dashed=True)
-    badge(s, "refresh", 59, 3, 60, 10)
+    s.box(-30, -14, 0, 60, 24, 6, 2)
+    s.box(-6, -8, 6, 12, 8, 18, 1)
+    R, cz = 42, 64
+    coin(s, 0, 0, cz, R, depth=9)
+    face = lambda u, v: (u, .02, cz + v)
+    s.line([face(a, b) for a, b in oval(0, 0, R - 5, R - 5, count=96)], EDGE)
+    for k in range(41):
+        a = radians(220 - k*6.5)
+        r0 = R - 10 if k % 5 == 0 else R - 8
+        s.line([face((R - 6)*cos(a), (R - 6)*sin(a)), face(r0*cos(a), r0*sin(a))], DETAIL)
+    s.line([face(R*.55*cos(radians(a)), R*.55*sin(radians(a))) for a in range(200, 339, 4)], DETAIL)
+    a = radians(120)
+    s.line([face(-6*cos(a), -6*sin(a)), face((R - 12)*cos(a), (R - 12)*sin(a))], EDGE)
+    b = radians(62)
+    s.line([face(0, 0), face((R - 8)*cos(b), (R - 8)*sin(b))], BOLD)
+    s.line([face(a2, b2) for a2, b2 in oval(0, 0, 3, 3, count=24)], BOLD)
+    # The setting knob at the centre of the glass.
+    s.tube([(0, 0, cz), (0, 6, cz)], 2.4)

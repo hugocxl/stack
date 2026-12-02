@@ -1,28 +1,29 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w1 import file_card
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fx, fy, rrect, seg
 
-DESCRIPTION = "A freight quote sheet shows a corrugated shipping container beside a currency-marked price line."
+DESCRIPTION = "A ribbed shipping container rests on a weighbridge whose post display reads its load."
 
 
 def draw(s):
-    file_card(s, -38, 0, 76, 62, 4)
-    for z, width in ((51, 35), (44, 25)):
-        s.line([(-29, 0, z), (-29 + width, 0, z)], DETAIL)
-
-    def stroke(points, ink=EDGE):
-        s.line([(x, 0, z) for x, z in points], ink)
-
-    # A ribbed side and offset end doors distinguish an intermodal container.
-    stroke([(-31, 16), (-31, 33), (-6, 33), (-6, 16), (-31, 16)])
-    stroke([(-31, 33), (-23, 39), (2, 39), (2, 22), (-6, 16)])
-    stroke([(-6, 33), (2, 39)])
-    stroke([(-2, 36), (-2, 19)], DETAIL)
-    for x in (-27, -22, -17, -12):
-        stroke([(x, 20), (x, 29)], DETAIL)
-
-    stroke([(18, 33), (13, 33), (11, 31), (13, 28), (16, 27),
-            (18, 24), (16, 22), (11, 22)], EDGE)
-    stroke([(14.5, 20), (14.5, 35)])
-    stroke([(22, 26), (32, 26)], BOLD)
-    stroke([(10, 17), (32, 17)], DETAIL)
-    stroke([(-30, 10), (30, 10)], DETAIL)
+    # The display post at the back.
+    s.box(-6, -24, 0, 8, 8, 50, 1)
+    s.box(-14, -20, 50, 24, 6, 18, 2)
+    d = fy(-14, -14, 50)
+    rrect(s, d, 3, 4, 18, 10, 1.2, EDGE)
+    for k in range(4):
+        seg(s, d, (5 + k*4, 7), (5 + k*4, 11), BOLD)
+    s.box(0, 0, 0, 150, 54, 6, 2)
+    for x in (2, 148):
+        s.line([(x, 2, 6), (x, 52, 6)], DETAIL)
+    # Container: corrugated sides, doors at the near +x end.
+    s.box(10, 6, 6, 130, 44, 50, .8)
+    front = fy(10, 50, 6)
+    for k in range(1, 26):
+        seg(s, front, (k*5, 3), (k*5, 47), DETAIL)
+    s.line([front(0, 3), front(130, 3)], EDGE)
+    s.line([front(0, 47), front(130, 47)], EDGE)
+    end = fx(140, 50, 6)
+    seg(s, end, (22, 2), (22, 48), EDGE)
+    for u in (8, 14, 30, 36):
+        seg(s, end, (u, 4), (u, 46), BOLD if u == 30 else DETAIL)
+    for u in (8, 30):
+        rrect(s, end, u - 2, 22, 8, 4, .6, DETAIL)

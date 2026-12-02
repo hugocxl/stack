@@ -1,9 +1,11 @@
 from geometry import DETAIL, EDGE
 from scenes.redraws._w2 import chart_line, rule, upright_face
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fz, oval, seg
 
-DESCRIPTION = "A clipped packet of closing papers shows a house outline above two signature lines."
+DESCRIPTION = "A closing folder lies open on the desk with a signed contract, a pen and a ring of house keys on top."
 
 
+# Shared with other figures.
 def house_emblem(s, point, x, z, size, ink=EDGE):
     """Print a gable, walls and doorway on a document surface."""
     def stroke(vertices):
@@ -22,18 +24,23 @@ def signature(s, point, x, z, width):
 
 
 def draw(s):
-    def point(x, z):
-        return x, -.36*z, .84*z
-
-    for dx, dy, dz in ((8, -7, 7), (4, -3.5, 3.5), (0, 0, 0)):
-        def sheet(x, z):
-            a, b, c = point(x, z)
-            return a + dx, b + dy, c + dz
-
-        upright_face(s, sheet, [(0, 0), (76, 0), (76, 86), (0, 86)], 2.6)
-
-    house_emblem(s, point, 37, 60, 19)
-    signature(s, point, 12, 24, 49)
-    signature(s, point, 12, 11, 41)
-    clip = [(8, 76), (-2, 91), (3, 96), (15, 84)]
-    s.tube([point(x, z) for x, z in clip], 1.35, DETAIL)
+    W, D = 70, 92
+    s.box(0, 0, 0, 2*W + 4, D, 2, 1.5)
+    for x0 in (2, W + 4):
+        s.box(x0, 3, 2, W - 4, D - 6, 2, .8)
+    left = fz(2, 3, 4)
+    for v in range(12, 70, 7):
+        seg(s, left, (8, v), (W - 14, v))
+    page = fz(W + 4, 3, 4)
+    for v in range(10, 50, 7):
+        seg(s, page, (8, v), (W - 14, v))
+    seg(s, page, (8, 70), (40, 70), EDGE)
+    s.line([page(10, 68), page(16, 62), page(20, 67), page(26, 61), page(30, 66), page(38, 64)], BOLD)
+    s.tube([(W + 40, 82, 6), (W + 66, 52, 6)], 1.8)
+    # The key ring and keys on the left page.
+    s.line([(28 + a, 64 + b, 4.4) for a, b in oval(0, 0, 8, 8, count=40)], EDGE)
+    for dx, dy, L in ((6, 6, 18), (-6, 8, 14)):
+        x, y = 28 + dx, 64 + dy
+        s.box(x - 2, y, 4.4, 4, L, 1.4, .8)
+        s.line([(x + 2, y + L - 6, 5.8), (x + 4, y + L - 4, 5.8)], DETAIL)
+    s.box(10, 50, 4.4, 14, 10, 4, 2)

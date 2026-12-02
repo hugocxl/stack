@@ -1,16 +1,8 @@
-from geometry import EDGE
-from scenes.redraws._w4 import filter_key, nav_funnel
+from scenes.redraws._s3 import funnel_stand, token
 
-DESCRIPTION = "A portrait-format identification credential with a lanyard slot clips to the rim of a filter funnel."
-
-
-def credential(face, u, v):
-    face.frame(u - 9, v - 12, 18, 24, 2.5, EDGE)
-    face.frame(u - 4, v + 6, 8, 3, 1.5, EDGE)
-    face.line([(u - 5, v + 1), (u + 5, v + 1)], EDGE)
-    face.rows(u - 5, v - 3, (10, 7), step=-4)
+DESCRIPTION = "A filter funnel on a lab stand drains into a beaker as a small key drops into its mouth as the criterion."
 
 
 def draw(s):
-    nav_funnel(s)
-    filter_key(s, credential)
+    x, y, z = funnel_stand(s, fill=14)
+    token(s, "key", x, y, z + 8)

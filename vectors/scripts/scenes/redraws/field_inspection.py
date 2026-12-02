@@ -1,25 +1,27 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import closed_outline, face_magnifier, printed_glyph, rule, upright_face
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, fy, keys, panel, rrect, seg
+from scenes.redraws._sf import left_face
 
-DESCRIPTION = "A magnifying glass rests over the checked rows of a clipboard with a broad metal clip."
+DESCRIPTION = "A rugged handheld terminal sits on a folding tripod beside the survey stake it records."
 
 
 def draw(s):
-    def point(x, z):
-        return .92*x, -.08*x - .52*z, .83*z
-
-    upright_face(s, point, rounded(0, 0, 83, 94, 5), 7)
-    closed_outline(s, point, rounded(6, 6, 71, 78, 2), DETAIL)
-
-    def clamp(x, z):
-        a, b, c = point(x, z)
-        return a + 1.5, b + 3, c + 3
-
-    upright_face(s, clamp, rounded(23, 77, 37, 15, 3), 4)
-    rule(s, clamp, 32, 86, 19)
-    for index, z in enumerate((61, 43, 25)):
-        closed_outline(s, point, rounded(17, z - 5, 10, 10, 1), EDGE)
-        if index < 2:
-            printed_glyph(s, point, "check", 22, z, 5.3, BOLD)
-        rule(s, point, 34, z, 29 - index*3, EDGE)
-    face_magnifier(s, point, 49, 47, 19, direction=(.92, -.39))
+    # The survey stake with its flag, behind the tripod.
+    s.box(80, -10, 0, 3, 3, 46, .5)
+    flag = left_face(83, -8.5, 34)
+    panel(s, flag, 18, 11, .6, .5, ink=EDGE)
+    seg(s, flag, (3, 5.5), (14, 5.5))
+    # Tripod: three legs meeting under a head.
+    top = (30, 10, 48)
+    for foot in ((10, 0, 0), (52, 2, 0), (28, 34, 0)):
+        s.tube([top, foot], 1.3)
+    s.box(25, 5, 46, 10, 10, 5, 1.5)
+    # The terminal clamped upright on the head, screen toward +y.
+    s.box(12, 6, 52, 36, 8, 56, 4)
+    face = fy(12, 14, 52)
+    rrect(s, face, 4, 22, 28, 28, 2, EDGE)
+    rrect(s, face, 6, 24, 24, 24, 1.2, DETAIL)
+    s.line([face(9, 30), face(15, 37), face(20, 33), face(27, 42)], BOLD)
+    keys(s, face, 4, 3, 5, 4, 5.6, 4, 1.8)
+    for z in (52, 104):
+        s.box(10, 5, z, 40, 10, 4, 2)
+    s.line([(48, 8, 108), (48, 8, 120)], DETAIL)

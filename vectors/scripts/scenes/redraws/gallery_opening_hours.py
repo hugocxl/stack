@@ -1,19 +1,22 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w3 import Surface
+from math import cos, radians, sin
 
-DESCRIPTION = "A freestanding gallery sign shows two clock faces separated by a dash."
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, panel
+
+DESCRIPTION = "A sidewalk A-frame sign with a clock face and a row of hour bars stands outside the gallery."
 
 
 def draw(s):
-    s.disk(-12, -3, 0, 15, 13, 5)
-    s.tube([(-12, -3, 5), (-12, -3, 93), (-10, -3, 97), (-6, -3, 99),
-            (92, -3, 99)], 2.8)
-    for x in (17, 81):
-        s.tube([(x, -3, 98), (x, -3, 82)], 1.6)
-    face = Surface(s, (0, 1, 28))
-    face.plate(rounded(0, 0, 98, 56, 4), 8)
-    face.rules(7, 45, [84])
-    for x, tip in ((25, -8), (73, 8)):
-        face.oval(x, 23, 14, 14, EDGE)
-        face.stroke([(x, 34), (x, 23), (x + tip, 23)], EDGE)
-    face.rules(45, 23, [8], ink=EDGE)
+    back = lambda u, v: (u, -4 + v*.2079, v*.9781)
+    panel(s, back, 70, 96, 2, 2, back=(0, -1, 0))
+    face = lambda u, v: (u, 36 - v*.2079, v*.9781)
+    s.face([face(u, v) for u, v in [(0, 0), (70, 0), (70, 96), (0, 96)]], EDGE)
+    s.line([face(u, v) for u, v in [(4, 4), (66, 4), (66, 92), (4, 92), (4, 4)]], DETAIL)
+    s.line([face(35 + 18*cos(radians(a)), 66 + 18*sin(radians(a))) for a in range(0, 361, 5)], EDGE)
+    for k in range(12):
+        a = radians(90 - k*30)
+        s.line([face(35 + 14*cos(a), 66 + 14*sin(a)), face(35 + 16*cos(a), 66 + 16*sin(a))], DETAIL)
+    s.line([face(35, 66), face(35, 78)], BOLD)
+    s.line([face(35, 66), face(44, 62)], BOLD)
+    for k, w in enumerate((44, 44, 44, 30)):
+        s.line([face(13, 38 - k*8), face(13 + w, 38 - k*8)], BOLD if k == 1 else DETAIL)
+    s.box(-2, 11, 93, 74, 10, 4, 1)

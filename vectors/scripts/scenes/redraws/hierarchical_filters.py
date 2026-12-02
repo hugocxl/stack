@@ -1,19 +1,23 @@
-from geometry import EDGE
-from scenes.redraws._w4 import standing_card
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, oval, turned
 
-DESCRIPTION = "A filter panel shows a funnel above a parent checkbox and two visibly indented child checkboxes."
+DESCRIPTION = "A tower of nested sieves, each mesh finer than the one above, sorts grains down to a collecting pan."
+
+
+def sieve(s, z, r, h, step, ink=EDGE):
+    turned(s, [(r, 0), (r, h), (r + 1.5, h + 1)], 0, 0, z, ink=ink, steps=2)
+    k = -r + step
+    while k < r:
+        w = (r*r - k*k)**.5 - 2
+        s.line([(k, -w, z + h + 1), (k, w, z + h + 1)], DETAIL)
+        s.line([(-w, k, z + h + 1), (w, k, z + h + 1)], DETAIL)
+        k += step
 
 
 def draw(s):
-    face = standing_card(s, 89, 98, angle=-18, lean=.25, depth=7)
-    face.outline([(11, 87), (28, 87), (22, 80), (22, 74),
-                  (17, 72), (17, 80)], EDGE)
-    face.rows(35, 81, (29,), ink=EDGE)
-    face.line([(8, 66), (80, 66)])
-    face.frame(12, 48, 12, 12, 2, EDGE)
-    face.rows(31, 54, (28,), ink=EDGE)
-    face.line([(18, 48), (18, 15), (31, 15)], EDGE)
-    face.line([(18, 32), (31, 32)], EDGE)
-    for v in (9, 26):
-        face.frame(31, v, 12, 12, 2, EDGE)
-        face.rows(50, v + 6, (21,), ink=EDGE)
+    turned(s, [(.1, 0), (40, 0), (40, 10), (41.5, 11)], 0, 0, 0)
+    sieve(s, 11, 40, 14, 16)
+    sieve(s, 26, 40, 14, 11, BOLD)
+    sieve(s, 41, 40, 14, 7)
+    s.line([(a, b, 56) for a, b in oval(0, 0, 38, 38, count=90)], DETAIL)
+    for x, y in ((-8, 4), (6, -10), (12, 8), (-14, -6)):
+        turned(s, [(.1, 0), (4, 2.5), (.1, 5)], x, y, 56, steps=3)
