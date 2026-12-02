@@ -1,19 +1,25 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w5 import currency_mark, device, printed_stroke, rect
+from geometry import BOLD, DETAIL, EDGE, GUIDE
+from scenes.redraws._s2 import ground, line, rrect
+from scenes.redraws._s7 import phone_dock
 
-DESCRIPTION = "A smartphone camera frames a bank check with a currency amount and a signature line."
+DESCRIPTION = "A bank check lies on the desk in front of a docked smartphone whose camera screen frames the same check with its amount box and signature line."
 
 
 def draw(s):
-    face = device(s, w=54, h=81)
-    rect(s, face, 8, 31, 38, 24, 1.2)
-    currency_mark(s, face, 34, 44, 4, ink=EDGE)
-    printed_stroke(s, face, [(39, 44), (43, 44)], EDGE)
-    printed_stroke(s, face, [(11, 50), (25, 50)], DETAIL)
-    printed_stroke(s, face, [(11, 43), (24, 43)], DETAIL)
-    printed_stroke(s, face, [(11, 36), (21, 36)], DETAIL)
-    printed_stroke(s, face, [(29, 36), (33, 39), (35, 36), (42, 36)], EDGE)
-    for x, sign_x in ((6.5, 1), (47.5, -1)):
-        for z, sign_z in ((27, 1), (59, -1)):
-            printed_stroke(s, face, [(x + sign_x * 6, z), (x, z), (x, z + sign_z * 5)], BOLD)
-    rect(s, face, 21, 12, 12, 8, 4, EDGE)
+    screen = phone_dock(s)
+    for (u, v) in ((4, 30), (34, 30), (4, 60), (34, 60)):
+        du = 4 if u < 20 else -4
+        dv = 4 if v < 40 else -4
+        line(s, screen, [(u + du, v), (u, v), (u, v + dv)], BOLD)
+    rrect(s, screen, 7, 36, 24, 18, 1, EDGE)
+    line(s, screen, [(10, 48), (20, 48)], DETAIL)
+    rrect(s, screen, 22, 44, 7, 4, .8, EDGE)
+    line(s, screen, [(18, 40), (28, 40)], DETAIL)
+    s.circle = None
+    s.box(-20, 46, 0, 84, 38, .8, 1, EDGE)
+    chk = ground(-20, 84, .8)
+    line(s, chk, [(6, 30), (30, 30)], DETAIL)
+    rrect(s, chk, 58, 20, 20, 8, 1, EDGE)
+    line(s, chk, [(6, 20), (50, 20)], DETAIL)
+    line(s, chk, [(44, 8), (50, 12), (54, 8), (60, 12), (66, 9)], EDGE)
+    line(s, chk, [(42, 6), (78, 6)], DETAIL)

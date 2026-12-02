@@ -1,24 +1,20 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._kit import arrow
-from scenes.redraws._w5 import panel
-from scenes.redraws.hotel_search import magnifier
+from geometry import BOLD, DETAIL, EDGE, GUIDE
+from scenes.redraws._s2 import ground, line
+from scenes.redraws._s7 import magnifier_flat
 
-DESCRIPTION = "A cross-border route passes through the lens of a magnifier on a regional map."
+DESCRIPTION = "A regional map lies on a board with a dashed border between two regions, and a magnifier rests where a bold cross-border route passes through it."
 
 
 def draw(s):
-    face = lambda x, z: (x, -.63 * z, z)
-    panel(s, [(0, 0), (76, 0), (76, 55), (0, 55)], face, 3)
-    boundary = [(39, 3), (33, 13), (39, 23), (37, 35), (43, 43), (40, 52)]
-    s.line([face(x, z) for x, z in boundary], EDGE, dashed=True)
-    for coast in (
-        [(5, 10), (15, 11), (16, 17), (11, 25), (11, 34), (21, 36),
-         (24, 44), (33, 48)],
-        [(47, 8), (56, 12), (59, 21), (67, 20), (70, 25), (70, 36),
-         (63, 41), (67, 47)],
-    ):
-        s.line([face(x, z) for x, z in coast], DETAIL)
-    route = [(20, 27), (29, 27), (38, 30), (52, 30), (63, 30)]
-    arrow(s, [face(x, z) for x, z in route], EDGE, head=6)
-    s.face([face(x, z) for x, z in oval(20, 27, 2.1, 2.1, count=24)[:-1]])
-    magnifier(s, *face(38, 30), 12)
+    s.box(0, 0, 0, 140, 100, 4, 3)
+    m = ground(0, 100, 4)
+    line(s, m, [(6, 6), (134, 6), (134, 94), (6, 94), (6, 6)], DETAIL)
+    line(s, m, [(70, 6), (64, 30), (76, 52), (68, 72), (74, 94)], EDGE, dashed=True)
+    for pts in (((10, 20), (40, 26), (56, 14)), ((20, 70), (44, 80), (58, 64)), ((90, 80), (120, 70)),
+                ((92, 20), (126, 34))):
+        line(s, m, list(pts), GUIDE)
+    route = [(22, 40), (44, 44), (60, 50), (82, 56), (104, 50), (122, 58)]
+    line(s, m, route, BOLD)
+    for u, v in (route[0], route[-1]):
+        s.disk(*m.at(u, v), 3, 3, 3)
+    magnifier_flat(s, m, 74, 54, 14, handle=(1, -1.2), length=26)

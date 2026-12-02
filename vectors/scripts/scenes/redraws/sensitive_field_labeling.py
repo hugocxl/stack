@@ -1,15 +1,18 @@
-from geometry import EDGE, oval
-from scenes.redraws._w5 import field_dots, field_form, panel
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import front, line, plate
+from scenes.redraws.sensitive_field_access import deposit_box
 
-DESCRIPTION = "A clipped classification tag sits at the end of the label above a masked form field."
+DESCRIPTION = "A long safe-deposit box with a masked field of dots on its label slot has a bold classification tag tied to its handle."
 
 
 def draw(s):
-    face = field_form(s)
-    field_dots(s, face)
-    tag = lambda x, z: (x, face(x, z)[1] + 4, z)
-    outline = [(30, 38), (37, 43), (55, 43), (55, 33), (37, 33)]
-    panel(s, outline, tag, 2, EDGE)
-    s.line([tag(x, z) for x, z in oval(37, 38, 1.35, 1.35, count=20)], EDGE)
-    s.line([tag(43, 38), tag(50, 38)], EDGE)
-    s.line([face(26, 35), tag(29, 37), tag(36, 38)], EDGE)
+    deposit_box(s)
+    s.line([(129, 54, 15), (129, 62, 4), (126, 70, 1.2)], DETAIL)
+    from scenes.redraws._s2 import ground
+    tag = ground(114, 96, 0)
+    outline = [(0, 0), (22, 0), (22, 18), (14, 24), (8, 24), (0, 18)]
+    from scenes.redraws._s2 import slab, circle
+    slab(s, tag, outline, 1.2, BOLD)
+    circle(s, tag, 11, 20, 1.6, EDGE)
+    for v in (11, 6):
+        line(s, tag, [(4, v), (18, v)], EDGE)

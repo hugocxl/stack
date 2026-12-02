@@ -1,18 +1,17 @@
-from geometry import DETAIL, EDGE, rounded
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w2 import closed_outline, printed_glyph, rule, upright_face
+from scenes.redraws._s2 import ground, line, rows, rrect
 
-DESCRIPTION = "A circular history arrow overlaps the corner of a square decision note with a checked box."
+DESCRIPTION = "A cube pad of square notes shows a checked decision box on its top sheet, with a history badge beside it."
 
 
 def draw(s):
-    def point(x, z):
-        return .72*x, -.28*x - .22*z, .9*z
-
-    upright_face(s, point, rounded(0, 0, 84, 84, 2), 5)
-    closed_outline(s, point, [(14, 34), (37, 34), (37, 57), (14, 57)], EDGE)
-    printed_glyph(s, point, "check", 26, 46, 11, EDGE)
-    rule(s, point, 47, 51, 22, EDGE)
-    rule(s, point, 47, 40, 17, DETAIL)
-    rule(s, point, 14, 21, 53, DETAIL)
-    badge(s, "refresh", *point(83, 82), 16)
+    s.box(0, 0, 0, 70, 70, 34, 1.5)
+    for z in range(4, 34, 4):
+        s.line([(0, 70, z), (70, 70, z), (70, 0, z)], DETAIL)
+    top = ground(0, 70, 34)
+    rrect(s, top, 8, 46, 12, 12, 2, BOLD)
+    line(s, top, [(10, 52), (13, 49), (18, 56)], BOLD)
+    rows(s, top, 26, 55, (32, 22), 6, EDGE)
+    rows(s, top, 8, 34, (52, 44, 30), 7)
+    badge(s, "refresh", 82, 34, 48, 12)

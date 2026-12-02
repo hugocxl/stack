@@ -1,19 +1,22 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w4 import paper
-from scenes.redraws.find_a_clinic import medical_cross
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import line, rrect
+from scenes.redraws._s7 import clipboard
 
-DESCRIPTION = "A folded-corner screening form shows a medical cross, short check rows, and a signed consent line."
+DESCRIPTION = "A clinic clipboard holds a screening form with a medical cross header, short check rows and a bold signed consent line."
 
 
 def draw(s):
-    page = paper(s, 96, pitch=.69, run=.69, angle=-20, depth=6)
-    page.slab([(0, 0), (62, 0), (78, 16), (78, 96), (0, 96)], 6)
-    page.line([(62, 0), (62, 16), (78, 16)], EDGE)
-    medical_cross(page, 16, 17, 10, EDGE)
-    page.rows(34, 14, (20, 14), step=7)
-    for v in (39, 51):
-        page.frame(10, v, 5, 5, .7, EDGE)
-        page.rows(21, v + 2.5, (41,))
-    page.line([(12, 83), (66, 83)], EDGE)
-    page.line([(16, 80), (25, 70), (28, 67), (27, 64), (23, 66), (21, 74),
-               (25, 78), (34, 72), (36, 77), (45, 70), (47, 76), (59, 73)], BOLD)
+    sheet = clipboard(s)
+    for a, b in (((30, 76), (30, 82)), ((27, 79), (33, 79))):
+        pass
+    line(s, sheet, [(14, 66), (14, 82)], EDGE)
+    line(s, sheet, [(6, 74), (22, 74)], EDGE)
+    line(s, sheet, [(30, 78), (60, 78)], EDGE)
+    line(s, sheet, [(30, 72), (50, 72)], DETAIL)
+    for i, v in enumerate((56, 46, 36)):
+        rrect(s, sheet, 8, v - 3, 6, 6, 1, EDGE)
+        if i < 2:
+            line(s, sheet, [(9, v), (10.5, v - 1.5), (13, v + 2)], EDGE)
+        line(s, sheet, [(18, v), (18 + (30, 24, 34)[i], v)], DETAIL)
+    line(s, sheet, [(8, 14), (60, 14)], DETAIL)
+    line(s, sheet, [(10, 16), (16, 24), (20, 17), (25, 23), (30, 18), (38, 21)], BOLD)

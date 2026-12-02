@@ -1,23 +1,25 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import circle, line, rows, rrect
+from scenes.redraws._s7 import monitor
 
-DESCRIPTION = "A word processor shows a bold, slanted, and bulleted formatting toolbar above its text and insertion mark."
+DESCRIPTION = "A desktop monitor shows a word processor with a formatting toolbar of bold, slanted and bulleted buttons above its text and insertion caret, a keyboard in front."
 
 
 def draw(s):
-    editor = Surface(s, (0, 0, 0), across=(.97, -.24))
-    editor.plate(rounded(0, 0, 108, 82, 5), 10)
-    editor.rect(7, 54, 94, 21, 3, EDGE)
-    for x in (36, 66):
-        editor.stroke([(x, 55), (x, 74)])
-    for v in (60, 64.5, 69):
-        editor.rules(14, v, [15], ink=BOLD)
-    for x in (43, 49, 55):
-        editor.stroke([(x, 59), (x + 6, 70)], EDGE)
-    for v in (60, 65, 70):
-        editor.oval(75, v, 1.1, 1.1, EDGE)
-        editor.rules(81, v, [12], ink=EDGE)
-
-    editor.rules(13, 42, [55], ink=BOLD)
-    editor.rules(13, 31, [75, 66, 39], gap=9)
-    editor.stroke([(56, 7), (56, 19)], EDGE)
+    screen = monitor(s, 116, 78)
+    rrect(s, screen, 6, 54, 96, 10, 2, EDGE)
+    rrect(s, screen, 9, 56, 7, 6, 1, BOLD)
+    line(s, screen, [(11, 57), (11, 61), (13.5, 61), (13.5, 59), (11, 59)], BOLD)
+    rrect(s, screen, 19, 56, 7, 6, 1, DETAIL)
+    line(s, screen, [(21, 57), (24, 61)], EDGE)
+    rrect(s, screen, 29, 56, 7, 6, 1, DETAIL)
+    for v in (60, 58):
+        circle(s, screen, 31, v, .4, EDGE)
+        line(s, screen, [(32.5, v), (34.5, v)], EDGE)
+    rows(s, screen, 12, 44, (80, 72, 84, 60), 8)
+    line(s, screen, [(12, 10), (52, 10)], DETAIL)
+    line(s, screen, [(54, 7), (54, 13)], BOLD)
+    s.box(4, 30, 0, 108, 30, 3, 3)
+    for r in range(3):
+        for c in range(12):
+            s.box(9 + c*8.4, 36 + r*7.5, 3, 6.4, 5.4, 1.6, 1, DETAIL)

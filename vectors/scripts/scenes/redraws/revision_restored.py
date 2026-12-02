@@ -1,14 +1,18 @@
-from geometry import BOLD, oval
-from scenes.redraws._w2 import face_arrow
-from scenes.redraws._w3 import sheet
+from math import cos, radians, sin
 
-DESCRIPTION = "Two offset folded-corner documents show a looping return arrow on the foremost copy."
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import line, rows
+from scenes.redraws._s7 import in_tray, tray_front
+
+DESCRIPTION = "An earlier copy is restored to the top of a desk tray stack, a bold looping return arrow printed on its page."
 
 
 def draw(s):
-    rise = (-.47, .88)
-    sheet(s, 74, 83, origin=(-16, -9, 0), rise=rise, depth=4)
-    page = sheet(s, 74, 83, rise=rise, depth=5)
-    page.rules(11, 63, [43, 34], gap=10)
-    turn = oval(40, 27, 17, 16, -140, 138, 36)
-    face_arrow(s, page.point, turn, BOLD, head=9)
+    top = in_tray(s, sheets=5)
+    line(s, top, [(6, 74), (30, 74)], EDGE)
+    rows(s, top, 6, 66, (52, 44, 50, 36), 6)
+    loop = [(31 + 13*cos(radians(a)), 26 + 13*sin(radians(a))) for a in range(60, 360, 12)]
+    line(s, top, loop, BOLD)
+    tip = loop[-1]
+    line(s, top, [(tip[0] - 5, tip[1] + 1), tip, (tip[0] - 1, tip[1] - 5)], BOLD)
+    tray_front(s)

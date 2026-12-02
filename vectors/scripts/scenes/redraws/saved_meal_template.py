@@ -1,18 +1,22 @@
-from geometry import EDGE
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w4 import standing_card
+from scenes.redraws._s2 import ground, line, rrect
 
-DESCRIPTION = "A standing meal-plan card shows three plate-and-cutlery slots and carries a starred save badge."
+DESCRIPTION = "A meal-prep container with three fitted compartments sits open, its lid leaning behind it, with a starred save badge."
 
 
 def draw(s):
-    card = standing_card(s, 101, 66, angle=-30, lean=.48, depth=8)
-    for u in (37, 67):
-        card.line([(u, 13), (u, 49)])
-    for u in (22, 52, 82):
-        card.oval(u, 33, 6.5, 6.5, EDGE)
-        card.line([(u - 10.5, 27), (u - 10.5, 40)], EDGE)
-        card.line([(u + 10.5, 27), (u + 10.5, 40)], EDGE)
-        card.line([(u - 12, 40), (u - 12, 36), (u - 9, 36), (u - 9, 40)])
-        card.rows(u - 8, 18, (16,))
-    badge(s, "star", *card.at(101, 59), 15)
+    # Lid leaning against the back on the x-z plane.
+    s.box(-2, -10, 0, 104, 5, 64, 6)
+    s.box(0, 0, 0, 100, 70, 22, 8)
+    s.face([(5, 5, 22), (95, 5, 22), (95, 65, 22), (5, 65, 22)], DETAIL)
+    s.box(5, 5, 6, 90, 3, 16, 1, DETAIL)
+    s.box(5, 5, 6, 3, 60, 16, 1, DETAIL)
+    s.box(5, 5, 4, 90, 60, 2, 4, DETAIL)
+    s.box(52, 8, 6, 3, 57, 16, .5)
+    s.box(55, 34, 6, 40, 3, 16, .5)
+    s.box(10, 18, 6, 36, 38, 8, 8, BOLD)
+    s.disk(74, 20, 6, 10, 7, 6, EDGE)
+    for x in (64, 72, 80):
+        s.box(x, 44, 6, 6, 14, 5, 2, EDGE)
+    badge(s, "star", 98, -4, 74, 12)

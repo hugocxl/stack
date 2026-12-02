@@ -24,5 +24,5 @@ def draw(s):
         s.line([(x + w - 6, front, z + h * .42), (x + w - 6, front, z + h * .64)], DETAIL)
 
     s.face([(-30, front, 35), (-30, front, 71),
-            (-34, front + 26, 71), (-34, front + 26, 35)], EDGE)
-    s.line([(-33, front + 21, 50), (-33, front + 21, 56)], DETAIL)
+            (-30, front + 26, 71), (-30, front + 26, 35)], EDGE)
+    s.line([(-30, front + 21, 50), (-30, front + 21, 56)], DETAIL)

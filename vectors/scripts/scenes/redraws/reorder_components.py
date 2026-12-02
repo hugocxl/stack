@@ -1,17 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import Surface
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import front, line, rows, side
+from scenes.redraws._s7 import drawer_cabinet
 
-DESCRIPTION = "A middle row shifts out of a three-row list beside a tall, two-ended reorder arrow."
+DESCRIPTION = "The middle drawer of a three-drawer module cabinet slides out of line, a tall two-ended reorder arrow printed on the cabinet's side."
 
 
 def draw(s):
-    for x, y, z, ink in ((0, 0, 63, EDGE), (0, 0, 0, EDGE), (12, -3, 32, BOLD)):
-        row = Surface(s, (x, y, z), across=(.96, -.28))
-        row.plate(rounded(0, 0, 76, 22, 4), 5, ink)
-        for v in (7, 11, 15):
-            row.rules(8, v, [7], ink=EDGE)
-        row.rules(24, 11, [33], ink=DETAIL)
+    def contents(z, y0, y1):
+        for k in range(3):
+            s.box(10 + k*16, y0 + 8, z, 12, y1 - y0 - 12, 6, 1.5, DETAIL)
 
-    arrow(s, [(102, -19, 28), (102, -19, 76)], EDGE, head=10)
-    arrow(s, [(102, -19, 52), (102, -19, 28)], EDGE, head=10)
+    f, drawer = drawer_cabinet(s, w=70, d=60, drawers=3, dh=24, out=1, pull=30, contents=contents)
+    rows(s, front(3, 60, 0), 8, 14, (24,), 6)
+    rows(s, front(3, 60, 0), 8, 62, (24,), 6)
+    sd = side(70, 60, 0)
+    line(s, sd, [(30, 10), (30, 66)], BOLD)
+    line(s, sd, [(25, 15), (30, 10), (35, 15)], BOLD)
+    line(s, sd, [(25, 61), (30, 66), (35, 61)], BOLD)

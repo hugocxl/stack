@@ -1,28 +1,23 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import chart_line, folded_sheet, rule
+from geometry import BOLD, DETAIL, EDGE, GUIDE
+from scenes.redraws._s2 import ground, line, rows, sheet
 
-DESCRIPTION = "Two offset source pages sit behind a summary sheet whose two streams of text converge into one."
+DESCRIPTION = "Two source pages lie behind a summary sheet, and dashed streams from each run forward and converge into one bold line on it."
+
+
+def page(s, x, y, w=54, d=70):
+    sheet(s, ground(x, y, 0), w, d, 2, 10)
+    return ground(x, y, 2.05)
 
 
 def draw(s):
-    def left(x, z):
-        return x*.64 - z*.17 - 12, -x*.36 - 8, z + 4
-
-    def right(x, z):
-        return x*.64 + z*.19 + 11, -x*.36 - 6, z + 3
-
-    def front(x, z):
-        return x*.7, -x*.3 - z*.11, z
-
-    for page in (left, right):
-        folded_sheet(s, page, 78, 86, fold=10, depth=2)
-        for z in (62, 53, 44):
-            rule(s, page, 7, z, 62)
-    folded_sheet(s, front, 84, 83, depth=5)
-    for x in (11, 48):
-        rule(s, front, x, 59, 24, EDGE)
-        rule(s, front, x, 51, 19, DETAIL)
-    chart_line(s, front, [(21, 44), (21, 37), (42, 30), (42, 24)], EDGE)
-    chart_line(s, front, [(61, 44), (61, 37), (42, 30)], EDGE)
-    rule(s, front, 18, 16, 47, BOLD)
-    rule(s, front, 18, 9, 34, DETAIL)
+    a = page(s, -40, -10)
+    rows(s, a, 6, 58, (36, 28, 40, 32, 22, 34), 7)
+    b = page(s, 40, -10)
+    rows(s, b, 6, 58, (40, 30, 36, 24, 38, 28), 7)
+    s.line([(-13, -10, 0), (-13, 18, 0), (27, 28, 0)], GUIDE, True)
+    s.line([(67, -10, 0), (67, 18, 0), (27, 28, 0)], GUIDE, True)
+    c = page(s, 0, 100, 54, 70)
+    line(s, c, [(6, 58), (30, 58)], EDGE)
+    rows(s, c, 6, 48, (40, 34, 42), 7, DETAIL)
+    line(s, c, [(6, 22), (46, 22)], BOLD)
+    line(s, c, [(6, 15), (30, 15)], DETAIL)

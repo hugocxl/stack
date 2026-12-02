@@ -1,7 +1,10 @@
 from geometry import BOLD, EDGE, rounded
 from scenes.redraws._w4 import attached_panel, front_surface
 
-DESCRIPTION = "A filter panel with two slider settings carries a folded bookmark ribbon at the upper-right edge."
+from geometry import DETAIL
+from scenes.redraws._s2 import ground, line, rrect
+
+DESCRIPTION = "A filter console with two slider tracks, a funnel key and toggle switches carries a bold bookmark ribbon folded over its top edge."
 
 
 def bookmark(face, u, top, *, width=15, length=24):
@@ -13,13 +16,17 @@ def bookmark(face, u, top, *, width=15, length=24):
 
 
 def draw(s):
-    panel = front_surface(s, angle=-23, z=8, lean=.23)
-    panel.slab(rounded(0, 0, 91, 58, 7), 8)
-    panel.outline([(11, 44), (34, 44), (26, 32), (26, 22),
-                   (20, 19), (20, 32)], EDGE)
-    panel.line([(41, 13), (41, 45)])
-    knob = attached_panel(panel, 1)
-    for x, v, track in ((56, 37, 16), (69, 19, 30)):
-        panel.rows(49, v, (track,), ink=EDGE)
-        knob.slab(rounded(x - 3, v - 5, 6, 10, 2), 2)
-    bookmark(panel, 70, 61)
+    s.box(0, 0, 0, 110, 60, 12, 5)
+    top = ground(0, 60, 12)
+    rrect(s, top, 5, 5, 100, 50, 3, DETAIL)
+    for v, knob in ((40, 30), (20, 66)):
+        line(s, top, [(30, v), (96, v)], EDGE)
+        s.box(knob - 3, 60 - v - 5, 12, 7, 10, 6, 1.5, EDGE)
+    s.box(8, 12, 12, 16, 16, 4, 2)
+    t = ground(8, 28, 16)
+    line(s, t, [(3, 13), (13, 13), (9.5, 8), (9.5, 3), (6.5, 4), (6.5, 8), (3, 13)], BOLD)
+    s.box(8, 38, 12, 16, 12, 2, 4, DETAIL)
+    s.box(16, 39, 14, 8, 10, 3, 3)
+    # Ribbon folded over the far edge, hanging down the back.
+    s.box(88, 2, 12, 12, 26, 1.2, .5, BOLD)
+    s.face([(88, 2, 13.2), (100, 2, 13.2), (100, 2, -6), (94, 2, -1), (88, 2, -6)], BOLD)

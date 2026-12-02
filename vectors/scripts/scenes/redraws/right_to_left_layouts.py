@@ -1,12 +1,14 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import interface_phone, printed_glyph
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import line, rows
+from scenes.redraws._s7 import phone_dock
 
-DESCRIPTION = "A phone shows a leftward reading arrow above a right-aligned heading and paragraph."
+DESCRIPTION = "A docked smartphone shows a bold leftward reading arrow above a right-aligned heading and paragraph."
 
 
 def draw(s):
-    phone = interface_phone(s)
-    printed_glyph(phone, "back", 23, 62, 16, BOLD)
-    phone.rules(19, 47, [17], ink=EDGE)
-    for v, length in ((37, 26), (30, 20), (23, 25), (16, 13)):
-        phone.rules(36 - length, v, [length], ink=EDGE)
+    screen = phone_dock(s)
+    line(s, screen, [(32, 64), (8, 64)], BOLD)
+    line(s, screen, [(12, 68), (8, 64), (12, 60)], BOLD)
+    line(s, screen, [(12, 50), (34, 50)], EDGE)
+    for i, w in enumerate((30, 24, 28, 18, 26)):
+        line(s, screen, [(34 - w, 40 - i*6), (34, 40 - i*6)], DETAIL)

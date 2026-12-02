@@ -1,17 +1,18 @@
-from geometry import EDGE
-from scenes.redraws._kit import glyph
-from scenes.redraws._w4 import camera_mark, standing_card
-from scenes.redraws.find_a_clinic import medical_cross
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import circle, line, rows, rrect
+from scenes.redraws._s7 import glyph_on, tablet_stand
 
-DESCRIPTION = "A telehealth survey tablet shows a video camera and medical cross above a row of rating stars and two response lines."
+DESCRIPTION = "A tablet on a folding stand shows a post-visit survey: a video tile with a camera and a medical cross above five rating stars, four in bold."
 
 
 def draw(s):
-    tablet = standing_card(s, 88, 73, angle=5, lean=.43, depth=8)
-    tablet.frame(5, 8, 78, 60, 3)
-    camera_mark(tablet, 31, 56, .70)
-    medical_cross(tablet, 62, 56, 5)
-    tablet.line([(10, 44), (78, 44)])
-    for u in (16, 30, 44, 58, 72):
-        glyph(s, "star", *tablet.at(u, 35), 7, EDGE)
-    tablet.rows(14, 18, (46, 56), step=7)
+    screen = tablet_stand(s)
+    rrect(s, screen, 6, 34, 40, 26, 2, EDGE)
+    rrect(s, screen, 14, 42, 16, 11, 2, EDGE)
+    line(s, screen, [(30, 45), (36, 42), (36, 53), (30, 50)], EDGE)
+    rrect(s, screen, 52, 34, 40, 26, 2, EDGE)
+    line(s, screen, [(68, 40), (68, 54)], BOLD)
+    line(s, screen, [(61, 47), (75, 47)], BOLD)
+    for k in range(5):
+        glyph_on(s, screen, "star", 14 + k*14, 22, 5.5, BOLD if k < 4 else DETAIL)
+    rows(s, screen, 8, 10, (70,), 6)

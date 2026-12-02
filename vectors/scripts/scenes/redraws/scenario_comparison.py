@@ -1,15 +1,11 @@
-from geometry import EDGE
-from scenes.redraws._w2 import axes, board, chart_line, chart_marker
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s7 import ridge
 
-DESCRIPTION = "Two scenario paths share one origin and end at different heights on a single chart."
+DESCRIPTION = "Two scenario plates rise from the same starting height on a shared base, the bold one ending far higher than the plate in front."
 
 
 def draw(s):
-    point = board(s, 116, 79, run=.52, rise=.74)
-    axes(s, point, width=92, height=58)
-    origin = (20, 29)
-    chart_line(s, point, [origin, (37, 43), (53, 38), (71, 56), (87, 53), (102, 68)])
-    chart_line(s, point, [origin, (37, 23), (54, 27), (72, 20), (88, 28), (102, 33)],
-               EDGE, dash=(5, 3))
-    for x, v in (origin, (102, 68), (102, 33)):
-        chart_marker(s, point, x, v, 3.3)
+    s.box(-6, -6, 0, 132, 56, 5, 4)
+    s.box(-2, 6, 5, 6, 34, 16, 1.5, DETAIL)
+    ridge(s, 16, lambda u: 14 + (u/118)**1.6*62, 4, 120, 4, EDGE, BOLD, base=5)
+    ridge(s, 40, lambda u: 14 + (u/118)*22 - 4*(u/118)**2, 4, 120, 4, EDGE, EDGE, base=5)

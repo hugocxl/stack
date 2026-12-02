@@ -1,15 +1,18 @@
-from math import cos, exp, radians, sin
-
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._sf import chart_board, dot, smooth
+from scenes.redraws._s2 import rod_x
 
-DESCRIPTION = "A standing chart shows residual stems rising and falling from a zero line."
+DESCRIPTION = "Residual stems rise above and drop below a zero rail on a stand, each capped by a bead, one large outlier in bold."
+
+RESIDUALS = (8, -6, 12, -3, 5, -14, 4, -8, 22, -5, 7)
 
 
 def draw(s):
-    f = chart_board(s, axes=False)
-    s.line([f(10, 38), f(102, 38)], DETAIL)
-    for u, d in ((20, 14), (32, -10), (44, 20), (56, -16), (68, 8), (80, -12), (92, 16)):
-        s.line([f(u, 38), f(u, 38 + d)], EDGE)
-        dot(s, f, u, 38 + d, 2.4)
+    s.box(-6, -10, 0, 140, 34, 5, 4)
+    for x in (2, 122):
+        s.box(x - 3, 2, 5, 6, 6, 36, 1)
+    rod_x(s, 0, 126, 5, 41, 1.8, EDGE)
+    for i, r in enumerate(RESIDUALS):
+        x = 10 + i*10.6
+        ink = BOLD if abs(r) == 22 else EDGE
+        s.line([(x, 5, 41 + (2 if r > 0 else -2)), (x, 5, 41 + r)], ink)
+        s.disk(x, 5, 41 + r - 1.2, 2.2, 2.2, 2.4, ink)

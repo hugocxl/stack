@@ -1,13 +1,13 @@
-from math import cos, exp, radians, sin
+from math import sin
 
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._sf import chart_board, dot, smooth
+from scenes.redraws._s7 import ridge
 
-DESCRIPTION = "A standing chart splits a signal into three stacked traces: original, trend and season."
+DESCRIPTION = "Three ridge plates stand one behind another on a base: the original signal at the back, the bold trend in the middle and the season in front."
 
 
 def draw(s):
-    f = chart_board(s, axes=False)
-    for base, amp, slope, ink in ((56, 6, .12, BOLD), (36, 0, .18, EDGE), (18, 6, 0, DETAIL)):
-        s.line([f(10 + t, base + slope*(t - 46) + amp*sin(t/6)) for t in range(0, 93, 2)], ink)
+    s.box(-6, -6, 0, 130, 74, 5, 4)
+    ridge(s, 6, lambda u: 34 + u*.22 + 8*sin(u/5) + 3*sin(u/1.7), 0, 118, 4, EDGE, DETAIL, base=5)
+    ridge(s, 32, lambda u: 22 + u*.22, 0, 118, 4, EDGE, BOLD, base=5)
+    ridge(s, 58, lambda u: 12 + 7*sin(u/5), 0, 118, 4, EDGE, EDGE, base=5)

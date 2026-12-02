@@ -1,8 +1,8 @@
 from math import cos, radians, sin
 
-from geometry import BOLD, EDGE, rounded
+from geometry import BOLD, DETAIL, EDGE, rounded
 
-DESCRIPTION = "A lidded collection bin displays a large three-arrow recycling symbol."
+DESCRIPTION = "A wheeled collection bin with its lid flipped open and a bottle inside displays a large three-arrow recycling symbol."
 
 
 def recycling_mark(s, x, y, z, size):
@@ -21,6 +21,21 @@ def bin_body(s):
 
 
 def draw(s):
+    for x in (-18, 18):
+        s.face([(x, -24 + 7*cos(radians(a)), 7 + 7*sin(radians(a))) for a in range(0, 360, 12)], EDGE)
+    s.tube([(-21, -24, 7), (21, -24, 7)], 1.4, DETAIL)
     bin_body(s)
-    s.box(-29, -22, 55, 58, 45, 5, 3)
-    s.tube([(-10, 8, 60), (-10, 8, 65), (10, 8, 65), (10, 8, 60)], 1.4, EDGE)
+    for z in (6, 48):
+        s.line([(-23, 18 + (z - 6)*.07, z), (23, 18 + (z - 6)*.07, z)], DETAIL)
+    # Lid hinged at the back, lifted open, with a bottle inside the opening.
+    s.disk(4, -2, 55, 4, 4, 14, DETAIL)
+    s.disk(4, -2, 69, 2, 2, 6, DETAIL)
+    a = radians(70)
+    hinge_y, hinge_z = -20, 55
+    lid = [(-29, hinge_y, hinge_z), (29, hinge_y, hinge_z),
+           (29, hinge_y - 45*cos(a), hinge_z + 45*sin(a)), (-29, hinge_y - 45*cos(a), hinge_z + 45*sin(a))]
+    s.face(lid, EDGE)
+    s.face([(29, hinge_y, hinge_z), (29, hinge_y - 45*cos(a), hinge_z + 45*sin(a)),
+            (29, hinge_y - 45*cos(a) + 5*sin(a), hinge_z + 45*sin(a) + 5*cos(a) - 5),
+            (29, hinge_y + 3, hinge_z + 2)], EDGE)
+    s.tube([(-10, -25, 58), (10, -25, 58)], 1.4, EDGE)

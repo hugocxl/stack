@@ -6,7 +6,7 @@ DESCRIPTION = "A stationary exercise bike shows a graduated telescoping seatpost
 
 def draw(s):
     def place(u, y, z):
-        return (.86*u + .5*y, -.5*u + .86*y, z)
+        return (u, y, z)
 
     def rod(points, radius, ink=EDGE):
         s.tube([place(*point) for point in points], radius, ink)

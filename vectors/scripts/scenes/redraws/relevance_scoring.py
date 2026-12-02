@@ -1,15 +1,19 @@
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import glyph
-from scenes.redraws._w2 import front_marks, outline, search_display, section
+from scenes.redraws._s2 import circle, line, rows, rrect
+from scenes.redraws._s7 import glyph_on, monitor
 
-DESCRIPTION = "A search display shows one result with a star rating beside its title."
+DESCRIPTION = "A desktop monitor shows a search bar over three results, the middle result raised in a bold frame with a star rating beside its title."
 
 
 def draw(s):
-    p = search_display(s, 125, 77)
-    outline(s, 11, 0, 45, 103, 12, 6, EDGE)
-    front_marks(s, 21, 0, 51, "search", .74)
-    section(s, p, 34, 51, (30,))
-    section(s, p, 11, 29, (35, 46, 39))
-    for i in range(4):
-        glyph(s, "star", 69 + i*14, 0, 30, 8, BOLD if i < 3 else DETAIL)
+    screen = monitor(s, 116, 78)
+    rrect(s, screen, 8, 56, 92, 9, 4.5, EDGE)
+    circle(s, screen, 15, 60.5, 2.2, EDGE)
+    for i, v in enumerate((40, 24, 8)):
+        ink = BOLD if i == 1 else DETAIL
+        rrect(s, screen, 6, v - 2, 96, 13, 2, ink)
+        line(s, screen, [(10, v + 6), (36, v + 6)], EDGE if i == 1 else DETAIL)
+        line(s, screen, [(10, v + 2), (56, v + 2)], DETAIL)
+        if i == 1:
+            for k in range(5):
+                glyph_on(s, screen, "star", 64 + k*8, v + 5, 3.2, BOLD if k < 4 else DETAIL)

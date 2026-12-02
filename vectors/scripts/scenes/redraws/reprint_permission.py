@@ -1,18 +1,30 @@
-from geometry import EDGE, rounded
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w4 import landscape, paper
+from scenes.redraws._s2 import ground, line, rrect
 
-DESCRIPTION = "A print proof with trim marks and a two-column layout carries an open-padlock badge."
+DESCRIPTION = "A print proof with trim marks and a two-column layout slides out of a desktop printer onto its tray, an open-padlock badge granting the reprint."
 
 
 def draw(s):
-    proof = paper(s, 89, pitch=.22, angle=-29, depth=3)
-    proof.slab(rounded(0, 0, 99, 89, 2), 3)
-    proof.frame(15, 15, 69, 59, 1)
-    proof.rows(22, 24, (54,), ink=EDGE)
-    landscape(proof, 22, 33, 25, 30)
-    proof.rows(52, 34, (25, 23, 24, 19, 23), step=6)
-    for u, v, dx, dy in ((15, 15, -1, -1), (84, 15, 1, -1), (15, 74, -1, 1), (84, 74, 1, 1)):
-        proof.line([(u + 3*dx, v), (u + 10*dx, v)], EDGE)
-        proof.line([(u, v + 3*dy), (u, v + 10*dy)], EDGE)
-    badge(s, "unlock", *proof.at(96, 20), 20)
+    s.box(0, 0, 0, 110, 70, 34, 5)
+    s.box(10, -12, 34, 90, 20, 2, 2, DETAIL)
+    s.face([(14, -12, 36), (96, -12, 36), (96, -4, 52), (14, -4, 52)], DETAIL)
+    s.box(8, 70, 14, 94, 3, 4, 1, DETAIL)
+    top = ground(0, 70, 34)
+    rrect(s, top, 70, 20, 30, 34, 3, EDGE)
+    for k in range(3):
+        rrect(s, top, 75 + k*8, 26, 5, 4, 1, BOLD if k == 0 else DETAIL)
+    s.box(12, 70, 0, 86, 36, 3, 2, DETAIL)
+    s.box(18, 50, 16, 74, 52, 1, 1)
+    p = ground(18, 102, 17)
+    for u, v in ((6, 6), (68, 6), (6, 46), (68, 46)):
+        du = -4 if u < 30 else 4
+        dv = -4 if v < 20 else 4
+        line(s, p, [(u, v + dv*0), (u + du, v)], DETAIL)
+        line(s, p, [(u, v), (u, v + dv)], DETAIL)
+    rrect(s, p, 12, 26, 22, 14, 1, EDGE)
+    for v in (20, 15, 10):
+        line(s, p, [(12, v), (34, v)], DETAIL)
+    for v in (40, 35, 30, 25, 20, 15, 10):
+        line(s, p, [(40, v), (62, v)], DETAIL)
+    badge(s, "unlock", 112, 40, 50, 12)

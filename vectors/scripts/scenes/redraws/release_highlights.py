@@ -1,19 +1,20 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import front_surface
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import front, slab
+from math import cos, radians, sin
 
-DESCRIPTION = "A thick release-notes sheet has one outlined feature row with a star badge on its upper-right corner."
+DESCRIPTION = "A gift box with a ribbon stands open with its lid set down beside it, a thick star rising out of it as the release's headline feature."
 
 
 def draw(s):
-    sheet = front_surface(s, angle=9, z=7, lean=.42)
-    sheet.slab([(0, 0), (69, 0), (69, 71), (54, 87), (0, 87)], 6)
-    sheet.line([(54, 87), (54, 71), (69, 71)], EDGE)
-    sheet.rows(10, 72, (32,), ink=EDGE)
-    sheet.rows(10, 65, (23,))
-    sheet.frame(8, 40, 51, 17, 3, EDGE)
-    sheet.outline(rounded(13, 44, 9, 9, 2), EDGE)
-    sheet.rows(28, 51, (24,), ink=EDGE)
-    sheet.rows(28, 45, (19,), ink=DETAIL)
-    sheet.rows(10, 29, (38, 29, 37), step=-8)
-    badge(s, "star", *sheet.at(66, 58), 13)
+    s.box(0, 0, 0, 70, 60, 40, 2)
+    s.box(31, 0, 0, 8, 60, 40.2, .5, DETAIL)
+    s.line([(35, 60, 0), (35, 60, 40)], DETAIL)
+    s.line([(70, 26, 0), (70, 26, 40), (70, 34, 40), (70, 34, 0)], DETAIL)
+    star = [((26 if i % 2 == 0 else 11)*cos(radians(90 + 36*i)), (26 if i % 2 == 0 else 11)*sin(radians(90 + 36*i)))
+            for i in range(10)]
+    slab(s, front(35, 34, 66), star, 6, BOLD)
+    s.line([(35, 30, 40), (35, 30, 52)], DETAIL)
+    # The lid set down on the floor beside the box.
+    s.box(82, -2, 0, 74, 64, 9, 2)
+    s.box(115, -2, 0, 8, 64, 9.2, .5, DETAIL)
+    s.box(82, 26, 0, 74, 8, 9.2, .5, DETAIL)

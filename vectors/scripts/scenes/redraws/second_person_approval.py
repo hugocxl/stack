@@ -1,17 +1,20 @@
-from geometry import DETAIL, EDGE
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import avatar_mark, clipboard, rect
+from scenes.redraws._s2 import circle, line, rrect
+from scenes.redraws._s7 import clipboard
 
-DESCRIPTION = "An approval clipboard shows two signer portraits with a check badge at the second signature line."
+DESCRIPTION = "An approval clipboard holds two signer rows with portrait frames, the first signed and the second line taking a bold signature beside a check badge."
 
 
 def draw(s):
-    face = clipboard(s, 62, 68)
-    for z, scale in ((40, .69), (19, .83)):
-        rect(s, face, 10, z - 7, 15, 15, 2.5, DETAIL)
-        avatar_mark(s, face, 17.5, z, scale)
-        s.line([face(30, z - 4), face(48, z - 4)], DETAIL)
-    for stroke in ([(31, 38), (35, 43), (36, 42), (35, 38), (40, 41), (43, 39)],
-                   [(30, 17), (33, 22), (36, 21), (34, 17), (38, 19), (42, 17)]):
-        s.line([face(x, z) for x, z in stroke], EDGE)
-    badge(s, "check", *face(56, 17), 11)
+    sheet = clipboard(s)
+    line(s, sheet, [(8, 80), (40, 80)], EDGE)
+    for i, v in enumerate((58, 26)):
+        rrect(s, sheet, 8, v - 4, 16, 18, 2, EDGE)
+        circle(s, sheet, 16, v + 8, 3, DETAIL)
+        line(s, sheet, [(11, v - 2), (16, v + 3), (21, v - 2)], DETAIL)
+        line(s, sheet, [(30, v - 2), (64, v - 2)], DETAIL)
+        ink = EDGE if i == 0 else BOLD
+        line(s, sheet, [(32, v), (36, v + 6), (40, v + 1), (44, v + 7), (48, v + 2), (54, v + 5)], ink)
+    p = sheet.at(66, 26)
+    badge(s, "check", p[0], p[1] + 4, p[2] + 12, 11)
