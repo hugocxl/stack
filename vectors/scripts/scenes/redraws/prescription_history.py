@@ -1,20 +1,24 @@
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._s6 import block, slab, tilted
+from scenes.redraws._s6 import block, front, slab, tilted
 
-DESCRIPTION = "A weekly pill organizer has seven lidded compartments, the taken days flipped open and today's lid in bold."
+DESCRIPTION = "A weekly pill organizer has seven compartments, the taken days' lids standing open over empty wells and today's lid in bold."
 
 
 def draw(s):
-    block(s, 0, 0, 0, 154, 34, 14, 3)
+    W = 22
+    for i in range(3):
+        tilted(s, 3 + i*W, 3, 14, W - 3, 28, 12, 1.4, 2)
+    body = block(s, 0, 0, 0, 7*W + 3, 34, 14, 3)
     for i in range(7):
-        x = 3 + i*21.5
+        x = 3 + i*W
         if i < 3:
-            tilted(s, x, 2, 14, 19, 26, -70, 1.4, 2)
-            for k in range(2):
-                s.disk(x + 6 + k*7, 16 + k*4, 10.5, 3, 3, 2)
+            body.box(x, 4, W - 3, 26, 3, EDGE)
+            body.box(x + 2, 6, W - 7, 22, 2, DETAIL)
         else:
-            lid = slab(s, x, 2, 14, 19, 30, 2, 2, BOLD if i == 3 else EDGE)
-            lid.raise_(6, 24, 7, 4, 1, 1)
+            lid = slab(s, x, 3, 14, W - 3, 28, 2, 3, BOLD if i == 3 else EDGE)
+            lid.raise_((W - 3)/2 - 4, 22, 8, 3, 1, 1.2)
             if i == 3:
-                lid.oval(9.5, 12, 4, 4, BOLD)
-    s.line([(0, 34, 7), (154, 34, 7)], DETAIL)
+                lid.oval((W - 3)/2, 12, 4, 4, BOLD)
+    f = front(s, 0, 34, 0)
+    for i in range(7):
+        f.oval(3 + i*W + (W - 3)/2, 7, 1.4, 1.4, DETAIL)

@@ -1,17 +1,23 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._s6 import picture, sheet, turned
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import picture, sheet
 
-DESCRIPTION = "A printer's loupe stands on a press proof with crop marks and a colour bar, the bar's patch under the lens in bold."
+DESCRIPTION = "A printer's loupe stands over the colour bar of a press proof with crop marks, magnifying one patch in bold."
 
 
 def draw(s):
-    f = sheet(s, 0, 0, 0, 110, 84, .8)
-    picture(f, 14, 14, 50, 40)
-    f.rows(72, 18, (26, 22, 26, 18, 24), 6)
-    for u, v in ((8, 8), (102, 8), (8, 76), (102, 76)):
-        f.line([(u - 6 if u < 50 else u + 6, v), (u, v)], DETAIL)
-        f.line([(u, v - 6 if v < 50 else v + 6), (u, v)], DETAIL)
-    for i in range(8):
-        f.box(14 + i*8, 62, 7, 7, 0, BOLD if i == 5 else DETAIL)
-    turned(s, [(12, 0), (12, 6), (11, 7), (8, 18), (8.5, 26), (.1, 27)], 72, 70, .8)
-    s.line([(72 + 12*__import__("math").cos(a/57.3), 70 + 12*__import__("math").sin(a/57.3), 2) for a in range(-40, 141, 10)], DETAIL)
+    f = sheet(s, 0, 0, 0, 120, 90, .8)
+    picture(f, 12, 12, 56, 44)
+    f.rows(78, 16, (30, 24, 28, 20, 26), 6)
+    for u, v in ((6, 6), (114, 6), (6, 84), (114, 84)):
+        f.line([(u - 5 if u < 60 else u + 5, v), (u, v)], DETAIL)
+        f.line([(u, v - 5 if v < 45 else v + 5), (u, v)], DETAIL)
+    for i in range(10):
+        f.box(12 + i*9, 66, 8, 8, 0, DETAIL)
+    cx, cy = 69, 70
+    s.ring(cx, cy, .8, 18, 18, 20, 2.4)
+    s.ring(cx, cy, 20.8, 19.5, 19.5, 4, 3.6)
+    from scenes.redraws._s6 import Face
+    top = Face(s, (cx, cy, 24.85))
+    top.box(-9, -9, 18, 18, 0, BOLD)
+    top.line([(-9, 0), (9, 0)], BOLD)
+    top.line([(0, -9), (0, 9)], BOLD)
