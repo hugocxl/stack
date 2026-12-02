@@ -1,17 +1,14 @@
-from geometry import EDGE, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, play, printed_glyph
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, player
 
-DESCRIPTION = "A video player has a play triangle and a slash badge across its lightning control."
+DESCRIPTION = "A flat-screen player shows a play triangle above its control bar, and a slash badge stands over its raised flash-effects key."
 
 
 def draw(s):
-    player = Surface(s, (0, 0, 0), rise=(-.21, .98), back=(0, -.98, -.21))
-    player.plate(rounded(0, 0, 104, 74, 7), 11)
-    player.rect(7, 23, 90, 44, 3, EDGE)
-    play(player, 51, 44, 25, EDGE, aligned=True)
-    player.rules(9, 13, [58], ink=EDGE)
-    player.oval(28, 13, 2.8, 2.8, EDGE)
-    player.rect(68, 4, 29, 17, 3, EDGE)
-    printed_glyph(player, "bolt", 77, 13, 9, EDGE)
-    badge(s, "slash", *player.point(96, 7, -3), 12)
+    g = player(s, 0, 0, 0, 150, 88)
+    g.line([(0, 30), (34, 60), (60, 42), (90, 66), (140, 30)], GUIDE)
+    g.loop([(60, 30), (60, 56), (84, 43)], BOLD)
+    g.line([(4, 8), (100, 8)], DETAIL)
+    k = g.key(110, 3, 18, 11, 2, 2)
+    k.line([(121, 13), (115, 8), (121, 8), (116, 4)], EDGE)
+    badge(s, "slash", 124, 8, 36, 11)

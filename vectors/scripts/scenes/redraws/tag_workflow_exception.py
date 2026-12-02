@@ -1,23 +1,17 @@
-from geometry import DETAIL, EDGE, oval
 from scenes.redraws._kit import warning
-from scenes.redraws._w2 import chart_line, closed_outline, upright_face
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, ring_plate, top
 
-DESCRIPTION = "A warning triangle clips to the edge of a looped workflow tag with a three-step route."
+DESCRIPTION = "A looped workflow tag lies flat with a three-step route printed on it, and a warning triangle clips to its edge."
 
 
 def draw(s):
-    def point(x, z):
-        return .70*x, -.30*x - .18*z, .96*z
-
-    tag = [(0, 0), (80, 0), (105, 26), (105, 42), (80, 68), (0, 68)]
-    s.tube([point(x, z) for x, z in ((120, 42), (122, 37), (118, 30),
-                                     (111, 28), (103, 30), (92, 34))], 1.5, EDGE)
-    upright_face(s, point, tag, 6)
-    closed_outline(s, point, oval(91, 34, 6, 6)[:-1], EDGE)
-    s.tube([point(x, z) for x, z in ((91, 34), (100, 41), (108, 47),
-                                     (115, 49), (119, 46), (120, 42))], 1.5, EDGE)
-
-    chart_line(s, point, [(16, 29), (27, 29), (27, 45), (48, 45), (48, 29), (61, 29)], DETAIL)
-    for x, z in ((16, 29), (37, 45), (61, 29)):
-        s.face([point(u, v) for u, v in oval(x, z, 4, 4)[:-1]], EDGE)
-    warning(s, *point(73, -8), size=36)
+    t = top(s, 0, 70, 0)
+    t.plate([(0, 0), (110, 0), (110, 70), (24, 70), (0, 48), (0, 22)], 2.4)
+    ring_plate(t.at(0, 0, 0), 16, 35, 7, 2, 1)
+    t.line(arc_pts(-14, 35, 22, 30, 330, 40), EDGE)
+    steps = [(40, 20), (64, 50), (90, 26)]
+    t.line([(40, 20), (52, 20), (52, 50), (64, 50), (78, 50), (78, 26), (90, 26)], BOLD)
+    for i, (x, y) in enumerate(steps):
+        t.at(0, 0, 0).raised(arc_pts(x, y, 6, 0, 360, 24)[:-1], 1.4, BOLD if i == 2 else EDGE)
+    t.rules(34, 62, [50, 36], 0, GUIDE)
+    warning(s, 106, 72, 0, 32)

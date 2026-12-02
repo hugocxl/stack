@@ -1,21 +1,16 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import Surface, paper
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, top
 
-DESCRIPTION = "A tabbed source dossier holds a ruled record and carries a linked-reference tab."
+DESCRIPTION = "A tabbed source dossier lies open on a ruled record, with a raised chain-link reference tab clipped to its edge."
 
 
 def draw(s):
-    back = paper(s, 75, pitch=.58, angle=1, depth=7)
-    back.slab([(0, 12), (0, 5), (4, 1), (35, 1), (44, 12),
-               (90, 12), (90, 75), (0, 75)], 4)
-    record = Surface(s, lambda u, v: (u, v*.84, 11 + (75-v)*.55))
-    record.slab(rounded(10, 9, 70, 60, 2), 2)
-    record.rows(18, 17, (34,), ink=EDGE)
-    record.rows(18, 25, (46, 38, 43))
-    front = Surface(s, lambda u, v: (u, v*.84, 13 + (75-v)*.39))
-    front.slab(rounded(0, 35, 90, 40, 3), 3)
-    front.rows(10, 48, (31, 22))
-    front.slab([(58, 44), (89, 44), (99, 54), (89, 64), (58, 64)], 2, EDGE)
-    front.line([(73, 53), (70, 53), (65, 57), (65, 60), (69, 61), (75, 57)], BOLD)
-    front.line([(79, 55), (86, 51), (86, 48), (82, 47), (75, 51)], BOLD)
-    front.line([(72, 57), (81, 51)], EDGE)
+    f = top(s, 0, 100, 0)
+    f.plate([(0, 0), (120, 0), (120, 90), (80, 90), (74, 98), (40, 98), (34, 90), (0, 90)], 3)
+    d = f.at(10, 8, 0)
+    d.plate([(0, 0), (96, 0), (96, 74), (0, 74)], .8)
+    d.rect(6, 58, 40, 8, 1.5, EDGE)
+    for i in range(6):
+        d.line([(6, 48 - i*7), (6 + (80 if i % 2 else 64), 48 - i*7)], DETAIL)
+    tab = f.at(0, 0, 0).raised([(120, 30), (150, 30), (150, 56), (120, 56)], 3, BOLD)
+    tab.loop(arc_pts(130, 43, 5, 90, 270, 10) + arc_pts(136, 43, 5, 270, 450, 10), BOLD)
+    tab.loop(arc_pts(136, 43, 5, 90, 270, 10) + arc_pts(142, 43, 5, 270, 450, 10), BOLD)

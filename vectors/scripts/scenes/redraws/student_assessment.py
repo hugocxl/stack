@@ -1,16 +1,18 @@
-from geometry import EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w3 import cover_cap, pen_on, printed_check, sheet
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, rod, top
 
-DESCRIPTION = "A marked student worksheet has a mortarboard header, a teacher’s pencil and a star badge."
+DESCRIPTION = "A marked student worksheet lies flat under a mortarboard header with ticked answers, a teacher's red pencil across it and a star badge."
 
 
 def draw(s):
-    paper = sheet(s, 78, 90, rise=(-.4, .92))
-    cover_cap(paper, 23, 68, 25)
-    paper.rules(39, 66, [23], ink=EDGE)
-    for v, width in ((48, 37), (34, 29), (20, 35)):
-        printed_check(paper, 16, v, 6)
-        paper.rules(27, v, [width], ink=EDGE)
-    pen_on(paper, 50, 9, 46, pencil=True)
-    badge(s, "star", *paper.point(72, 72), 13)
+    p = top(s, 0, 120, 0)
+    p.plate([(0, 0), (92, 0), (92, 120), (0, 120)], 1.2)
+    p.loop([(30, 104), (46, 110), (62, 104), (46, 98)], EDGE)
+    p.line([(36, 101), (36, 96), (56, 96), (56, 101)], EDGE)
+    for i in range(5):
+        v = 82 - i*14
+        p.line([(10, v), (60, v)], DETAIL)
+        p.glyph("check" if i != 2 else "x", 72, v + 2, 4, BOLD)
+    rod(s, (14, 28, 4), (84, 28, 4), 2.6)
+    s.line([(14, 26, 4), (8, 28, 3), (14, 30, 4)], EDGE)
+    badge(s, "star", 96, 124, 14, 12)

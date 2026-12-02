@@ -1,15 +1,19 @@
-from math import cos, radians, sin
-
-from geometry import DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._sf import turned
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, cylinder, rod, top
 
-DESCRIPTION = "A sprinkler head on a supply pipe throws two arcs of water and carries a Wi-Fi badge."
+DESCRIPTION = "A pop-up sprinkler head on a buried supply pipe throws two arcs of water across a lawn bed, and carries a Wi-Fi badge."
 
 
 def draw(s):
-    s.tube([(-70, 0, 4), (60, 0, 4)], 3.6, EDGE)
-    turned(s, [(7, 4), (7, 16), (4, 18), (4, 26), (6, 28), (6, 32)], 0, 0, 0, steps=2)
-    for sgn in (1, -1):
-        s.line([(sgn*t*.7, -sgn*t*.7*.0 + t*.0, 32 + t*1.4 - t*t*.02) for t in range(0, 72, 3)], DETAIL, dashed=True)
-    badge(s, "wifi", 40, -26, 52, 11)
+    t = top(s, -90, 60, 0)
+    t.plate([(0, 0), (180, 0), (180, 120), (0, 120)], 8)
+    for k in range(14):
+        t.line([(8 + k*12, 4), (10 + k*12, 10)], GUIDE)
+    rod(s, (-90, 20, -4), (0, 20, -4), 4)
+    cylinder(s, 0, 20, 0, 10, 10)
+    rod(s, (0, 20, 10), (0, 20, 24), 4)
+    cylinder(s, 0, 20, 24, 7, 5, BOLD)
+    for side_, ink in ((1, BOLD), (-1, EDGE)):
+        pts = [(side_*x, 20, 30 + x*.9 - x*x/110) for x in range(4, 104, 4)]
+        s.line(pts, ink, dashed=True)
+    badge(s, "wifi", 30, 30, 70, 12)

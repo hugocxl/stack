@@ -17,7 +17,7 @@ def software_package(s, lift=34, disc_ink=EDGE):
     disc.circle(0, 0, 10, DETAIL)
     disc.circle(0, 0, 4, EDGE)
     disc.circle(0, 0, 24, GUIDE)
-    s.box(0, D - 4, H - 30, W, 4, 30, .5)
+    s.box(0, D - 4, 0, W, 4, H, 1.5)
     fr = Frame(s, (0, D, H), (1, 0, 0), (0, sin(radians(35)), cos(radians(35))))
     fr.plate([(0, 0), (W, 0), (W, 22), (0, 22)], 1.2)
     side = Frame(s, (W, D, H), (0, -1, 0), (sin(radians(40)), 0, cos(radians(40))))

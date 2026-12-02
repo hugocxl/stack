@@ -1,17 +1,14 @@
-from geometry import EDGE, oval, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, microphone
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, lanyard_badge
 
-DESCRIPTION = "A lanyard credential with a microphone emblem has a lock badge at its lower corner."
+DESCRIPTION = "A speaker credential hangs from a lanyard clip, a microphone emblem in its header above name lines, with a lock badge at its lower corner."
 
 
 def draw(s):
-    loop = oval(32, 97, 19, 25, 245, -65, count=36)
-    s.tube([(x, -.48 * (z - 73), z) for x, z in loop], 2.5)
-    face = Surface(s, (0, 0, 0))
-    face.plate(rounded(0, 0, 64, 85, 6), 6)
-    face.rect(21, 73, 22, 6, 2, EDGE)
-    face.rect(8, 9, 48, 56, 3)
-    microphone(face, 32, 46, 25)
-    face.rules(20, 21, [24, 18], gap=6)
-    badge(s, "lock", 62, 0, 13, 14)
+    c = lanyard_badge(s, 0, 0, 0, 66, 96)
+    c.rect(25, 58, 16, 18, 8, EDGE)
+    c.line(arc_pts(33, 64, 11, 200, 340, 12), EDGE)
+    c.line([(33, 53), (33, 49)], EDGE)
+    c.rules(10, 38, [46, 34], 7)
+    c.rect(10, 8, 46, 10, 2, DETAIL)
+    badge(s, "lock", 64, 4, 8, 12)

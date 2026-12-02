@@ -1,27 +1,18 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w2 import chart_line, closed_outline, folded_sheet, rule, upright_face
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arrow2, front, top
 
-DESCRIPTION = "A short arrow lifts a marked passage from its source page into a separate quotation card."
+DESCRIPTION = "A source page lies flat with one marked passage, and a quotation card lifted above it carries the same passage with bold quote marks."
 
 
 def draw(s):
-    def p(x, z):
-        return .77*x, -.23*x - .14*z, z
-
-    folded_sheet(s, p, 91, 99, depth=5)
-    for z, length in ((80, 43), (66, 62), (58, 57), (31, 66), (22, 58), (13, 46)):
-        rule(s, p, 12, z, length, EDGE if z == 80 else DETAIL)
-    closed_outline(s, p, rounded(9, 41, 56, 10, 2), EDGE)
-    rule(s, p, 13, 46, 45)
-    ox, oy, oz = p(65, 39)
-
-    def quote(x, z):
-        return ox + .68*x + 9, oy - .32*x + 4, oz + z
-
-    arrow(s, [p(66, 46), p(74, 48), p(82, 55)], EDGE, head=6)
-    upright_face(s, quote, rounded(16, 22, 54, 32, 4), 4)
-    for x in (25, 30):
-        chart_line(s, quote, [(x + 2, 46), (x, 43), (x, 39), (x + 2.2, 39)], BOLD)
-    rule(s, quote, 38, 42, 24, EDGE)
-    rule(s, quote, 38, 34, 17, DETAIL)
+    p = top(s, 0, 120, 0)
+    p.plate([(0, 0), (90, 0), (90, 120), (0, 120)], 1.2)
+    for i in range(11):
+        v = 108 - i*9
+        p.line([(8, v), (8 + (72 if i % 3 else 56), v)], GUIDE if i not in (5, 6) else BOLD)
+    p.rect(5, 50, 80, 16, 2, EDGE)
+    q = top(s, 40, 70, 46)
+    q.plate([(0, 0), (90, 0), (90, 40), (0, 40)], 2.4, BOLD)
+    q.line([(8, 30), (6, 26)], BOLD)
+    q.line([(13, 30), (11, 26)], BOLD)
+    q.rules(18, 28, [60, 50], 8, EDGE)
+    s.line([(30, 60, 2), (30, 60, 30)], DETAIL, dashed=True)

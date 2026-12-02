@@ -1,26 +1,18 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import bank_mark, currency_mark, panel, printed_stroke, rect, ruled_amounts
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, envelope, envelope_front, lean
 
-DESCRIPTION = "An open mailing envelope holds a tax form with a treasury emblem and a boxed currency field."
+DESCRIPTION = "A tax form with a treasury emblem and a boxed currency field stands out of an open mailing envelope."
 
 
 def draw(s):
-    def point(x, y, z):
-        return .91 * x + .41 * y, -.41 * x + .91 * y, z
-
-    back = lambda x, z: point(x, -16, z)
-
-    s.face([back(x, z) for x, z in [(0, 0), (76, 0), (76, 37), (38, 68), (0, 37)]])
-    form = lambda x, z: point(x, -z * .28 + 8, z)
-    outline = [(11, 7), (64, 7), (64, 73), (11, 73)]
-    panel(s, outline, form, 2)
-    bank_mark(s, form, 25, 63, .78)
-    rect(s, form, 38, 57, 19, 13, 1.2, EDGE)
-    currency_mark(s, form, 47, 63, 4.8)
-    ruled_amounts(s, form, ((49, 15), (41, 20), (33, 12)), 17, 57, width=11)
-    front = lambda x, z: point(x, 9, z)
-    s.face([back(76, 0), back(76, 37), front(76, 35), front(76, 0)])
-    profile = [(0, 0), (76, 0), (76, 35), (38, 15), (0, 35)]
-    s.face([front(x, z) for x, z in profile])
-    printed_stroke(s, front, [(2, 2), (21, 24)], DETAIL)
-    printed_stroke(s, front, [(74, 2), (55, 24)], DETAIL)
+    envelope(s, 0, 0, 0, 120, 76)
+    f = lean(s, 14, 50, 2, 10)
+    f.plate([(0, 0), (92, 0), (92, 100), (0, 100)], .8)
+    f.loop([(8, 80), (30, 80), (19, 88)], EDGE)
+    for x in (11, 17, 23, 29):
+        f.line([(x, 70), (x, 78)], EDGE)
+    f.line([(8, 69), (30, 69)], EDGE)
+    f.rect(52, 70, 32, 18, 2, BOLD)
+    f.line([(68, 73), (68, 85)], BOLD)
+    f.line([(64, 82), (72, 82), (64, 77), (72, 77)], BOLD)
+    f.rules(8, 58, [76, 60, 70, 50], 7, DETAIL)
+    envelope_front(s, 0, 0, 0, 120, 76)

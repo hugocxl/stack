@@ -1,17 +1,19 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w4 import bezier_path, front_surface, printed_glyph, speech_bubble
+from math import cos, radians, sin
 
-DESCRIPTION = "A rating speech bubble carries a hanging feedback tag at its upper corner."
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, bubble, front
+
+DESCRIPTION = "A thick rating speech-bubble stand shows three stars, and a feedback tag hangs on a string from its upper corner."
 
 
 def draw(s):
-    bubble = speech_bubble(s)
-    for u in (21, 40, 59):
-        printed_glyph(bubble, "star", u, 28, 9.5, EDGE)
-    tag = front_surface(s, angle=-35, y=14, z=7)
-    tag.slab([(91, 24), (104, 29), (116, 23), (126, 3), (100, -9),
-              (88, 14)], 3)
-    tag.oval(101, 20, 2.6, 2.6, EDGE)
-    tag.line([(99, 9), (116, 15)], DETAIL)
-    s.tube(bezier_path(bubble.at(80, 52), ((98, -21, 66),
-                       (104, -28, 44), tag.at(101, 21))), 1.25)
+    s.box(-6, -20, 0, 130, 28, 6, 3)
+    b = front(s, 0, 0, 6)
+    b.plate(bubble(110, 70, 12, .25), 10)
+    for k in range(3):
+        cx, cy = 26 + k*28, 40
+        b.loop([(cx + (10 if i % 2 == 0 else 4)*cos(radians(90 + 36*i)), cy + (10 if i % 2 == 0 else 4)*sin(radians(90 + 36*i))) for i in range(10)], BOLD if k < 2 else DETAIL)
+    s.line([(104, 2, 76), (116, 4, 60), (118, 6, 50)], EDGE)
+    t = front(s, 106, 8, 18)
+    t.plate([(0, 0), (24, 0), (24, 26), (12, 34), (0, 26)], 1.4, BOLD)
+    t.circle(12, 27, 2, DETAIL)
+    t.rules(5, 16, [14, 10], 5)

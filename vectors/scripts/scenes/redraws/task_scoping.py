@@ -1,17 +1,13 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import chart_line, clipboard, closed_outline, rule
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, clipboard
 
-DESCRIPTION = "A clipboard holds a checklist with a bold bracket grouping the first three tasks."
+DESCRIPTION = "A clipboard checklist has a bold bracket grouping its first three tasks apart from the two below."
 
 
 def draw(s):
-    top = clipboard(s)
-
-    def point(x, row):
-        return x, 96 - row, top
-
-    for row, length in ((62, 37), (49, 31), (36, 40), (17, 29)):
-        closed_outline(s, point, [(19, row - 3), (25, row - 3),
-                                  (25, row + 3), (19, row + 3)], EDGE)
-        rule(s, point, 32, row, length, EDGE if row > 17 else DETAIL)
-    chart_line(s, point, [(72, 68), (79, 68), (79, 30), (72, 30)], BOLD)
+    p = clipboard(s, 0, 0, 0, 86, 116)
+    for i in range(5):
+        v = 84 - i*15
+        p.rect(18, v - 4, 9, 9, 2, EDGE if i < 3 else DETAIL)
+        p.rules(32, v + 2, [36, 24], 4, DETAIL if i < 3 else GUIDE)
+    p.line([(13, 89), (9, 89), (9, 50), (13, 50)], BOLD)
+    p.line([(9, 69.5), (6, 69.5)], BOLD)

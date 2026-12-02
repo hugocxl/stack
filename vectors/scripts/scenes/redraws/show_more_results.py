@@ -1,10 +1,14 @@
-from geometry import BOLD
-from scenes.redraws._w4 import nav_path, nav_phone, nav_result_rows
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, smartphone
 
-DESCRIPTION = "An open downward arrow sits below three results on a handheld screen."
+DESCRIPTION = "A smartphone in a desk stand lists three search results with thumbnails above a bold open downward chevron for more."
 
 
 def draw(s):
-    face = nav_phone(s)
-    nav_result_rows(face, 11, 73, (28, 33, 25), step=17)
-    nav_path(face, [(33, 28), (33, 11)], BOLD, head=9)
+    g = smartphone(s, 0, 0, 0, 54, 104)
+    g.rect(4, 86, 40, 6, 3, DETAIL)
+    for i in range(3):
+        v = 66 - i*18
+        g.rect(4, v - 6, 12, 12, 2, EDGE)
+        g.rules(20, v + 3, [22, 16], 5, DETAIL)
+    g.line([(16, 12), (24, 5), (32, 12)], BOLD)
+    g.line([(16, 18), (24, 11), (32, 18)], DETAIL)

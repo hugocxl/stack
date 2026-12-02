@@ -1,17 +1,12 @@
-from geometry import BOLD
-from scenes.redraws._w3 import ticket
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, ticket
 
-DESCRIPTION = "A perforated admission ticket shows two side-by-side shoeprints."
+DESCRIPTION = "A perforated standing-room admission ticket lies flat with two side-by-side shoeprints printed on its face."
 
 
 def draw(s):
-    face = ticket(s)
-    for x, v, direction in ((26, 24, -1), (51, 24, 1)):
-        sole = [(-6, -5), (-7, 3), (-6, 10), (-3, 14), (2, 15),
-                (6, 12), (7, 7), (6, 1), (4, -5)]
-        def stamp(points, closed=False):
-            face.stroke([(x + a + .19 * b * direction, v + b) for a, b in points],
-                        BOLD, closed=closed)
-        stamp(sole, closed=True)
-        stamp([(-4, -9), (4, -9), (4, -15), (1, -17), (-4, -15)], closed=True)
-        stamp([(-3, 7), (0, 8), (3, 7)])
+    body, stub = ticket(s, 0, 0, 0, 140, 64, EDGE, .7)
+    for x, ink in ((20, BOLD), (44, BOLD)):
+        body.loop([(x, 14), (x + 10, 14), (x + 12, 22), (x + 11, 32), (x + 5, 36), (x, 32), (x - 1, 22)], ink)
+        body.loop([(x + 1, 40), (x + 10, 40), (x + 11, 50), (x + 6, 54), (x + 1, 50)], ink)
+    body.rules(66, 46, [24, 18], 7)
+    body.rect(66, 12, 24, 10, 2, DETAIL)

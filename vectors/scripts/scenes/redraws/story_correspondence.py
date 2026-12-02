@@ -1,29 +1,13 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w4 import Surface, paper
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, envelope, envelope_front, lean
 
-DESCRIPTION = "A ruled reader letter unfolds from the mouth of an open envelope."
+DESCRIPTION = "A ruled reader letter unfolds up out of the mouth of an open envelope lying on the desk, its greeting line bold."
 
 
 def draw(s):
-    envelope = paper(s, 61, pitch=0, angle=-19, depth=3)
-    envelope.slab(rounded(0, 0, 99, 61, 2), 3)
-
-    def flap(u, v):
-        x, y, _ = envelope.at(u, v)
-        return x, y, 3 - v*.68
-
-    Surface(s, flap).slab([(0, 0), (48, -31), (54, -31), (99, 0)], 1.5)
-
-    def sheet(u, v):
-        x, y, _ = envelope.at(u, v)
-        z = 24 + (v + 16)*.22 if v < -16 else 24 - (v + 16)*.43
-        return x, y, z
-
-    letter = Surface(s, sheet)
-    letter.slab([(12, -48), (73, -48), (73, -16), (12, -16)], 1)
-    letter.slab([(12, -16), (73, -16), (73, 33), (12, 33)], 1)
-    letter.rows(20, -39, (28, 44, 35), step=7)
-    letter.rows(20, -8, (43, 40, 31, 27), step=7)
-    envelope.slab([(0, 1), (34, 25), (49, 29), (65, 25), (99, 1), (99, 61), (0, 61)], 3)
-    envelope.line([(0, 60), (38, 26)], EDGE)
-    envelope.line([(99, 60), (60, 26)], EDGE)
+    envelope(s, 0, 0, 0, 120, 76)
+    f = lean(s, 12, 50, 2, 12)
+    f.plate([(0, 0), (96, 0), (96, 110), (0, 110)], .8)
+    f.line([(0, 56), (96, 56)], GUIDE)
+    f.line([(8, 96), (40, 96)], BOLD)
+    f.rules(8, 86, [80, 70, 80, 64, 76, 50, 80, 70, 40], 8, DETAIL)
+    envelope_front(s, 0, 0, 0, 120, 76)

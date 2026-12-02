@@ -1,22 +1,17 @@
-from geometry import DETAIL, EDGE, rounded
 from scenes.redraws._kit import warning
-from scenes.redraws._w2 import rule, upright_face
-from scenes.redraws._w4 import Surface, wrench_mark
-from scenes.redraws.homebuyer_closing_packet import house_emblem
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, front, rod
 
-DESCRIPTION = "A warning triangle flags the top issue in a stack of house-marked maintenance tickets."
+DESCRIPTION = "Maintenance tickets with house marks hang on a spike board in a stack, and a warning triangle flags the top issue."
 
 
 def draw(s):
-    for dx, dy, dz in ((-8, -12, 11), (-4, -6, 5.5), (0, 0, 0)):
-        def point(x, z):
-            return .72*x + dx, -.28*x - .47*z + dy, .79*z + dz
-
-        upright_face(s, point, rounded(0, 0, 93, 53, 5), 3)
-
-    house_emblem(s, point, 24, 29, 14)
-    rule(s, point, 44, 41, 19)
-    wrench_mark(Surface(s, point), 53, 17, .44)
-    s.line([point(71, 7), point(71, 46)], DETAIL, dashed=True)
-    x, y, z = point(83, 26)
-    warning(s, x + 1, y + 7, z + 2, 29)
+    b = front(s, 0, 0, 0)
+    b.plate([(0, 0), (140, 0), (140, 110), (0, 110)], 6)
+    for i, (x, z, ink) in enumerate(((10, 54, EDGE), (74, 54, EDGE), (10, 8, EDGE), (74, 8, BOLD))):
+        t = front(s, x, 2 + (6 if i == 3 else 0), z)
+        t.plate([(0, 0), (56, 0), (56, 40), (0, 40)], 1, ink)
+        t.loop([(6, 24), (16, 24), (16, 32), (11, 36), (6, 32)], ink)
+        t.rules(22, 32, [26, 18], 6)
+        t.rect(6, 6, 40, 8, 1.5, DETAIL)
+        rod(s, (x + 28, 0, z + 36), (x + 28, 12, z + 36), 1.2)
+    warning(s, 120, 20, 6, 30)

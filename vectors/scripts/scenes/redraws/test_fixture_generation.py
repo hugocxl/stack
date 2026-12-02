@@ -1,21 +1,16 @@
-from geometry import DETAIL, EDGE, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w2 import chart_line, closed_outline, folded_sheet, rule
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "A folded data file shows a grid of repeatable test records and a plus badge at its corner."
+DESCRIPTION = "A pad of fixture sheets lies flat, its top sheet ruled into a grid of repeatable test records with one row bold, and a plus badge at its corner."
 
 
 def draw(s):
-    def point(x, z):
-        return .74*x, -.26*x - .16*z, z
-
-    folded_sheet(s, point, 74, 93, fold=12, depth=7)
-    rule(s, point, 12, 76, 34, EDGE)
-    closed_outline(s, point, rounded(11, 17, 52, 48, 2), EDGE)
-    for z in (33, 49):
-        rule(s, point, 11, z, 52, EDGE)
-    chart_line(s, point, [(30, 17), (30, 65)], EDGE)
-    for z in (25, 41, 57):
-        rule(s, point, 17, z, 7, DETAIL)
-        rule(s, point, 36, z, 18, DETAIL)
-    badge(s, "plus", *point(74, 72), 11)
+    for k in range(4):
+        t = top(s, 0, 120, k*1.6)
+        t.plate([(0, 0), (96, 0), (96, 112), (88, 120), (0, 120)], 1.6)
+    t.grid(6, 10, 84, 96, 4, 8, DETAIL)
+    t.rect(6, 58, 84, 12, 0, BOLD)
+    for j in range(8):
+        for i in range(4):
+            t.line([(9 + i*21, 16 + j*12), (9 + i*21 + 8 + (i*3 + j) % 6, 16 + j*12)], GUIDE)
+    badge(s, "plus", 100, 124, 14, 12)

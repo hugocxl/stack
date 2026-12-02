@@ -1,13 +1,15 @@
 from scenes.redraws._kit import warning
-from scenes.redraws._w5 import avatar_mark, credential_rows, device
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, profile, smartphone
 
-DESCRIPTION = "A phone shows masked sign-in fields and a warning triangle attached to its account pictogram."
+DESCRIPTION = "A smartphone in a desk stand shows an account pictogram above masked sign-in fields, and a warning triangle stands against its corner."
 
 
 def draw(s):
-    face = device(s, w=45, h=74)
-    avatar_mark(s, face, 17, 51, 1.55)
-    credential_rows(s, face, 10, 30)
-    s.line([face(17, 14), face(28, 14)])
-    x, y, z = face(39, 45)
-    warning(s, x, y + 4, z, 23)
+    g = smartphone(s, 0, 0, 0, 54, 104)
+    profile(g, 24, 70, 12, BOLD)
+    for v in (42, 28):
+        g.rect(6, v - 5, 36, 10, 2, DETAIL)
+        for k in range(6):
+            g.circle(12 + k*5, v, 1.2, EDGE)
+    g.rect(10, 8, 28, 8, 3, EDGE)
+    warning(s, 60, 14, 0, 34)

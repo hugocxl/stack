@@ -1,21 +1,16 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w4 import front_surface
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "One home page branches through a shared connector into three smaller pages."
+DESCRIPTION = "On a board, a raised home tile feeds through one shared connector groove into three smaller page tiles."
 
 
 def draw(s):
-    face = front_surface(s, angle=-24, z=5, lean=.08)
-    face.line([(59, 59), (59, 46)], EDGE)
-    face.line([(15, 32), (15, 46), (103, 46), (103, 32)], EDGE)
-    face.line([(59, 46), (59, 32)], EDGE)
-    for x, z, width, height in ((37, 59, 44, 33), (0, 7, 30, 25),
-                                (44, 7, 30, 25), (88, 7, 30, 25)):
-        page = rounded(x, z, width, height, 3)
-        face.slab(page, 5)
-        face.line([(x + 1, z + height - 7), (x + width - 1, z + height - 7)])
-        if z == 7:
-            face.rows(x + 6, z + 12, (17, 11), step=-6)
-        else:
-            face.line([(51, 73), (59, 79), (67, 73)], EDGE)
-            face.outline([(54, 75), (54, 66), (64, 66), (64, 75)], EDGE)
+    b = top(s, 0, 120, 0)
+    b.plate(__import__("geometry").rounded(0, 0, 160, 120, 8), 6)
+    home = b.key(56, 76, 48, 32, 8, 3, BOLD)
+    home.loop([(72, 88), (88, 88), (88, 96), (80, 102), (72, 96)], BOLD)
+    b.line([(80, 76), (80, 62)], EDGE)
+    b.line([(28, 62), (132, 62)], EDGE)
+    for x in (28, 80, 132):
+        b.line([(x, 62), (x, 48)], EDGE)
+        t = b.key(x - 18, 18, 36, 30, 4, 2.5)
+        t.rules(x - 13, 40, [22, 16, 20], 6, DETAIL)

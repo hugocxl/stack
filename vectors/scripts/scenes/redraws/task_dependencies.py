@@ -1,7 +1,8 @@
 from geometry import EDGE
 from scenes.redraws.task_created import task_card
 
-DESCRIPTION = "Right-angle connectors run from one task tile to two downstream task tiles."
+
+DESCRIPTION = "Three index task cards stand in desk holders, with right-angle connectors on the desk running from the first card to the two downstream ones."
 
 
 def diagram_plane(x, z):
@@ -14,12 +15,12 @@ def task_node(s, x, z, width, height, *, plane=diagram_plane):
     task_card(s, point, compact=True)
 
 
+
 def draw(s):
-    point = diagram_plane
-    s.line([point(55, 53), point(75, 53)], EDGE)
-    s.line([point(75, 24), point(75, 82)], EDGE)
-    s.line([point(75, 24), point(101, 24)], EDGE)
-    s.line([point(75, 82), point(101, 82)], EDGE)
-    task_node(s, 0, 30, 56, 46)
-    task_node(s, 101, 0, 54, 46)
-    task_node(s, 101, 58, 54, 46)
+    from scenes.redraws._kit import arrow
+    from scenes.redraws._s8 import BOLD, EDGE, card_stand, task_face
+    for x, y, ink in ((170, -60, EDGE), (0, 10, BOLD), (170, 90, EDGE)):
+        c = card_stand(s, x, y, 80, 60, ink)
+        task_face(c, 80, 60)
+    arrow(s, [(98, 10, 0), (134, 10, 0), (134, -60, 0), (160, -60, 0)], BOLD, 6)
+    arrow(s, [(134, 10, 0), (134, 90, 0), (160, 90, 0)], BOLD, 6)

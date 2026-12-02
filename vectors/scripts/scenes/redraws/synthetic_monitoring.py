@@ -1,16 +1,13 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w1 import pulse, status_monitor
-from scenes.systems_shapes import bezel
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, browser, monitor
 
-DESCRIPTION = "An uptime monitor displays a test pulse and a small flask in its screen header."
+DESCRIPTION = "A desktop uptime monitor shows a scheduled test pulse on a steady line, with a small flask pictogram in its header."
 
 
 def draw(s):
-    status_monitor(s)
-    s.line([(-29, 0, 44), (29, 0, 44)], DETAIL)
-    s.line([(-28, 0, 51), (-1, 0, 51)], DETAIL)
-    flask = [(15, 56), (22, 56), (22, 51.5), (27, 46),
-             (26, 45), (11, 45), (10, 46), (15, 51.5), (15, 56)]
-    s.line([(x, 0, z) for x, z in flask], EDGE)
-    bezel(s, -30, 0, 24, 60, 15, DETAIL, 1)
-    s.line([(x - 26, 0, 30 + z) for x, z in pulse(52, 7)], BOLD)
+    g = monitor(s, 0, 0, 0, 124, 80)
+    w, h = 116, 72
+    browser(g, w, h, sidebar=False)
+    g.loop([(8, 50), (8, 58), (6, 60), (14, 60), (12, 58), (12, 50), (16, 44), (4, 44)], EDGE)
+    g.rules(22, 54, [30], 0, DETAIL)
+    g.grid(4, 6, w - 8, 36, 8, 3, GUIDE)
+    g.line([(4, 22), (46, 22), (50, 36), (56, 10), (60, 22), (w - 4, 22)], BOLD)

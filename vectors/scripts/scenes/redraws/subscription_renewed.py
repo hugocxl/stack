@@ -1,14 +1,17 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import printed_stroke, receipt_face, receipt_total, ruled_amounts
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, lean, receipt, top
 
-DESCRIPTION = "A curled receipt shows itemized charges and a circular renewal arrow beside its total."
+DESCRIPTION = "A curled subscription receipt stands on the desk with itemized charges and a bold circular renewal arrow beside its total."
 
 
 def draw(s):
-    face = receipt_face(s)
-    printed_stroke(s, face, [(8, 57), (32, 57)], EDGE)
-    ruled_amounts(s, face, ((47, 18), (38, 23)), 8, 46)
-    printed_stroke(s, face, [(8, 31), (45, 31)], EDGE)
-    receipt_total(s, face, 23, right=37, ink=EDGE)
-    badge(s, "refresh", *face(60, 29), 14)
+    s.box(-6, -24, 0, 80, 34, 4, 2)
+    r = receipt(lean(s, 0, 4, 4, 10), 68, 108)
+    r.rules(8, 94, [36, 50, 44, 50], 8, DETAIL)
+    for v in (86, 78, 70, 62):
+        r.line([(50, v), (60, v)], DETAIL)
+    r.line([(6, 50), (62, 50)], GUIDE)
+    r.rect(6, 30, 36, 12, 2, BOLD)
+    r.line(arc_pts(54, 36, 7, 40, 320, 24), BOLD)
+    tip = arc_pts(54, 36, 7, 320, 320, 1)[0]
+    r.line([(tip[0] - 4, tip[1]), tip, (tip[0], tip[1] + 4)], BOLD)
+    r.rules(8, 18, [40, 30], 5, GUIDE)

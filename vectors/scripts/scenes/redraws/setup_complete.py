@@ -1,15 +1,22 @@
-from geometry import EDGE
-from scenes.redraws._kit import _strokes, badge
-from scenes.redraws._w5 import clipboard, rect
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, front, rod, side, turned
 
-DESCRIPTION = "A clipboard holds a three-row completed checklist and a large check badge."
+DESCRIPTION = "A commissioning switch box has its big lever thrown up and locked, beside a lit indicator lamp marked with a check."
 
 
 def draw(s):
-    face = clipboard(s, 60, 64)
-    (check,) = _strokes("check", 4.4)
-    for height, end in ((42, 47), (28, 43), (14, 38)):
-        rect(s, face, 10, height - 4.6, 9.2, 9.2, 1, EDGE)
-        s.line([face(14.6 + u, height + v) for u, v in check], EDGE)
-        s.line([face(25, height), face(end, height)])
-    badge(s, "check", *face(57, 22), 14)
+    W, D, H = 90, 50, 110
+    s.box(0, 0, 0, W, D, H, 4)
+    f = front(s, 0, D, 0)
+    f.rect(6, 6, W - 12, H - 12, 3, DETAIL)
+    f.rect(16, 14, 22, 70, 3, EDGE)
+    f.rect(23, 20, 8, 58, 2, DETAIL)
+    rod(s, (27, D, 70), (27, D + 14, 70), 5)
+    rod(s, (27, D + 10, 70), (27, D + 10, 104), 3, BOLD)
+    turned(s, [(.01, 0), (6, 2), (7, 8), (6, 14), (.01, 16)], 27, D + 10, 102, BOLD)
+    lamp = f.at(0, 0, 0)
+    from geometry import oval
+    l = lamp.raised(oval(64, 80, 11, 11, 0, 360, 40)[:-1], 5)
+    l.circle(64, 80, 8, DETAIL)
+    l.glyph("check", 64, 80, 5, BOLD)
+    f.rules(52, 50, [28, 22, 26], 7)
+    f.line([(27, 18), (27, 18)], DETAIL)

@@ -1,22 +1,16 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, browser, monitor
 
-DESCRIPTION = "An arrow jumps from the browser toolbar past a navigation row to the start of the main article."
+DESCRIPTION = "A desktop display shows a browser page where a bold arrow jumps from the toolbar past the navigation row to the start of the main article."
 
 
 def draw(s):
-    browser = Surface(s, (0, 0, 0))
-    browser.plate(rounded(0, 0, 105, 80, 6), 11)
-    browser.stroke([(0, 65), (105, 65)], EDGE)
-    for x in (9, 16, 23):
-        browser.oval(x, 72, 1.7, 1.7, EDGE)
-    browser.rect(36, 69, 57, 6, 3)
-    for x in (39, 59, 79):
-        browser.rules(x, 56, [13], ink=EDGE)
-    browser.rules(36, 46, [56])
-    browser.rules(36, 35, [37], ink=EDGE)
-    browser.rules(36, 24, [53, 45, 34], gap=7)
-    jump = [(33, 67), (22, 62), (13, 54), (10, 45), (12, 38),
-            (18, 34), (29, 34)]
-    arrow(s, [browser.point(x, v) for x, v in jump], BOLD, head=7)
+    g = monitor(s, 0, 0, 0, 124, 84)
+    w, h = 116, 76
+    browser(g, w, h, sidebar=False)
+    g.rect(4, 52, w - 8, 10, 2, DETAIL)
+    for i in range(5):
+        g.rect(8 + i*20, 54, 16, 6, 1.5, GUIDE)
+    g.rect(28, 6, 80, 40, 2, EDGE)
+    g.rules(34, 38, [60, 50, 64, 40], 7, DETAIL)
+    g.line([(14, 64)] + arc_pts(14, 52, 12, 90, 270, 16) + [(28, 40)], BOLD)
+    g.line([(23, 44), (28, 40), (23, 36)], BOLD)

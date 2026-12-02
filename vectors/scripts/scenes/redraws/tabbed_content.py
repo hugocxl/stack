@@ -1,18 +1,17 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import front_surface, nav_thumbnail
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, front
 
-DESCRIPTION = "Three tabs attach to one content window, and the raised middle tab opens onto a picture and article lines."
+DESCRIPTION = "A tabbed binder stands on its spine edge, three tabs along its top with the raised middle tab opening onto a picture and article lines."
 
 
 def draw(s):
-    face = front_surface(s, angle=-24, z=7, lean=.27)
-    for u in (5, 76):
-        face.slab(rounded(u, 57, 33, 17, 4), 5)
-    face.slab([(0, 0), (114, 0), (114, 62), (73, 62), (71, 80),
-               (44, 80), (41, 62), (0, 62)], 7)
-    face.rows(13, 67, (16,))
-    face.rows(84, 67, (16,))
-    face.rows(49, 71, (16,), ink=BOLD)
-    nav_thumbnail(face, 10, 14, 40, 32)
-    face.rows(60, 43, (35,), ink=EDGE)
-    face.rows(60, 33, (43, 36, 40, 29), step=-7)
+    for k, y in enumerate((-12, -6, 0)):
+        p = front(s, 0, y, 0)
+        p.plate([(0, 0), (120, 0), (120, 90), (0, 90)], 2)
+    for i in range(3):
+        x = 6 + i*38
+        f = front(s, 0, -12 + 6*(1 if i == 1 else 0) + 6, 0)
+        f.plate([(x, 90), (x + 32, 90), (x + 30, 100 + (4 if i == 1 else 0)), (x + 2, 100 + (4 if i == 1 else 0))], 2, BOLD if i == 1 else EDGE)
+    p.rect(8, 40, 50, 40, 2, EDGE)
+    p.line([(8, 40), (24, 60), (34, 50), (46, 66), (58, 46)], DETAIL)
+    p.rules(66, 76, [44, 36, 44, 30, 40, 44, 34], 6)
+    p.rules(8, 30, [100, 90, 100], 7, GUIDE)

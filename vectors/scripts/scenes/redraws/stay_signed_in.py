@@ -1,14 +1,15 @@
-from geometry import DETAIL
 from scenes.redraws._kit import badge
-from scenes.redraws._w1 import browser_header, laptop, portrait_mark
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, browser, laptop, profile
 
-DESCRIPTION = "A laptop browser displays a signed-in profile with a clock badge on the screen corner."
+DESCRIPTION = "An open laptop's browser shows a signed-in profile with a ticked keep-me-signed-in box, and a clock badge on the screen corner."
 
 
 def draw(s):
-    y = laptop(s, -38, 0, w=76, h=58, depth=33)
-    browser_header(s, -34, y, 52, 68)
-    portrait_mark(s, -11, y, 28, 12)
-    s.line([(6, y, 32), (24, y, 32)], DETAIL)
-    s.line([(6, y, 23), (19, y, 23)], DETAIL)
-    badge(s, "clock", 38, y, 59, 12)
+    deck, g = laptop(s, 0, 0, 0, 120, 78, 76)
+    w, h = 110, 66
+    browser(g, w, h, sidebar=False)
+    profile(g, 55, 38, 12, EDGE)
+    g.rect(36, 10, 8, 8, 1.5, BOLD)
+    g.glyph("check", 40, 14, 3, BOLD)
+    g.line([(48, 14), (76, 14)], DETAIL)
+    badge(s, "clock", 112, -4, 76, 12)

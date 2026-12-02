@@ -1,19 +1,14 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w4 import paper
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, front
 
-DESCRIPTION = "Three adjacent storyboard panels show a ball rising, reaching its apex, and returning to the ground."
+DESCRIPTION = "Three storyboard boards stand side by side on a ledge, showing a ball rising, reaching its apex and landing back on the ground."
 
 
 def draw(s):
-    board = paper(s, 66, pitch=.59, angle=-9, depth=4)
-    board.slab(rounded(0, 0, 137, 66, 3), 4)
-    for u, cx, cy, trail in (
-        (7, 22, 33, [(11, 44), (14, 40), (18, 38)]),
-        (50, 69, 20, [(54, 30), (57, 25), (61, 22)]),
-        (93, 120, 40, [(103, 22), (109, 25), (115, 32)]),
-    ):
-        board.frame(u, 8, 37, 45, 2, EDGE)
-        board.line([(u + 4, 47), (u + 33, 47)])
-        board.line(trail, dashed=True)
-        board.oval(cx, cy, 5.7, 5.7, EDGE)
-        board.rows(u + 2, 60, (21,))
+    s.box(-6, -14, 0, 190, 20, 6, 3)
+    for i, z in enumerate((18, 40, 8)):
+        b = front(s, i*62, 2, 6)
+        b.plate([(0, 0), (56, 0), (56, 66), (0, 66)], 3, BOLD if i == 1 else EDGE)
+        b.rect(4, 14, 48, 48, 1.5, DETAIL)
+        b.line([(4, 22), (52, 22)], GUIDE)
+        b.circle(28, 22 + z*.7 + 6, 6, BOLD if i == 1 else EDGE)
+        b.rules(6, 8, [30], 0, GUIDE)

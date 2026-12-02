@@ -1,13 +1,15 @@
-from geometry import EDGE
-from scenes.redraws._w4 import nav_window, raised_lens
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, browser, front, magnifier, monitor
 
-DESCRIPTION = "A single magnifying glass overlaps a stepped stack of three browser windows."
+DESCRIPTION = "A desktop display shows three stepped browser windows, and a loupe stands in front framing a result in the frontmost one."
 
 
 def draw(s):
-    nav_window(s, x=21, y=-6, z=30, width=96, height=60)
-    nav_window(s, x=11, y=-3, z=15, width=96, height=60)
-    face = nav_window(s, width=96, height=60)
-    face.rows(12, 33, (29,), ink=EDGE)
-    face.rows(12, 23, (38, 27), step=-8)
-    raised_lens(face, 93, 37, 24, direction=(.91, -.42))
+    g = monitor(s, 0, 0, 0, 130, 86)
+    for i in range(3):
+        x, v = 6 + i*12, 34 - i*12
+        g.at(0, 0, 0).raised([(x, v), (x + 70, v), (x + 70, v + 40), (x, v + 40)], 1.2, BOLD if i == 2 else EDGE)
+        w = g.at(0, 0, 1.2)
+        w.line([(x, v + 34), (x + 70, v + 34)], DETAIL)
+        w.rules(x + 6, v + 26, [40, 30], 6, GUIDE)
+    loupe = front(s, 0, 30, 0)
+    magnifier(loupe, 76, 50, 16, -90, 22)

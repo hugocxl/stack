@@ -1,13 +1,14 @@
-from geometry import BOLD
-from scenes.redraws._kit import glyph
-from scenes.redraws._w5 import bed_mark
-from scenes.redraws.editorial_calendar import desk_calendar
+from scenes.redraws._s8 import moon, BOLD, DETAIL, EDGE, GUIDE, arc_pts, calendar
 
-DESCRIPTION = "A standing calendar has a crescent header and repeats a bed symbol across its evening row."
+DESCRIPTION = "A ring-bound desk calendar has a crescent in its header and repeats a small bed symbol across its evening row."
 
 
 def draw(s):
-    calendar = desk_calendar(s)
-    glyph(s, "moon", *calendar.at(53, 8), 9, BOLD)
-    for u in (18.5, 41.5, 64.5, 87.5):
-        bed_mark(s, lambda x, z: calendar.at(x, 129 - z), u, 64.5, .53, BOLD)
+    page, cell = calendar(s, 0, 0, 0, 140, 92, 16, 7, 3)
+    moon(page, 16, 74, 5, BOLD)
+    for c in range(7):
+        x, y, w, h = cell(c, 2)
+        ink = BOLD if c == 3 else EDGE
+        page.line([(x + 3, y + 4), (x + 3, y + h - 5)], ink)
+        page.line([(x + 3, y + 7), (x + w - 3, y + 7), (x + w - 3, y + 4)], ink)
+        page.rect(x + 5, y + 8, 4, 3, 1, ink)

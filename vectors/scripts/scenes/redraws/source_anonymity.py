@@ -1,16 +1,16 @@
-from geometry import EDGE, oval, rounded
+from geometry import rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w4 import paper
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, top
 
-DESCRIPTION = "An identification card has a slash badge overlapping its fingerprint panel."
+DESCRIPTION = "An identification card lies flat with a raised fingerprint panel, and a slash badge stands over that panel."
 
 
 def draw(s):
-    card = paper(s, 61, pitch=.51, angle=3, depth=5)
-    card.slab(rounded(0, 0, 94, 61, 5), 5)
-    card.frame(10, 8, 43, 44, 3, EDGE)
-    for radius in (4, 8, 12, 16):
-        points = oval(30, 29, radius, radius, 172, 359, 24)
-        card.line([(30 - radius, 29 + radius*.71), *points, (30 + radius, 30 + radius*.66)], EDGE)
-    card.rows(60, 17, (25, 20, 24, 17), step=8)
-    badge(s, "slash", *card.at(45, 54), 15)
+    c = top(s, 0, 80, 0)
+    c.plate(rounded(0, 0, 130, 80, 6), 2.4)
+    c.rect(0, 64, 130, 10, 0, GUIDE)
+    p = c.key(10, 12, 44, 46, 1.4, 4)
+    for r in (6, 10, 14, 18):
+        p.line(arc_pts(32, 32, r, 200, 520, 30), DETAIL)
+    c.rules(64, 50, [52, 40, 46, 30], 8)
+    badge(s, "slash", 34, 84, 14, 13)

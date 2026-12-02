@@ -1,24 +1,16 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import glyph
-from scenes.redraws._w2 import chart_line, rule, upright_face
+from math import sin
 
-DESCRIPTION = "A comparison card pairs separate upright type strokes with flowing script strokes across a transition arrow."
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arrow2, front
+
+DESCRIPTION = "A typesetter's tray holds upright blocky type on one side and a flowing script strip on the other, a transition arrow between them."
 
 
 def draw(s):
-    def point(x, z):
-        return x, 0, z
-
-    upright_face(s, point, rounded(0, 0, 116, 59, 6), 9)
-    for x, height, width in ((9, 17, 8), (21, 22, 9), (34, 14, 8)):
-        chart_line(s, point, [(x, 25), (x + 2, 25), (x + 2, 25 + height),
-                             (x + width, 25 + height), (x + width, 22 + height)], EDGE)
-        rule(s, point, x + 2, 25, width - 2, EDGE)
-    glyph(s, "arrow", 57, 0, 34, 11)
-    script = [(71, 29), (76, 32), (81, 40), (84, 44), (88, 44), (90, 41),
-              (89, 36), (83, 28), (79, 27), (77, 30), (79, 34), (83, 35),
-              (88, 29), (91, 29), (98, 37), (101, 38), (103, 36), (101, 30),
-              (104, 29), (109, 34)]
-    chart_line(s, point, script, EDGE)
-    for x, length in ((9, 31), (73, 32)):
-        rule(s, point, x, 16, length, DETAIL)
+    s.box(0, 0, 0, 180, 60, 8, 3)
+    for i in range(4):
+        s.box(10 + i*16, 16, 8, 12, 28, 24, 1)
+        front(s, 10 + i*16, 44, 8).line([(3, 6), (3, 18), (9, 18)], EDGE)
+    arrow2(front(s, 0, 50, 8), [(80, 12), (106, 12)], EDGE, 5)
+    s.box(112, 16, 8, 60, 28, 10, 3, BOLD)
+    f = front(s, 112, 44, 8)
+    f.line([(4 + t, 5 + 2.6*sin(t/3) + (t % 13 == 0)*0) for t in range(0, 52)], BOLD)

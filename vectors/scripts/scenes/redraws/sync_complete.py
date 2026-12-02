@@ -4,7 +4,8 @@ from geometry import BOLD
 from scenes.redraws._kit import _strokes
 from scenes.redraws._sf import BACK, plate, screen
 
-DESCRIPTION = "Two thick curved arrows chase each other around a check mark."
+
+DESCRIPTION = "Two thick curved arrows chase each other around a check mark on a round desk status puck."
 
 
 def arrow_arc(a0, a1, r=40, w=9, head=13):
@@ -26,8 +27,15 @@ def sync_arrows(s, center, rx, ry=None, head=None):
         plate(s, at, arrow_arc(a0, a1, rx, w, w*1.45), w*.6, BACK)
 
 
+
 def draw(s):
-    at = screen()
-    sync_arrows(s, (0, 0, 0), 40)
-    for stroke in _strokes("check", 18):
-        s.line([at(u, v) for u, v in stroke], BOLD)
+    from scenes.redraws._s8 import BOLD, DETAIL, EDGE, arc_pts, cylinder, top
+    cylinder(s, 0, 0, 0, 60, 12)
+    s.ellipse(0, 0, 12, 52, 52, DETAIL)
+    f = top(s, 0, 0, 12)
+    for a0 in (20, 200):
+        pts = arc_pts(0, 0, 40, a0, a0 + 130, 30)
+        inner = arc_pts(0, 0, 30, a0 + 130, a0, 30)
+        tip = arc_pts(0, 0, 35, a0 + 150, a0 + 150, 1)[0]
+        f.at(0, 0, 0).raised(pts + [arc_pts(0, 0, 46, a0 + 130, a0 + 130, 1)[0], tip, arc_pts(0, 0, 24, a0 + 130, a0 + 130, 1)[0]] + inner, 4, BOLD)
+    f.glyph("check", 0, 0, 14, BOLD)

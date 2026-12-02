@@ -1,13 +1,19 @@
 from scenes.redraws._kit import badge
-from scenes.redraws._w1 import dashboard_rows, status_monitor
-from scenes.systems_shapes import bezel
-from geometry import EDGE
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, browser, monitor
 
-DESCRIPTION = "A status dashboard lists three service rows beneath a large operational check badge."
+DESCRIPTION = "A desktop status dashboard lists three service rows with green-light dots and uptime bars, beneath a large operational check badge."
 
 
 def draw(s):
-    status_monitor(s)
-    bezel(s, -28, 0, 43, 34, 8, EDGE, 4)
-    dashboard_rows(s, ((36, 32), (30, 27), (24, 34)))
-    badge(s, "check", 34, 0, 56, 15)
+    g = monitor(s, 0, 0, 0, 124, 80)
+    w, h = 116, 72
+    browser(g, w, h, sidebar=False)
+    g.rect(4, 46, 60, 14, 2, BOLD)
+    g.rules(8, 53, [40], 0, EDGE)
+    for i in range(3):
+        v = 34 - i*12
+        g.circle(10, v, 2.4, EDGE)
+        g.line([(16, v), (40, v)], DETAIL)
+        for k in range(14):
+            g.line([(48 + k*4.6, v - 3), (48 + k*4.6, v + 3)], DETAIL if (i, k) != (1, 9) else BOLD)
+    badge(s, "check", 96, 4, 76, 14)

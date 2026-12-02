@@ -1,14 +1,15 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import bank_mark, currency_mark, desk_calendar, printed_stroke
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, calendar
 
-DESCRIPTION = "A ring-bound tax calendar shows a treasury emblem above recurring currency marks in its date grid."
+DESCRIPTION = "A ring-bound tax calendar shows a treasury emblem in its header and a coin mark on each quarterly due date, the next one bold."
 
 
 def draw(s):
-    face = desk_calendar(s)
-    bank_mark(s, face, 31, 47, .61)
-    for x in (19, 31, 43):
-        printed_stroke(s, face, [(x, 8), (x, 38)], DETAIL)
-    printed_stroke(s, face, [(7, 23), (55, 23)], DETAIL)
-    for x, z in ((13, 30.5), (37, 30.5), (25, 15.5), (49, 15.5)):
-        currency_mark(s, face, x, z, 4.7, ink=EDGE)
+    page, cell = calendar(s, 0, 0, 0, 130, 96, 16, 4, 3)
+    page.loop([(108, 74), (122, 74), (115, 80)], EDGE)
+    for x in (110, 115, 120):
+        page.line([(x, 69), (x, 73)], EDGE)
+    for c, r in ((0, 0), (1, 1), (2, 2), (3, 1)):
+        x, y, w, h = cell(c, r)
+        ink = BOLD if c == 1 else EDGE
+        page.circle(x + w/2, y + h/2, 7, ink)
+        page.line([(x + w/2, y + h/2 - 4), (x + w/2, y + h/2 + 4)], ink)

@@ -1,17 +1,14 @@
-from geometry import BOLD, EDGE, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w4 import paper
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, envelope, envelope_front, lean
 
-DESCRIPTION = "A short manuscript peeks out of an open mailing envelope with a send badge."
+DESCRIPTION = "A short manuscript with a title block peeks out of an open mailing envelope, and a send badge stands at its corner."
 
 
 def draw(s):
-    mail = paper(s, 87, pitch=.75, run=.58, angle=6, depth=7)
-    mail.slab([(0, 45), (54, 14), (108, 45), (108, 87), (0, 87)], 7)
-    mail.slab(rounded(19, 0, 70, 71, 3), 3)
-    mail.rows(29, 12, (44,), ink=BOLD)
-    mail.rows(29, 22, (48, 43, 34), step=7)
-    s.face([mail.at(u, v) for u, v in [(0, 45), (54, 68), (108, 45), (108, 87), (0, 87)]])
-    mail.line([(0, 87), (35, 60)], EDGE)
-    mail.line([(108, 87), (73, 60)], EDGE)
-    badge(s, "arrow", *mail.at(103, 73), 16)
+    envelope(s, 0, 0, 0, 120, 76)
+    f = lean(s, 16, 50, 2, 14)
+    f.plate([(0, 0), (86, 0), (86, 80), (0, 80)], 2.4)
+    f.rect(8, 60, 50, 10, 1.5, BOLD)
+    f.rules(8, 50, [70, 60, 66, 40], 7, DETAIL)
+    envelope_front(s, 0, 0, 0, 120, 76)
+    badge(s, "arrow", 128, 70, 14, 12)

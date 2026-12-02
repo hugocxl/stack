@@ -1,7 +1,7 @@
-from scenes.redraws.task_created import task_status
+from scenes.redraws._s8 import task
 
-DESCRIPTION = "A play badge overlaps the status corner of a task card with a checkbox."
+DESCRIPTION = "An index task card stands in a desk holder with its first steps noted, and a play badge at its status corner."
 
 
 def draw(s):
-    task_status(s, "play")
+    task(s, "play")

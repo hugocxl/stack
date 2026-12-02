@@ -1,26 +1,18 @@
-from math import pi, sin
+from math import sin
 
-from geometry import BOLD, EDGE, rounded
-from scenes.editorial_objects import At, pencil
-from scenes.redraws._w2 import chart_line, upright_face
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, rod, top
 
-DESCRIPTION = "A pencil rests beside a proofreading card with a wavy underline beneath a short run of type."
+DESCRIPTION = "A proofreading card lies flat with a wavy underline beneath one short run of type, and a pencil rests beside it."
 
 
 def draw(s):
-    def point(x, z):
-        return x, -.23*z, z
-
-    upright_face(s, point, rounded(0, 0, 85, 56, 4), 6)
-    typeset = (
-        [(13, 27), (13, 35), (19, 35), (21, 32), (21, 27)],
-        [(25, 28), (26, 33), (31, 34), (34, 31), (32, 27), (27, 27)],
-        [(39, 40), (39, 30), (41, 27), (45, 27)],
-        [(49, 29), (50, 34), (55, 34), (57, 31), (54, 27), (50, 27)],
-        [(62, 27), (62, 36), (67, 36), (69, 32), (69, 27)],
-    )
-    for stroke in typeset:
-        chart_line(s, point, stroke, EDGE)
-    chart_line(s, point, [(12 + i*1.45, 18 + 2.15*sin(i*pi/4))
-                          for i in range(40)], BOLD)
-    pencil(At(s, 53, -6, 0, .77))
+    c = top(s, 0, 80, 0)
+    c.plate(__import__("geometry").rounded(0, 0, 130, 80, 4), 2.4)
+    for i in range(5):
+        v = 66 - i*12
+        c.line([(10, v), (10 + (100 if i % 2 else 84), v)], GUIDE if i != 2 else DETAIL)
+    c.rect(36, 38, 40, 9, 1.5, EDGE)
+    c.line([(36 + t, 35 + 1.6*sin(t)) for t in range(0, 41)], BOLD)
+    rod(s, (10, 96, 3), (120, 96, 3), 3.2)
+    rod(s, (120, 96, 3), (128, 96, 3), 3.6, DETAIL)
+    s.line([(10, 93, 3), (2, 96, 2), (10, 99, 3)], EDGE)

@@ -1,14 +1,18 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w2 import chart_line, laptop
-from scenes.systems_shapes import wave
+from math import sin
 
-DESCRIPTION = "A laptop audio editor splits one input waveform into two separate speaker tracks."
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, browser, laptop
+
+DESCRIPTION = "An open laptop runs an audio editor that splits one input waveform into two separate speaker tracks."
 
 
 def draw(s):
-    point = laptop(s, 114, 73)
-    wave(s, 12, 0, 43, 28, 15, EDGE, mode="rough")
-    chart_line(s, point, [(40, 43), (49, 43), (49, 59), (65, 59)], BOLD)
-    chart_line(s, point, [(49, 43), (49, 25), (65, 25)], BOLD)
-    wave(s, 65, 0, 59, 37, 16, EDGE, mode="rough")
-    wave(s, 65, 0, 25, 37, 18, EDGE, mode="slow")
+    deck, g = laptop(s, 0, 0, 0, 120, 78, 76)
+    w, h = 110, 66
+    browser(g, w, h, sidebar=False)
+    g.line([(4 + t, 46 + 5*sin(t*.9)*sin(t/6)) for t in range(0, 30)], EDGE)
+    g.line([(34, 46), (44, 46), (44, 32), (50, 32)], DETAIL)
+    g.line([(44, 46), (44, 16), (50, 16)], DETAIL)
+    g.rect(52, 26, 54, 12, 1.5, EDGE)
+    g.rect(52, 10, 54, 12, 1.5, BOLD)
+    g.line([(54 + t, 32 + (4 if t % 6 < 3 and t < 26 else 0)*sin(t)) for t in range(0, 50)], EDGE)
+    g.line([(54 + t, 16 + (4 if t % 6 < 3 and t >= 22 else 0)*sin(t)) for t in range(0, 50)], BOLD)

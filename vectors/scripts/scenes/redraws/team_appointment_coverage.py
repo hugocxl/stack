@@ -1,17 +1,13 @@
-from geometry import EDGE, oval, rounded
-from scenes.redraws._w4 import desk_calendar
+from geometry import rounded
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, calendar, profile
 
-DESCRIPTION = "Three dates in a standing appointment calendar contain nameplate symbols for assigned team coverage."
+DESCRIPTION = "A standing appointment calendar holds small raised nameplates on three dates, showing who covers each day."
 
 
 def draw(s):
-    calendar = desk_calendar(s, reserved={(0, 2), (1, 2), (2, 1), (3, 0), (4, 0)})
-    calendar.rows(26, 68, (17,), ink=EDGE)
-    calendar.rows(50, 68, (17,), ink=EDGE)
-    slots = ((10, 38, 25, oval(16, 44.5, 2.6, 2.6, count=20)),
-             (41, 23, 19, [(47, 27), (50, 29.5), (47, 32), (44, 29.5)]),
-             (58, 7, 29, rounded(62, 11, 5, 5, .8)))
-    for u, v, width, symbol in slots:
-        calendar.frame(u, v, width, 13, 2, EDGE)
-        calendar.outline(symbol, EDGE)
-        calendar.rows(u + 11, v + 6.5, (width - 15,))
+    page, cell = calendar(s, 0, 0, 0, 140, 92, 16, 5, 3)
+    for c, r in ((0, 1), (2, 0), (3, 2)):
+        x, y, w, h = cell(c, r)
+        n = page.key(x + 2, y + 4, w - 4, h - 8, 2, 2, BOLD if c == 2 else EDGE)
+        profile(n, x + 8, y + h/2, 4, BOLD if c == 2 else EDGE)
+        n.line([(x + 14, y + h/2), (x + w - 5, y + h/2)], DETAIL)

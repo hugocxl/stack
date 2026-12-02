@@ -1,8 +1,9 @@
 from geometry import DETAIL, EDGE, rounded
 from scenes.redraws._kit import badge
 from scenes.redraws._w2 import closed_outline, profile_mark, rule, upright_face
+from scenes.redraws._s8 import task
 
-DESCRIPTION = "A plus badge overlaps the status corner of a task card with a checkbox."
+DESCRIPTION = "An index task card stands in a desk holder with an empty checkbox and title rows, and a plus badge at its status corner."
 
 
 def task_card(s, point, *, owner=False, compact=False):
@@ -33,5 +34,6 @@ def task_status(s, kind):
     badge(s, kind, *point(91, 67), 15)
 
 
+
 def draw(s):
-    task_status(s, "plus")
+    task(s, "plus")

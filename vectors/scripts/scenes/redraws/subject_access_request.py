@@ -1,19 +1,15 @@
-from geometry import DETAIL, EDGE, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import avatar_mark, panel, rect
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, profile, top
 
-DESCRIPTION = "A tabbed personal dossier shows a profile on its cover and carries a downward arrow badge at its opening."
+DESCRIPTION = "A tabbed personal dossier lies closed with a profile window on its cover and an elastic band, with a downward arrow badge at its opening edge."
 
 
 def draw(s):
-    s.face([(0, -14, 0), (65, -14, 0), (65, -23, 50), (30, -23, 50),
-            (26, -24, 58), (4, -24, 58), (0, -23, 52)], EDGE)
-    paper = lambda x, z: (x, -13 - .14 * z, z)
-    panel(s, rounded(5, 4, 55, 43, 1.3), paper, 1.8, DETAIL)
-    face = lambda x, z: (x, -.12 * z, z)
-    panel(s, rounded(0, 0, 65, 40, 2.4), face, 2.4)
-    rect(s, face, 7, 8, 23, 24, 2, DETAIL)
-    avatar_mark(s, face, 18.5, 19, 1.23)
-    for z, length in ((23, 18), (15, 15)):
-        s.line([face(36, z), face(36 + length, z)], DETAIL)
-    badge(s, "down", 59, -14, 47, 11)
+    f = top(s, 0, 110, 0)
+    f.plate([(0, 0), (120, 0), (120, 100), (86, 100), (80, 108), (50, 108), (44, 100), (0, 100)], 6)
+    w = f.key(14, 46, 52, 40, 1, 3)
+    profile(w, 40, 66, 13, BOLD)
+    f.rules(14, 34, [60, 46], 7, DETAIL)
+    f.line([(100, 0), (100, 100)], EDGE)
+    f.line([(104, 0), (104, 100)], EDGE)
+    badge(s, "down", 124, 70, 14, 12)

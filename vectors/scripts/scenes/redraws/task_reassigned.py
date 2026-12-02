@@ -1,9 +1,10 @@
 from scenes.redraws._kit import badge
-from scenes.redraws.task_created import task_card, task_plane
+from scenes.redraws._s8 import BOLD, task
 
-DESCRIPTION = "A right-arrow badge attaches to the owner row of a task card."
+DESCRIPTION = "An index task card stands in a desk holder, a right-arrow badge attached to the end of its owner row."
 
 
 def draw(s):
-    task_card(s, task_plane, owner=True)
-    badge(s, "arrow", *task_plane(90, 15), 15)
+    card = task(s, owner=True)
+    card.line([(8, 26), (88, 26)], BOLD)
+    badge(s, "arrow", 96, 4, 22, 12)

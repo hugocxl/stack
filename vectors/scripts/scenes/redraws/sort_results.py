@@ -1,11 +1,14 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w4 import nav_path, standing_card
+from scenes.redraws._kit import arrow
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "Four bars increase in length down a results panel beside a downward sort arrow."
+DESCRIPTION = "Four result bars lie in a sorting tray in increasing length from back to front, beside a bold downward sort arrow."
 
 
 def draw(s):
-    face = standing_card(s, 88, 81, angle=-16, lean=.41, depth=8)
-    for v, width in ((60, 15), (46, 24), (32, 34), (18, 44)):
-        face.frame(30, v, width, 5, 2.5, EDGE)
-    nav_path(face, [(16, 64), (16, 18)], BOLD, head=10)
+    t = top(s, 0, 110, 0)
+    t.plate(__import__("geometry").rounded(0, 0, 160, 110, 6), 8)
+    for i, L in enumerate((50, 76, 100, 124)):
+        y = 14 + i*22
+        s.box(10, y, 8, L, 14, 8, 3, BOLD if i == 3 else EDGE)
+        top(s, 10, y + 14, 16).circle(7, 7, 2.4, DETAIL)
+    arrow(s, [(146, 10, 8), (146, 96, 8)], BOLD, 8)

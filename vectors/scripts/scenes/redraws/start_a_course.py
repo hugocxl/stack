@@ -1,13 +1,14 @@
-from geometry import EDGE, oval
-from scenes.redraws._w3 import Surface, book, cover_cap, play
+from geometry import oval
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, closed_book
 
-DESCRIPTION = "A closed course book has a graduation cap and a round play button on its cover."
+DESCRIPTION = "A closed course book lies on the desk with an embossed graduation cap and a raised round play button on its cover."
 
 
 def draw(s):
-    cover = book(s, 80, 88, 13)
-    cover_cap(cover, 40, 64, 35)
-    cover.rules(24, 35, [33, 23], gap=7)
-    button = Surface(s, cover.point(62, 22, -2.5), rise=(-1, 0), back=(0, 0, -1))
-    button.plate(oval(0, 0, 16, 16, count=40)[:-1], 2.5, EDGE)
-    play(button, 0, 0, 13, aligned=True)
+    c = closed_book(s, 0, 0, 0, 96, 120, 18)
+    c.loop([(30, 92), (52, 100), (74, 92), (52, 84)], EDGE)
+    c.line([(38, 89), (38, 82), (52, 78), (66, 82), (66, 89)], EDGE)
+    c.line([(74, 92), (74, 80)], DETAIL)
+    p = c.at(0, 0, 0).raised(oval(52, 46, 18, 18, 0, 360, 40)[:-1], 3, BOLD)
+    p.loop([(47, 38), (47, 54), (60, 46)], BOLD)
+    c.rules(20, 18, [60, 44], 6)

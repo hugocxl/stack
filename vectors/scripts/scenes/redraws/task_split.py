@@ -1,17 +1,16 @@
-from geometry import EDGE
-from scenes.redraws._w2 import face_arrow
-from scenes.redraws.task_dependencies import task_node
+from scenes.redraws._kit import arrow
+from scenes.redraws._s8 import BOLD, card_stand, task_face
+from scenes.redraws.task_dependencies import task_node  # noqa: F401  (kept for other figures)
 
-DESCRIPTION = "A forked arrow leads from one parent task tile down to two matching child tiles."
+DESCRIPTION = "A forked arrow on the desk leads from one parent index card in its holder to two matching child cards in front of it."
 
 
 def draw(s):
-    def point(x, z):
-        return .54*x, -.46*x - .16*z, .94*z
-
-    s.line([point(69, 85), point(69, 63)], EDGE)
-    for x in (27, 111):
-        face_arrow(s, point, [(69, 63), (x, 48), (x, 41)], EDGE, head=6)
-    task_node(s, 41, 85, 56, 41, plane=point)
-    task_node(s, 0, 0, 54, 36, plane=point)
-    task_node(s, 84, 0, 54, 36, plane=point)
+    c = card_stand(s, 0, 10, 90, 66)
+    task_face(c, 90, 66)
+    for y in (-50, 80):
+        c = card_stand(s, 160, y, 64, 48, BOLD)
+        task_face(c, 64, 48)
+    arrow(s, [(106, 10, 0), (130, 10, 0)], BOLD, 0.01)
+    arrow(s, [(130, 10, 0), (150, -30, 0)], BOLD, 6)
+    arrow(s, [(130, 10, 0), (150, 60, 0)], BOLD, 6)

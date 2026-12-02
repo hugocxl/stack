@@ -1,12 +1,15 @@
-from geometry import BOLD, oval
-from scenes.redraws._kit import arrow
-from scenes.redraws._w1 import screen_point, setup_checklist
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, clipboard
 
-DESCRIPTION = "A curved forward arrow bypasses the dashed middle row of a standing checklist."
+DESCRIPTION = "A setup checklist on a clipboard has a dashed optional middle row, and a bold curved arrow bypasses it from the first row to the third."
 
 
 def draw(s):
-    setup_checklist(s, optional=True)
-    anchor = (-29, 0, 17.75)
-    path = oval(-3.6, 0, 17, 11.5, 91, 272, 28)
-    arrow(s, [screen_point(*anchor, u, v) for u, v in path], BOLD, head=7)
+    p = clipboard(s, 0, 0, 0, 86, 112)
+    for i, v in enumerate((78, 54, 30)):
+        dashed = i == 1
+        p.rect(24, v - 7, 12, 12, 2, DETAIL if dashed else EDGE, dashed=dashed)
+        p.rules(42, v + 2, [32, 22], 5, GUIDE if dashed else DETAIL)
+        if dashed:
+            p.rect(20, v - 11, 60, 20, 3, GUIDE, dashed=True)
+    p.line(arc_pts(20, 54, 22, 90, 270, 20), BOLD)
+    p.line([(17, 35), (20, 32), (17, 29)][::-1][0:0] + [(24, 36), (20, 32), (24, 28)], BOLD)

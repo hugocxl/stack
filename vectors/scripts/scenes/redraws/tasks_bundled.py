@@ -1,26 +1,19 @@
-from geometry import EDGE
-from scenes.redraws.task_created import task_card, task_plane
+from geometry import rounded
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, profile, rod, top
 
-DESCRIPTION = "A spring clip grips the stepped top edges of three stacked task cards."
+DESCRIPTION = "A spring binder clip grips the stepped top edges of three stacked task cards lying on the desk."
 
 
 def draw(s):
-    for offset in (14, 7, 0):
-        def point(x, z):
-            a, b, c = task_plane(x, z)
-            return a + offset*.32, b - offset, c + offset*.52
-
-        task_card(s, point)
-
-    # A metal jaw wraps from behind the last card to the face of the first.
-    x, y, z = task_plane(35, 71)
-    s.tube([(x + 5, y - 12, z + 4), (x + 7, y - 12, z + 18),
-            (x + 9, y - 12, z + 22), (x + 17, y - 14, z + 22),
-            (x + 19, y - 15, z + 19), (x + 20, y - 16, z + 4)], 1.35)
-    s.face([(x, y - 14, z + 8), (x + 24, y - 20, z + 8),
-            (x + 24, y - 6, z), (x, y, z)], EDGE)
-    s.face([(x, y, z), (x + 24, y - 6, z), (x + 24, y - 2, z - 8),
-            (x, y + 4, z - 8)], EDGE)
-    s.tube([(x + 5, y + 2, z - 5), (x + 7, y + 1, z + 9),
-            (x + 9, y, z + 13), (x + 17, y - 2, z + 13),
-            (x + 19, y - 2, z + 10), (x + 20, y - 2, z - 5)], 1.35)
+    for k in range(3):
+        c = top(s, k*8, 80 - k*8, k*2.4)
+        c.plate(rounded(0, 0, 96, 70, 4), 2.4)
+        c.rect(8, 48, 14, 14, 2.5, EDGE)
+        c.rules(28, 58, [44, 30], 7, DETAIL)
+        c.rules(8, 30, [72, 56], 7, GUIDE)
+    clip = top(s, 40, 72, 7.2)
+    clip.plate([(0, 0), (40, 0), (40, 26), (0, 26)], 5, BOLD)
+    clip.line([(4, 13), (36, 13)], DETAIL)
+    for x in (44, 76):
+        rod(s, (x, 46, 12.2), (x, 46, 30), 1.2)
+    rod(s, (43, 46, 30), (77, 46, 30), 1.4)

@@ -1,25 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import closed_outline, face_arrow, rule, upright_face
-from scenes.redraws.task_assignment import profile_id
+from scenes.redraws._kit import arrow
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, front, profile
 
-DESCRIPTION = "A transfer arrow bridges adjacent shift blocks on a two-row staff roster."
+DESCRIPTION = "A wall staff roster board shows two rows of shift blocks, and a bold transfer arrow bridges the adjacent blocks where one shift hands over to the next."
 
 
 def draw(s):
-    def point(x, z):
-        return .73*x, -.27*x - .30*z, .87*z
-
-    upright_face(s, point, rounded(0, 0, 132, 78, 5), 8)
-    rule(s, point, 0, 60, 132, EDGE)
-    rule(s, point, 0, 31, 132, DETAIL)
-    for x in (38, 66, 94, 116):
-        s.line([point(x, 6), point(x, 27)], DETAIL)
-        s.line([point(x, 54), point(x, 59)], DETAIL)
-    for x in (45, 73, 101):
-        rule(s, point, x, 69, 10, EDGE)
-    profile_id(s, point, 11, 33, 19, 23)
-    profile_id(s, point, 11, 5, 19, 23)
-    closed_outline(s, point, rounded(40, 40, 24, 11, 3), EDGE)
-    closed_outline(s, point, rounded(96, 40, 22, 11, 3), EDGE)
-    closed_outline(s, point, rounded(68, 13, 24, 11, 3), EDGE)
-    face_arrow(s, point, [(64, 45.5), (96, 45.5)], BOLD, head=8)
+    b = front(s, 0, 0, 0)
+    b.plate([(0, 0), (170, 0), (170, 96), (0, 96)], 6)
+    b.line([(0, 82), (170, 82)], DETAIL)
+    for i in range(7):
+        b.line([(30 + i*20, 84), (30 + i*20, 94)], GUIDE)
+    for r, (v, blocks) in enumerate(((50, ((30, 70),)), (16, ((100, 60),)))):
+        profile(b, 15, v + 12, 9, EDGE)
+        for x, w in blocks:
+            blk = b.at(0, 0, 0).raised([(x, v), (x + w, v), (x + w, v + 24), (x, v + 24)], 3, BOLD if r else EDGE)
+            blk.rules(x + 6, v + 16, [w - 24, w - 36], 6)
+    k = b.at(0, 0, 3)
+    k.line([(90, 62), (106, 62), (106, 44)], BOLD)
+    k.line([(102, 48), (106, 44), (110, 48)], BOLD)

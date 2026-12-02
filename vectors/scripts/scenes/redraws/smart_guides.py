@@ -1,16 +1,18 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, selection_handle
+from geometry import rounded
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, rod, top
 
-DESCRIPTION = "Two dotted alignment guides cross at the center of a selection with four corner handles."
+DESCRIPTION = "A drawing tablet lies flat with a selected shape held by four corner handles where two dotted alignment guides cross, its pen beside it."
 
 
 def draw(s):
-    canvas = Surface(s, (0, 0, 0), rise=(-.56, .83), back=(0, -.83, -.56))
-    canvas.plate(rounded(0, 0, 111, 72, 6), 6)
-    canvas.rect(30, 19, 51, 34, 2, EDGE)
-    for x in (30, 81):
-        for v in (19, 53):
-            selection_handle(canvas, x, v)
-    canvas.stroke([(9, 36), (102, 36)], EDGE, dashed=True)
-    canvas.stroke([(55.5, 7), (55.5, 66)], EDGE, dashed=True)
-    canvas.oval(55.5, 36, 3, 3, BOLD)
+    t = top(s, 0, 100, 0)
+    t.plate(rounded(0, 0, 150, 100, 8), 6)
+    t.rect(8, 8, 134, 84, 3, DETAIL)
+    t.line([(10, 50), (140, 50)], DETAIL, dashed=True)
+    t.line([(75, 10), (75, 90)], DETAIL, dashed=True)
+    t.rect(55, 36, 40, 28, 0, BOLD)
+    for x, y in ((55, 36), (95, 36), (55, 64), (95, 64)):
+        t.key(x - 3, y - 3, 6, 6, 1.4, .6)
+    t.circle(75, 50, 2, BOLD)
+    rod(s, (40, 112, 0), (130, 112, 0), 2.6)
+    s.line([(40, 110, 0), (32, 112, 0), (40, 114, 0)], EDGE)

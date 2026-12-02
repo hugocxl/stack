@@ -1,11 +1,10 @@
-from geometry import BOLD
-from scenes.redraws._w2 import face_arrow
-from scenes.redraws.task_created import task_card, task_plane
+from scenes.redraws._s8 import BOLD, arc_pts, task
 
-DESCRIPTION = "A hooked left arrow points back toward the profile on a task card’s owner row."
+DESCRIPTION = "An index task card stands in a desk holder, a bold hooked left arrow printed on its owner row pointing back at the profile."
 
 
 def draw(s):
-    task_card(s, task_plane, owner=True)
-    face_arrow(s, task_plane, [(84, 7), (84, 12), (82, 16), (79, 19),
-                               (74, 20), (67, 20), (59, 20)], BOLD, head=6)
+    card = task(s, owner=True)
+    card.line(arc_pts(76, 22, 8, -90, 90, 14)[::-1] + [(30, 14)][0:0], BOLD)
+    card.line([(76, 14), (34, 14)], BOLD)
+    card.line([(39, 18), (34, 14), (39, 10)], BOLD)

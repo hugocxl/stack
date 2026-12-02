@@ -1,16 +1,19 @@
-from math import cos, exp, radians, sin
+from math import exp
 
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._sf import chart_board, dot, smooth
+from scenes.redraws._kit import warning
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, hatch, lean
 
-DESCRIPTION = "A standing chart shows a loss curve trailing into a long right tail, with a warning triangle."
+DESCRIPTION = "A chart board on an easel plots a loss distribution trailing into a long right tail, shaded at its far end, with a warning triangle."
 
 
 def draw(s):
-    f = chart_board(s)
-    curve = [(14 + t, 12 + 48*exp(-((t - 16)/9)**2) + 6*exp(-t/30)) for t in range(0, 89, 2)]
-    s.line([f(u, v) for u, v in curve], BOLD)
-    from scenes.redraws._kit import warning
-    x, y, z = f(88, 22)
-    warning(s, x, y + 1, z, 20)
+    s.box(0, -30, 0, 150, 40, 4, 3)
+    b = lean(s, 0, 4, 4, 14)
+    b.plate([(0, 0), (150, 0), (150, 96), (0, 96)], 5)
+    b.line([(10, 10), (140, 10)], EDGE)
+    b.line([(10, 10), (10, 88)], EDGE)
+    f = lambda x: 10 + 70*exp(-((x - 40)/14)**2) + 8*exp(-(x - 40)/50)*(x > 40)
+    b.line([(x, f(x)) for x in range(12, 140, 2)], BOLD)
+    for x in range(104, 140, 4):
+        b.line([(x, 10), (x, f(x))], DETAIL)
+    warning(s, 128, 14, 4, 30)

@@ -1,12 +1,13 @@
-from scenes.redraws._w1 import exchange_arrows, workspace_layout
-from scenes.systems_shapes import bezel
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, arrow2, browser, monitor
 
-DESCRIPTION = "Two overlapping workspace windows with sidebars share opposing arrows between their title bars."
+DESCRIPTION = "Two desktop displays side by side show workspaces with sidebars, a pair of opposing arrows bridging their title bars."
 
 
 def draw(s):
-    for x, y, z in ((-44, -7, 22), (-23, 8, 0)):
-        s.box(x, y - 5, z, 62, 5, 42, 3)
-        bezel(s, x + 3, y, z + 3, 56, 36, radius=1)
-        workspace_layout(s, x + 3, y, z + 3, 56, 36, content="default")
-    exchange_arrows(s, 29, 0, 52, 27)
+    for i, x in enumerate((0, 110)):
+        g = monitor(s, x, 0, 0, 96, 62)
+        browser(g, 88, 54)
+        g.rect(26, 6, 56, 34, 2, BOLD if i else DETAIL)
+    f = __import__("scenes.redraws._s8", fromlist=["front"]).front(s, 0, 4, 22)
+    arrow2(f, [(92, 66), (114, 66)], BOLD, 5)
+    arrow2(f, [(114, 58), (92, 58)], BOLD, 5)

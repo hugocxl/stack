@@ -1,16 +1,23 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w5 import panel, physical_key
+from geometry import rounded
+from scenes.redraws._kit import arrow
+from scenes.redraws._s8 import BOLD, DETAIL, EDGE, GUIDE, front, ring_plate, top
 
-DESCRIPTION = "A single key branches into three app windows."
+DESCRIPTION = "One key lies on the desk with three guide lines branching from it to three small app screens standing in a row."
 
 
 def draw(s):
-    face = lambda x, z: (x, 0, z)
-    physical_key(s, lambda x, z: face(6 + x, 31 + z))
-    s.line([face(30, 31), face(37, 31), face(44, 52), face(52, 52)], EDGE)
-    s.line([face(37, 31), face(52, 31)], EDGE)
-    s.line([face(37, 31), face(44, 10), face(52, 10)], EDGE)
-    for z in (2, 23, 44):
-        panel(s, rounded(52, z, 25, 16, 2), face, 2.3)
-        s.line([face(53, z + 11), face(76, z + 11)], DETAIL)
-        s.line([face(56, z + 13.5), face(58, z + 13.5)], EDGE)
+    for i in range(3):
+        x = i*60
+        s.box(x + 6, -14, 0, 36, 18, 4, 2)
+        f = front(s, x, 0, 4)
+        f.plate(rounded(0, 0, 48, 36, 4), 4)
+        f.line([(0, 28), (48, 28)], DETAIL)
+        f.circle(5, 32, 1, DETAIL)
+        f.rules(6, 20, [30, 22], 6, GUIDE)
+    for i in range(3):
+        arrow(s, [(84, 104, 0), (84, 64, 0), (24 + i*60, 64, 0), (24 + i*60, 10, 0)], DETAIL, 5)
+    k = top(s, 50, 140, 0)
+    ring_plate(k, 12, 12, 12, 5, 3, BOLD)
+    k.plate([(24, 9), (70, 9), (70, 15), (24, 15)], 3, BOLD)
+    k.plate([(56, 15), (62, 15), (62, 22), (56, 22)], 3, BOLD)
+    k.plate([(64, 15), (70, 15), (70, 20), (64, 20)], 3, BOLD)
