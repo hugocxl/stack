@@ -1,20 +1,19 @@
-from geometry import EDGE, oval
-from scenes.redraws._w3 import sheet
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A long wire paperclip grips the folded corner of a ruled text sheet."
+DESCRIPTION = "A large wire paperclip holds a small photo to the margin of a ruled text sheet lying flat."
 
 
 def draw(s):
-    page = sheet(s, 72, 81, rise=(-.62, .78), depth=4)
-    page.rules(12, 60, [24], ink=EDGE)
-    page.rules(12, 47, [39, 45, 35, 41, 22], gap=8)
-    # The back leg disappears behind the page and the wire turns over its top edge.
-    path = [page.point(49, 69, 3), page.point(49, 82, 3)]
-    path += [page.point(49, 82 + v, depth) for depth, v in
-             oval(1, 0, 3, 3, 0, 180, 16)]
-    path += [page.point(49, 62, -2)]
-    path += [page.point(u, v, -2) for u, v in oval(56, 62, 7, 7, 180, 360, 20)]
-    path += [page.point(63, 75, -2)]
-    path += [page.point(u, v, -2) for u, v in oval(59, 75, 4, 4, 0, 180, 16)]
-    path += [page.point(55, 65, -2)]
-    s.tube(path, 1.15, EDGE)
+    p = sheet(s, 0, 0, 0, 110, 140, fold=14)
+    lines(s, p, 10, 120, [54, 70, 64, 72, 40], 8)
+    lines(s, p, 10, 66, [86, 80, 88, 60, 74, 50], 8)
+    q = G(52, 140 - 82, 1.4)
+    slab(s, q, squircle(52, 40, 1), 1)
+    photo(s, q, 3, 3, 46, 34, DETAIL)
+    clip = G(0, 140, 4)
+    w = 6
+    pts = [(78, 70), (78, 128), *arc(72, 128, 6, 0, 180, 10), (66, 76), *arc(72, 76, 6, 180, 360, 10),
+           (78, 76), (78, 118)]
+    pts = [(86, 66), (86, 130), *arc(78, 130, 8, 0, 180, 12)[1:], (70, 74), *arc(76, 74, 6, 180, 360, 10)[1:],
+           (82, 120)]
+    s.tube([clip(u, v) for u, v in pts], 1.4, BOLD)

@@ -1,40 +1,19 @@
-from math import pi, sin
+from scenes.redraws._s4 import *
 
-from shapely.geometry import MultiPoint
-
-from geometry import BOLD, DETAIL, EDGE, oval, project, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, upright_face
-
-DESCRIPTION = "An eraser touches the end of a smooth inked leaf contour on a bound sketchbook page."
+DESCRIPTION = "An eraser rests at the end of a cleaned leaf contour on a spiral sketchbook, rough strokes fading behind it."
 
 
 def draw(s):
-    def point(x, z):
-        return .57*x, -.43*x - .56*z, .77*z
-
-    upright_face(s, point, rounded(-20, -4, 122, 91, 5), 8)
-    closed_outline(s, point, rounded(-12, 2, 108, 79, 3), DETAIL)
-    for z in (19, 42, 65):
-        a, b, c = point(-13, z)
-        s.tube([(x, y, c) for x, y in oval(a - 1, b + 2, 5, 3, 15, 308, 24)],
-               1.2, EDGE)
-    steps = [i / 20 for i in range(21)]
-
-    def edge(t, side):
-        bend = side * 13 * sin(pi * t)
-        return 34 + 40*t - .66*bend, 33 + 38*t + .75*bend
-
-    chart_line(s, point, [edge(t, 1) for t in steps] + [edge(t, -1) for t in reversed(steps)],
-               BOLD)
-    chart_line(s, point, [(23, 24), (30, 29), (34, 33), (47, 48), (61, 61)], EDGE)
-
-    def top(x, z):
-        a, b, c = point(x, z)
-        return a + 2, b + 5, c + 10
-
-    footprint = rounded(7, 12, 19, 14, 2.5)
-    lower, upper = ([surface(x, z) for x, z in footprint] for surface in (point, top))
-    hull = MultiPoint([project(p) for p in lower + upper]).convex_hull
-    s.layers.append((hull.boundary, hull, EDGE))
-    s.face(upper, EDGE)
-    s.line([top(17, 26), top(17, 12), point(17, 12)], DETAIL)
+    s.box(0, 0, 0, 140, 110, 6, 3)
+    p = G(0, 110, 6)
+    for k in range(9):
+        circle(s, p, 14 + k*14, 104, 3, EDGE)
+    leaf = smooth([(24, 30), (40, 62), (70, 84), (100, 88), (90, 60), (60, 38), (24, 30)], 5)
+    path(s, p, leaf, EDGE)
+    path(s, p, [(24, 30), (90, 82)], DETAIL)
+    for k in range(4):
+        path(s, p, [(60 + k*8, 46 + k*7), (70 + k*8, 62 + k*7)], GUIDE, dashed=True)
+    path(s, p, [(100, 88), (114, 92)], GUIDE, dashed=True)
+    eraser(s, 98, 6, 6)
+    for u, v in ((92, 96), (88, 90), (96, 102)):
+        circle(s, p, u - 98 + 98, v - 70, 1, DETAIL)

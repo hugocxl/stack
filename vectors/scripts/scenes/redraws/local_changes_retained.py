@@ -1,16 +1,13 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, sheet
-from scenes.redraws.changes_saved import edit_marks
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A tablet displays a penciled edit on a document and carries a check badge on its case."
+DESCRIPTION = "A tablet on its stand shows a document with a penciled edit kept on the device, its stylus resting in the tray."
 
 
 def draw(s):
-    tablet = Surface(s, (0, 25, 0), rise=(-.65, .76), back=(0, -.76, -.65))
-    tablet.plate(rounded(0, 0, 91, 74, 6), 8)
-    tablet.rect(5, 5, 78, 64, 3, EDGE)
-    tablet.oval(87, 37, 1.5, 1.5)
-    page = sheet(s, 57, 54, origin=tablet.point(15, 10, -.6), rise=tablet.rise, depth=.7)
-    edit_marks(page, .68)
-    badge(s, "check", *tablet.point(87, 10, -4), 15)
+    scr = tablet_stand(s, 0, 0, 120, 84, 16)
+    lines(s, scr, 10, 64, [70, 60, 84, 50], 8)
+    path(s, scr, [(10, 32), (60, 32)], BOLD)
+    path(s, scr, [(10, 26), (40, 26)], DETAIL)
+    path(s, scr, smooth([(64, 34), (70, 40), (78, 30), (86, 38)], 3), BOLD)
+    pencil(s, 20, 4, 4, 80, 2.2)
+    mark(s, scr, "check", 96, 12, 5, EDGE)

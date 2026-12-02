@@ -1,14 +1,23 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import browser_window, photo_art, printed_glyph
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A landscape thumbnail and a video thumbnail share a vertical leading-edge guide in one layout frame."
+DESCRIPTION = "Two framed pictures hang on a wall panel, their top edges lined up under a spirit level laid across them."
 
 
 def draw(s):
-    frame = browser_window(s, 94, 94)
-    photo_art(frame, 25, 49, 49, 22)
-    frame.rect(25, 12, 36, 25, 2, EDGE)
-    printed_glyph(frame, "play", 43, 24, 12)
-    frame.stroke([(19, 7), (19, 75)], BOLD)
-    for z in (37, 71):
-        frame.rules(19, z, [6], ink=EDGE)
+    w = F(0, 0, 0)
+    slab(s, w, [(0, 0), (190, 0), (190, 130), (0, 130)], 4)
+    for x, wd, h, kind in ((14, 70, 56, 0), (100, 76, 72, 1)):
+        top = 98
+        f = F(x, 6, top - h)
+        s.box(x, 0, top - h, wd, 6, h, 1.5)
+        rect(s, f, 5, 5, wd - 10, h - 10, 1, DETAIL)
+        if kind == 0:
+            photo(s, f, 8, 8, wd - 16, h - 16, EDGE, frame=False)
+        else:
+            loop(s, f, [(wd/2 - 8, h/2 - 10), (wd/2 - 8, h/2 + 10), (wd/2 + 10, h/2)], EDGE)
+        s.line([(x + wd/2, 1, top + 12), (x + 8, 1, top), (x + wd - 8, 1, top)], GUIDE)
+    s.box(10, 6, 98, 172, 10, 10, 2, BOLD)
+    lv = F(10, 16, 98)
+    rect(s, lv, 76, 2.5, 20, 5, 2.5, EDGE)
+    path(s, lv, [(86, 2.5), (86, 7.5)], DETAIL)
+    s.line([(14, 10, 2), (14, 10, 96)], GUIDE, dashed=True)

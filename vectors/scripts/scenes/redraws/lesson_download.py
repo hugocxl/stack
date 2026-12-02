@@ -1,14 +1,12 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import clipboard
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A lesson sheet on a standing clipboard has an open-book heading and a download badge."
+DESCRIPTION = "A tablet on its stand shows an video lesson with a download bar filling beneath it."
 
 
 def draw(s):
-    page = clipboard(s, 79, 91)
-    page.stroke([(19, 53), (19, 70), (29, 72), (40, 68), (51, 72), (61, 70),
-                 (61, 53), (51, 54), (40, 50), (29, 54)], EDGE, closed=True)
-    page.stroke([(40, 68), (40, 50)], EDGE)
-    page.rules(20, 40, [39, 32, 36, 25], gap=8)
-    badge(s, "down", *page.point(74, 13), 13)
+    scr = tablet_stand(s, 0, 0, 120, 84, 16)
+    rect(s, scr, 26, 26, 58, 40, 4, EDGE)
+    loop(s, scr, [(48, 36), (48, 56), (64, 46)], EDGE)
+    rect(s, scr, 20, 10, 70, 6, 3, DETAIL)
+    rect(s, scr, 20, 10, 46, 6, 3, BOLD)
+    mark(s, scr, "down", 98, 13, 5, BOLD)

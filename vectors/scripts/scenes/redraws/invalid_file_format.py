@@ -1,16 +1,19 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface, sheet
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A folded-corner file has a prominent extension tab and an X badge at the tab's outer edge."
+DESCRIPTION = "A memory-card reader has a narrow slot, and the oversized cartridge in front of it cannot fit, with an x badge."
 
 
 def draw(s):
-    file = sheet(s, 65, 76, rise=(-.29, .96), depth=5)
-    file.rules(11, 51, [27], ink=EDGE)
-    file.rules(11, 40, [36], ink=DETAIL)
-    tab = Surface(s, file.point(-5, 14, -3), rise=file.rise, back=file.back)
-    tab.plate(rounded(0, 0, 68, 20, 3), 4, EDGE)
-    tab.oval(12, 9, 1.4, 1.4, EDGE)
-    tab.rules(21, 10, [24], ink=EDGE)
-    badge(s, "x", *tab.point(67, 10, -4), 14)
+    s.box(0, 0, 0, 110, 70, 22, 6)
+    top = G(0, 70, 22)
+    circle(s, top, 96, 58, 2.4, EDGE)
+    f = F(0, 70, 0)
+    rect(s, f, 30, 9, 50, 4, 1.5, EDGE)
+    s.box(10, 96, 0, 90, 56, 10, 3, BOLD)
+    t = G(10, 152, 10)
+    rect(s, t, 10, 14, 50, 30, 2, DETAIL)
+    for k in range(8):
+        rect(s, t, 66 + (k % 2)*0, 8 + k*5, 14, 2.6, .8, DETAIL)
+    for u in (30, 80):
+        s.line([(u, 70, 11), (u, 96, 11)], GUIDE, dashed=True)
+    badge(s, "x", 112, 154, 22, 14)

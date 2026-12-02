@@ -1,24 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface, flat
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A laptop previews a sample card whose rounded corners reflect the position of a slider beside it."
+DESCRIPTION = "A control box with three faders sits under a small preview screen whose sample card corner follows the raised fader."
 
 
 def draw(s):
-    base = flat(s, 0, 57, 4)
-    base.plate(rounded(0, 0, 109, 57, 5), 4)
-    for v in (22, 28, 34, 40):
-        base.rules(14, v, [81])
-    base.rect(41, 6, 27, 11, 3)
-
-    screen = Surface(s, (0, 7, 4), rise=(-.20, .98), back=(0, -.98, -.2))
-    screen.plate(rounded(0, 0, 109, 69, 5), 7)
-    screen.rect(6, 6, 97, 57, 3, EDGE)
-    screen.stroke([(69, 6), (69, 63)], DETAIL)
-    screen.rect(13, 15, 49, 36, 13, EDGE)
-    screen.rules(22, 38, [24], ink=EDGE)
-    screen.rules(22, 31, [29, 20], gap=7)
-    screen.rules(76, 49, [20], ink=EDGE)
-    screen.rules(76, 28, [20], ink=EDGE)
-    control = Surface(s, screen.point(92, 28, -2), rise=screen.rise, back=screen.back)
-    control.plate(rounded(-4, -4, 8, 8, 3), 2, BOLD)
+    s.box(0, 0, 0, 150, 90, 16, 5)
+    t = G(0, 90, 16)
+    for i, pos in enumerate((20, 52, 34)):
+        u = 20 + i*26
+        rect(s, t, u - 2, 10, 4, 66, 2, DETAIL)
+        for k in range(7):
+            path(s, t, [(u + 5, 12 + k*10), (u + 9, 12 + k*10)], GUIDE)
+        s.box(u - 7, 90 - 10 - pos - 6, 16, 14, 12, 7, 2, BOLD if i == 1 else EDGE)
+    s.box(96, 10, 16, 46, 8, 56, 3)
+    sc = F(96, 18, 16)
+    rect(s, sc, 5, 8, 36, 42, 2, EDGE)
+    rect(s, sc, 11, 16, 24, 26, 8, BOLD)
+    lines(s, sc, 15, 30, [14, 10], 5)

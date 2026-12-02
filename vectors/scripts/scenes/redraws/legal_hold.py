@@ -1,19 +1,19 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A legal file folder has a raised index tab and a closed lock badge at its lower corner."
+DESCRIPTION = "In an archive box of upright files, one folder is held by a strap clipped through its notch and closed with a small padlock."
 
 
 def draw(s):
-    back = lambda x, z: (x, -8 - z * .22, z)
-    front = lambda x, z: (x, -z * .06, z)
-    s.face([back(x, z) for x, z in [(0, 0), (67, 0), (67, 51), (32, 51),
-            (28, 61), (6, 61), (2, 56), (0, 56)]], EDGE)
-    for z, length in ((54, 14), (57, 9)):
-        s.line([back(8, z), back(8 + length, z)], DETAIL)
-    s.face([(x, -4 - z * .13, z) for x, z in
-            ((5, 2), (63, 2), (63, 48), (5, 48))], DETAIL)
-    s.face([back(67, 0), back(67, 37), front(67, 37), front(67, 0)], EDGE)
-    s.face([front(x, z) for x, z in [(0, 0), (67, 0), (67, 39), (64, 44),
-            (40, 44), (35, 40), (0, 40)]], EDGE)
-    badge(s, "lock", *front(64, 16), 13)
+    fr = open_box(s, 0, 0, 0, 120, 90, 50, 3)
+    for i in range(6):
+        y = 8 + i*13
+        ink = BOLD if i == 3 else EDGE
+        f = F(6, y, 3)
+        t0 = 6 + (i % 3)*30
+        slab(s, f, [(0, 0), (108, 0), (108, 56), (t0 + 30, 56), (t0 + 28, 62), (t0 + 2, 62), (t0, 56), (0, 56)], 1.4, ink)
+    fr()
+    s.box(-1, 87, 30, 122, 4, 8, 2, BOLD)
+    s.line([(52, 47, 59), (52, 47, 74), (60, 47, 74)], BOLD)
+    padlock(s, 46, 96, 18, 22, 18, 6, ink=BOLD)
+    f = F(0, 90, 0)
+    rect(s, f, 40, 34, 40, 10, 3, DETAIL)

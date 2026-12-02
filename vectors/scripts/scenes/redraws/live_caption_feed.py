@@ -1,11 +1,10 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import landscape, video_player
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A video window shows a bold two-line caption strip inside the bottom of its picture."
+DESCRIPTION = "A monitor plays a picture with a bold two-line caption strip across the bottom of the image."
 
 
 def draw(s):
-    player = video_player(s)
-    landscape(player, 11, 10, 92, 40)
-    player.slab(rounded(22, 32, 75, 19, 2), 0, EDGE)
-    player.rows(30, 38, (58, 39), step=7, ink=BOLD)
+    scr = monitor(s, 0, 0, 140, 90, 6, 26)
+    photo(s, scr, 6, 30, 120, 44, DETAIL)
+    rect(s, scr, 16, 6, 100, 20, 3, BOLD)
+    lines(s, scr, 24, 19, [70, 52], 7, EDGE)

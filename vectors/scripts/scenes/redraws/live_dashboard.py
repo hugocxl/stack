@@ -1,24 +1,23 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import board, chart_line
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A laptop dashboard shows a rising trend and a compact pulse tile beside a live-status badge."
+DESCRIPTION = "Three differently shaped gauges, a round dial, a bar meter and a trend screen, rise from one control deck."
 
 
 def draw(s):
-    point = board(s, 123, 79, run=.11, depth=4, base=2)
-    s.line([point(6, 66), point(117, 66)], DETAIL)
-    s.line([point(12, 72), point(36, 72)], EDGE)
-    s.line([point(12, 55), point(12, 14), point(68, 14)], DETAIL)
-    chart_line(s, point, [(17, 22), (27, 29), (37, 25), (48, 40), (55, 36), (67, 53)])
-    tile = [(76, 22), (112, 22), (112, 54), (76, 54), (76, 22)]
-    s.line([point(x, v) for x, v in tile], EDGE)
-    chart_line(s, point, [(81, 35), (86, 35), (90, 40), (93, 31), (97, 46),
-                          (101, 35), (107, 35)])
-    s.box(0, 0, 0, 123, 55, 5, 4)
-    s.line([(x, y, 5) for x, y in rounded(10, 9, 103, 22, 3)], DETAIL)
-    for y in (17, 23):
-        s.line([(17, y, 5), (106, y, 5)], DETAIL)
-    s.line([(x, y, 5) for x, y in rounded(45, 37, 33, 12, 3)], DETAIL)
-    x, y, z = point(116, 70)
-    badge(s, "dot", x + 7, y, z + 3, 9)
+    s.box(0, 0, 0, 200, 80, 14, 5)
+    d = G(0, 80, 14)
+    for k in range(6):
+        rect(s, d, 12 + k*14, 14, 10, 10, 2, DETAIL)
+    for k in range(3):
+        s.box(120 + k*24, 12, 14, 14, 14, 4, 3)
+    s.box(0, 0, 14, 200, 22, 64, 4)
+    f = F(0, 22, 14)
+    circle(s, f, 34, 32, 22, EDGE)
+    for k in range(9):
+        a = radians(200 - k*27.5)
+        path(s, f, [(34 + 16*cos(a), 32 + 16*sin(a)), (34 + 19*cos(a), 32 + 19*sin(a))], DETAIL)
+    path(s, f, [(34, 32), (48, 44)], BOLD)
+    for k in range(6):
+        rect(s, f, 72 + k*9, 10, 6, 8 + k*7, 1, DETAIL if k < 4 else EDGE)
+    rect(s, f, 134, 10, 56, 44, 3, EDGE)
+    path(s, f, [(138, 20), (148, 28), (158, 24), (168, 38), (178, 34), (186, 46)], BOLD)

@@ -1,17 +1,22 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import front_surface
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A notched reservation ticket carries a clock badge over its perforated stub."
+DESCRIPTION = "A desk clock shows its minute hand past the start mark beside a reservation ticket lying flat."
 
 
 def draw(s):
-    ticket = front_surface(s, angle=-22, z=5, lean=.49)
-    ticket.slab([(0, 4), (4, 0), (96, 0), (100, 4), (100, 17),
-                 (94, 19), (92, 24), (94, 29), (100, 31), (100, 46),
-                 (96, 50), (4, 50), (0, 46), (0, 31), (6, 29),
-                 (8, 24), (6, 19), (0, 17)], 5)
-    ticket.line([(73, 5), (73, 45)], EDGE, dashed=True)
-    ticket.rows(20, 36, (39,), ink=EDGE)
-    ticket.rows(20, 24, (30, 35), step=-8)
-    badge(s, "clock", *ticket.at(91, 39), 13)
+    t = ticket(s, G(30, 100, 0), 120, 56, 1.5)
+    lines(s, t, 10, 40, [48, 36], 7, EDGE)
+    lines(s, t, 10, 20, [60], 6)
+    for k in range(4):
+        path(s, t, [(96 + k*5, 12), (96 + k*5, 44)], DETAIL)
+    at = stopwatch.__globals__["F"](0, 30, 34)
+    s.box(-20, 10, 0, 40, 24, 6, 3)
+    slab(s, at, oval(0, 0, 32, 32, count=64)[:-1], 14)
+    for k in range(12):
+        a = radians(90 - k*30)
+        s.line([at(26*cos(a), 26*sin(a)), at(30*cos(a), 30*sin(a))], DETAIL)
+    path(s, at, arc(0, 0, 22, 90, 30, 10), GUIDE)
+    s.line([at(0, 0), at(0, 15)], EDGE)
+    a = radians(90 - 84)
+    s.line([at(0, 0), at(25*cos(a), 25*sin(a))], BOLD)
+    circle(s, at, 0, 0, 2, EDGE)

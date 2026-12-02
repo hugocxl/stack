@@ -1,16 +1,17 @@
-from geometry import EDGE
-from scenes.redraws._w3 import video_camera, video_device
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A laptop displays two rows of auditorium seats with a remote camera tile in the corner."
+DESCRIPTION = "A row of three seats faces an open laptop whose screen shows a grid of remote camera tiles, one of them live."
 
 
 def draw(s):
-    screen = video_device(s)
-    for row, columns in ((42, (25, 48, 71)), (19, (17, 40))):
-        for x in columns:
-            screen.rect(x, row + 6, 18, 12, 3, EDGE)
-            screen.stroke([(x - 1, row + 9), (x - 3, row + 9), (x - 3, row + 4),
-                           (x, row), (x + 18, row), (x + 21, row + 4),
-                           (x + 21, row + 9), (x + 19, row + 9)], EDGE)
-    screen.rect(70, 13, 30, 23, 3, EDGE)
-    video_camera(screen, 85, 24, 17)
+    for i in range(3):
+        chair(s, -6 + i*36, -96, 0, 30, 28, 22, 26)
+    scr = laptop(s, 0, 0, 120, 74, 76, 12)
+    w, h = 110, 66
+    for r in range(2):
+        for c in range(3):
+            u, v = 4 + c*35, 6 + r*30
+            ink = BOLD if (c, r) == (1, 1) else DETAIL
+            rect(s, scr, u, v, 32, 26, 2, ink)
+            circle(s, scr, u + 16, v + 13, 6, ink)
+            circle(s, scr, u + 16, v + 13, 2.5, ink)

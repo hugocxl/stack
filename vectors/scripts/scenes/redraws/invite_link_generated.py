@@ -1,9 +1,8 @@
-from scenes.redraws._kit import badge
-from scenes.redraws._w1 import chain_links, screen_point
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "Two interlocked chain links carry a plus badge at the upper end."
+DESCRIPTION = "A new chain link, drawn bold, is joined onto the end of a short chain lying on the table."
 
 
 def draw(s):
-    chain_links(s)
-    badge(s, "plus", *screen_point(0, 0, 35, 33, 22), 11.5)
+    chain(s, 0, 0, 0, 4, 48, 24, 3.6, [EDGE, EDGE, EDGE, BOLD])
+    badge(s, "plus", 150, 18, 32, 12)

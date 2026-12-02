@@ -1,20 +1,18 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface, speech_outline
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A field recorder has a built-in microphone, a speech label and a waveform on its display."
+DESCRIPTION = "A handheld field recorder with crossed stereo microphones on top shows a waveform on its small screen."
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.25, .97), back=(0, -.97, -.25))
-    face.plate(rounded(10, 63, 34, 29, 12), 12)
-    for v, width in ((85, 20), (80, 24), (75, 24)):
-        face.rules(27 - width / 2, v, [width], ink=EDGE)
-    face.plate(rounded(0, 0, 54, 70, 6), 15)
-    face.rect(6, 20, 42, 44, 3, EDGE)
-    face.stroke(speech_outline(12, 50, 22, 9), EDGE, closed=True)
-    face.rules(16, 55, [13], ink=DETAIL)
-    face.stroke([(11, 35), (15, 35), (18, 40), (22, 28), (26, 44), (31, 31),
-                 (35, 40), (39, 35), (43, 35)], BOLD)
-    face.oval(27, 10.5, 4.5, 4.5, EDGE)
-    for x in (13, 41):
-        face.rules(x - 2, 10.5, [4], ink=DETAIL)
+    s.box(0, 0, 0, 60, 26, 110, 8)
+    f = F(0, 26, 0)
+    rect(s, f, 8, 64, 44, 30, 3, EDGE)
+    wave = [(12 + k*2, 79 + (8 if k in (6, 7, 13) else 4 if k % 3 else 1)*(1 if k % 2 else -1)) for k in range(18)]
+    path(s, f, wave, BOLD)
+    for i, (u, v) in enumerate(((16, 44), (44, 44), (30, 30), (16, 16), (44, 16))):
+        circle(s, f, u, v, 5 if i == 2 else 4, BOLD if i == 2 else EDGE)
+    circle(s, f, 30, 30, 2, BOLD)
+    s.box(6, 3, 110, 48, 20, 10, 4)
+    for dx in (-1, 1):
+        s.tube([(30 + dx*4, 13, 120), (30 + dx*20, 13, 142)], 7)
+        s.tube([(30 + dx*20, 13, 142), (30 + dx*24, 13, 147)], 7.6)

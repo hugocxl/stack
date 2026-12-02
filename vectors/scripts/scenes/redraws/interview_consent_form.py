@@ -1,15 +1,15 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import clipboard, microphone
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A clipped consent form carries a microphone pictogram above its terms and a signature line."
+DESCRIPTION = "A recording microphone stands beside a consent form on a clipboard, its signature line freshly signed."
 
 
 def draw(s):
-    form = clipboard(s, w=76, h=98)
-    microphone(form, 22, 63, 22, EDGE)
-    form.rules(36, 72, (24, 19), gap=7, ink=EDGE)
-    form.rules(15, 47, (45, 39, 46, 32), gap=5.5)
-    form.rules(15, 16, (46,))
-    form.stroke([(19, 18), (26, 25), (30, 26), (31, 22), (28, 17),
-                 (26, 19), (33, 22), (36, 19), (42, 22), (44, 20),
-                 (54, 23)], BOLD)
+    page = clipboard(s, 0, 0, 0, 96, 124)
+    lines(s, page, 8, 100, [44], 6, EDGE)
+    lines(s, page, 8, 88, [72, 66, 74, 58, 70, 52], 7)
+    rect(s, page, 8, 34, 8, 8, 1.5, EDGE)
+    mark(s, page, "check", 12, 38, 3.5, BOLD)
+    lines(s, page, 22, 40, [40], 6)
+    s.line([page(8, 14), page(60, 14)], DETAIL)
+    path(s, page, smooth([(10, 18), (16, 24), (22, 16), (28, 22), (36, 17), (44, 21)], 3), BOLD)
+    mic(s, 130, 40, 0, 50, 10)

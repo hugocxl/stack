@@ -1,29 +1,17 @@
-from math import cos, radians, sin
+from scenes.redraws._s4 import *
+from scenes.redraws._sf import currency
 
-from geometry import EDGE, rounded
-from scenes.redraws._w5 import currency_mark, invoice, printed_stroke
-
-DESCRIPTION = "Two interlocking links overlap an itemized invoice beside its total."
+DESCRIPTION = "Two interlocked chain links lie across the foot of an itemized invoice, beside its total."
 
 
 def draw(s):
-    face = invoice(s)
-    currency_mark(s, face, 15, 10, 5)
-    printed_stroke(s, face, [(23, 10), (40, 10)], EDGE)
-
-    def link(x, y, z, pitch, turn):
-        c, t = cos(radians(turn)), sin(radians(turn))
-
-        def point(u, v):
-            along, across = c * u - t * v, t * u + c * v
-            return (x + .75 * along + .42 * across,
-                    y - .15 * along + pitch * across,
-                    z + .74 * along - .6 * across)
-
-        outer = rounded(-13.5, -6, 27, 12, 6)
-        inner = rounded(-10.2, -3, 20.4, 6, 3)
-        s.face([point(u, v) for u, v in outer], EDGE,
-               openings=[[point(u, v) for u, v in inner]])
-
-    link(51, 3, 3, .16, 8)
-    link(63, .6, 14.8, -.3, -15)
+    sh = sheet(s, 0, 0, 0, 120, 140, fold=14)
+    lines(s, sh, 10, 120, [40, 28], 7, EDGE)
+    for k in range(5):
+        v = 94 - k*11
+        path(s, sh, [(10, v), (66, v)], DETAIL)
+        path(s, sh, [(84, v), (104, v)], DETAIL)
+    path(s, sh, [(60, 34), (104, 34)], EDGE)
+    currency(s, lambda u, v: sh(u + 70, v + 42), 4.5, EDGE)
+    path(s, sh, [(80, 42), (104, 42)], EDGE)
+    chain(s, 14, 118, 1.2, 2, 44, 22, 3.2, [BOLD, BOLD])

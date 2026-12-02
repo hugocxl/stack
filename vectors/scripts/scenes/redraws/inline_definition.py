@@ -1,22 +1,17 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import attached_panel, nav_phone
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A definition popover points to an underlined term in a text passage on a handheld reader."
+DESCRIPTION = "An open dictionary has one term underlined on its page and a definition card standing up out of the gutter."
 
 
 def draw(s):
-    page = nav_phone(s, width=94, height=103, angle=-12)
-    page.rows(12, 89, (20,), ink=EDGE)
-    page.rows(12, 40, (59, 52, 62), step=-8)
-    page.rows(12, 16, (42,))
-    page.rows(12, 50, (12,))
-    page.rows(30, 50, (19,))
-    page.rows(55, 50, (23,))
-    page.rows(30, 45, (19,), ink=BOLD)
-
-    popover = attached_panel(page, 3)
-    outline = rounded(23, 59, 61, 25, 3)
-    outline.extend(((34, 59), (40, 53), (48, 59)))
-    popover.slab(outline, 2)
-    popover.rows(31, 77, (25,), ink=EDGE)
-    popover.rows(31, 70, (42, 36), step=-5.5)
+    left, right = book_open(s, 0, 0, 0, 170, 110, 7)
+    lines(s, left, 10, 96, [54, 62, 48, 60, 58, 40, 62, 50, 56, 36], 8)
+    lines(s, right, 10, 96, [60, 52, 62], 8)
+    s.line([right(10, 72), right(36, 72)], EDGE)
+    s.line([right(10, 69.5), right(36, 69.5)], BOLD)
+    lines(s, right, 40, 72, [24], 8)
+    lines(s, right, 10, 64, [56, 62, 44, 60, 52, 58], 8)
+    c = F(70, 52, 10)
+    slab(s, c, squircle(56, 62, 3), 1, BOLD)
+    rect(s, c, 6, 48, 22, 7, 2, EDGE)
+    lines(s, c, 6, 38, [42, 36, 44, 28], 7)

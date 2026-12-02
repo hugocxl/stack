@@ -1,18 +1,23 @@
-from geometry import DETAIL, EDGE, oval, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import bed_mark, panel
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A standing hotel reservation card shows a bed and a clock set to two o’clock with a check badge at the upper corner."
+DESCRIPTION = "A hotel door hanger printed with a clock and a check mark hangs from the lever handle of a door."
 
 
 def draw(s):
-    face = lambda x, z: (x, -z*.46, z)
-    s.face([(0, -39, 0), (65, -39, 0), face(65, 48), face(0, 48)], DETAIL)
-    s.face([(65, -39, 0), (65, 0, 0), face(65, 48)], EDGE)
-    panel(s, rounded(0, 0, 65, 48, 3), face, 3.8)
-    bed_mark(s, face, 21, 30, .95)
-    s.line([face(8, 12), face(31, 12)], DETAIL)
-    s.line([face(8, 17), face(27, 17)], DETAIL)
-    s.line([face(x, z) for x, z in oval(49, 21, 10.5, 10.5, count=32)], EDGE)
-    s.line([face(49, 29), face(49, 21), face(54, 24)], EDGE)
-    badge(s, "check", 61, -19, 46, 11)
+    s.box(0, 0, 0, 80, 10, 130, 2)
+    d = F(0, 10, 0)
+    rect(s, d, 6, 6, 68, 118, 2, GUIDE)
+    rose = F(0, 12, 0)
+    slab(s, rose, oval(58, 90, 7, 7, count=40)[:-1], 2)
+    s.tube([(58, 12, 90), (58, 22, 90)], 3)
+    s.tube([(58, 22, 90), (30, 22, 90)], 3)
+    s.box(56, 10, 52, 8, 2, 14, 2)
+    h = F(34, 20, 8)
+    w, top = 48, 64
+    out = [(0, 0), (w, 0), (w, top)] + [(w/2 + 16*cos(radians(a)), top + 14 + 16*sin(radians(a))) for a in range(0, 181, 15)] + [(0, top)]
+    hole = [(w/2 + 6.5*cos(radians(a)), top + 16 + 6.5*sin(radians(a))) for a in range(0, 360, 20)]
+    slab(s, h, out, 1.4, BOLD)
+    loop(s, h, hole, EDGE)
+    clock_face(s, h, w/2, 40, 13, 60, 0, BOLD)
+    rect(s, h, 8, 8, w - 16, 14, 2, DETAIL)
+    mark(s, h, "check", w/2, 15, 5, EDGE)

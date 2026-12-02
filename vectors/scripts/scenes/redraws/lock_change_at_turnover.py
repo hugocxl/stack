@@ -1,9 +1,7 @@
-from scenes.redraws._kit import badge
-from scenes.redraws.keyed_entry_upgrade import deadbolt
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A circular replacement arrow badges a deadbolt with its keyway clearly exposed."
+DESCRIPTION = "A deadbolt's keyed cylinder is drawn out of its rose on a door section, ready to be swapped for a new one."
 
 
 def draw(s):
-    deadbolt(s, inserted=False)
-    badge(s, "refresh", 28, 8, 65, 14)
+    deadbolt_door(s, pulled=True)

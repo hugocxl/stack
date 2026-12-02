@@ -1,12 +1,9 @@
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import physical_key
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A single notched key carries a refresh badge beside its round bow."
+DESCRIPTION = "A key ring holds a worn old key and its newly cut replacement side by side."
 
 
 def draw(s):
-    def point(u, v, z):
-        return .94*u + .342*v, -.342*u + .94*v, z
-
-    physical_key(s, lambda u, v: point(u, v, 0), 1.5)
-    badge(s, "refresh", *point(4, -16, 4), 13)
+    key(s, 0, 0, 0, 74, 14, GUIDE)
+    key(s, 12, 34, 0, 74, 14, BOLD)
+    s.tube([(-10 + 12*cos(radians(a)), 17 + 22*sin(radians(a)), 3.2) for a in range(0, 361, 10)], 1.6)

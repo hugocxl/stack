@@ -1,16 +1,15 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A centered tap ripple sits well inside an oversized button on a smartphone."
+DESCRIPTION = "A compact control pad carries four oversized, widely spaced touch plates, one pressed down."
 
 
 def draw(s):
-    phone = Surface(s, (0, 0, 1), rise=(-.20, .98), back=(0, -.98, -.20))
-    phone.plate(rounded(0, 0, 56, 88, 8), 8)
-    phone.rect(4, 5, 48, 78, 5, DETAIL)
-    phone.rules(22, 77, [12], ink=EDGE)
-    phone.rules(21, 11, [14])
-    phone.rect(9, 23, 38, 44, 7, EDGE)
-    phone.oval(28, 45, 12, 12, DETAIL)
-    phone.oval(28, 45, 7, 7, EDGE)
-    phone.oval(28, 45, 2.8, 2.8, BOLD)
+    s.box(0, 0, 0, 140, 140, 14, 10)
+    for c in range(2):
+        for r in range(2):
+            x, y = 14 + c*62, 14 + r*62
+            down = (c, r) == (1, 1)
+            s.box(x, y, 14, 50, 50, 3 if down else 8, 8, BOLD if down else EDGE)
+            t = G(x, y + 50, 17 if down else 22)
+            rect(s, t, 8, 8, 34, 34, 6, DETAIL if not down else EDGE)
+    circle(s, F(0, 140, 0), 128, 7, 2, EDGE)

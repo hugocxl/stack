@@ -1,7 +1,7 @@
 from geometry import BOLD, DETAIL, EDGE, GUIDE
 from scenes.redraws._w3 import Surface
 
-DESCRIPTION = "A reading band frames one crisp line on an open book while its neighboring lines fade."
+DESCRIPTION = "A reading ruler lies across an open book, its clear window framing one crisp line while the others fade."
 
 
 def reading_book(s):
@@ -17,9 +17,12 @@ def reading_book(s):
 
 
 def draw(s):
-    left, right = reading_book(s)
-    left.rules(7, 54, [27, 23, 28, 24, 26], gap=8, ink=GUIDE)
-    right.rules(8, 55, [30, 24], gap=8, ink=GUIDE)
-    right.rect(5, 31, 38, 12, 1.5, EDGE)
-    right.rules(9, 37, [29], ink=BOLD)
-    right.rules(8, 25, [27, 31], gap=8, ink=GUIDE)
+    from scenes.redraws._s4 import book_open, lines, path, G, slab, squircle, rect
+    left, right = book_open(s, 0, 0, 0, 180, 120, 6)
+    lines(s, left, 10, 104, [64, 58, 66, 52, 62, 60, 48, 66, 56, 40], 9, GUIDE)
+    lines(s, right, 10, 104, [64, 58, 66, 52], 9, GUIDE)
+    lines(s, right, 10, 68, [66], 9, BOLD)
+    lines(s, right, 10, 59, [60, 52, 64], 9, GUIDE)
+    ruler = G(90, 120 - 52, 13)
+    slab(s, ruler, squircle(104, 24, 3), 1.4, EDGE)
+    rect(s, ruler, 6, 8, 80, 9, 1.5, DETAIL)

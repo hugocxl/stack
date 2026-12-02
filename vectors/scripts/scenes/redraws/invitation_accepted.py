@@ -1,9 +1,12 @@
-from scenes.redraws._kit import badge
-from scenes.redraws._w1 import invitation
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "An open envelope holds an invitation card and carries a check badge on its pocket."
+DESCRIPTION = "An invitation card stands fully out of its open envelope, its reply box ticked."
 
 
 def draw(s):
-    anchor = invitation(s)
-    badge(s, "check", *anchor, 17)
+    pocket, letter = envelope(s, 0, 0, 0, 120, 74, True, 112, BOLD)
+    star(s, letter, 54, 100, 5, EDGE)
+    lines(s, letter, 26, 90, [56, 40], 7, DETAIL)
+    rect(s, letter, 20, 74, 10, 10, 1.5, EDGE)
+    mark(s, letter, "check", 25, 79, 4.5, BOLD)
+    lines(s, letter, 36, 79, [40], 6)

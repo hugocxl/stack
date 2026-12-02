@@ -1,11 +1,11 @@
-from geometry import DETAIL, EDGE, oval, rounded
-from scenes.redraws._w3 import Surface, speech_outline
+from geometry import oval
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A paired profile card shows two matching avatar pictograms below one shared speech bubble."
+DESCRIPTION = "Two lanyard name badges hang from one shared clip ring, the new member's badge in front."
 
 
 def avatar(face, x, v, size, ink=EDGE):
-    """Print a featureless profile pictogram in a square of the given size."""
+    """Print a featureless profile pictogram in a square of the given size (used by other figures)."""
     place = face.viewer_axes(x, v)
     face.stroke([place(a, b) for a, b in oval(0, size * .21, size * .17, size * .17, count=24)], ink)
     face.stroke([place(a * size, b * size) for a, b in (
@@ -15,11 +15,16 @@ def avatar(face, x, v, size, ink=EDGE):
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.24, .97), back=(0, -.97, -.24))
-    face.plate(rounded(0, 0, 92, 66, 6), 7)
-    for x in (26, 66):
-        avatar(face, x, 22, 28)
-        face.rules(x - 9, 7, [18])
-    bubble = Surface(s, (0, 3, 0), rise=face.rise, back=face.back)
-    bubble.plate(speech_outline(26, 45, 41, 23), 3)
-    bubble.rules(35, 61, [23, 17], gap=7, ink=DETAIL)
+    s.tube([(40, -6, 140), (10, -6, 112), (30, -6, 100)], 1.8)
+    s.tube([(40, -6, 140), (80, -6, 116), (66, -6, 102)], 1.8)
+    s.line([(40 + 6*cos(radians(a)), -6, 146 + 6*sin(radians(a))) for a in range(0, 361, 15)], EDGE)
+    for i, (x, y, z) in enumerate(((44, -14, 8), (0, 6, 0))):
+        ink = BOLD if i == 1 else EDGE
+        s.box(x + 22, y - 2, z + 92, 16, 4, 8, 2)
+        at = F(x, y, z)
+        slab(s, at, squircle(60, 92, 5), 2, ink)
+        rect(s, at, 22, 80, 16, 4, 2, DETAIL)
+        rect(s, at, 8, 34, 44, 40, 2, DETAIL)
+        circle(s, at, 30, 58, 7, DETAIL)
+        path(s, at, arc(30, 38, 12, 160, 20, 12), DETAIL)
+        lines(s, at, 10, 22, [40, 28], 7, EDGE if i == 1 else DETAIL)

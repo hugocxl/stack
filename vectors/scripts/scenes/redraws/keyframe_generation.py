@@ -1,18 +1,26 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import chart_line, closed_outline, desktop_monitor, rule
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A plus badge marks the large diamond where a playhead meets a video timeline track."
+DESCRIPTION = "A strip of film lies flat with sprocket holes along both edges, one frame raised as a generated keyframe."
 
 
 def draw(s):
-    point = desktop_monitor(s, 123, 76)
-    for z in (48, 65):
-        closed_outline(s, point, rounded(14, z, 95, 13, 1), DETAIL)
-    for x in (24, 40, 55, 71, 87, 102):
-        chart_line(s, point, [(x, 81), (x, 87)], DETAIL)
-    chart_line(s, point, [(62, 36), (62, 85)], EDGE)
-    rule(s, point, 16, 55, 91, EDGE)
-    diamond = [(62, 70), (77, 55), (62, 40), (47, 55)]
-    s.face([point(x, z) for x, z in diamond], BOLD)
-    badge(s, "plus", *point(112, 38), 14)
+    W, D = 220, 56
+    g = G(0, D, 0)
+    slab(s, g, [(0, 0), (W, 0), (W, D), (0, D)], 1.2)
+    for k in range(22):
+        for v in (3, D - 7):
+            rect(s, g, 4 + k*10, v, 5, 4, 1, DETAIL)
+    for i in range(5):
+        u = 8 + i*42
+        if i == 2:
+            rect(s, g, u, 12, 36, 32, 1, GUIDE, dashed=True)
+            continue
+        rect(s, g, u, 12, 36, 32, 1, DETAIL)
+        photo(s, g, u + 3, 15, 30, 26, GUIDE, frame=False)
+    k = G(8 + 2*42 - 4, D - 8, 22)
+    s.box(8 + 2*42 - 4, 4, 18, 44, 40, 2.5, 2, BOLD)
+    kt = G(8 + 2*42 - 4, 44, 20.5)
+    photo(s, kt, 4, 4, 36, 32, EDGE)
+    sparkle(s, kt, 36, 34, 6, BOLD)
+    for u in (8 + 2*42, 8 + 2*42 + 36):
+        s.line([(u, 44, 1.4), (u, 44, 17)], GUIDE, dashed=True)

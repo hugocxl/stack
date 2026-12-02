@@ -1,15 +1,23 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, photo_print
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A landscape print has three differently textured palette swatches in a row along its lower edge."
+DESCRIPTION = "Three paint pots stand in front of a framed landscape canvas, the middle pot filled with the picture's key colour."
 
 
 def draw(s):
-    p = photo_print(s, footer=29)
-    for i, offsets in enumerate(((), (5, 11), (4, 8, 12))):
-        x = 17 + 28*i
-        closed_outline(s, p, rounded(x, 7, 20, 15, 2), EDGE)
-        for shift in offsets:
-            chart_line(s, p, [(x + shift, 11), (x + shift + 4, 18)], EDGE)
-        if i == 2:
-            chart_line(s, p, [(x + 4, 16), (x + 16, 13)], EDGE)
+    for x in (14, 96):
+        s.box(x, -14, 0, 10, 20, 4, 2)
+    f = F(0, 0, 4)
+    slab(s, f, squircle(120, 84, 3), 6)
+    rect(s, f, 7, 7, 106, 70, 1.5, DETAIL)
+    photo(s, f, 10, 10, 100, 64, EDGE, frame=False)
+    for i, x in enumerate((24, 60, 96)):
+        ink = BOLD if i == 1 else EDGE
+        turned(s, [(13, 0), (14, 2), (14, 22), (13, 24)], x, 40, 0, ink, steps=2)
+        s.ellipse(x, 40, 24, 11, 11, DETAIL)
+        hatch = {0: 3, 1: 0, 2: 5}[i]
+        top = G(x, 40, 24)
+        if hatch:
+            for k in range(-2, 3):
+                path(s, top, [(k*hatch - 6, -6), (k*hatch + 6, 6)], GUIDE)
+        else:
+            circle(s, top, 0, 0, 6, BOLD)

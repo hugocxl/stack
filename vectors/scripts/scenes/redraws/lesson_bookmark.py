@@ -1,14 +1,15 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import book, cover_cap, flat
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A single notched ribbon hangs from the pages of a closed lesson book."
+DESCRIPTION = "A closed lesson book lies flat with a notched ribbon bookmark hanging out over its front edge."
 
 
 def draw(s):
-    cover = book(s, w=69, h=68, depth=14)
-    cover_cap(cover, 39, 44, 35)
-    cover.rules(22, 24, [32], ink=EDGE)
-    ribbon = flat(s, 0, 70, 8)
-    rib = [ribbon.point(x, v) for x, v in ((40, 3), (50, 3), (52, -20), (46, -14), (41, -20))]
-    s.face(rib, BOLD)
-    s.line([ribbon.point(45, 2), ribbon.point(46, -12)])
+    cover = book_closed(s, 0, 0, 0, 120, 150, 16)
+    rect(s, cover, 20, 90, 84, 40, 3, DETAIL)
+    loop(s, cover, [(42, 116), (62, 124), (82, 116), (62, 108)], EDGE)
+    path(s, cover, [(50, 112), (50, 104), (74, 104), (74, 112)], DETAIL)
+    lines(s, cover, 30, 70, [64, 50], 8)
+    x = 86
+    s.face([(x, 150, 14.2), (x + 10, 150, 14.2), (x + 10, 151, 13), (x, 151, 13)], BOLD)
+    ribbon = F(x, 151.2, 0)
+    slab(s, ribbon, [(0, -24), (5, -18), (10, -24), (10, 13), (0, 13)], .6, BOLD)

@@ -1,15 +1,17 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w5 import panel, rect
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A segmented quota meter stops just short of a heavy capacity line."
+DESCRIPTION = "A mechanical threshold dial on a base plate is turned to its set limit, a bold stop marking the end of the scale."
 
 
 def draw(s):
-    face = lambda x, z: (x, -.27 * z, z)
-    panel(s, rounded(0, 0, 84, 39, 5), face, 14)
-    rect(s, face, 8, 11, 58, 15, 2, DETAIL)
-    for x in (12, 21, 30, 39, 48):
-        rect(s, face, x, 14, 6, 9, .9, EDGE)
-    s.line([face(63, 7), face(63, 30)], BOLD)
-    for x in (12, 30, 48):
-        s.line([face(x, 7), face(x, 9)], DETAIL)
+    g = dial(s, 0, 0, 0, 34, 14, pointer=-90, ticks=12)
+    a = radians(200 - 220*.8)
+    s.box(46*cos(a) - 3, 46*sin(a) - 3, 5, 6, 6, 10, 1.5, BOLD)
+    top = G(0, 0, 19)
+    for k in range(16):
+        b = radians(k*22.5)
+        path(s, G(0, 0, 0), [], DETAIL) if False else None
+    for b in range(-45, 136, 15):
+        s.line([(34*cos(radians(b)), 34*sin(radians(b)), 7), (34*cos(radians(b)), 34*sin(radians(b)), 16)], DETAIL)
+    s.box(-3, -30, 19, 6, 26, 3, 1.5, BOLD)
+    path(s, g, arc(0, 0, 40, 200, 200 - 220*.8, 20), DETAIL)

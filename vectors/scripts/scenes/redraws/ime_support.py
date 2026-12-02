@@ -1,29 +1,17 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import glyph
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A text input underlines Japanese composition marks above an attached list of candidates."
+DESCRIPTION = "A slim candidate strip stands behind a keyboard, one of its composed characters picked out above the keys."
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.29, .96), back=(0, -.96, -.29))
-    face.plate(rounded(0, 0, 92, 72, 5), 9)
-    face.rect(7, 49, 78, 16, 3, EDGE)
-    # Isolated kana strokes illustrate composition without spelling a word.
-    face.stroke([(15, 59), (17, 56)])
-    face.stroke([(23, 61), (22, 55), (18, 53)], EDGE)
-    face.stroke([(30, 61), (29, 58)])
-    face.stroke([(35, 61), (38, 58), (36, 55), (31, 53)], EDGE)
-    face.rules(13, 51, [27], ink=BOLD)
-    face.stroke([(44, 53), (44, 62)], BOLD)
-    face.stroke([(10, 49), (10, 9), (70, 9), (70, 49)], EDGE)
-    face.stroke([(10, 36), (70, 36)])
-    face.stroke([(10, 23), (70, 23)])
-    face.stroke([(16, 45), (25, 45), (25, 39), (16, 39), (16, 45)], EDGE)
-    face.stroke([(16, 42), (25, 42)], EDGE)
-    face.stroke([(16, 32), (25, 32), (23, 29), (18, 26)], EDGE)
-    face.stroke([(16, 17), (25, 17)], EDGE)
-    face.stroke([(20, 20), (20, 13), (24, 13)], EDGE)
-    for v, width in ((42, 22), (29, 15), (16, 19)):
-        face.rules(31, v, [width], ink=DETAIL)
-    glyph(s, "check", *face.point(61, 42), 6, BOLD)
+    f = lean(6, 0, 0, 10)
+    s.box(10, -14, 0, 150, 14, 4, 2)
+    slab(s, f, squircle(150, 34, 4), 4)
+    for i in range(4):
+        u = 8 + i*35
+        ink = BOLD if i == 1 else DETAIL
+        rect(s, f, u, 7, 30, 20, 2, ink)
+        path(s, f, [(u + 8, 21), (u + 22, 21)], ink)
+        path(s, f, [(u + 15, 24), (u + 15, 11), (u + 10, 14)], ink)
+        path(s, f, [(u + 9, 17), (u + 22, 13)], ink)
+    keyboard(s, 0, 12, 0, 12, 4, 11, 2.4, bold=((5, 3),), wide={(3, 3): 5})

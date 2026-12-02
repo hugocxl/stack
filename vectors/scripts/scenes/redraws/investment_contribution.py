@@ -1,15 +1,20 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import currency_mark, panel, printed_stroke
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "An investment account card shows a rising chart and an attached plus badge."
+DESCRIPTION = "A coin drops toward the slot of a glass savings jar that is already partly filled with stacked coins."
 
 
 def draw(s):
-    face = lambda x, z: (x, -.38 * z, z)
-    panel(s, rounded(0, 0, 59, 57, 4), face, 8)
-    currency_mark(s, face, 13, 44, 6)
-    printed_stroke(s, face, [(25, 44), (49, 44)], DETAIL)
-    printed_stroke(s, face, [(10, 33), (10, 10), (50, 10)], DETAIL)
-    printed_stroke(s, face, [(14, 15), (25, 23), (34, 20), (49, 34)], EDGE)
-    badge(s, "plus", *face(58, 21), 10.5)
+    r, h = 40, 90
+    turned(s, [(r - 4, 0), (r, 4), (r, h - 14), (r*.8, h - 4), (r*.8, h)], 0, 0, 0, steps=3)
+    for (x, y, n) in ((-14, -10, 5), (12, -16, 7), (-4, 14, 4), (18, 8, 6)):
+        for k in range(n):
+            s.disk(x, y, 4 + k*4, 10, 10, 4)
+    s.disk(0, 0, h, r*.8 + 2, r*.8 + 2, 6)
+    top = G(0, 0, h + 6)
+    rect(s, top, -14, -2.5, 28, 5, 2.5, EDGE)
+    s.line([(r*cos(radians(45)), r*sin(radians(45)), 10), (r*cos(radians(45)), r*sin(radians(45)), h - 18)], GUIDE)
+    c = F(-15, 0, h + 26)
+    slab(s, c, oval(15, 15, 15, 15, count=48)[:-1], 4, BOLD)
+    circle(s, c, 15, 15, 11, DETAIL)
+    path(s, c, [(15, 7), (15, 23)], BOLD)
+    path(s, c, [(7, 15), (23, 15)], BOLD)

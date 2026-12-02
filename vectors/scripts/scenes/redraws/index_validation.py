@@ -1,9 +1,8 @@
-from scenes.redraws._kit import badge
-from scenes.redraws._w1 import index_cards
+from scenes.redraws._s4 import *
 
-DESCRIPTION = "A check badge overlaps one corner of a stack of tabbed index cards."
+DESCRIPTION = "A desk card file holds a complete run of staggered index cards, with a check badge in front."
 
 
 def draw(s):
-    index_cards(s)
-    badge(s, "check", 40, 0, 23, 14)
+    card_file(s, 0, 0, 0, 80, 110, 7)
+    badge(s, "check", 88, 112, 14, 14)

@@ -1,15 +1,10 @@
-from math import cos, exp, radians, sin
+from scenes.redraws._s4 import *
 
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._sf import chart_board, dot, smooth
-
-DESCRIPTION = "On a standing chart two response lines cross between their end markers."
+DESCRIPTION = "A bench oscilloscope shows two response traces crossing on its graticule, one drawn bold."
 
 
 def draw(s):
-    f = chart_board(s)
-    for a, b in (((18, 20), (96, 58)), ((18, 58), (96, 22))):
-        s.line([f(*a), f(*b)], BOLD)
-        dot(s, f, *a, 3)
-        dot(s, f, *b, 3)
+    scr = scope(s, 0, 0, 130, 70, 84)
+    path(s, scr, smooth([(4, 10), (24, 18), (44, 30), (62, 48), (70, 54)], 4), BOLD)
+    path(s, scr, smooth([(4, 46), (24, 40), (44, 32), (62, 22), (70, 18)], 4), EDGE)
+    circle(s, scr, 40, 31, 2.6, EDGE)
