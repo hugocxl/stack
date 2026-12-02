@@ -1,15 +1,20 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import audio_deck, chart_marker, closed_outline, recorder_trace, rule
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A check badge is attached to a desktop recorder displaying a saved waveform beside its playback controls."
+DESCRIPTION = 'A desktop voice recorder shows a saved waveform in its window beside a microphone grille, its round record key raised and ready.'
 
 
 def draw(s):
-    point = audio_deck(s)
-    closed_outline(s, point, rounded(14, 15, 77, 33, 3), EDGE)
-    recorder_trace(s, point, 20, 31, 4.9,
-                   (0, 3, -4, 9, -10, 4, -2, 7, -8, 4, -5, 8, -3, 0))
-    chart_marker(s, point, 111, 36, 7, EDGE)
-    rule(s, point, 103, 20, 15, EDGE)
-    badge(s, "check", *point(132, 57), 14)
+    b = slab(s, 0, 0, 0, 120, 66, 14, 7)
+    b.front.slots(14, 4, 14, 6, 3.4)
+    t = b.top
+    t.well(8, 30, 64, 28, 2.5)
+    bars(t, 14, 44, [3, 6, 11, 8, 15, 19, 12, 7, 14, 18, 10, 5, 9, 13, 6, 3], 1.4, 2.2)
+    t.line([(46, 33), (46, 55)], EDGE)
+    t.dots(84, 36, 6, 6, 4.4, .9)
+    for i in range(3):
+        t.key(8 + i*15, 8, 11, 11, 1.8, 2.4)
+    t.glyph("pause", 13.5, 13.5, 3.2, DETAIL)
+    t.glyph("play", 28.5, 13.5, 3.2, DETAIL)
+    t.glyph("back", 43.5, 13.5, 3.2, DETAIL)
+    rb = t.raised(circ(95, 15, 8), 3, BOLD)
+    rb.circle(95, 15, 4, BOLD)

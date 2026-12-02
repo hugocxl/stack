@@ -1,9 +1,27 @@
+from scenes.redraws._s5 import *  # noqa: F401,F403
 from geometry import DETAIL, EDGE
 from scenes.redraws._kit import badge
 
-DESCRIPTION = "A gabled model home with a front door and picture window carries a clock badge near its roof."
+DESCRIPTION = 'A gabled model home with a front door and picture window has a visit sign on a post in its front yard showing a clock face.'
 
 
+def draw(s):
+    from scenes.redraws._sf import house
+    slab(s, -16, -14, 0, 112, 96, 2, 4)
+    w = house(s, 0, 0, 2, 70, 52, 36, 26)
+    f = front(s, 0, 52, 2)
+    f.rect(10, 0, 14, 26, 0, EDGE)
+    f.circle(21, 13, 1, DETAIL)
+    f.rect(32, 10, 28, 16, 0, EDGE)
+    f.line([(46, 10), (46, 26)], DETAIL)
+    sd = side(s, 70, 52, 2)
+    sd.rect(14, 12, 12, 12, 0, DETAIL)
+    sd.rect(32, 12, 12, 12, 0, DETAIL)
+    sg = signpost(s, 76, 76, 2, 26, 22, 34)
+    clock_face(sg, 13, 11, 7, EDGE, BOLD)
+
+
+# Shared with other figures.
 def gabled_home(s, x=0, y=0, z=0, scale=1, *, entry_visible=True):
     """Draw a compact gabled home with a visible side window and eaves."""
     def p(u, v, h):
@@ -28,8 +46,3 @@ def gabled_home(s, x=0, y=0, z=0, scale=1, *, entry_visible=True):
     s.face([p(-25, -21, 29), p(-25, 0, 51), p(25, 0, 51), p(25, -21, 29)], EDGE)
     s.face([p(-25, 0, 51), p(-25, 21, 29), p(25, 21, 29), p(25, 0, 51)], EDGE)
     line([(-25, 21, 29), (25, 21, 29), (25, 21, 27), (-25, 21, 27), (-25, 21, 29)], EDGE)
-
-
-def draw(s):
-    gabled_home(s)
-    badge(s, "clock", 26, -14, 46, 12)

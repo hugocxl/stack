@@ -1,23 +1,18 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import open_book
-from scenes.redraws.evening_routine import printed_glyph
-from scenes.redraws.hydration_history import date_mark
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An open mood journal records a dated check-in with a heart in a thought bubble and a rating slider."
+DESCRIPTION = 'An open mood journal records a check-in with a heart in a thought bubble and a rating slider, a pen resting across it.'
 
 
 def draw(s):
-    left, right = open_book(s)
-    date_mark(left, 12, 12, 1.15)
-    left.rows(29, 13, (21,))
-    left.outline([(15, 38), (16, 34), (19, 31), (24, 30), (28, 26), (34, 25),
-                  (40, 27), (43, 31), (48, 32), (51, 36), (51, 41),
-                  (48, 45), (43, 46), (38, 50), (32, 50), (27, 47),
-                  (21, 47), (17, 44)], EDGE)
-    left.oval(21, 53, 2.7, 2.7, EDGE)
-    left.oval(16, 59, 1.7, 1.7, DETAIL)
-    printed_glyph(left, "heart", 33, 37, 12, BOLD, down=True)
-    right.rows(73, 14, (33, 25), step=7, ink=EDGE)
-    right.rows(73, 32, (37, 33, 37, 25), step=7, ink=DETAIL)
-    right.frame(73, 59, 38, 6, 2)
-    right.oval(102, 62, 3, 3, EDGE)
+    l, r = open_book(s, 0, 0, 0, 62, 84)
+    l.rect(6, 66, 22, 12, 1.5, DETAIL)
+    l.rules(6, 54, [50, 44, 50, 36, 46, 30], 7)
+    r.loop(bubble_outline(44, 30, left=True, tail=6), EDGE) if False else None
+    b = r.at(8, 42)
+    b.loop(bubble_outline(44, 30, left=True, tail=6), EDGE)
+    b.glyph("heart", 22, 15, 9, BOLD)
+    r.line([(8, 22), (54, 22)], DETAIL)
+    for k in range(5):
+        r.line([(8 + k*11.5, 20), (8 + k*11.5, 24)], DETAIL)
+    r.circle(42.5, 22, 3.4, BOLD)
+    s.tube([(30, 100, 9), (70, 64, 12)], 2.2)

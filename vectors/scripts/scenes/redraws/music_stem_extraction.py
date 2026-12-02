@@ -1,21 +1,23 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, desktop_monitor, recorder_trace, rule
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A source waveform on a desktop mixer forks into three tracks with distinct waveforms."
+DESCRIPTION = 'A three-channel mixer splits one incoming cable into separate stems, each strip with its own meter, knobs and a fader set at a different level.'
 
 
 def draw(s):
-    point = desktop_monitor(s, 124, 96)
-    recorder_trace(s, point, 13, 68, 3,
-                   (0, 6, -8, 15, -11, 9, -14, 6, -5, 0))
-    rule(s, point, 42, 68, 10, EDGE)
-    chart_line(s, point, [(52, 43), (52, 93)], BOLD)
-    tracks = (
-        (93, (0, 4, -4, 0, 4, -4, 0, 4, -4, 0, 4, -4, 0)),
-        (68, (0, 0, 6, -6, 0, 0, 0, 0, 6, -6, 0, 0, 0)),
-        (43, (0, 1, 3, 4, 3, 1, -2, -4, -4, -2, -1, 0, 0)),
-    )
-    for z, samples in tracks:
-        rule(s, point, 52, z, 10, BOLD)
-        closed_outline(s, point, rounded(62, z - 8, 52, 16, 2), DETAIL)
-        recorder_trace(s, point, 66, z, 3.6, samples, EDGE)
+    b = slab(s, 0, 0, 0, 120, 110, 10, 5)
+    a = radians(12)
+    t = F(s, (0, 110, 10), (1, 0, 0), (0, -cos(a), sin(a)))
+    t.plate(rr(120, 110, 5), 3)
+    for i in range(3):
+        x = 18 + i*34
+        ink = BOLD if i == 1 else EDGE
+        for j in range(3):
+            t.at(x + 10, 92 - j*12).raised(circ(0, 0, 4), 2.4).line([(0, 0), (0, 3)], DETAIL)
+        t.rect(x - 4, 10, 6, 52, 2, DETAIL)
+        for k in range(7):
+            t.line([(x + 6, 14 + k*7), (x + 10, 14 + k*7)], GUIDE)
+        lv = (26, 44, 18)[i]
+        t.raised(rr(14, 6, 1.5, x - 8, lv), 3, ink)
+        for k in range(6):
+            t.rect(x + 16, 14 + k*7, 4, 5, .8, ink if k < (3, 5, 2)[i] else GUIDE)
+    s.tube([(30, 0, 6), (30, -24, 6)], 2.4)

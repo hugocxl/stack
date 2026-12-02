@@ -1,23 +1,24 @@
-from geometry import EDGE
-from scenes.redraws._w4 import photo_print
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A bordered photographic print shows a ring sculpture on a museum plinth."
+DESCRIPTION = "A copy stand's camera looks straight down at a ring sculpture print laid on its baseboard between two lamps."
 
 
 def draw(s):
-    print_ = photo_print(s, 96, 88, angle=15, image=False)
-    print_.frame(7, 7, 82, 64, 2, EDGE)
-    print_.outline([(29, 51), (56, 51), (67, 56), (67, 62), (37, 62), (29, 57)], EDGE)
-    print_.line([(29, 51), (37, 56), (67, 56)], EDGE)
-    print_.line([(37, 56), (37, 62)], EDGE)
-    sculpture = [
-        (35, 49), (29, 42), (27, 34), (28, 26), (33, 19), (40, 15),
-        (48, 14), (57, 17), (64, 23), (68, 31), (67, 39), (64, 46),
-        (58, 51), (50, 54), (42, 53),
-    ]
-    opening = [(40, 43), (36, 38), (36, 31), (39, 25), (45, 22), (52, 22),
-               (58, 26), (61, 32), (59, 39), (55, 44), (48, 46)]
-    s.face([print_.at(*p) for p in sculpture], EDGE,
-           openings=([print_.at(*p) for p in opening],))
-    print_.line([(36, 43), (32, 36), (33, 29), (38, 22), (46, 19),
-                 (54, 19), (60, 22)])
+    b = slab(s, 0, 0, 0, 120, 96, 5, 3)
+    p = b.top.at(26, 20, 0)
+    pr = p.raised(rr(64, 54, 1), .8)
+    pr.rect(5, 5, 54, 44, 1, DETAIL)
+    pr.circle(32, 30, 10, BOLD)
+    pr.circle(32, 30, 6.4, BOLD)
+    pr.rect(22, 9, 20, 9, 0, EDGE)
+    block(s, 52, 4, 5, 14, 12, 104)
+    b.top.rect(48, 80, 22, 16, 1, GUIDE)
+    arm = block(s, 46, 16, 84, 26, 30, 10)
+    cam = block(s, 44, 32, 66, 30, 22, 18, EDGE)
+    cam.front.circle(8, 9, 3, DETAIL)
+    cam.front.rect(18, 12, 8, 4, 1, DETAIL)
+    s.disk(59, 43, 56, 9, 9, 10)
+    s.ellipse(59, 43, 56, 6, 6, DETAIL)
+    for x in (8, 112):
+        post(s, x, 10, 5, 60, 1.4)
+        s.disk(x, 10, 62, 8, 8, 8)

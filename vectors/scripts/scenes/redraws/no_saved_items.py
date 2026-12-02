@@ -1,10 +1,15 @@
-from geometry import BOLD
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A single dashed bookmark outline stands on end with a deep V-notch in its lower edge."
+DESCRIPTION = 'Two bookends stand on an empty wall shelf, holding only the dashed outline of a bookmark between them.'
 
 
 def draw(s):
-    ribbon = Surface(s, (0, 0, 0), rise=(-.25, .97), across=(.90, -.37))
-    outline = [(0, 0), (0, 48), (2, 50), (29, 50), (31, 48), (31, 0), (15.5, 13)]
-    ribbon.stroke(outline, BOLD, closed=True, dashed=True)
+    b = block(s, 0, 0, 0, 150, 42, 6)
+    b.front.line([(4, 3), (146, 3)], GUIDE)
+    for x in (34, 118):
+        block(s, x - 22 if x < 60 else x, 6, 6, 22, 30, 2)
+        sd = side(s, x, 36, 8)
+        sd.plate(rr(30, 50, 2), 2.4)
+        sd.rect(4, 4, 22, 42, 1.5, GUIDE)
+    d = front(s, 62, 24, 8)
+    d.loop([(0, 0), (0, 52), (26, 52), (26, 0), (13, 14)], BOLD, dashed=True)

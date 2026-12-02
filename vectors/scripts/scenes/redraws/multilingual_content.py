@@ -1,19 +1,24 @@
-from geometry import BOLD
-from scenes.redraws._sf import BACK, plate, screen, squircle
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "Two thick cards overlap, one printed with a Latin A and the other with a Chinese character."
+DESCRIPTION = 'Two thick letter tiles stand forward on a wooden tile rack, one carved with a Latin A and the other with a Chinese character.'
 
 
 def draw(s):
-    at = screen()
-    back = lambda u, v: at(u + 6, v + 8)
-    plate(s, back, squircle(66, 66, 14), 7, BACK)
-    k = lambda u, v: back(u + 40, v + 40)
-    # 文: a dot, a long bar, and two crossing sweeps.
-    for stroke in ([(0, 16), (0, 11)], [(-14, 8), (14, 8)], [(-9, 4), (-2, -6), (12, -16)], [(9, 4), (2, -6), (-12, -16)]):
-        s.line([k(u, v) for u, v in stroke], BOLD)
-    front = lambda u, v: at(u - 62, v - 40)
-    plate(s, front, squircle(66, 66, 14), 7, BACK)
-    a = lambda u, v: front(u + 33, v + 33)
-    s.line([a(-14, -16), a(0, 18), a(14, -16)], BOLD)
-    s.line([a(-8, -4), a(8, -4)], BOLD)
+    r = block(s, 0, 0, 0, 160, 30, 10)
+    r.front.line([(4, 7), (156, 7)], GUIDE)
+    F(s, (2, 2, 10), (1, 0, 0), (0, -.25, 1)).plate(rr(156, 8, 1), 4)
+    for x in (8, 128):
+        t = lean(s, x, 16, 10, 14)
+        t.plate(rr(24, 26, 3), 5)
+        t.circle(12, 13, 1.4, GUIDE)
+    t = lean(s, 36, 20, 10, 14)
+    t.plate(rr(40, 44, 4), 7, BOLD)
+    t.line([(9, 7), (20, 37), (31, 7)], BOLD)
+    t.line([(13.5, 19), (26.5, 19)], BOLD)
+    t = lean(s, 84, 20, 10, 14)
+    t.plate(rr(40, 44, 4), 7, BOLD)
+    t.line([(8, 31), (32, 31)], BOLD)
+    t.line([(20, 39), (20, 6)], BOLD)
+    t.line([(20, 31), (9, 12)], BOLD)
+    t.line([(20, 31), (31, 12)], BOLD)
+    t.line([(12, 22), (28, 22)], BOLD)

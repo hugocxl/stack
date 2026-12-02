@@ -1,24 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_marker, closed_outline, face_arrow, rule, upright_face
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A meeting invitation has a calendar header and a rightward arrow joining two room doors."
+DESCRIPTION = 'A corridor wall has two meeting-room doors, and a bold floor arrow leads from the closed one to the other, which stands open.'
 
 
 def draw(s):
-    def point(x, z):
-        return .69*x, -.31*x - .46*z, .86*z
-
-    upright_face(s, point, rounded(0, 0, 114, 77, 6), 7)
-    closed_outline(s, point, rounded(12, 49, 22, 20, 2), EDGE)
-    rule(s, point, 12, 62, 22, EDGE)
-    for x in (17, 28):
-        s.line([point(x, 66), point(x, 72)], EDGE)
-    rule(s, point, 43, 63, 47, EDGE)
-    rule(s, point, 43, 54, 31, DETAIL)
-    rule(s, point, 11, 44, 92, DETAIL)
-
-    for x, ink in ((16, DETAIL), (77, EDGE)):
-        closed_outline(s, point, [(x, 9), (x, 35), (x + 21, 35), (x + 21, 9)], ink)
-        closed_outline(s, point, [(x + 4, 9), (x + 4, 31), (x + 17, 31), (x + 17, 9)], ink)
-        chart_marker(s, point, x + 13.5, 18, 1.1, ink)
-    face_arrow(s, point, [(44, 22), (69, 22)], BOLD, head=7)
+    w = block(s, 0, 0, 0, 170, 8, 84)
+    f = w.front
+    for x in (14, 104):
+        f.rect(x, 0, 40, 66, 0, EDGE)
+        f.rect(x + 8, 70, 24, 8, 1.5, DETAIL)
+    f.circle(48, 33, 1.6, DETAIL)
+    f.rect(18, 4, 32, 58, 0, GUIDE)
+    f.face([(104, 0), (144, 0), (144, 66), (104, 66)])
+    f.line([(104, 0), (104, 66), (144, 66), (144, 0)], BOLD)
+    lf = F(s, (104, 44, 0), (0, -1, 0), (0, 0, 1))
+    lf.plate(rr(36, 66, .5), 2.4, EDGE)
+    lf.circle(31, 33, 1.6, DETAIL)
+    from scenes.redraws._kit import arrow
+    arrow(s, [(34, 26, 0), (70, 26, 0), (118, 26, 0)], BOLD, 7)

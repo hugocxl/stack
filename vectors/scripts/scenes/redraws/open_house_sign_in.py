@@ -1,15 +1,21 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w2 import chart_line, open_volume, rule
-from scenes.redraws.homebuyer_closing_packet import house_emblem, signature
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An open guest register pairs a house pictogram with a ruled list for visitor signatures."
+DESCRIPTION = 'A guest book lies open on a sign-in lectern, a house emblem on its left page and a ruled list of signatures on the right, its pen on a chain.'
 
 
 def draw(s):
-    left, right = open_volume(s)
-    house_emblem(s, left, 26, 41, 16)
-    rule(s, left, 15, 21, 23, DETAIL)
-    for z in (54, 40, 26, 12):
-        rule(s, right, 5, z, 45, EDGE)
-    chart_line(s, right, [(19, 12), (19, 54)], DETAIL)
-    signature(s, right, 23, 40, 22)
+    slab(s, 10, 14, 0, 50, 40, 4, 4)
+    post(s, 35, 34, 4, 70, 3)
+    a = radians(20)
+    top_ = F(s, (0, 74, 72), (1, 0, 0), (0, -cos(a), sin(a)))
+    top_.plate(rr(70, 60, 3), 4)
+    b = top_.at(4, 6, 0)
+    b.raised(rr(62, 48, 1), 2)
+    pg = b.at(0, 0, 2)
+    pg.line([(31, 0), (31, 48)], DETAIL)
+    pg.rect(6, 22, 18, 18, 1, DETAIL)
+    house_mark(pg, 9, 25, 12, BOLD)
+    for k in range(6):
+        pg.line([(36, 42 - k*7), (58, 42 - k*7)], DETAIL)
+    pg.line([(36, 42), (39, 45), (42, 41), (46, 44), (50, 42)], EDGE)
+    s.tube([b.p(50, 10, 3), b.p(66, 0, 3)], 1.3, BOLD)

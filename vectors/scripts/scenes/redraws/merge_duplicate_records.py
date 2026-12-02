@@ -1,23 +1,19 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w4 import front_surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "Two overlapping contact cards with matching avatar marks feed into one converging arrow."
+DESCRIPTION = 'Two matching contact cards lie squared up on a desk, clamped together by one binder clip.'
 
 
 def draw(s):
-    angle = -24
-    for u, v, depth in ((0, 33, 0), (12, 0, 5)):
-        card = front_surface(s, angle=angle, y=depth, z=5)
-        card.slab(rounded(u, v, 61, 39, 4), 5)
-        card.frame(u + 7, v + 8, 20, 23, 2, EDGE)
-        card.oval(u + 17, v + 23, 3.6, 3.6, EDGE)
-        card.line([(u + 11, v + 12), (u + 13, v + 15),
-                   (u + 21, v + 15), (u + 23, v + 12)], EDGE)
-        card.rows(u + 34, v + 24, (16, 12), step=-8)
-
-    merge = front_surface(s, angle=angle, y=5, z=5)
-    rear_card = front_surface(s, angle=angle, z=5)
-    s.line([rear_card.at(61, 53), rear_card.at(76, 53), merge.at(89, 36)], EDGE)
-    arrow(s, [merge.at(u, v) for u, v in ((73, 17), (83, 17), (89, 36), (110, 36))],
-          EDGE, head=10)
+    for k, dx in ((1, 10), (0, 0)):
+        c = top(s, dx, 70 + dx*.8, k*2.2)
+        c.raised(rr(104, 62, 4), 2.2, EDGE)
+    c = top(s, 0, 70, 4.4)
+    c.rect(8, 22, 26, 30, 3, DETAIL)
+    avatar(c, 21, 28, 20, EDGE)
+    c.rules(42, 46, [44, 32, 38], 7)
+    c.line([(8, 10), (96, 10)], GUIDE)
+    b = block(s, 42, 4, 0, 26, 8, 7, BOLD)
+    b.top.line([(2, 4), (24, 4)], DETAIL)
+    for x in (46, 64):
+        s.tube([(x, 6, 7), (x, 2, 12), (x, -10, 16), (x, -14, 12)], .9, BOLD)
+    s.tube([(46, -14, 12), (64, -14, 12)], .9, BOLD)

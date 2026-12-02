@@ -1,17 +1,26 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import avatar_mark, clipboard, rect
-from scenes.redraws.notifications_grouped import bell_badge
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A task clipboard shows a checkbox and an assignee row beside a bell badge."
+DESCRIPTION = 'A team kanban board stands on its feet with sticky-note tasks in three columns, a new note with an assignee portrait just pinned at the top.'
 
 
 def draw(s):
-    face = clipboard(s, 65, 57)
-    rect(s, face, 10, 31, 10, 10, 1.5, EDGE)
-    s.line([face(25, 37), face(48, 37)], EDGE)
-    s.line([face(25, 31), face(43, 31)], DETAIL)
-    s.line([face(10, 24), face(52, 24)], DETAIL)
-    avatar_mark(s, face, 17, 14, .82)
-    s.line([face(28, 16), face(48, 16)], EDGE)
-    s.line([face(28, 11), face(43, 11)], DETAIL)
-    bell_badge(s, face(62, 41), 12.7)
+    for x in (10, 130):
+        slab(s, x - 10, -12, 0, 20, 24, 3, 3)
+        post(s, x, 0, 3, 30, 1.8)
+    f = front(s, 0, 2, 30)
+    f.plate(rr(140, 88, 3), 4)
+    f.rect(4, 4, 132, 80, 2, DETAIL)
+    for x in (48, 92):
+        f.line([(x, 8), (x, 80)], DETAIL)
+    for c, n in ((0, 3), (1, 2), (2, 1)):
+        for k in range(n):
+            g = f.at(10 + c*44, 54 - k*20)
+            g.raised(rr(26, 16, 1), .8)
+            g.at(0, 0, .8).rules(4, 11, [16, 10], 4.5)
+    g = f.at(56, 56)
+    g.raised(rr(28, 22, 1), 1.4, BOLD)
+    gg = g.at(0, 0, 1.4)
+    avatar(gg, 8, 5, 10, EDGE)
+    gg.rules(14, 15, [10, 7], 4.5)
+    s.disk(70, 26, 78, 2.4, 2.4, 2.4, BOLD) if False else None
+    gg.circle(14, 20, 1.6, BOLD)

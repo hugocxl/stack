@@ -1,18 +1,22 @@
-from geometry import EDGE
-from scenes.redraws._w3 import browser_window
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A file picker shows a single dashed file silhouette inside an otherwise empty list beside an inset search field."
+DESCRIPTION = 'A filing-cabinet drawer stands pulled open with its hanging rails bare, only a dashed folder outline inside it.'
 
 
 def draw(s):
-    picker = browser_window(s, 105, 78)
-    picker.stroke([(0, 49), (105, 49)], EDGE)
-    picker.rect(8, 53, 14, 6, 1)
-    picker.rect(67, 52, 30, 8, 2)
-    picker.oval(73, 57, 2, 2)
-    picker.stroke([(74.3, 55.6), (76, 54)])
-    picker.stroke([(0, 13), (105, 13)])
-    picker.rect(76, 4, 21, 5, 1)
-    ghost = [(39, 18), (65, 18), (65, 37), (58, 44), (39, 44)]
-    picker.stroke(ghost, EDGE, closed=True, dashed=True)
-    picker.stroke([(58, 44), (58, 37), (65, 37)], EDGE, dashed=True)
+    b = block(s, 0, 0, 0, 70, 70, 120)
+    f = b.front
+    for j in (0, 2):
+        f.rect(4, 4 + j*39, 62, 35, 1.5, EDGE)
+        f.rect(25, 28 + j*39, 20, 4, 1.4, DETAIL)
+        f.rect(27, 18 + j*39, 16, 6, 1, GUIDE)
+    f.face([(4, 43), (66, 43), (66, 78), (4, 78)])
+    close = tray(s, 5, 40, 45, 60, 76, 30)
+    for x in (9, 61):
+        s.line([(x, 44, 72), (x, 112, 72)], DETAIL)
+    fd = front(s, 12, 80, 48)
+    fd.loop([(0, 0), (46, 0), (46, 22), (30, 22), (28, 26), (16, 26), (14, 22), (0, 22)], BOLD, dashed=True)
+    close()
+    ff = front(s, 5, 116, 45)
+    ff.rect(20, 18, 20, 4, 1.4, EDGE)
+    ff.rect(22, 8, 16, 6, 1, DETAIL)

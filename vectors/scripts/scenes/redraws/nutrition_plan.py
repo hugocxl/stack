@@ -1,16 +1,25 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws.editorial_calendar import desk_calendar
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A standing meal-plan calendar schedules meals with plate and cutlery emblems in its date grid."
+DESCRIPTION = 'A week of meal-prep containers sits in two rows, each with divided compartments of grains, greens and protein, one lid set aside.'
 
 
 def draw(s):
-    calendar = desk_calendar(s)
-    for u, v in ((18.5, 26.5), (64.5, 26.5), (41.5, 45.5),
-                 (87.5, 45.5), (64.5, 64.5)):
-        calendar.oval(u, v, 5.3, 5.3, EDGE)
-        calendar.oval(u, v, 2.9, 2.9, DETAIL)
-        for x in (u - 8, u + 8):
-            calendar.line([(x, v - 5), (x, v + 5)], EDGE)
-        calendar.line([(u - 9.5, v - 5), (u - 9.5, v - 1), (u - 6.5, v - 1),
-                       (u - 6.5, v - 5)], DETAIL)
+    for j, y in enumerate((0, 50)):
+        for i in range(3):
+            x = i*56
+            b = block(s, x, y, 0, 50, 44, 16)
+            if (i, j) == (2, 1):
+                continue
+            t = b.top
+            t.rect(3, 3, 44, 38, 2, DETAIL)
+            t.line([(26, 3), (26, 41)], DETAIL)
+            t.line([(26, 22), (47, 22)], DETAIL)
+            for k in range(5):
+                t.circle(8 + (k % 3)*7, 12 + (k // 3)*10, 2, GUIDE)
+            t.circle(36, 32, 5, GUIDE)
+            t.line([(30, 10), (42, 16)], GUIDE)
+    b = block(s, 112, 50, 0, 50, 44, 16, BOLD)
+    close = tray(s, 112, 50, 0, 50, 44, 16)
+    close()
+    l = top(s, 124, 116, 0)
+    l.raised(rr(50, 44, 4), 3)

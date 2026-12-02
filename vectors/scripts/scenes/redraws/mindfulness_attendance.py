@@ -1,10 +1,25 @@
+from scenes.redraws._s5 import *  # noqa: F401,F403
 from geometry import DETAIL, EDGE
 from scenes.redraws._kit import badge
 from scenes.redraws._w4 import front_surface
 
-DESCRIPTION = "A meditation class pass bears a lotus pictogram and an attendance check badge."
+DESCRIPTION = 'A round meditation cushion rests on its mat beside a small singing bowl, with an attendance check badge.'
 
 
+def draw(s):
+    from scenes.redraws._sf import turned
+    slab(s, -50, -40, 0, 116, 84, 2, 6)
+    turned(s, [(.5, 0), (30, 0), (36, 4), (38, 10), (35, 17), (28, 21), (.5, 22)], 0, 0, 2, EDGE, steps=4)
+    s.ellipse(0, 0, 13, 37, 37, DETAIL, -40, 140)
+    for a in range(0, 360, 30):
+        s.line([(14*cos(radians(a)), 14*sin(radians(a)), 22.6), (24*cos(radians(a)), 24*sin(radians(a)), 21)], GUIDE)
+    turned(s, [(.5, 0), (6, 0), (11, 3), (13, 9), (13.5, 10)], 42, 30, 2, EDGE, steps=3)
+    s.ellipse(42, 30, 12, 11.6, 11.6, DETAIL)
+    s.tube([(30, 44, 3), (50, 46, 3)], 1.4)
+    badge(s, "check", 26, 20, 46, 12)
+
+
+# Shared with other figures.
 def meditation_pass(s):
     """Use one thick, notched class pass for the two meditation states."""
     face = front_surface(s, angle=-31, z=5, lean=.45)
@@ -18,8 +33,3 @@ def meditation_pass(s):
     face.line([(32, 17), (41, 18), (48, 23), (51, 31), (43, 30), (38, 27)], EDGE)
     face.line([(23, 12), (41, 12)], DETAIL)
     return face
-
-
-def draw(s):
-    face = meditation_pass(s)
-    badge(s, "check", *face.at(74, 43), 12)

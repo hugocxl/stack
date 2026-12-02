@@ -1,18 +1,17 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w4 import front_surface, printed_glyph
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A sealed appointment envelope bears a crossed-out calendar pictogram on its front."
+DESCRIPTION = 'A single waiting-room chair stands empty, a sealed follow-up envelope left on its seat.'
 
 
 def draw(s):
-    envelope = front_surface(s, angle=-23, z=5, lean=.46)
-    envelope.slab(rounded(0, 0, 95, 58, 3), 5)
-    envelope.line([(1, 55), (32, 37)], EDGE)
-    envelope.line([(94, 55), (63, 37)], EDGE)
-    envelope.line([(2, 2), (28, 22)], DETAIL)
-    envelope.line([(93, 2), (67, 22)], DETAIL)
-    envelope.frame(32, 12, 31, 29, 3, EDGE)
-    envelope.line([(32, 32), (63, 32)], DETAIL)
-    for u in (38, 57):
-        envelope.line([(u, 39), (u, 45)], EDGE)
-    printed_glyph(envelope, "x", 47.5, 22, 10, BOLD)
+    for x, y in ((6, 6), (54, 6), (6, 50), (54, 50)):
+        post(s, x, y, 0, 40, 1.8)
+    seat = slab(s, 0, 0, 40, 60, 56, 6, 4)
+    back = lean(s, 0, 4, 46, 10)
+    back.plate(rr(60, 56, 6), 5)
+    back.rect(6, 6, 48, 44, 5, GUIDE)
+    e = seat.top.at(10, 10, 0)
+    et = e.raised(rr(40, 28, 1.2), 1.2, BOLD)
+    et.line([(0, 28), (20, 14), (40, 28)], BOLD)
+    et.rect(4, 4, 10, 8, 1, DETAIL)
+    et.line([(5, 5), (13, 11)], DETAIL)

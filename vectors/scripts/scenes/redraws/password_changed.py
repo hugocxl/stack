@@ -1,19 +1,16 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._kit import _strokes, badge
-from scenes.redraws._w5 import panel, rect
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A recessed password field with a lock and four masked characters carries a check badge."
+DESCRIPTION = 'A combination padlock has its four number wheels freshly reset, its shackle closed and a check badge beside it.'
 
 
 def draw(s):
-    def face(u, v):
-        return .83*u, -.17*u - .33*v, v
-
-    panel(s, rounded(0, 0, 78, 35, 5), face, 7)
-    rect(s, face, 6, 7, 65, 21, 3, EDGE)
-    for stroke in _strokes("lock", 8.5):
-        s.line([face(17 + u, 17 + v) for u, v in stroke], EDGE)
-    (dot,) = _strokes("dot", 7.6)
-    for x in (30, 39, 48, 57):
-        s.line([face(x + u, 17 + v) for u, v in dot], BOLD)
-    badge(s, "check", *face(74, 21), 12.5)
+    from scenes.redraws._sf import padlock
+    body = padlock(s, 0, 0, 0, 70, 54, 22, keyhole=False)
+    for i in range(4):
+        x = 10 + i*14
+        w = body
+        s.face([w(x, 12), w(x + 11, 12), w(x + 11, 34), w(x, 34)], EDGE)
+        for k in range(5):
+            s.line([w(x + 1, 15 + k*4.4), w(x + 10, 15 + k*4.4)], DETAIL if k != 2 else BOLD)
+    s.line([body(6, 23), body(64, 23)], GUIDE)
+    badge(s, "check", 76, 4, 14, 11)

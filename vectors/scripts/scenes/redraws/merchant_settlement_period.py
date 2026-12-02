@@ -1,16 +1,19 @@
-from geometry import BOLD, DETAIL
-from scenes.redraws._w5 import currency_mark, desk_calendar, printed_stroke, rect
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A ring-bound payout calendar has one bracket spanning the date cells that lead to a currency-marked settlement date."
+DESCRIPTION = 'A ring-bound payout calendar brackets a run of date cells that ends on a raised currency-marked settlement date.'
 
 
 def draw(s):
-    face = desk_calendar(s)
-    for x in (16, 26, 36, 46):
-        printed_stroke(s, face, [(x, 14), (x, 38)], DETAIL)
-    printed_stroke(s, face, [(6, 27), (56, 27)], DETAIL)
-    for x in (11, 21, 31, 41, 51):
-        printed_stroke(s, face, [(x - 2, 33), (x + 2, 33)], DETAIL)
-    rect(s, face, 7, 15, 8, 11, 1, DETAIL)
-    currency_mark(s, face, 51, 20.5, 4.6)
-    printed_stroke(s, face, [(11, 13), (11, 8), (51, 8), (51, 13)], BOLD)
+    pg, (w, h) = tent_calendar(s, 0, 0, 0, 116, 90)
+    pg.rect(0, h - 12, w, 10, 1.5, DETAIL)
+    gw, gh = w/7, (h - 16)/4
+    for i in range(7):
+        for j in range(4):
+            x, y = i*gw, j*gh
+            if (i, j) == (5, 1):
+                k = pg.raised(rr(gw - 2, gh - 2, 2, x + 1, y + 1), 1.8, BOLD)
+                coin_mark(k, x + gw/2, y + gh/2, 4.6)
+            else:
+                pg.rect(x + 1, y + 1, gw - 2, gh - 2, 1.2, DETAIL)
+    y = gh*2 - 1
+    pg.line([(gw + 2, y - 2.5), (gw + 2, y), (gw*5 - 2, y), (gw*5 - 2, y - 2.5)], EDGE)

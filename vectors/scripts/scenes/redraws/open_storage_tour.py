@@ -1,34 +1,28 @@
-from geometry import DETAIL, EDGE, oval, rounded
-from scenes.redraws._w3 import Surface, ticket_outline
-from scenes.redraws.public_collection_access import cabinet_frame, cabinet_shell
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An admission ticket overlaps the open glass door of a museum cabinet containing a ring sculpture."
+DESCRIPTION = 'A museum storage cabinet has its glass door swung open on a ring sculpture, with an admission ticket propped against its base.'
 
 
 def draw(s):
-    cabinet_shell(s, width=58)
-    for v in (3, 36):
-        s.box(3, 3, v, 52, 27, 3, 1)
-    s.box(15, 17, 39, 23, 9, 4, 1)
-    upper = Surface(s, (0, 25, 0))
-    outer = oval(26, 56, 11, 13, count=36)[:-1]
-    inner = oval(26, 56, 6.5, 8, count=36)[:-1]
-    s.face([upper.point(*p) for p in outer], openings=[[upper.point(*p) for p in inner]])
-    cabinet_frame(s, width=58)
-    drawer = Surface(s, (0, 31, 0))
-    drawer.plate(rounded(5, 7, 48, 27, 2), 1.5)
-    drawer.rect(22, 23, 14, 4, 2, EDGE)
-
-    def door(u, v):
-        return (.24 * u, 31 + .97 * u, v)
-
-    s.face([door(u, v) for u, v in rounded(0, 3, 39, 79, 2)],
-           openings=[[door(u, v) for u, v in rounded(4, 8, 31, 68, 2)]])
-    s.line([door(11, 64), door(24, 73)], DETAIL)
-    s.line([door(12, 54), door(28, 65)], DETAIL)
-    s.line([door(34, 32), door(34, 45)], EDGE)
-    ticket = Surface(s, (-12, 61, 10))
-    ticket.plate([(u * .34, v * .34) for u, v in ticket_outline()], 2)
-    ticket.stroke([(24, 2), (24, 14)], DETAIL, dashed=True)
-    ticket.rules(7, 10, [12], ink=EDGE)
-    ticket.rules(7, 5, [9], ink=DETAIL)
+    b = block(s, 0, 0, 0, 70, 50, 120)
+    f = b.front
+    f.face([(5, 5), (65, 5), (65, 115), (5, 115)])
+    for z in (40, 78):
+        f.line([(5, z), (65, z)], EDGE)
+        f.line([(5, z - 2), (65, z - 2)], GUIDE)
+    f.line([(5, 5), (5, 115), (65, 115)], GUIDE)
+    s.tube([(35 + 14*cos(radians(t)), 30, 59 + 14*sin(radians(t))) for t in range(0, 361, 8)], 2.6, BOLD)
+    block(s, 28, 22, 40, 14, 12, 4)
+    for k in range(3):
+        s.disk(14 + k*18, 30, 78, 5, 5, 8 + k*5)
+    s.disk(22, 30, 2, 8, 8, 10)
+    s.disk(48, 30, 2, 6, 6, 22)
+    dr = F(s, (0, 50 + 56, 4), (0, -1, 0), (0, 0, 1))
+    dr.plate(rr(56, 112, 1), 1.6)
+    dr.rect(4, 4, 48, 104, 1, GUIDE)
+    dr.line([(10, 70), (30, 90)], GUIDE)
+    dr.circle(50, 56, 1.4, DETAIL)
+    tk = lean(s, 24, 64, 0, 14)
+    tk.plate([(0, 0), (40, 0), (40, 7), (37, 9), (40, 11), (40, 18), (0, 18), (0, 11), (3, 9), (0, 7)], .8, BOLD)
+    tk.line([(28, 2), (28, 16)], DETAIL, dashed=True)
+    tk.rules(5, 12, [18, 12], 5)

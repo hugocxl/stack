@@ -1,23 +1,20 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w1 import upright_profile
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "The jaws of a litter grabber grip a crumpled scrap of paper."
+DESCRIPTION = 'A litter grabber leans on a street bin, its jaws closed on a crumpled scrap of paper above the open lid.'
 
 
 def draw(s):
-    y = 2
-    grip = [(-41, 56), (-38, 68), (-30, 75), (-19, 74), (-13, 68),
-            (-18, 62), (-27, 64), (-34, 53)]
-    upright_profile(s, grip, y, 4)
-    s.tube([(-21, y - 2, 64), (31, y - 2, 26)], 2.3)
-    s.line([(-29, y, 63), (-23, y, 55), (-16, y, 59)], EDGE)
-    s.tube([(31, y, 26), (37, y, 29), (44, y, 25), (46, y, 18)], 1.85)
-    paper = [(39, y + 1, 11), (41, y + 1, 19), (49, y + 1, 24),
-             (55, y + 1, 19), (63, y + 1, 17), (58, y + 1, 10),
-             (60, y + 1, 4), (49, y + 1, 3), (42, y + 1, 6)]
-    s.face(paper, EDGE)
-    s.line([(46, y + 1, 17), (48, y + 1, 10), (55, y + 1, 12),
-            (60, y + 1, 15)], DETAIL)
-    s.line([(48, y + 1, 10), (49, y + 1, 3)], DETAIL)
-    s.tube([(31, y + 2, 25), (31, y + 2, 17), (35, y + 2, 11),
-            (42, y + 2, 10)], 1.85)
+    from scenes.redraws._sf import turned
+    turned(s, [(.5, 0), (24, 0), (27, 60), (29, 62), (29, 66), (.5, 66)], 0, 0, 0, EDGE, steps=2)
+    s.ellipse(0, 0, 66, 25, 25, DETAIL)
+    for a in range(-40, 160, 24):
+        s.line([(24.3*cos(radians(a)), 24.3*sin(radians(a)), 6), (26.8*cos(radians(a)), 26.8*sin(radians(a)), 56)], GUIDE)
+    s.tube([(-30, 20, 0), (32, 20, 112)], 1.8)
+    s.tube([(32, 20, 112), (40, 20, 112), (44, 20, 104)], 1.8)
+    p = (-28, 22, 4)
+    s.tube([(-30, 20, 0), (-34, 22, -2)], 1.2, BOLD)
+    s.tube([(-30, 20, 0), (-25, 22, -4)], 1.2, BOLD)
+    from scenes.redraws._sf import smooth
+    crumple = [(-32, 26, -8), (-26, 30, -3), (-20, 26, -10), (-26, 24, -15), (-34, 24, -14)]
+    s.face(crumple, BOLD)
+    s.line([(-30, 27, -9), (-25, 27, -10), (-27, 26, -13)], DETAIL)

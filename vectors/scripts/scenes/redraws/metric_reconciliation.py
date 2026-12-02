@@ -1,19 +1,21 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import chart_line, rule, standing_notebook
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An open reconciliation ledger shows two equal totals side by side with a check badge beside them."
+DESCRIPTION = 'A balance scale holds two equal coin stacks in its pans, its beam resting exactly level.'
 
 
 def draw(s):
-    p = standing_notebook(s, 109, 86)
-    chart_line(s, p, [(55, 71), (55, 10)], EDGE)
-    for x, amounts in ((10, (17, 11, 14)), (63, (11, 14, 17))):
-        rule(s, p, x, 66, 30, EDGE)
-        for i, amount in enumerate(amounts):
-            z = 51 - 10*i
-            rule(s, p, x, z, 11, DETAIL)
-            rule(s, p, x + 35 - amount, z, amount, DETAIL)
-        rule(s, p, x, 23, 35, EDGE)
-        rule(s, p, x + 11, 15, 24, EDGE)
-    badge(s, "check", *p(115, 16), 13)
+    s.disk(0, 0, 0, 26, 26, 5)
+    post(s, 0, 0, 5, 74, 2.6)
+    from scenes.redraws._sf import coin_stack
+    for x in (-56, 56):
+        for dy in (-8, 8):
+            s.line([(x, dy*.0, 80), (x + dy, -dy*.3, 32)], DETAIL) if dy < 0 else None
+        s.line([(x, 0, 80), (x - 16, 0, 32)], DETAIL)
+        s.line([(x, 0, 80), (x, -16, 32)], DETAIL)
+        s.disk(x, 0, 28, 22, 22, 4)
+        s.ellipse(x, 0, 32, 18, 18, DETAIL)
+        coin_stack(s, x, 0, 32, 10, 5, 3.4)
+        s.line([(x, 0, 80), (x + 16, 0, 32)], DETAIL)
+        s.line([(x, 0, 80), (x, 16, 32)], DETAIL)
+    b = block(s, -60, -2, 78, 120, 4, 5, BOLD)
+    s.disk(0, 0, 83, 4, 4, 4)

@@ -1,18 +1,17 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, standing_notebook
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A notebook records a matrix of outlined data cells with a dashed staircase of missing values."
+DESCRIPTION = 'A six-by-four sample tray holds pegs in most wells, and a staircase of empty wells marks the missing values.'
 
 
 def draw(s):
-    p = standing_notebook(s, 114, 95)
-    missing = {(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (2, 3)}
-    for row in range(4):
-        for col in range(5):
-            x, z = 9 + 20*col, 64 - 17*row
-            outline = rounded(x, z, 15, 12, 1)
-            if (row, col) in missing:
-                chart_line(s, p, outline + outline[:1], EDGE, dash=(3.2, 2.1))
+    b = slab(s, 0, 0, 0, 150, 100, 8, 6)
+    missing = {(1, 0), (2, 1), (3, 1), (3, 2), (4, 2), (5, 3)}
+    for j in range(3, -1, -1):
+        for i in range(6):
+            x, y = 16 + i*23.5, 100 - (16 + j*22.5)
+            if (i, j) in missing:
+                s.ellipse(x, y, 8, 7.5, 7.5, BOLD)
+                s.ellipse(x, y, 7, 5.6, 5.6, GUIDE)
             else:
-                s.face([p(a, b) for a, b in outline], EDGE)
-                s.line([p(x + 4, z + 6), p(x + 11, z + 6)], DETAIL)
+                s.ellipse(x, y, 8, 7.5, 7.5, DETAIL)
+                cyl(s, x, y, 8, 5.6, 9, EDGE, 3)

@@ -1,16 +1,16 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._w2 import chart_line, face_arrow, landscape_frame, pine
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An arrow points from a faint round tree silhouette to an outlined pine inside the same photograph."
+DESCRIPTION = 'A framed photograph on an easel swaps a faint dashed round tree for an outlined pine, a bold arrow leading from one to the other.'
 
 
 def draw(s):
-    point = landscape_frame(s)
-    chart_line(s, point, [(8, 24), (102, 24)], DETAIL)
-    chart_line(s, point, [(8, 28), (17, 35), (24, 30)], DETAIL)
-    chart_line(s, point, [(87, 36), (93, 40), (102, 33)], DETAIL)
-    crown = oval(30, 46, 12, 13, -75, 255, 24)
-    old_tree = [(27, 24), (33, 24), *crown, (27, 24)]
-    chart_line(s, point, old_tree, DETAIL, dash=(3, 2))
-    pine(s, point, 72, 32)
-    face_arrow(s, point, [(44, 41), (57, 41)], EDGE, head=6)
+    f = standing_board(s, 0, 0, 0, 120, 90, 12)
+    f.rect(6, 6, 108, 78, 1.5, EDGE)
+    f.line([(6, 22), (114, 26)], DETAIL)
+    f.circle(34, 50, 14, GUIDE, dashed=True)
+    f.line([(34, 36), (34, 22)], GUIDE, dashed=True)
+    f.loop([(84, 62), (72, 42), (78, 42), (68, 28), (100, 28), (90, 42), (96, 42)], BOLD)
+    f.line([(84, 28), (84, 22)], BOLD)
+    f.line([(52, 50), (64, 46)], BOLD)
+    f.line([(59, 50), (64, 46), (59, 42)], BOLD)
+    f.circle(100, 70, 5, DETAIL)

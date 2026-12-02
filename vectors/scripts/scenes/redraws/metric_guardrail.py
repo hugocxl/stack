@@ -1,14 +1,15 @@
-from math import cos, exp, radians, sin
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._sf import chart_board, dot, smooth
-
-DESCRIPTION = "A standing chart keeps its trend under a dashed guardrail line marked by a shield badge."
+DESCRIPTION = 'A row of rising metric columns on a base stops just beneath a guard rail held on two posts.'
 
 
 def draw(s):
-    f = chart_board(s)
-    s.line([f(12, 54), f(102, 54)], EDGE, dashed=True)
-    s.line([f(u, v) for u, v in [(14, 22), (28, 30), (42, 26), (56, 38), (70, 34), (84, 42), (100, 40)]], BOLD)
-    badge(s, "lock", *f(100, 62), 10)
+    b = slab(s, 0, 0, 0, 150, 48, 6, 5)
+    for x in (8, 138):
+        post(s, x, 8, 6, 66, 2)
+    for i, hgt in enumerate((24, 34, 30, 44, 50, 54)):
+        c = block(s, 22 + i*19, 16, 6, 13, 16, hgt, BOLD if i == 5 else EDGE)
+        c.front.line([(3, 3), (10, 3)], GUIDE)
+    s.tube([(8, 8, 66), (138, 8, 66)], 2.4, BOLD)
+    for x in (40, 72, 104):
+        s.tube([(x, 8, 66), (x, 8, 62)], 1)

@@ -1,23 +1,18 @@
-from geometry import EDGE, GUIDE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import Surface, photo_art
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A raised image block moves from the dashed slot on one page toward the facing page along a single arrow."
+DESCRIPTION = 'On an open notebook, a raised image block lifts out of its dashed slot on the left page and travels along one arrow to the facing page.'
 
 
 def draw(s):
-    left = Surface(s, (0, 0, 0), rise=(-.48, .88), back=(0, -.88, -.48),
-                   across=(.77, -.42))
-    right = Surface(s, left.point(58, 0), rise=left.rise, back=left.back,
-                    across=(.99, .12))
-    for page in (left, right):
-        page.plate(rounded(0, 0, 58, 69, 2), 4)
-        page.rules(7, 60, [27], ink=EDGE)
-        page.rules(7, 20, [41, 29], gap=8)
-    left.stroke([(9, 28), (46, 28), (46, 50), (9, 50)], GUIDE, closed=True, dashed=True)
-
-    block = Surface(s, left.point(34, 33, -12), rise=left.rise, back=left.back)
-    block.plate(rounded(0, 0, 35, 25, 3), 4)
-    photo_art(block, 4, 4, 27, 17)
-    x, y, z = block.point(38, 12)
-    arrow(s, [(x, y, z), (x + 23, y - 23, z)], EDGE, head=10)
+    l, r = open_book(s, 0, 0, 0, 62, 84)
+    l.rules(6, 76, [48, 40], 7)
+    l.rect(8, 30, 44, 26, 2, BOLD, dashed=True)
+    l.rules(6, 20, [50, 36], 7)
+    r.rules(8, 76, [44, 36, 46], 7)
+    r.rect(8, 20, 44, 26, 2, GUIDE)
+    blk = top(s, -6, 58, 34)
+    bk = blk.raised(rr(44, 26, 2), 3, BOLD)
+    bk.line([(4, 4), (16, 16), (24, 9), (32, 18), (40, 4)], DETAIL)
+    bk.circle(34, 20, 2.4, DETAIL)
+    from scenes.redraws._kit import arrow
+    arrow(s, [(18, 60, 34), (40, 60, 26), (60, 58, 12)], BOLD, 6)

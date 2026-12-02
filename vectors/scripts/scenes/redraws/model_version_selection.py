@@ -1,18 +1,19 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import board, chart_line, closed_outline, model_layers, rule
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An open model selector shows two layered model revisions with a check badge on the selected row."
+DESCRIPTION = 'A two-slot model cartridge bay holds one revision, while the selected revision slides out with its contacts showing and a check on its label.'
 
 
 def draw(s):
-    p = board(s, 104, 88, run=.16, depth=12, level=True)
-    closed_outline(s, p, rounded(10, 65, 84, 14, 2), EDGE)
-    rule(s, p, 20, 72, 31, EDGE)
-    chart_line(s, p, [(77, 74), (82, 69), (87, 74)], EDGE)
-    closed_outline(s, p, rounded(10, 9, 84, 49, 2), EDGE)
-    rule(s, p, 10, 34, 84)
-    for z, layers in ((19, 2), (42, 3)):
-        model_layers(s, p, 27, z - 4, layers)
-        rule(s, p, 43, z, 22, EDGE)
-    badge(s, "check", *p(93, 44), 10)
+    b = block(s, 0, 0, 0, 120, 70, 52)
+    for j in range(2):
+        b.front.rect(6, 6 + j*22, 108, 18, 2, EDGE)
+    b.front.rect(10, 31, 100, 10, 1.5, DETAIL)
+    b.front.circle(104, 14, 2, DETAIL)
+    b.side.slots(10, 10, 14, 30, 3.4)
+    c = block(s, 8, 70, 8, 104, 46, 12, BOLD)
+    c.front.slots(8, 3, 26, 5, 3.4)
+    lab = c.top.at(8, 8)
+    lab.rect(0, 0, 58, 30, 2, EDGE)
+    lab.rules(6, 22, [30, 22], 6)
+    lab.circle(76, 15, 9, BOLD)
+    tick(lab, 72, 11, 8, BOLD)

@@ -1,22 +1,21 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w4 import Surface, open_book
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "An open textbook holds a protruding exam sheet with three rows of answer bubbles."
+DESCRIPTION = 'An exam answer sheet with three rows of answer bubbles lies on an open textbook, a pencil resting across it.'
 
 
 def draw(s):
-    left, right = open_book(s)
-    left.rows(13, 18, (34,), ink=EDGE)
-    left.rows(13, 29, (38, 38, 29, 36, 21), step=7)
-    right.rows(78, 46, (32, 36, 25), step=8)
-
-    def point(u, v):
-        return (70 + u + v * .13, v - 13, 25 - v * .12)
-
-    exam = Surface(s, point)
-    exam.slab(rounded(0, 0, 53, 51, 2), 1, BOLD)
-    exam.rows(8, 8, (34,), ink=EDGE)
-    exam.rows(8, 20, (8, 8, 8), step=10, ink=DETAIL)
-    for v in (20, 30, 40):
-        for x in (24, 34, 44):
-            exam.oval(x, v, 2.9, 2.9, EDGE)
+    l, r = open_book(s, 0, 0, 0, 62, 84)
+    l.rules(6, 76, [50, 40, 46, 34, 48, 42, 30, 44, 40], 7)
+    r.rules(8, 76, [44, 36, 48], 7)
+    sh = top(s, -30, 92, 22)
+    p = sh.raised(rr(60, 76, 1), .8, BOLD)
+    p.rules(6, 68, [30, 20], 5)
+    for j in range(3):
+        p.line([(6, 50 - j*14), (12, 50 - j*14)], DETAIL)
+        for i in range(4):
+            filled = (i == (1, 3, 0)[j])
+            p.circle(20 + i*9, 50 - j*14, 3, BOLD if filled else DETAIL)
+            if filled:
+                p.circle(20 + i*9, 50 - j*14, 1.4, BOLD)
+    s.tube([(36, 90, 24), (60, 30, 24)], 2)
+    s.tube([(36, 90, 24), (34, 95, 24)], .8)

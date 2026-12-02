@@ -1,15 +1,28 @@
-from geometry import BOLD, DETAIL
-from scenes.redraws._w5 import folded_point, location_pin, map_stroke, standing_map
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A route winds across a standing folded map and connects three location pins."
+DESCRIPTION = 'A small delivery van drives a winding road model past three numbered-free stop signs standing at its kerb.'
 
 
 def draw(s):
-    standing_map(s)
-    for road in ([(4, 31), (18, 34), (29, 29), (49, 34), (70, 32)],
-                 [(33, 6), (47, 7), (59, 5), (70, 8)]):
-        map_stroke(s, road, DETAIL)
-    map_stroke(s, [(12, 12), (20, 8), (29, 9), (37, 17), (45, 11),
-                   (54, 9), (64, 14)], BOLD)
-    for x, z in ((12, 12), (37, 17), (64, 14)):
-        location_pin(s, folded_point, x, z + 10.92, 6)
+    b = slab(s, 0, 0, 0, 150, 100, 4, 6)
+    t = b.top
+    road = [(6, 24), (50, 24), (70, 36), (84, 64), (104, 78), (146, 80)]
+    t.line([(x, y - 10) for x, y in road], EDGE)
+    t.line([(x, y + 10) for x, y in road], EDGE)
+    t.line(road, GUIDE, dashed=True)
+    for (x, y), ink in (((44, 12), EDGE), ((96, 56), BOLD), ((132, 68), EDGE)):
+        py = 100 - y
+        slab(s, x - 4, py - 4, 4, 8, 8, 2, 2)
+        post(s, x, py, 6, 40, 1.4)
+        sg = front(s, x - 9, py + .5, 38)
+        sg.plate(circ(9, 8, 9), 1.6, ink)
+        sg.circle(9, 8, 5.5, DETAIL)
+        sg.line([(5.5, 8), (12.5, 8)], ink)
+    v = block(s, 10, 68, 4, 34, 22, 20)
+    v.front.rect(3, 9, 9, 8, 1, DETAIL)
+    v.front.rect(15, 9, 9, 8, 1, DETAIL)
+    v.side.rect(4, 9, 14, 8, 1, DETAIL)
+    c = block(s, 44, 68, 4, 14, 22, 13)
+    c.side.rect(4, 6, 14, 5, 1, DETAIL)
+    for x in (18, 50):
+        F(s, (x, 90.5, 8), (1, 0, 0), (0, 0, 1)).plate(circ(0, 0, 4.4), 2.4)

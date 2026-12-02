@@ -1,22 +1,26 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._w1 import clipboard
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A stock-count clipboard shows three product rows with tally marks and a separate total line."
+DESCRIPTION = 'A two-shelf stock rack holds cartons, and the front carton carries a tally label being counted.'
 
 
 def draw(s):
-    clipboard(s)
-    for z in (16, 26, 36):
-        s.line([(-20, 0, z), (20, 0, z)], DETAIL)
-
-    s.line([(a, 0, b) for a, b in [(-19, 29), (-19, 33), (-14, 33), (-14, 29), (-19, 29)]], EDGE)
-    s.line([(a, 0, b) for a, b in oval(-16.5, 21, 2.7, 2.7, count=24)], EDGE)
-    s.line([(a, 0, b) for a, b in [(-19, 40), (-16.5, 44), (-14, 40), (-19, 40)]], EDGE)
-
-    for z, count in ((18, 2), (28, 3), (38, 4)):
-        for i in range(count):
-            x = -7 + 4 * i
-            s.line([(x, 0, z), (x, 0, z + 5)], EDGE)
-    s.line([(-9, 0, 39), (7, 0, 42)], EDGE)
-    for z in (8, 11):
-        s.line([(2, 0, z), (20, 0, z)], EDGE)
+    for x in (0, 110):
+        for y in (0, 40):
+            post(s, x, y, 0, 96, 1.8) if y == 0 else None
+    for z in (6, 50):
+        block(s, 0, 0, z, 112, 42, 3)
+    for x, w, h in ((6, 30, 26), (40, 26, 34), (70, 34, 30)):
+        b = block(s, x, 4, 53, w, 34, h)
+        b.top.line([(w/2, 0), (w/2, 34)], DETAIL)
+    for x, w, h in ((6, 34, 30), (44, 28, 24)):
+        b = block(s, x, 4, 9, w, 34, h)
+        b.top.line([(w/2, 0), (w/2, 34)], DETAIL)
+    b = block(s, 76, 14, 9, 32, 34, 32, BOLD)
+    b.top.line([(16, 0), (16, 34)], DETAIL)
+    lab = b.front.at(5, 8)
+    lab.rect(0, 0, 22, 15, 1.5, EDGE)
+    for i in range(4):
+        lab.line([(4 + i*3, 3), (4 + i*3, 12)], BOLD)
+    lab.line([(2.5, 4), (15, 11)], BOLD)
+    for x in (0, 110):
+        post(s, x, 42, 0, 96, 1.8)

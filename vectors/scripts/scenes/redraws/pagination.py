@@ -1,14 +1,21 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import front_surface
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A pagination strip has previous and next chevrons and three page buttons, with the current page double-outlined."
+DESCRIPTION = 'A hardware pager strip carries previous and next chevron keys around three page keys, the current page key pressed and double-outlined.'
 
 
 def draw(s):
-    strip = front_surface(s, angle=-14, lean=.23, z=9)
-    strip.slab(rounded(0, 0, 115, 35, 7), 8)
-    strip.line([(14, 22), (9, 17.5), (14, 13)], EDGE)
-    strip.line([(101, 22), (106, 17.5), (101, 13)], EDGE)
-    for u in (34.5, 57.5, 80.5):
-        strip.frame(u - 8, 9.5, 16, 16, 3, BOLD if u == 57.5 else EDGE)
-    strip.frame(52.5, 12.5, 10, 10, 1.6, BOLD)
+    b = slab(s, 0, 0, 0, 160, 44, 8, 10)
+    t = b.top
+    for i, x in enumerate((10, 40, 70, 100, 130)):
+        if i == 2:
+            k = t.at(0, 0, -1).key(x, 10, 22, 24, 2.4, 4, BOLD)
+            k.rect(x + 3, 13, 16, 18, 3, BOLD)
+        else:
+            k = t.key(x, 10, 22, 24, 3.2, 4)
+        if i == 0:
+            k.line([(x + 13, 16), (x + 8, 22), (x + 13, 28)], EDGE)
+        elif i == 4:
+            k.line([(x + 9, 16), (x + 14, 22), (x + 9, 28)], EDGE)
+        else:
+            k.circle(x + 11, 22, 1.4, DETAIL)
+    b.front.slots(70, 2.5, 6, 3, 3)

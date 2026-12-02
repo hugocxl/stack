@@ -1,14 +1,15 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w4 import folder_emblem, nav_path, standing_card
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A bent arrow bypasses the intermediate levels of a nested menu and lands on its deepest folder."
+DESCRIPTION = 'A bold arc arrow skips straight over a staircase of nested menu levels and lands on the folder at its deepest step.'
 
 
 def draw(s):
-    face = standing_card(s, 96, 82, angle=-31, lean=.16, depth=8)
-    face.line([(15, 56), (15, 42), (24, 42)])
-    face.line([(29, 36), (29, 25), (38, 25)])
-    for u, v, width in ((10, 57, 22), (24, 39, 20), (38, 22, 20)):
-        folder_emblem(face, u, v, 12, 11)
-        face.rows(u + 17, v + 5, (width,), ink=EDGE)
-    nav_path(face, [(54, 63), (86, 63), (86, 27), (77, 27)], BOLD, head=7)
+    for k in range(4):
+        b = block(s, k*34, 0, 0, 34, 56, 88 - k*22)
+        b.front.rect(6, 88 - k*22 - 14, 22, 6, 1.5, DETAIL)
+        b.top.rect(6, 6, 22, 10, 1.5, GUIDE)
+    fd = front(s, 108, 28, 22)
+    fd.plate([(0, 0), (22, 0), (22, 16), (11, 16), (9, 19), (2, 19), (0, 16)], 2.4, BOLD)
+    from scenes.redraws._kit import arrow
+    pts = [(17 + 102*t, 24, 88 + 30*sin(t*3.14159) - (88 - 44)*t) for t in [i/20 for i in range(21)]]
+    arrow(s, pts, BOLD, 7)

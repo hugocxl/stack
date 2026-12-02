@@ -1,13 +1,17 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w3 import desk_calendar
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A standing ring-bound calendar has an empty grid with one dashed appointment slot in the middle."
+DESCRIPTION = 'A desk tent calendar has every slot already struck through, leaving one dashed appointment cell and no free time.'
 
 
 def draw(s):
-    face = desk_calendar(s, 81, 76)
-    for x in (25, 55):
-        face.stroke([(x, 8), (x, 42)], DETAIL)
-    for z in (8, 19, 31, 42):
-        face.rules(8, z, [65], ink=DETAIL)
-    face.stroke(rounded(28, 21, 24, 8, 1), EDGE, closed=True, dashed=True)
+    pg, (w, h) = tent_calendar(s, 0, 0, 0, 118, 92)
+    pg.rect(0, h - 12, w, 10, 1.5, DETAIL)
+    gw, gh = w/6, (h - 16)/4
+    for i in range(6):
+        for j in range(4):
+            x, y = i*gw, j*gh
+            if (i, j) == (2, 1):
+                pg.rect(x + 1, y + 1, gw - 2, gh - 2, 1.2, BOLD, dashed=True)
+            else:
+                pg.rect(x + 1, y + 1, gw - 2, gh - 2, 1.2, DETAIL)
+                pg.line([(x + 3, y + 3), (x + gw - 3, y + gh - 3)], GUIDE)

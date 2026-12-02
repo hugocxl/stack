@@ -1,31 +1,24 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, printed_glyph
+from scenes.redraws._s5 import *  # noqa: F401,F403
 
-DESCRIPTION = "A browser language menu shows a Latin and a Japanese script sample with one selected check."
+DESCRIPTION = 'A tablet on a stand opens a language menu whose two rows show a Latin and a Japanese script sample, the selected one checked.'
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0))
-    face.plate(rounded(0, 0, 94, 71, 5), 10)
-    face.stroke([(0, 57), (94, 57)], EDGE)
-    for x in (8, 14, 20):
-        face.oval(x, 64, 1.3, 1.3, EDGE)
-    face.rect(17, 7, 60, 44, 3, EDGE)
-    face.stroke([(17, 36), (77, 36)], EDGE)
-    face.stroke([(17, 21), (77, 21)])
-    face.oval(28, 44, 4.5, 4.5, EDGE)
-    face.oval(28, 44, 2, 4.5)
-    face.rules(24, 44, [8])
-    face.rules(38, 44, [20])
-    printed_glyph(face, "down", 68, 44, 4, EDGE)
-
-    # One isolated letter from each of the two writing systems.
-    face.stroke([(25, 25), (29, 33), (33, 25)], BOLD)
-    face.rules(27, 28, [4], ink=BOLD)
-    face.rules(39, 29, [17])
-    face.stroke([(25, 17), (32, 17)], EDGE)
-    face.stroke([(28, 19), (27, 15), (28, 11)], EDGE)
-    face.stroke([(31, 15), (29, 12), (26, 11), (25, 13), (28, 15),
-                 (32, 15), (33, 13), (31, 11)], EDGE)
-    face.rules(39, 14, [14])
-    printed_glyph(face, "check", 68, 29, 7, BOLD)
+    slab(s, 10, -26, 0, 100, 26, 6, 4)
+    f = lean(s, 0, 0, 4, 16)
+    sc, (w, h) = phone(s, f, 120, 88, 4)
+    sc.rect(0, h - 12, w, 12, 0, DETAIL)
+    sc.rect(6, h - 10, 70, 7, 3, DETAIL)
+    sc.rules(8, h - 24, [80, 60, 90, 50], 7)
+    m = sc.raised(rr(56, 34, 3, w - 64, 18), 3, EDGE)
+    x0 = w - 64
+    m.rect(x0 + 3, 36, 50, 13, 2, BOLD)
+    m.line([(x0 + 8, 42), (x0 + 11, 46), (x0 + 14, 38), (x0 + 17, 46), (x0 + 20, 38)], EDGE)
+    m.line([(x0 + 22, 42), (x0 + 30, 42)], DETAIL)
+    tick(m, x0 + 42, 39, 6, BOLD)
+    gx = x0 + 9
+    m.line([(gx - 2, 29), (gx + 6, 29)], EDGE)
+    m.line([(gx + 2, 32), (gx + 2, 22)], EDGE)
+    m.line([(gx - 2, 24), (gx + 6, 26)], EDGE)
+    m.line([(gx + 10, 31), (gx + 16, 31), (gx + 13, 26), (gx + 16, 22)], EDGE)
+    m.line([(x0 + 30, 27), (x0 + 38, 27)], DETAIL)
