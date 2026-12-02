@@ -1,21 +1,22 @@
-from geometry import DETAIL, EDGE, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w2 import closed_outline, laptop, profile_mark, rule
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, browser, laptop, top
 
-DESCRIPTION = "A right-arrow badge attaches to the owner field of a workspace window on an open laptop."
+DESCRIPTION = "An open laptop shows a workspace owner field with a right-arrow badge, and a tagged key ring lies on the desk beside it, ready to hand over."
 
 
 def draw(s):
-    point = laptop(s, 114, 79)
-    rule(s, point, 6, 69, 102, EDGE)
-    for x in (12, 19, 26):
-        rule(s, point, x, 74, 2, EDGE)
-    s.line([point(36, 11), point(36, 69)], DETAIL)
-    for z, length in ((59, 14), (48, 12), (37, 15)):
-        rule(s, point, 13, z, length)
-    rule(s, point, 46, 58, 47, EDGE)
-    rule(s, point, 46, 49, 32, DETAIL)
-    closed_outline(s, point, rounded(45, 17, 59, 20, 3), EDGE)
-    profile_mark(s, point, 55, 27, 7)
-    rule(s, point, 66, 27, 25)
-    badge(s, "arrow", *point(111, 27), 15)
+    deck, g = laptop(s, 0, 0, 0, 120, 78, 76)
+    w, h = 110, 66
+    browser(g, w, h)
+    g.rect(32, 36, 72, 16, 2, BOLD)
+    g.circle(40, 44, 4, EDGE)
+    g.rules(48, 46, [40, 28], 4)
+    g.rules(32, 26, [60, 50, 66], 6, GUIDE)
+    tag = top(s, 132, 70, 0)
+    tag.plate([(0, 0), (22, 0), (22, 30), (11, 38), (0, 30)], 1.6)
+    tag.circle(11, 30, 2, DETAIL)
+    tag.rules(4, 20, [14, 10], 5)
+    tag.line(arc_pts(11, 46, 8, 0, 360, 30), EDGE)
+    key = top(s, 132, 70, 0)
+    key.at(0, 0, 0).raised([(16, 50), (40, 50), (40, 54), (36, 54), (36, 58), (32, 58), (32, 54), (16, 54)], 1.6, EDGE)
+    badge(s, "arrow", 116, 2, 50, 11)

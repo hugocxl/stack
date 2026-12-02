@@ -1,25 +1,18 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import clipboard, printed_stroke, rect
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, clipboard, turned
 
-DESCRIPTION = "A pantry shopping checklist has a jar in the header above three purchase rows."
-
-
-def jar_mark(s, face, x, z, scale=1):
-    for outline in (
-        [(-5, 5), (-5, 3), (-7, 1), (-7, -7), (-5, -9), (5, -9),
-         (7, -7), (7, 1), (5, 3), (5, 5)],
-        [(-6, 5), (-6, 8), (6, 8), (6, 5), (-6, 5)],
-        [(-3, -5), (3, -5), (3, 0), (-3, 0), (-3, -5)],
-    ):
-        printed_stroke(s, face, [(x + u * scale, z + v * scale) for u, v in outline], EDGE)
+DESCRIPTION = "A pantry shopping clipboard shows a jar in its header above three purchase rows, a lidded jar standing beside it."
 
 
 def draw(s):
-    face = clipboard(s, 50, 69)
-    jar_mark(s, face, 13, 47, .65)
-    printed_stroke(s, face, [(22, 49), (39, 49)], EDGE)
-    printed_stroke(s, face, [(22, 44), (33, 44)], DETAIL)
-    printed_stroke(s, face, [(8, 38), (41, 38)], DETAIL)
-    for z, end in ((30, 40), (20, 35), (10, 37)):
-        rect(s, face, 9, z - 2.2, 5, 4.4, .6, EDGE)
-        printed_stroke(s, face, [(20, z), (end, z)], EDGE)
+    paper = clipboard(s, 0, 0, 0, 86, 112)
+    paper.rect(34, 74, 18, 18, 4, EDGE)
+    paper.rect(32, 90, 22, 4, 1.5, EDGE)
+    for i, v in enumerate((58, 40, 22)):
+        paper.rect(10, v - 5, 10, 10, 2, BOLD if i == 0 else EDGE)
+        if i == 0:
+            paper.glyph("check", 15, v, 4, BOLD)
+        paper.rules(26, v + 2, [40, 28], 5)
+    turned(s, [(14, 0), (16, 4), (16, 34), (13, 38), (13, 40), (.01, 40)], 104, 30, 0)
+    turned(s, [(14, 40), (14, 46), (.01, 46)], 104, 30, 0, BOLD)
+    s.ellipse(104, 30, 20, 16, 16, DETAIL, -45, 135)
+    s.ellipse(104, 30, 12, 16, 16, DETAIL, -45, 135)

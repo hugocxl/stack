@@ -1,22 +1,15 @@
-from math import cos, radians, sin
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, clock, front
 
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface
-
-DESCRIPTION = "A three-dial world clock shows different local hours with the same meeting marker on every dial."
+DESCRIPTION = "A wall bar holds three clocks set to different hours, each with the same meeting marker on its dial."
 
 
 def draw(s):
-    face = Surface(s, (0, 0, 0), rise=(-.30, .954), back=(0, -.954, -.30),
-                   across=(.94, -.34))
-    face.plate(rounded(0, 0, 141, 62, 7), 19)
-    for x, hour in ((27, 135), (70, 68), (113, -18)):
-        dial = Surface(s, face.point(x, 35, -1.2), rise=face.rise,
-                       back=face.back, across=face.across)
-        dial.plate(rounded(-16, -15, 32, 30, 15), 2, EDGE)
-        dial.stroke([(0, 1), (9 * cos(radians(hour)), 9 * sin(radians(hour)))], BOLD)
-        dial.stroke([(0, 1), (10, 4)], BOLD)
-        dial.oval(0, 11, 1.8, 1.8, EDGE)
-        for u, v in ((-12, 0), (12, 0), (0, -11)):
-            dial.oval(u, v, .8, .8)
-        face.rules(x - 7, 9, [14])
+    bar = front(s, 0, 0, 0)
+    bar.plate([(0, 0), (156, 0), (156, 52), (0, 52)], 6)
+    bar.line([(0, 8), (156, 8)], DETAIL)
+    for i, (x, hour) in enumerate(((26, 9), (78, 14), (130, 19))):
+        face = clock(bar, x, 30, 18, 5, hour=hour, minute=0, hands=BOLD if i == 1 else EDGE)
+        face.circle(0, 0, 1.4, DETAIL)
+        mark = bar.at(0, 0, 5)
+        mark.key(x - 2, 30 + 12.5, 4, 3, 1.5, 1, BOLD)
+        bar.rect(x - 9, 1.5, 18, 4, 1.5, DETAIL)

@@ -1,21 +1,18 @@
-from geometry import EDGE, oval, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws.page_moved import Surface
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, browser, monitor
 
-DESCRIPTION = "A desktop workspace with file, editor, and inspector panes carries an X badge on its title bar."
+DESCRIPTION = "A desktop display shows a workspace with file, editor and inspector panes greyed out, and carries an X badge on its title bar."
 
 
 def draw(s):
-    window = Surface(s, (10, 0, 0), side=True, lean=.24)
-    window.plate(rounded(0, 0, 110, 73, 5), 7)
-    window.line([(0, 57), (110, 57)], EDGE)
-    for x in (9, 17, 25):
-        window.loop(oval(x, 65, 1.45, 1.45, count=12)[:-1])
-    for x in (26, 83):
-        window.line([(x, 0), (x, 57)], EDGE)
-    for z in (43, 34, 25, 16):
-        window.line([(7, z), (18, z)])
-    for x, z, width in ((36, 43, 26), (41, 34, 33), (41, 25, 24), (36, 16, 20)):
-        window.line([(x, z), (x + width, z)])
-    window.frame(90, 28, 13, 18, 2)
-    badge(s, "x", *window.point(105, 69), 13)
+    g = monitor(s, 0, 0, 0, 128, 80)
+    w, h = 120, 72
+    browser(g, w, h)
+    g.line([(w*.76, 0), (w*.76, h - 9)], GUIDE)
+    for i in range(7):
+        g.line([(34, 54 - i*7), (34 + (40 if i % 3 else 52), 54 - i*7)], GUIDE)
+    for i in range(3):
+        g.rect(w*.79, 46 - i*14, 20, 10, 1.5, GUIDE)
+    g.rect(28, 22, 54, 22, 3, BOLD)
+    g.line([(34, 33), (76, 33)], DETAIL)
+    badge(s, "x", 124, 2, 90, 12)

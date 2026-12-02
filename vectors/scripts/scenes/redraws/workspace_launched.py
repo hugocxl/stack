@@ -1,18 +1,15 @@
-from geometry import DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w2 import laptop
-from scenes.redraws._w5 import rect
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, browser, laptop
 
-DESCRIPTION = "An open laptop displays a workspace with a sidebar and a check badge on the window's title bar."
+DESCRIPTION = "An open laptop displays a new workspace with a sidebar, a toolbar and cards, and a check badge on the window's title bar."
 
 
 def draw(s):
-    face = laptop(s, 83, 57)
-    s.line([face(5, 51), face(78, 51)], EDGE)
-    s.line([face(29, 9), face(29, 51)], EDGE)
-    for z, end in ((41, 23), (34, 20), (27, 22)):
-        s.line([face(10, z), face(end, z)], DETAIL)
-    rect(s, face, 36, 29, 31, 14, 1.8, EDGE)
-    for z, end in ((23, 63), (17, 58)):
-        s.line([face(37, z), face(end, z)], DETAIL)
-    badge(s, "check", *face(76, 54), 12.8)
+    deck, g = laptop(s, 0, 0, 0, 120, 78, 76)
+    w, h = 110, 66
+    browser(g, w, h)
+    for i in range(2):
+        for j in range(2):
+            g.rect(32 + i*38, 8 + j*24, 34, 20, 2, EDGE if (i, j) != (0, 1) else BOLD)
+            g.rules(36 + i*38, 22 + j*24, [20, 14], 4, GUIDE)
+    badge(s, "check", 108, -4, 76, 11)

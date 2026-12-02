@@ -1,25 +1,28 @@
-from geometry import DETAIL, EDGE
-from scenes.systems_shapes import bezel
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, front, rod, side
 
-DESCRIPTION = "A handled tool case projects from the open compartment of a pickup locker."
+DESCRIPTION = "A pickup locker stands with one compartment door swung open and a handled tool case set out in front of it."
 
 
 def draw(s):
-    s.box(-30, -20, 0, 60, 36, 6, 1.5)
-    s.box(-29, -20, 6, 58, 4, 56, 1, DETAIL)
-    s.box(-30, -16, 6, 5, 32, 56, 1)
-    s.box(-25, -16, 29, 50, 32, 4, 1)
-    s.box(-30, -20, 61, 60, 36, 6, 1.5)
-    s.box(25, -16, 6, 5, 32, 55, 1)
-    s.box(-25, 15, 7, 50, 3, 21, 1.1)
-    s.line([(14, 18, 20), (22, 18, 20)], DETAIL)
-    s.face([(-25, 16, 33), (-45, 34, 33), (-45, 34, 61), (-25, 16, 61)], EDGE)
-    s.line([(-40, 29.5, 43), (-40, 29.5, 51)], DETAIL)
-    s.box(-17, 1, 33, 34, 28, 12, 2.5)
-    s.line([(-16, 29, 41), (16, 29, 41), (17, 5, 41)], EDGE)
-    s.line([(-6, 23, 45), (-8, 21, 45), (2, 15, 45), (2, 12, 45),
-            (6, 10, 45), (5, 13, 45), (7, 15, 45), (10, 14, 45),
-            (10, 17, 45), (7, 19, 45), (4, 18, 45), (-6, 23, 45)], DETAIL)
-    s.tube([(-8, 29, 37), (-8, 35, 37), (8, 35, 37), (8, 29, 37)], 1.4)
-    for x in (-13, 11):
-        bezel(s, x, 29, 38.5, 3, 5, DETAIL, .5)
+    W, D, H = 120, 44, 110
+    s.box(0, 0, 0, W, D, H, 2)
+    face = front(s, 0, D, 0)
+    cells = [(x, z) for x in range(3) for z in range(3)]
+    for c, r in cells:
+        x0, z0 = 4 + c*38, 4 + r*35
+        if (c, r) == (1, 1):
+            continue
+        face.rect(x0, z0, 36, 33, 1.5, DETAIL)
+        face.line([(x0 + 30, z0 + 13), (x0 + 30, z0 + 20)], DETAIL)
+    x0, z0 = 42, 39
+    face.rect(x0, z0, 36, 33, 1, EDGE)
+    s.box(x0 + 1, D - 30, z0 + 1, 34, 1, 31, .5, GUIDE)
+    door = side(s, x0, D, z0)
+    door = type(door)(s, (x0, D, z0), (0, 1, 0), (0, 0, 1))
+    door.plate([(0, 0), (34, 0), (34, 33), (0, 33)], 2)
+    door.line([(28, 13), (28, 20)], DETAIL)
+    s.box(20, D + 18, 0, 64, 30, 26, 3, BOLD)
+    rod(s, (40, D + 33, 26), (40, D + 33, 33), 1.6)
+    rod(s, (64, D + 33, 26), (64, D + 33, 33), 1.6)
+    rod(s, (39, D + 33, 33), (65, D + 33, 33), 2.2)
+    front(s, 20, D + 48, 0).line([(0, 18), (64, 18)], DETAIL)

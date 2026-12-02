@@ -1,23 +1,15 @@
-from geometry import DETAIL, EDGE, oval
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, browser, monitor, turned
 
-DESCRIPTION = "A populated data table stands behind a small flask of sample liquid."
+DESCRIPTION = "A desktop display shows a populated data table, and a small flask of sample liquid stands on the desk in front of it."
 
 
 def draw(s):
-    x, y = -16, 0
-    s.box(x - 26, y - 5, 0, 75, 5, 54, 2)
-    for z in (8, 18, 28, 38, 46):
-        s.line([(x - 20, y, z), (x + 42, y, z)], EDGE if z == 38 else DETAIL)
-    for column in (-20, 2, 22, 42):
-        s.line([(x + column, y, 8), (x + column, y, 46)], DETAIL)
-    for z, lengths in ((42, (11, 8, 9)), (33, (7, 9, 6)), (23, (11, 5, 8)), (13, (9, 7, 5))):
-        for column, length in zip((-16, 6, 26), lengths):
-            s.line([(x + column, y, z), (x + column + length, y, z)], EDGE)
-
-    # The lip is seen from above and the liquid surface wraps around the flask.
-    foot = oval(37, 9, 11, 11)[:-1]
-    shoulder = oval(37, 9, 4.5, 4.5)[:-1]
-    s.solid(foot, 0, 22, shoulder, crease=False)
-    s.disk(37, 9, 22, 4.5, 4.5, 10)
-    s.ellipse(37, 9, 32, 2.9, 2.9, DETAIL)
-    s.ellipse(37, 9, 9, 8.3, 8.3, EDGE, -8, 98)
+    g = monitor(s, 0, 0, 0, 120, 80)
+    w, h = 112, 72
+    browser(g, w, h, sidebar=False)
+    g.grid(6, 6, w - 12, 50, 4, 6, DETAIL)
+    for i in range(4):
+        for j in range(6):
+            g.line([(10 + i*25, 10 + j*8.3), (10 + i*25 + (8 + (i*7 + j*5) % 12), 10 + j*8.3)], GUIDE)
+    turned(s, [(14, 0), (14, 2), (12, 8), (5, 20), (4, 30), (5, 32), (.01, 32)], 138, 14, 0)
+    s.ellipse(138, 14, 9, 11, 11, BOLD)

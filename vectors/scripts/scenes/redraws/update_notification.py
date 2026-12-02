@@ -1,9 +1,7 @@
-from scenes.redraws._kit import _screen, badge
-from scenes.redraws.notification_read import notification_bell
+from scenes.redraws.unsubscribe_confirmed import bell
 
-DESCRIPTION = "A notification bell carries a download badge on its lower-right rim."
+DESCRIPTION = "A flared notification bell hangs from a wall bracket with its clapper showing below the rim, and carries a download badge on its lower-right rim."
 
 
 def draw(s):
-    notification_bell(s)
-    badge(s, "down", *_screen(0, 0, 0, 33, 9), 12.6)
+    bell(s, "down")

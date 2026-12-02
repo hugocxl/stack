@@ -1,24 +1,21 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import chart_line, closed_outline, upright_face
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, front
 
-DESCRIPTION = "A thick tool picker presents three choices with a check badge beside the wrench."
+DESCRIPTION = "A pegboard holds a hammer, a screwdriver and a wrench, and the wrench is lifted forward off its hook."
 
 
 def draw(s):
-    def point(x, z):
-        return .76*x, -.24*x - .15*z, z
-
-    upright_face(s, point, rounded(0, 0, 103, 61, 7), 11)
-    for x in (7, 35, 63):
-        closed_outline(s, point, rounded(x, 11, 25, 37, 3), DETAIL)
-    hammer = [(13, 38), (29, 38), (29, 32), (24, 32), (24, 20), (20, 20),
-              (20, 32), (13, 32), (13, 38)]
-    driver = [(40, 21), (46, 29), (48, 27), (55, 38), (57, 37), (51, 25),
-              (53, 23), (46, 16), (40, 21)]
-    chart_line(s, point, hammer, EDGE)
-    chart_line(s, point, driver, EDGE)
-    wrench = [(68, 21), (76, 34), (75, 39), (79, 44), (82, 44), (80, 39),
-              (84, 37), (88, 41), (88, 37), (84, 33), (80, 32), (73, 19), (68, 21)]
-    chart_line(s, point, wrench, EDGE)
-    badge(s, "check", *point(104, 57), 11)
+    board = front(s, 0, 0, 0)
+    board.plate([(0, 0), (130, 0), (130, 96), (0, 96)], 4)
+    for i in range(12):
+        for j in range(8):
+            board.circle(7 + i*10.5, 8 + j*11.5, .7, DETAIL)
+    hammer = board.at(0, 0, 0)
+    hammer.raised([(18, 14), (26, 14), (26, 64), (18, 64)], 3)
+    hammer.at(0, 0, 3).raised([(8, 62), (36, 62), (36, 76), (12, 76), (8, 72)], 3)
+    driver = board.at(0, 0, 0)
+    driver.raised([(56, 30), (60, 30), (60, 56), (56, 56)], 2)
+    driver.raised([(52, 56), (64, 56), (64, 84), (52, 84)], 5)
+    wrench = board.at(0, 0, 14)
+    outline = [(96, 14), (104, 14), (104, 64), (112, 70), (110, 84), (104, 78), (96, 78), (90, 84), (88, 70), (96, 64)]
+    wrench.plate(outline, 3, BOLD)
+    wrench.circle(100, 22, 2.6, DETAIL)

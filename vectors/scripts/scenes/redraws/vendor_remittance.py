@@ -1,20 +1,20 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import glyph
-from scenes.redraws._w5 import currency_mark, panel, printed_stroke
+from scenes.redraws._kit import arrow
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, cylinder, top
 
-DESCRIPTION = "A sealed payment envelope has a storefront stamp and an outward arrow beside its currency mark."
+DESCRIPTION = "A sealed payment envelope with a storefront stamp lies beside a stack of coins, a bold arrow sending it outward."
 
 
 def draw(s):
-    face = lambda x, z: (x + .3 * z, -.16 * x - .25 * z, z)
-    panel(s, rounded(0, 0, 74, 48, 2), face, 3.5)
-    printed_stroke(s, face, [(1, 45), (34, 23), (73, 45)], EDGE)
-    printed_stroke(s, face, [(2, 2), (24, 30)], DETAIL)
-    printed_stroke(s, face, [(72, 2), (52, 33)], DETAIL)
-    stamp = lambda x, z: (face(x, z)[0], face(x, z)[1] + .4, z)
-    panel(s, rounded(50, 27, 19, 17, 1.8), stamp, .8)
-    printed_stroke(s, stamp, [(53, 36), (55, 40), (64, 40), (66, 36),
-                              (53, 36), (55, 36), (55, 30), (64, 30),
-                              (64, 36)], EDGE)
-    currency_mark(s, face, 26, 12, 6)
-    glyph(s, "arrow", *face(44, 12), 11, BOLD)
+    env = top(s, 0, 70, 0)
+    env.plate([(0, 0), (110, 0), (110, 70), (0, 70)], 3)
+    env.line([(0, 70), (55, 32), (110, 70)], EDGE)
+    env.line([(0, 0), (42, 40)], DETAIL)
+    env.line([(110, 0), (68, 40)], DETAIL)
+    env.rect(86, 48, 18, 16, 1.5, EDGE)
+    env.line([(88, 58), (102, 58), (100, 62), (90, 62), (88, 58)], DETAIL)
+    env.line([(90, 50), (90, 58)], DETAIL)
+    env.line([(100, 50), (100, 58)], DETAIL)
+    env.circle(55, 32, 5, BOLD)
+    for k in range(5):
+        cylinder(s, -26, 40, k*4.4, 14, 4.4, EDGE)
+    arrow(s, [(118, 36, 0), (160, 36, 0)], BOLD, 8)

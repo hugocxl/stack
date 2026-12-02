@@ -1,16 +1,15 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import bound_planner, calendar_grid, printed_stroke, rect
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, calendar
 
-DESCRIPTION = "A folded weekly calendar marks its midday row with three lunchboxes."
+DESCRIPTION = "A ring-bound weekly calendar marks its midday row with three latched lunchboxes on alternate days."
 
 
 def draw(s):
-    face = bound_planner(s, 91, 55, desk=True)
-    printed_stroke(s, face, [(7, 46), (32, 46)], EDGE)
-    calendar_grid(s, face, 5, 6, 11.5, 11, 7, 3)
-    for x in (22.25, 45.25, 68.25):
-        rect(s, face, x - 4.5, 18.1, 9, 6, 1, EDGE)
-        printed_stroke(s, face, [(x - 2, 24.1), (x - 2, 25.9),
-                                 (x + 2, 25.9), (x + 2, 24.1)], EDGE)
-    for x in (10.75, 33.75, 56.75, 79.75):
-        printed_stroke(s, face, [(x - 2, 20.7), (x + 2, 20.7)], DETAIL)
+    page, cell = calendar(s, 0, 0, 0, 140, 90, 16, 5, 3)
+    for c in range(5):
+        x, y, w, h = cell(c, 0)
+        page.rect(x + 4, y + h - 7, 10, 3, 1, GUIDE)
+    for c in (0, 2, 4):
+        x, y, w, h = cell(c, 1)
+        box = page.at(0, 0, 0).raised([(x + 5, y + 4), (x + w - 5, y + 4), (x + w - 5, y + h - 8), (x + 5, y + h - 8)], 2.4, BOLD if c == 2 else EDGE)
+        box.line([(x + 5, y + h - 12), (x + w - 5, y + h - 12)], DETAIL)
+        box.line([(x + w/2 - 4, y + h - 8), (x + w/2 - 4, y + h - 5), (x + w/2 + 4, y + h - 5), (x + w/2 + 4, y + h - 8)], EDGE)

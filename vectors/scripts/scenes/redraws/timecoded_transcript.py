@@ -1,24 +1,17 @@
-from geometry import EDGE, oval, rounded
-from scenes.redraws._kit import glyph
-from scenes.redraws._w2 import chart_line, rule, upright_face
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, accordion, arc_pts
 
-DESCRIPTION = "A transcript binder has a clock above a timestamp column aligned with four lines of dialogue."
+DESCRIPTION = "An open ring binder shows a transcript with a clock above a timestamp column aligned with four lines of dialogue."
 
 
 def draw(s):
-    def point(x, z):
-        return x, 0, z
-
-    upright_face(s, point, rounded(0, 0, 88, 94, 5), 13)
-    chart_line(s, point, [(6, 4), (6, 90)])
-    chart_line(s, point, [(34, 12), (34, 83)], EDGE)
-    chart_line(s, point, oval(22, 80, 7, 7, count=30), EDGE)
-    glyph(s, "clock", 22, 0, 80, 6, EDGE)
-    rule(s, point, 43, 79, 27, EDGE)
-    for z, length in ((64, 32), (48, 27), (32, 34), (16, 25)):
-        for x in (13, 24):
-            rule(s, point, x, z, 6, EDGE)
-        for offset in (-1.3, 1.3):
-            rule(s, point, 21, z + offset, .8, EDGE)
-        rule(s, point, 43, z, length, EDGE)
-        rule(s, point, 43, z - 6, length*.71)
+    s.box(-6, -6, 0, 162, 112, 4, 3)
+    (left, right), _ = accordion(s, 0, 0, 4, 2, 75, 100, 4)
+    for v in (20, 50, 80):
+        s.line([left.p(75, v, 0)] + [left.p(75 + 6*__import__("math").cos(__import__("math").radians(a)), v, 6*__import__("math").sin(__import__("math").radians(a))) for a in range(180, -1, -15)], EDGE)
+    left.rules(10, 86, [50, 40, 54, 30, 46, 50, 36, 44], 9, GUIDE)
+    right.circle(16, 84, 7, EDGE)
+    right.line([(16, 89), (16, 84), (19.5, 82)], EDGE)
+    for i in range(4):
+        v = 64 - i*14
+        right.rect(8, v - 3, 16, 6, 1.5, BOLD if i == 1 else DETAIL)
+        right.rules(30, v + 2, [36, 26], 5, EDGE if i == 1 else DETAIL)

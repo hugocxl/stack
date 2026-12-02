@@ -1,17 +1,16 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import ticket_face, train_mark
-from scenes.redraws.hotel_search import magnifier
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, magnifier, ticket
 
-DESCRIPTION = "A magnifying glass enlarges the barcode on the stub of a notched rail ticket."
+DESCRIPTION = "A magnifying glass lies over the barcode on the stub of a notched rail ticket with a train emblem."
 
 
 def draw(s):
-    face = ticket_face(s)
-    train_mark(s, face, 23, 21, 1.24)
-    for z, w in ((16, 16), (23, 20)):
-        s.line([face(40, z), face(40 + w, z)], DETAIL)
-    x, z, r = 83, 24, 12
-    y = -z*.54 + 5
-    magnifier(s, x, y, z, r)
-    for a, h in ((78, 11), (81, 14), (85, 14), (88, 10)):
-        s.line([(a, y, z - h*.5), (a, y, z + h*.5)], EDGE)
+    body, stub = ticket(s, 0, 0, 0, 130, 58, EDGE, .64)
+    body.rect(12, 22, 24, 20, 4, EDGE)
+    body.rect(15, 32, 18, 7, 1.5, DETAIL)
+    body.circle(17, 25, 1.8, DETAIL)
+    body.circle(31, 25, 1.8, DETAIL)
+    body.rules(44, 40, [30, 22], 7)
+    body.rect(44, 12, 26, 8, 1.5, DETAIL)
+    glass = stub.at(0, 0, 8)
+    magnifier(glass, 22, 14, 16, -90, 26)
+    glass.circle(22, 14, 9, BOLD)

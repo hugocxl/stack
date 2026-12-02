@@ -1,29 +1,28 @@
+from math import cos, radians, sin
+
 from shapely.geometry import MultiPoint
 
-from geometry import DETAIL, EDGE, oval, project
-from scenes.redraws._w4 import closed_book, upright
+from geometry import project
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, Frame, arc_pts, rod, side
 
-DESCRIPTION = "A megaphone with two sound rays rests against an interface preview on a release booklet."
+DESCRIPTION = "A megaphone with a pistol grip points its flared bell to the right, three sound arcs spreading from its mouth."
+
+
+def ring(x, r, y=0, z=60):
+    return [(x, y + r*cos(radians(a)), z + r*sin(radians(a))) for a in range(0, 360, 8)]
 
 
 def draw(s):
-    cover = closed_book(s, angle=-24, width=74, height=88, depth=11)
-    cover.rows(13, 17, (41,), ink=EDGE)
-    cover.frame(13, 26, 47, 33, 3, EDGE)
-    cover.line([(13, 35), (60, 35)], DETAIL)
-    cover.rows(20, 44, (27, 20), step=7)
-    cover.rows(13, 69, (35, 28), step=7)
-
-    x, y, z = cover.at(56, 31)
-    s.tube([(x - 7, y - 3, z + 11), (x - 5, y + 1, z - 5)], 3.9)
-    rear = [(u, y - 4, v) for u, v in oval(x - 13, z + 17, 5.4, 5.4)]
-    mouth_x, mouth_y, mouth_z = x + 32, y + 10, z + 24
-    rim = oval(mouth_x, mouth_z, 13, 13)
-    hull = MultiPoint([project(p) for p in rear + [(u, mouth_y, v) for u, v in rim]]).convex_hull
+    s.box(18, -5, 8, 14, 10, 40, 3)                          # grip
+    rod(s, (-10, 0, 60), (20, 0, 60), 10)                    # body
+    rings = [ring(20, 10), ring(90, 34)]
+    hull = MultiPoint([project(p) for r in rings for p in r]).convex_hull
     s.layers.append((hull.boundary, hull, EDGE))
-    upright(s, rim[:-1], mouth_y + 2, 2.5)
-    s.line([(u, mouth_y + 2, v) for u, v in oval(mouth_x, mouth_z, 9.5, 9.5)], EDGE)
-    s.line([(mouth_x + 13, mouth_y + 2, mouth_z + 13),
-            (mouth_x + 21, mouth_y + 2, mouth_z + 20)], EDGE)
-    s.line([(mouth_x + 17, mouth_y + 2, mouth_z + 4),
-            (mouth_x + 28, mouth_y + 2, mouth_z + 7)], EDGE)
+    mouth = ring(90, 34)
+    s.line(mouth + mouth[:1], BOLD)
+    s.line(ring(90, 28) + ring(90, 28)[:1], DETAIL)
+    s.line(ring(30, 13) + ring(30, 13)[:1], DETAIL)
+    for i, r in enumerate((40, 48, 56)):
+        x = 100 + i*10
+        s.line([(x, r*cos(radians(a)), 60 + r*sin(radians(a))) for a in range(30, 151, 5)], EDGE if i < 2 else DETAIL)
+    rod(s, (-14, 0, 60), (-10, 0, 60), 7)

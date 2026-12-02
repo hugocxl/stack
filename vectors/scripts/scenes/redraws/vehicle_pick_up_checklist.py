@@ -1,12 +1,20 @@
-from geometry import BOLD, DETAIL
-from scenes.redraws._w5 import car_mark, clipboard, rect
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, clipboard, top
 
-DESCRIPTION = "A rental pickup clipboard shows a car pictogram above three empty checkboxes."
+DESCRIPTION = "A rental pickup clipboard shows a car pictogram above three empty checkboxes, a car key fob lying in front of it."
 
 
 def draw(s):
-    face = clipboard(s, w=49, h=66)
-    car_mark(s, face, 24.5, 43, .88, BOLD)
-    for z, length in ((27, 23), (17, 17), (7, 21)):
-        rect(s, face, 8, z, 6.5, 6.5, .75)
-        s.line([face(18, z + 3.3), face(18 + length, z + 3.3)], DETAIL)
+    paper = clipboard(s, 0, 0, 0, 86, 112)
+    car = [(12, 78), (14, 86), (24, 86), (30, 92), (54, 92), (62, 86), (72, 84), (74, 78)]
+    paper.line(car + [(12, 78)], EDGE)
+    paper.circle(26, 78, 4, EDGE)
+    paper.circle(60, 78, 4, EDGE)
+    paper.line([(32, 86), (36, 90), (52, 90), (56, 86), (32, 86)], DETAIL)
+    for v in (58, 40, 22):
+        paper.rect(10, v - 5, 10, 10, 2, EDGE)
+        paper.rules(26, v + 2, [40, 28], 5)
+    fob = top(s, 30, 52, 0)
+    fob.plate(__import__("geometry").rounded(0, 0, 18, 30, 7), 6, BOLD)
+    fob.circle(9, 20, 3.2, DETAIL)
+    fob.circle(9, 10, 3.2, DETAIL)
+    fob.loop(__import__("scenes.redraws._s9", fromlist=["arc_pts"]).arc_pts(9, 34, 6, 0, 360, 24), EDGE)

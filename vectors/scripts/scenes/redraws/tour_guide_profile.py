@@ -1,21 +1,21 @@
-from geometry import BOLD, DETAIL, EDGE, oval, rounded
-from scenes.redraws._w5 import mountain_mark, panel, rect
+from geometry import rounded
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, front, rod
 
-DESCRIPTION = "A guide credential hanging from a lanyard shows a mountain trail in its header and profile lines below."
+DESCRIPTION = "A guide credential in a clear holder hangs from a woven lanyard clip, a mountain trail in its photo window above profile lines."
 
 
 def draw(s):
-    face = lambda x, z: (x, -z*.21, z)
-    s.tube([(22, -10, 57), (12, -12, 75), (13, -12, 82),
-            (22, -12, 86), (34, -12, 85), (40, -12, 78),
-            (34, -12, 66), (26, -10, 57)], 2)
-    panel(s, rounded(0, 0, 51, 63, 4), face, 3)
-    rect(s, face, 18, 54, 15, 4.5, 2)
-    s.tube([(25, -12, 65), (25, -10.8, 60), (25, -10.8, 56)], .95)
-    s.line([face(2, 29), face(49, 29)], DETAIL)
-    mountain_mark(s, face, 25, 41, 1.03, BOLD)
-    s.line([face(28, 31.5), face(34, 37), face(29, 41), face(32, 45)], DETAIL)
-    s.line([face(x, z) for x, z in oval(12, 15, 4.7, 4.7, count=26)], EDGE)
-    s.line([face(10, 13), face(14, 18)], EDGE)
-    for z, width in ((10, 17), (16, 20), (22, 14)):
-        s.line([face(21, z), face(21 + width, z)], DETAIL)
+    for x0 in (10, 54):
+        rod(s, (x0, -4, 160), (32 - 3*(1 if x0 < 30 else -1), -4, 108), 3)
+    h = front(s, 0, 0, 0)
+    s.box(26, -6, 100, 12, 6, 10, 2)
+    rod(s, (32, -3, 96), (32, -3, 100), 2)
+    h.plate(rounded(0, 0, 64, 92, 6), 3)
+    h.rect(26, 84, 12, 3, 1.5, DETAIL)
+    card = h.at(0, 0, 0)
+    c = card.raised(rounded(4, 4, 56, 76, 4), .8)
+    c.rect(8, 44, 48, 30, 2, EDGE)
+    c.line([(8, 44), (20, 60), (28, 52), (40, 68), (56, 48)], DETAIL)
+    c.line([(12, 46), (22, 50), (30, 49), (40, 56)], BOLD)
+    c.circle(16, 22, 7, EDGE)
+    c.rules(28, 28, [24, 18, 22], 6)

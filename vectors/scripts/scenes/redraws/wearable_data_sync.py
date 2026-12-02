@@ -1,12 +1,7 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws.sleep_tracking import smartwatch
+from scenes.redraws.wearable_data_permission import wearable
 
-DESCRIPTION = "A smartwatch shows a pulse trace and carries a circular sync badge at its lower corner."
+DESCRIPTION = "A smartwatch on its banded strap shows a pulse trace on its screen and carries a circular sync badge at its lower corner."
 
 
 def draw(s):
-    screen = smartwatch(s)
-    screen.line([(-13, 34), (-8, 34), (-5, 39), (-1, 27),
-                 (3, 44), (7, 34), (13, 34)], EDGE)
-    badge(s, "refresh", *screen.at(22, 12), 13)
+    wearable(s, "refresh")

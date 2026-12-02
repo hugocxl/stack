@@ -1,17 +1,20 @@
-from geometry import EDGE, oval, rounded
+from geometry import rounded
 from scenes.redraws._kit import badge
-from scenes.redraws.page_moved import Surface
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, front, lean
 
-DESCRIPTION = "A content viewer shows a landscape preview with a lock badge over its playback controls."
+DESCRIPTION = "A tablet leaning in a folio stand shows a landscape preview above greyed playback controls, with a lock badge over the controls."
 
 
 def draw(s):
-    window = Surface(s, (7, 0, 0), side=True)
-    window.plate(rounded(0, 0, 106, 70, 6), 7)
-    window.frame(8, 20, 90, 42, 3, EDGE)
-    window.line([(9, 25), (35, 48), (51, 34), (66, 42), (96, 24)], EDGE)
-    window.loop(oval(78, 51, 4.2, 4.2, count=20)[:-1])
-    window.loop([(11, 7), (11, 15), (18, 11)], EDGE)
-    window.line([(25, 11), (92, 11)], EDGE)
-    window.loop(oval(46, 11, 2.8, 2.8, count=20)[:-1])
-    badge(s, "lock", *window.point(97, 11), 14)
+    s.box(-6, -30, 0, 152, 40, 4, 3)
+    tab = lean(s, 0, 4, 4, 14)
+    tab.plate(rounded(0, 0, 140, 96, 8), 6)
+    tab.rect(5, 5, 130, 86, 5, DETAIL)
+    tab.rect(12, 30, 116, 54, 2, EDGE)
+    tab.line([(12, 30), (40, 60), (60, 44), (86, 70), (128, 36)], DETAIL)
+    tab.circle(108, 70, 5, DETAIL)
+    tab.line([(12, 20), (128, 20)], GUIDE, dashed=True)
+    tab.loop([(60, 10), (60, 18), (67, 14)], GUIDE)
+    tab.line([(76, 10), (76, 18)], GUIDE)
+    tab.line([(80, 10), (80, 18)], GUIDE)
+    badge(s, "lock", 72, 14, 20, 11)

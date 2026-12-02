@@ -1,31 +1,29 @@
-from math import cos, pi, sin
+from math import cos, radians, sin
 
-from geometry import EDGE, oval
-from scenes.redraws._w5 import desk_calendar, plane_mark
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, calendar
 
-DESCRIPTION = "A standing travel calendar divides the year into quadrants marked by a flower, sun, leaf, and snowflake."
+DESCRIPTION = "A ring-bound travel calendar splits the year into four seasons marked by a flower, a sun, a leaf and a snowflake."
 
 
 def draw(s):
-    face = desk_calendar(s)
-    plane_mark(s, face, 31, 47.3, .34)
-    s.line([face(31, 4), face(31, 38)], EDGE)
-    s.line([face(5, 21), face(57, 21)], EDGE)
-
-    def mark(x, z, points):
-        s.line([face(x + u, z + v) for u, v in points], EDGE)
-
-    for i in range(6):
-        a = i*pi/3
-        mark(16, 30, oval(3*cos(a), 3*sin(a), 1.9, 1.9, count=15))
-    mark(46, 30, oval(0, 0, 3.2, 3.2, count=24))
-    for i in range(8):
-        a = i*pi/4
-        mark(46, 30, [(4.9*cos(a), 4.9*sin(a)), (7.2*cos(a), 7.2*sin(a))])
-    mark(16, 11, [(-5, -4), (-6, 1), (-3, 4), (6, 6), (5, -1), (2, -5), (-5, -4)])
-    mark(16, 11, [(-7, -6), (3, 3)])
-    for i in range(6):
-        a = i*pi/3
-        u, v = cos(a), sin(a)
-        mark(46, 11, [(0, 0), (7*u, 7*v)])
-        mark(46, 11, [(4*u - 2*v, 4*v + 2*u), (5.2*u, 5.2*v), (4*u + 2*v, 4*v - 2*u)])
+    page, cell = calendar(s, 0, 0, 0, 120, 96, 16, 2, 2)
+    centres = [cell(c, r) for r in range(2) for c in range(2)]
+    (x0, y0, w, h) = centres[0]
+    cx = lambda c: (c[0] + c[2]/2, c[1] + c[3]/2)
+    a, b = cx(centres[0])
+    for k in range(5):
+        t = radians(90 + 72*k)
+        page.circle(a + 7*cos(t), b + 7*sin(t), 3.6, EDGE)
+    page.circle(a, b, 2.2, EDGE)
+    a, b = cx(centres[1])
+    page.circle(a, b, 7, BOLD)
+    for k in range(8):
+        t = radians(45*k)
+        page.line([(a + 10*cos(t), b + 10*sin(t)), (a + 13*cos(t), b + 13*sin(t))], BOLD)
+    a, b = cx(centres[2])
+    page.loop(arc_pts(a - 10, b - 10, 20, 0, 90, 12) + arc_pts(a + 10, b + 10, 20, 180, 270, 12), EDGE)
+    page.line([(a - 9, b - 9), (a + 6, b + 6)], DETAIL)
+    a, b = cx(centres[3])
+    for k in range(3):
+        t = radians(60*k)
+        page.line([(a - 11*cos(t), b - 11*sin(t)), (a + 11*cos(t), b + 11*sin(t))], EDGE)

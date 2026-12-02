@@ -1,17 +1,24 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import arrow
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "An arrow pairs equal-length ruler scales with coarse and fine divisions on one measurement card."
+DESCRIPTION = "A vernier caliper lies flat, its sliding jaw's fine scale lined up against the coarse scale on the main beam."
 
 
 def draw(s):
-    s.box(0, 0, 0, 110, 63, 6, 5)
-    for y, count in ((15, 1), (47, 10)):
-        s.line([(11, y, 6), (99, y, 6)], BOLD)
-        for tick in range(count + 1):
-            x = 11 + tick * 88 / count
-            length = 6 if tick in (0, count) else 4.5 if tick == 5 else 3
-            s.line([(x, y - length, 6), (x, y, 6)], EDGE)
-    for x in (11, 99):
-        s.line([(x, 17, 6), (x, 39, 6)], DETAIL, dashed=True)
-    arrow(s, [(55, 20, 6), (55, 36, 6)], BOLD, head=6)
+    beam = top(s, 0, 40, 0)
+    beam.plate([(0, 0), (170, 0), (170, 16), (0, 16)], 3)
+    beam.plate([(0, 0), (12, 0), (12, -40), (6, -46), (0, -40)], 3) if False else None
+    jaw = top(s, 0, 40, 0)
+    jaw.plate([(0, 16), (14, 16), (14, 60), (8, 70), (0, 66)], 3)
+    jaw.plate([(0, 0), (14, 0), (14, -26), (4, -32), (0, -28)], 3)
+    for k in range(32):
+        x = 18 + k*4.6
+        beam.line([(x, 16), (x, 16 - (7 if k % 5 == 0 else 4))], DETAIL)
+    sl = top(s, 70, 40, 3)
+    sl.plate([(0, -4), (40, -4), (40, 22), (0, 22)], 3, BOLD)
+    sl.plate([(0, 22), (12, 22), (12, 60), (6, 68), (0, 62)], 3, BOLD)
+    sl.plate([(28, -4), (40, -4), (40, -24), (34, -28), (28, -24)], 3, BOLD) if False else None
+    for k in range(9):
+        x = 4 + k*4.1
+        sl.line([(x, -4), (x, 2 if k % 5 else 4)], BOLD if k == 4 else DETAIL)
+    sl.rect(14, 8, 20, 8, 2, DETAIL)
+    sl.circle(34, 12, 2.5, EDGE)

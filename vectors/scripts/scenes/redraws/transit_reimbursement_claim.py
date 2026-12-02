@@ -1,23 +1,21 @@
-from geometry import BOLD, DETAIL, rounded
-from scenes.redraws._w5 import panel, rect, train_mark
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, ticket_outline, top
 
-DESCRIPTION = "A folded expense form has ruled fields and a notched rail ticket clipped to its fare line."
+DESCRIPTION = "A rail ticket is clipped onto the fare line of an expense form lying flat, the rest of the form ruled into fields."
 
 
 def draw(s):
-    sheet = lambda x, z: (x, -z*.42, z)
-    s.face([(0, 0, 0), (0, -19, 0), sheet(0, 58)], DETAIL)
-    s.face([(0, -19, 0), (56, -19, 0), sheet(56, 58), sheet(0, 58)], DETAIL)
-    panel(s, rounded(0, 0, 56, 58, 1.8), sheet, 2)
-    rect(s, sheet, 6, 41, 44, 11, 1, DETAIL)
-    s.line([sheet(10, 47), sheet(32, 47)], DETAIL)
-    for z in (34, 12):
-        rect(s, sheet, 6, z, 44, 7, .7, DETAIL)
-        s.line([sheet(32, z), sheet(32, z + 7)], DETAIL)
-    s.line([sheet(6, 25), sheet(23, 25)], BOLD)
-    face = lambda x, z: (x, 2 - z*.42, z)
-    outline = [(24, 15), (59, 15), (59, 21), (56, 24),
-               (59, 27), (59, 33), (24, 33), (24, 27), (27, 24), (24, 21)]
-    s.face([face(x, z) for x, z in outline])
-    train_mark(s, face, 41, 24.4, .63)
-    s.tube([face(30, 31), face(30, 37), face(34, 37), face(34, 29)], .65, DETAIL)
+    form = top(s, 0, 120, 0)
+    form.plate([(0, 0), (90, 0), (90, 120), (0, 120)], 1.5)
+    form.rect(8, 100, 30, 10, 1.5, DETAIL)
+    for i in range(6):
+        v = 86 - i*12
+        form.line([(8, v), (60, v)], GUIDE)
+        form.rect(64, v - 1, 18, 8, 1, DETAIL)
+    form.rect(64, 13, 18, 8, 1, BOLD)
+    ticket = form.at(22, 30, 1.5)
+    ticket.plate(ticket_outline(64, 32, 4, .7), 1.2, BOLD)
+    ticket.line([(45, 2), (45, 30)], DETAIL, dashed=True)
+    ticket.rect(6, 16, 18, 10, 1.5, DETAIL)
+    ticket.rules(6, 10, [30, 22], 4)
+    clip = ticket.at(0, 0, 1)
+    clip.loop([(8, 26), (8, 42), (14, 42), (14, 20), (4, 20), (4, 38)], EDGE)

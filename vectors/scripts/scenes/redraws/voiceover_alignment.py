@@ -1,19 +1,21 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, desktop_monitor
-from scenes.systems_shapes import wave
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, browser, monitor
+from math import sin
 
-DESCRIPTION = "A playhead crosses a cut in the video track at the exact start of the audio track below it."
+DESCRIPTION = "On an editing display, a bold playhead crosses a cut in the video track at the exact start of the voice track below it."
 
 
 def draw(s):
-    point = desktop_monitor(s, 108, 75)
-    for left, width in ((13, 35), (51, 44)):
-        closed_outline(s, point, rounded(left, 51, width, 21, 1), EDGE)
-        for x in range(left + 5, left + width - 4, 9):
-            chart_line(s, point, [(x, 66), (x + 3, 66)], DETAIL)
-            chart_line(s, point, [(x, 57), (x + 3, 57)], DETAIL)
-    chart_line(s, point, [(13, 41), (51, 41)], DETAIL)
-    closed_outline(s, point, rounded(51, 32, 43, 17, 1), EDGE)
-    wave(s, 53, 0, 40.5, 40, 9, EDGE, mode="pulse")
-    chart_line(s, point, [(51, 77), (51, 30)], BOLD)
-    closed_outline(s, point, [(47, 80), (55, 80), (51, 75)], BOLD)
+    g = monitor(s, 0, 0, 0, 130, 80)
+    w, h = 122, 72
+    browser(g, w, h, sidebar=False)
+    g.rect(30, 36, 60, 24, 2, DETAIL)
+    g.line([(30, 36), (48, 52), (60, 44), (90, 58)], GUIDE)
+    g.rect(4, 18, 54, 12, 1.5, EDGE)
+    g.rect(58, 18, 60, 12, 1.5, EDGE)
+    for i in range(1, 6):
+        g.line([(4 + i*9, 18), (4 + i*9, 30)], GUIDE)
+        g.line([(58 + i*10, 18), (58 + i*10, 30)], GUIDE)
+    g.rect(58, 4, 60, 12, 1.5, EDGE)
+    g.line([(60 + t, 10 + 4*sin(t*.9)*sin(t/12)) for t in range(0, 56)], DETAIL)
+    g.line([(58, 2), (58, 34)], BOLD)
+    g.loop([(55, 34), (61, 34), (58, 30)], BOLD)

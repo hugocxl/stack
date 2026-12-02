@@ -1,14 +1,20 @@
-from geometry import BOLD, DETAIL
-from scenes.redraws._sf import BACK, plate, screen, squircle
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, cylinder
 
-DESCRIPTION = "Three video panels stack back to front, the front one showing a play symbol."
+DESCRIPTION = "Three film reels lie stacked beside a fourth on the shelf, its spokes and wound film showing, the top reel bold."
+
+
+def reel(s, x, y, z, ink):
+    cylinder(s, x, y, z, 40, 3, ink)
+    cylinder(s, x, y, z + 3, 30, 8)
+    cylinder(s, x, y, z + 11, 40, 3, ink)
+    s.ellipse(x, y, z + 14, 6, 6, EDGE)
+    from math import cos, radians, sin
+    for k in range(3):
+        a = radians(90 + 120*k)
+        s.ellipse(x + 20*cos(a), y + 20*sin(a), z + 14, 8, 8, DETAIL)
 
 
 def draw(s):
-    at = screen()
-    w, h = 104, 66
-    for k in (2, 1, 0):
-        dx, dy = k*12, k*12
-        plate(s, lambda u, v, dx=dx, dy=dy: at(u - w/2 + dx, v - h/2 + dy), squircle(w, h, 10), 5, BACK)
-    tri = [(-10, -14), (-10, 14), (15, 0), (-10, -14)]
-    s.line([at(u, v) for u, v in tri], BOLD)
+    reel(s, 100, -10, 0, EDGE)
+    for k in range(3):
+        reel(s, 0, 30, k*14, BOLD if k == 2 else EDGE)

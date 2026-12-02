@@ -1,20 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w5 import rect
-from scenes.redraws.bus_shelter_directory import bus_pictogram
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, front, rod
 
-DESCRIPTION = "A station timetable uses a hooked arrow to move one departure row to another."
+DESCRIPTION = "A station departure board hangs from two rods, a hooked arrow moving one departure row down to another slot."
 
 
 def draw(s):
-    s.box(30, -4, 0, 7, 9, 30, 1.5)
-    s.box(24, -9, 0, 19, 19, 3.5, 2)
-    s.box(3, -2, 14, 61, 8, 50, 3)
-    face = lambda x, z: (x, 6, z)
-    rect(s, face, 7, 18, 53, 41, 2, DETAIL)
-    bus_pictogram(s, 18, 6, 50, .65)
-    s.line([face(28, 49), face(53, 49)], DETAIL)
-    for z, length in ((38, 21), (31, 16), (24, 21)):
-        s.line([face(12, z), face(12 + length, z)], EDGE)
-        s.line([face(39, z), face(47, z)], DETAIL)
-    arrow(s, [face(49, 38), face(55, 38), face(55, 24)], BOLD, head=5)
+    for x in (24, 126):
+        rod(s, (x, -4, 64), (x, -4, 110), 1.4)
+    b = front(s, 0, 0, 0)
+    b.plate([(0, 0), (150, 0), (150, 66), (0, 66)], 8)
+    b.rect(4, 4, 142, 58, 2, DETAIL)
+    for i in range(5):
+        v = 50 - i*10
+        ink = BOLD if i == 1 else DETAIL
+        b.rect(10, v - 3, 14, 6, 1, ink)
+        b.line([(30, v), (90 if i % 2 else 76, v)], GUIDE if i != 1 else EDGE)
+        b.rect(118, v - 3, 18, 6, 1, DETAIL)
+    b.line([(70, 40), (32, 40)] + arc_pts(32, 30, 10, 90, 270, 12) + [(44, 20)], BOLD)
+    b.line([(40, 23), (44, 20), (40, 17)], BOLD)

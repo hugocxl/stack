@@ -1,17 +1,14 @@
-from geometry import EDGE, oval
-from scenes.redraws._w3 import Surface, sheet
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, magnifier, top
 
-DESCRIPTION = "A magnifying glass lies over the heading of a folded-corner document."
+DESCRIPTION = "A document lies in an open manila folder with a magnifying glass resting over its heading."
 
 
 def draw(s):
-    page = sheet(s, 74, 83, rise=(-.47, .88), depth=5)
-    page.rules(10, 63, [43], ink=EDGE)
-    page.rules(10, 42, [51, 44, 35], gap=11)
-
-    lens = Surface(s, page.point(0, 0, -3), rise=page.rise, back=page.back)
-    align = lens.viewer_axes(44, 62)
-    s.tube([lens.point(*align(13.3, -13.3)), lens.point(*align(33, -33))], 3.8)
-    outer = [lens.point(*align(x, z)) for x, z in oval(0, 0, 18, 18)[:-1]]
-    inner = [lens.point(*align(x, z)) for x, z in oval(0, 0, 14, 14)[:-1]]
-    s.face(outer, EDGE, openings=(inner,))
+    folder = top(s, 0, 110, 0)
+    folder.plate([(0, 0), (130, 0), (130, 100), (90, 100), (86, 106), (60, 106), (56, 100), (0, 100)], 2)
+    doc = folder.at(14, 8, 0)
+    doc.plate([(0, 0), (84, 0), (84, 86), (0, 86)], 1.2)
+    doc.rect(8, 68, 46, 8, 1.5, BOLD)
+    doc.rules(8, 58, [68, 60, 68, 50, 62, 44], 7)
+    glass = doc.at(0, 0, 8)
+    magnifier(glass, 32, 72, 18, -90, 28)

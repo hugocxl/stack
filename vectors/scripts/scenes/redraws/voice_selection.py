@@ -1,15 +1,19 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w2 import outline, rule
-from scenes.systems_shapes import wave
+from math import sin
 
-DESCRIPTION = "A handheld voice-profile device shows a waveform with a check badge beside it."
+from scenes.redraws._kit import badge
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, smartphone
+
+DESCRIPTION = "A smartphone in a desk stand lists three voice profiles, the selected one showing a bold waveform, with a check badge beside it."
 
 
 def draw(s):
-    s.box(0, -13, 0, 56, 13, 94, 6)
-    outline(s, 5, 0, 19, 46, 61, 4)
-    rule(s, lambda x, z: (x, 0, z), 22, 86, 12)
-    wave(s, 10, 0, 49, 36, 19, EDGE, mode="pulse")
-    outline(s, 23, 0, 7, 10, 6, 3)
-    badge(s, "check", 57, 2, 65, 12)
+    g = smartphone(s, 0, 0, 0, 52, 100)
+    for i, v in enumerate((72, 50, 28)):
+        sel = i == 1
+        g.rect(4, v - 8, 38, 16, 3, BOLD if sel else DETAIL)
+        g.circle(11, v, 3, EDGE)
+        if sel:
+            g.line([(18 + t*.5, v + (5 if t % 4 == 2 else -4 if t % 4 == 0 else 0)*abs(sin(t/5))) for t in range(0, 44)], BOLD)
+        else:
+            g.rules(18, v + 1, [18], 4, GUIDE)
+    badge(s, "check", 64, 2, 60, 12)

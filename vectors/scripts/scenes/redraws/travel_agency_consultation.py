@@ -1,21 +1,30 @@
-from geometry import BOLD, DETAIL, EDGE, oval
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, arc_pts, front, top, turned
 
-DESCRIPTION = "A thick speech bubble contains a folded map with a route between two waypoints."
+DESCRIPTION = "A desk globe on a curved stand sits on a travel agent's counter beside a folded brochure."
 
 
 def draw(s):
-    outline = [(0, 18), (0, 53), (5, 59), (65, 59), (71, 53), (71, 18),
-               (65, 12), (27, 12), (13, 0), (13, 12), (5, 12)]
-    s.face([(x, -5, z) for x, z in outline], DETAIL)
-    s.face([(x, 0, z) for x, z in outline])
-    face = lambda x, z: (x, 0, z)
-
-    border = [(10, 24), (25, 28), (43, 23), (61, 30), (61, 47),
-              (43, 41), (25, 46), (10, 42), (10, 24)]
-    s.line([face(x, z) for x, z in border], EDGE)
-    for x, lo, hi in ((25, 28, 46), (43, 23, 41)):
-        s.line([face(x, lo), face(x, hi)], DETAIL)
-    s.line([face(x, z) for x, z in ((16, 34), (25, 38), (34, 31),
-                                   (43, 30), (48, 36), (54, 38))], BOLD)
-    for x, z in ((16, 34), (54, 38)):
-        s.face([face(a, b) for a, b in oval(x, z, 1.9, 1.9, count=16)[:-1]], EDGE)
+    s.box(0, 0, 0, 140, 64, 50, 3)
+    face = front(s, 0, 64, 0)
+    face.rect(6, 6, 128, 36, 2, DETAIL)
+    face.line([(70, 6), (70, 42)], DETAIL)
+    for x in (36, 104):
+        face.rect(x - 7, 22, 14, 3, 1.5, DETAIL)
+    brochure = top(s, 92, 54, 50)
+    brochure.plate([(0, 0), (40, 0), (40, 28), (0, 28)], 1.2)
+    brochure.line([(20, 0), (20, 28)], DETAIL)
+    brochure.rules(24, 22, [12, 10, 12], 5)
+    cx, cy, base = 46, 30, 50
+    turned(s, [(16, 0), (16, 3), (10, 5), (3, 7), (2.4, 16), (.01, 16)], cx, cy, base)
+    R, c = 30, base + 50
+    arm = front(s, cx, cy, c)
+    arm.line(arc_pts(0, 0, R + 4, 200, 340, 30), EDGE)
+    turned(s, [(.01, -R), (R*.5, -R*.866), (R*.866, -R*.5), (R, 0), (R*.866, R*.5), (R*.5, R*.866), (.01, R)], cx, cy, c)
+    s.ellipse(cx, cy, c, R, R, DETAIL, -45, 135)
+    s.ellipse(cx, cy, c + R*.5, R*.866, R*.866, GUIDE, -45, 135)
+    s.ellipse(cx, cy, c - R*.5, R*.866, R*.866, GUIDE, -45, 135)
+    meridian = front(s, cx, cy, c)
+    meridian.line(arc_pts(0, 0, R, -90, 90, 30), DETAIL)
+    land = front(s, cx, cy + R*.6, c)
+    land.loop([(-8, 6), (2, 14), (12, 8), (10, -4), (0, -12), (-6, -4)], BOLD)
+    arm.line(arc_pts(0, 0, R + 4, 340, 380, 10), EDGE)

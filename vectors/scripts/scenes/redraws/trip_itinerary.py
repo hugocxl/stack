@@ -1,17 +1,16 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._w5 import clipboard, plane_mark, rect
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, clipboard
 
-DESCRIPTION = "A travel clipboard displays a plane above three connected waypoints with calendar tabs and entry lines."
+DESCRIPTION = "A travel clipboard shows a plane above three waypoints joined by a route line, each with a calendar tab and entry lines."
 
 
 def draw(s):
-    face = clipboard(s, w=58, h=76)
-    plane_mark(s, face, 14, 59, .36)
-    s.line([face(26, 59), face(47, 59)], DETAIL)
-    s.line([face(17, 14), face(17, 46)], BOLD)
-    for z in (14, 30, 46):
-        s.face([face(a, b) for a, b in oval(17, z, 3.15, 3.15, count=22)[:-1]], EDGE)
-        rect(s, face, 26, z - 4, 10, 8, 1.1)
-        s.line([face(26, z + 1), face(36, z + 1)], DETAIL)
-        s.line([face(39, z + 2), face(48, z + 2)], DETAIL)
-        s.line([face(39, z - 2), face(46, z - 2)], DETAIL)
+    paper = clipboard(s, 0, 0, 0, 86, 116)
+    plane = [(12, 0), (4, 2), (-2, 10), (-5, 10), (-2, 2), (-9, 2), (-11, 5), (-13, 5), (-11, 0)]
+    plane = plane + [(x, -y) for x, y in reversed(plane[1:-1])]
+    paper.loop([(43 + x, 82 + y) for x, y in plane], EDGE)
+    paper.line([(14, 70), (14, 22)], DETAIL)
+    for i, v in enumerate((70, 46, 22)):
+        paper.circle(14, v, 3.4, BOLD if i == 2 else EDGE)
+        paper.rect(24, v - 5, 12, 10, 1.5, DETAIL)
+        paper.line([(24, v + 2.5), (36, v + 2.5)], DETAIL)
+        paper.rules(42, v + 2, [32, 24], 5)

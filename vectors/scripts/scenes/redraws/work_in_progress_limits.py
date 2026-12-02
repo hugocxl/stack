@@ -1,16 +1,22 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w2 import closed_outline, rule
-from scenes.redraws.project_planning import lane_card, planning_board
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, front
 
-DESCRIPTION = "Three task cards fill every slot of a Kanban column capped by a three-position limit rail."
+DESCRIPTION = "A wall kanban board has three columns; the middle column's three slots are all filled with task cards under a three-notch limit rail."
 
 
 def draw(s):
-    point = planning_board(s, lanes=1)
-    # The cap displays three positions, echoed by the three occupied slots below.
-    closed_outline(s, point, rounded(9, 79, 38, 13, 2), EDGE)
-    for x in (17, 28, 39):
-        closed_outline(s, point, rounded(x - 3.5, 82, 7, 7, 1), EDGE)
-        rule(s, point, x - 1.5, 85.5, 3)
-    for z in (12, 33, 54):
-        lane_card(s, point, 0, z)
+    b = front(s, 0, 0, 0)
+    b.plate([(0, 0), (150, 0), (150, 110), (0, 110)], 6)
+    for x in (50, 100):
+        b.line([(x, 4), (x, 98)], DETAIL)
+    for c in range(3):
+        b.rect(6 + c*50, 99, 38, 6, 1.5, DETAIL)
+    rail = b.at(0, 0, 0).raised([(54, 88), (96, 88), (96, 94), (54, 94)], 2.4, BOLD)
+    for k in range(3):
+        rail.circle(62 + k*13, 91, 1.6, BOLD)
+    for k in range(3):
+        n = b.at(0, 0, 0).raised([(56, 60 - k*26), (94, 60 - k*26), (94, 82 - k*26), (56, 82 - k*26)], 1.4, EDGE)
+        n.rules(60, 76 - k*26, [26, 18], 5)
+    for c, n in ((0, 2), (2, 1)):
+        for k in range(n):
+            q = b.at(0, 0, 0).raised([(6 + c*50, 60 - k*26), (44 + c*50, 60 - k*26), (44 + c*50, 82 - k*26), (6 + c*50, 82 - k*26)], 1.4)
+            q.rules(10 + c*50, 76 - k*26, [24, 16], 5, GUIDE)

@@ -1,16 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import arrow, coin
+from math import cos, pi, sin
 
-DESCRIPTION = "A ball follows an arc over a freestanding threshold bar."
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, rod, turned
+
+DESCRIPTION = "A ball follows a dashed arc over the bar of a freestanding hurdle and lands beyond it."
 
 
 def draw(s):
-    for x in (-25, 24):
-        s.box(x - 5, -6, 0, 10, 13, 5, 3)
-        s.box(x - 2, -2, 5, 4, 5, 32, 1.6)
-    s.tube([(-26, 0, 35), (26, 0, 35)], 2.4)
-    s.line([(-51, 0, 2), (54, 0, 2)], DETAIL, dashed=True)
-    path = [(-45, 0, 11), (-36, 0, 34), (-24, 0, 52), (-10, 0, 62),
-            (6, 0, 64), (22, 0, 56), (35, 0, 42), (46, 0, 19)]
-    arrow(s, path, EDGE, head=8)
-    coin(s, 1, 1, 64, 8, depth=3, ink=BOLD)
+    y = 0
+    for x in (0, 70):
+        s.box(x - 8, y - 14, 0, 16, 28, 3, 2)
+        rod(s, (x, y, 3), (x, y, 46), 2)
+    rod(s, (-3, y, 44), (73, y, 44), 2.6, BOLD)
+    s.line([(-50, y, 0), (130, y, 0)], GUIDE, dashed=True)
+    path = [(-40 + 130*t, y + 10, 4 + 80*sin(pi*t)) for t in [i/40 for i in range(41)]]
+    s.line(path[3:21], DETAIL, dashed=True)
+    s.line(path[29:38], DETAIL, dashed=True)
+    bx, bz = -40 + 130*.6, 4 + 80*sin(pi*.6)
+    turned(s, [(.01, -10), (7.1, -7.1), (10, 0), (7.1, 7.1), (.01, 10)], bx, y + 10, bz, BOLD)

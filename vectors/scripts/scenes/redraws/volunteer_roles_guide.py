@@ -1,22 +1,20 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w3 import Surface, printed_glyph, speech_outline, ticket_outline, wheelchair
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, accordion, bubble
 
-DESCRIPTION = "An open volunteer field guide lists three roles beside ticket, speech bubble and wheelchair pictograms."
+DESCRIPTION = "An open volunteer field guide lists three roles, each beside a ticket, speech-bubble or wheelchair pictogram."
 
 
 def draw(s):
-    # A short back cover supports the open guide on its lower edge.
-    s.face([(0, 0, 2), (27, -17, 2), (27, -29, 79), (0, -21, 79)], EDGE)
-    page = Surface(s, (0, 0, 2), rise=(-.25, .97), back=(0, -.97, -.25))
-    page.plate(rounded(0, 0, 98, 80, 5), 4)
-    page.stroke([(12, 4), (12, 76)], EDGE)
-    printed_glyph(page, "heart", 22, 69, 7)
-    page.rules(33, 69, [42], ink=EDGE)
-
-    ticket = [(20 + x * .20, 48 + v * .24) for x, v in ticket_outline()]
-    page.stroke(ticket, EDGE, closed=True)
-    page.stroke(speech_outline(20, 28, 21, 13), EDGE, closed=True)
-    wheelchair(page, 30, 16, 13, EDGE)
-    for v, width in ((54, 34), (34, 26), (16, 33)):
-        page.rules(50, v, [width], ink=EDGE)
-        page.rules(50, v - 5, [width - 9])
+    s.box(-4, -4, 0, 140, 104, 3, 3)
+    (left, right), _ = accordion(s, 0, 0, 3, 2, 66, 96, 5)
+    left.rect(8, 76, 50, 10, 1.5, EDGE)
+    left.rules(8, 62, [50, 42, 50, 30, 46, 40], 7, GUIDE)
+    for i, v in enumerate((76, 50, 24)):
+        if i == 0:
+            right.loop([(6, v - 5), (20, v - 5), (20, v - 1), (18, v), (20, v + 1), (20, v + 5), (6, v + 5), (6, v + 1), (8, v), (6, v - 1)], EDGE)
+        elif i == 1:
+            right.loop([(x + 6, y + v - 4) for x, y in bubble(14, 9, 3, .3)], BOLD)
+        else:
+            right.circle(13, v - 2, 4.5, EDGE)
+            right.line([(11, v + 6), (11, v + 1), (17, v + 1)], EDGE)
+            right.circle(11, v + 8, 1.2, EDGE)
+        right.rules(26, v + 3, [32, 24], 5, BOLD if i == 1 else DETAIL)

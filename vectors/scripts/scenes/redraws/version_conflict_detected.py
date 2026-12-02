@@ -1,17 +1,20 @@
-from geometry import DETAIL, EDGE
 from scenes.redraws._kit import warning
-from scenes.redraws.replace_file_failed import file_page
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, top
 
-DESCRIPTION = "Two overlapping revisions with different edits carry a warning triangle on their common edge."
+DESCRIPTION = "Two printed revisions lie overlapped on the desk, each with a different highlighted edit, and a warning triangle stands at their shared edge."
+
+
+def rev(s, x, y, z, edit):
+    p = top(s, x, y + 100, z)
+    p.plate([(0, 0), (76, 0), (76, 100), (0, 100)], 1.2)
+    p.rect(6, 86, 30, 6, 1.5, DETAIL)
+    for i in range(8):
+        v = 76 - i*8
+        p.line([(6, v), (6 + (60 if i % 3 else 48), v)], GUIDE)
+    p.rect(4, edit - 4, 64, 8, 2, BOLD)
 
 
 def draw(s):
-    earlier = file_page(s, (26, -23, 15), side=True)
-    earlier.line([(12, 48), (35, 48)])
-    earlier.line([(12, 40), (45, 40)], EDGE, dashed=True)
-    earlier.line([(12, 30), (41, 30)])
-    latest = file_page(s, (29, 7, 0), side=True)
-    for z, width in ((48, 23), (37, 35), (27, 22), (17, 30)):
-        latest.line([(10, z), (10 + width, z)], EDGE if z == 37 else DETAIL)
-    x, y, z = latest.point(53, 48)
-    warning(s, x + 3, y + 2, z - 23, 30)
+    rev(s, 0, -30, 0, 60)
+    rev(s, 50, 0, 1.2, 28)
+    warning(s, 64, 104, 0, 34)

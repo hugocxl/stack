@@ -1,31 +1,24 @@
-from math import cos, radians, sin
+from scenes.redraws._kit import arrow
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, top
 
-from geometry import EDGE, rounded
-from scenes.redraws._w2 import face_arrow, rule, upright_face
-from scenes.redraws.task_dependencies import task_node
+DESCRIPTION = "Two task cards slide out from a clipped stack, each following its own arrow to a separate place."
 
-DESCRIPTION = "Two arrows lead from a clipped stack to matching task cards that fan apart."
+
+def card(s, x, y, z, ink=EDGE):
+    c = top(s, x, y + 44, z)
+    c.plate([(0, 0), (60, 0), (60, 44), (0, 44)], 2.4, ink)
+    c.rect(6, 28, 10, 10, 1.5, DETAIL)
+    c.rules(22, 34, [30, 22], 5)
+    c.rules(6, 16, [44, 36], 5, GUIDE)
+    return c
 
 
 def draw(s):
-    def point(x, z):
-        return .66*x, -.34*x - .23*z, .92*z
-
-    upright_face(s, point, rounded(0, 23, 57, 62, 4), 8)
-    rule(s, point, 6, 28, 44)
-    rule(s, point, 6, 32, 44)
-    task_node(s, 0, 36, 57, 55, plane=point)
-    upright_face(s, point, rounded(18, 82, 21, 14, 3), 4)
-    rule(s, point, 23, 88, 11)
-
-    for start_z, next_z, end_x, end_z in ((58, 75, 113, 79), (58, 33, 103, 19)):
-        face_arrow(s, point, [(57, start_z), (84, next_z), (end_x, end_z)], EDGE, head=7)
-
-    for center_x, center_z, tilt in ((137, 78, 13), (135, 22, -14)):
-        angle = radians(tilt)
-
-        def fanned(x, z):
-            return point(center_x + x*cos(angle) - z*sin(angle),
-                         center_z + x*sin(angle) + z*cos(angle))
-
-        task_node(s, -23, -22, 51, 44, plane=fanned)
+    for k in range(3):
+        c = card(s, 0, 0, k*2.4)
+    clip = c.at(0, 0, 0)
+    clip.raised([(24, 38), (36, 38), (36, 50), (24, 50)], 2.4)
+    card(s, 120, -40, 0, BOLD)
+    card(s, 100, 70, 0)
+    arrow(s, [(64, 10, 0), (112, -6, 0)][0:1] + [(110, 10, 0)], EDGE, 6)
+    arrow(s, [(40, 52, 0), (40, 86, 0), (94, 86, 0)], EDGE, 6)

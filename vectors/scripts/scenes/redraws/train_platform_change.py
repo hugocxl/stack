@@ -1,19 +1,27 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import glyph
-from scenes.redraws._w5 import rect, train_mark
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, arrow2, front, rod
 
-DESCRIPTION = "A station sign shows opposing arrows between two trains with platforms on opposite sides."
+DESCRIPTION = "An overhead station sign on two posts shows opposing arrows between two train fronts, each above its own platform edge."
+
+
+def train(g, x, ink):
+    g.rect(x, 12, 26, 28, 5, ink)
+    g.rect(x + 4, 26, 18, 9, 2, DETAIL)
+    g.circle(x + 6, 18, 2, DETAIL)
+    g.circle(x + 20, 18, 2, DETAIL)
+    g.line([(x - 2, 6), (x + 28, 6)], ink)
 
 
 def draw(s):
-    for x in (2, 72):
-        s.box(x, 0, 0, 5, 8, 45, 1)
-    s.box(-2, -3, 32, 83, 13, 31, 2.5)
-    face = lambda x, z: (x, 10, z)
-    rect(s, face, 2, 36, 75, 23, 1.5, DETAIL)
-    for x, side in ((17, -1), (63, 1)):
-        train_mark(s, face, x, 51, .7, EDGE)
-        s.line([face(x + side*8, 43), face(x + side*12, 43),
-                face(x + side*12, 39), face(x + side*2, 39)], DETAIL)
-    glyph(s, "arrow", 40, 10, 51, 10)
-    glyph(s, "back", 40, 10, 43, 10, EDGE)
+    for x in (14, 156):
+        s.box(x - 8, -10, 0, 16, 16, 4, 2)
+        rod(s, (x, -2, 4), (x, -2, 96), 2.8)
+    b = front(s, 0, 2, 70)
+    b.plate([(0, 0), (170, 0), (170, 48), (0, 48)], 8)
+    b.rect(4, 4, 162, 40, 2, DETAIL)
+    for x in (8, 162):
+        b.circle(x, 40, 1.2, DETAIL)
+        b.circle(x, 8, 1.2, DETAIL)
+    train(b.at(0, 0, 0), 18, EDGE)
+    train(b.at(0, 0, 0), 126, BOLD)
+    arrow2(b, [(58, 30), (112, 30)], BOLD, 5)
+    arrow2(b, [(112, 18), (58, 18)], EDGE, 5)

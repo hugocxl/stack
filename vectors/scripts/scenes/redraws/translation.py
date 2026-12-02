@@ -1,28 +1,21 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w2 import chart_line, rule, upright_face
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, arrow2, top
 
-DESCRIPTION = "Two thick text panels show distinct writing patterns with exchange arrows between them."
+DESCRIPTION = "A pocket translator lies open on its two-pane screen, lines of text on one side and blocky script on the other, above its swap key."
 
 
 def draw(s):
-    def left(x, z):
-        return .82*x, -.18*x - .17*z, z
-
-    def right(x, z):
-        return 82 + .63*x, -22 - .37*x - .17*z, z + 1
-
-    outline = rounded(0, 0, 50, 59, 5)
-    upright_face(s, right, outline, 6)
-    upright_face(s, left, outline, 6)
-    for z in (43, 29, 15):
-        for x, length in ((8, 10), (22, 6), (32, 8)):
-            rule(s, left, x, z, length, EDGE)
-
-    for z in (42, 20):
-        for x in (10, 28):
-            chart_line(s, right, [(x, z), (x + 10, z), (x + 10, z - 10),
-                                  (x, z - 10), (x, z)], EDGE)
-            chart_line(s, right, [(x, z - 4), (x + 10, z - 7)], EDGE)
-    arrow(s, [(47, -15, 47), (78, -23, 47)], head=8)
-    arrow(s, [(77, -23, 28), (47, -15, 28)], head=8)
+    dev = top(s, 0, 150, 0)
+    dev.plate(__import__("geometry").rounded(0, 0, 84, 150, 10), 8)
+    dev.rect(6, 66, 72, 76, 4, DETAIL)
+    dev.line([(42, 70), (42, 138)], DETAIL)
+    dev.rules(12, 128, [24, 20, 24, 16, 22, 18], 9, EDGE)
+    for j in range(5):
+        for i in range(3):
+            if (i + j) % 4 != 3:
+                dev.rect(49 + i*8.5, 123 - j*11, 6, 6, 1, EDGE)
+    swap = dev.key(28, 40, 28, 16, 2.4, 4)
+    arrow2(swap, [(34, 51), (50, 51)], BOLD, 3.6)
+    arrow2(swap, [(50, 45), (34, 45)], BOLD, 3.6)
+    for j in range(2):
+        for i in range(4):
+            dev.key(8 + i*18, 8 + j*14, 14, 10, 1.6, 2)

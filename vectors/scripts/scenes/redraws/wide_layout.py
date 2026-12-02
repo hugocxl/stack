@@ -1,17 +1,15 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w3 import browser_window
+from scenes.redraws._s9 import BOLD, DETAIL, EDGE, GUIDE, arrow2, browser, monitor
 
-DESCRIPTION = "A double-ended horizontal arrow spans an expanded browser column between two dashed original margins."
+DESCRIPTION = "An ultrawide display stretches a page column out to its edges, a double-ended arrow spanning between two dashed original margins."
 
 
 def draw(s):
-    page = browser_window(s, 127, 76)
-    page.rect(8, 7, 111, 47, 2, EDGE)
-    for x in (33, 94):
-        page.stroke([(x, 12), (x, 49)], DETAIL, dashed=True)
-    for x in (15, 112):
-        page.stroke([(x, 22), (x, 38)], EDGE)
-    p = page.point
-    arrow(s, [p(17, 30), p(108, 30)], BOLD, head=10)
-    arrow(s, [p(60, 30), p(17, 30)], BOLD, head=10)
+    g = monitor(s, 0, 0, 0, 180, 62)
+    w, h = 172, 54
+    browser(g, w, h, sidebar=False)
+    for x in (52, 120):
+        g.line([(x, 2), (x, h - 11)], DETAIL, dashed=True)
+    g.rect(6, 6, w - 12, 30, 2, EDGE)
+    g.rules(12, 30, [148, 136, 150, 120], 5, GUIDE)
+    arrow2(g, [(w/2, 40), (8, 40)], BOLD, 5)
+    arrow2(g, [(w/2, 40), (w - 8, 40)], BOLD, 5)
