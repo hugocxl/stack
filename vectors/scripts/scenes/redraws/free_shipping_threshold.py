@@ -1,20 +1,26 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import coin
-from scenes.redraws._sf import BACK, capsule, plate, screen
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, fy, seg
 
-DESCRIPTION = "A delivery truck sits below a progress bar that is filled almost to its flagged free-shipping mark."
+DESCRIPTION = "A steelyard parcel scale holds a light parcel, its counterweight sitting just short of a marked notch with one more item raised above."
 
 
 def draw(s):
-    s.box(-40, -16, 8, 56, 32, 36, 3)
-    s.box(16, -16, 8, 24, 32, 24, 4)
-    s.face([(40, -12, 24), (40, 12, 24), (40, 12, 30), (40, -12, 30)], DETAIL)
-    for x in (-26, 26):
-        coin(s, x, 17, 8, 8, 3)
-        s.ellipse(x, 17, 8, 0, 0)
-    at = screen(0, 0, 0)
-    bar = lambda u, v: at(u - 46, v + 64)
-    plate(s, bar, capsule(92, 16), 5, BACK)
-    s.line([bar(8, 8), bar(64, 8)], BOLD)
-    s.line([bar(74, 2), bar(74, 26)], EDGE)
-    s.line([bar(74, 26), bar(86, 22), bar(74, 18)], EDGE)
+    s.box(0, 0, 0, 150, 40, 6, 2)
+    s.box(10, 14, 6, 10, 12, 84, 1)
+    # The beam along x with notches and a marked threshold.
+    s.box(6, 16, 86, 140, 8, 6, 1)
+    f = fy(6, 24, 86)
+    for k in range(1, 23):
+        seg(s, f, (8 + k*6, 6), (8 + k*6, 3 if k % 4 else 1))
+    s.box(104, 24, 92, 4, .6, 8, .3, ink=BOLD)
+    s.box(84, 14, 78, 12, 12, 18, 2)
+    s.line([(90, 26, 80), (90, 26, 88)], DETAIL)
+    # Hanger and platform with the parcel.
+    for y in (16, 24):
+        s.line([(30, y, 86), (24, y - 8, 46)], DETAIL)
+        s.line([(30, y, 86), (56, y + 8, 46)], DETAIL)
+    s.box(18, 4, 42, 44, 32, 4, 1.5)
+    s.box(26, 10, 46, 26, 20, 16, 1)
+    s.line([(26, 20, 62), (52, 20, 62), (52, 20, 46)], DETAIL)
+    s.line([(39, 30, 62), (39, 30, 46)], DETAIL)
+    s.line([(39, 20, 64), (39, 20, 72)], GUIDE, dashed=True)
+    s.box(32, 14, 74, 14, 12, 10, 1, ink=BOLD)

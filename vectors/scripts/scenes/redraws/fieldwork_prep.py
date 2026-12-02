@@ -1,32 +1,33 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface, printed_check
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, drum_x, fx, fy, panel, rrect, seg, turned
+from scenes.redraws._sf import left_face
 
-DESCRIPTION = "A hiking pack carries a field checklist tag with a mountain trail and three checked equipment rows."
+DESCRIPTION = "A packed hiking backpack with a rolled mat strapped on top, a bottle in its side pocket and a checklist tag on its zip."
 
 
 def draw(s):
-    for x in (14, 44):
-        s.tube([(x, -2, 52), (x, -11, 42), (x, -14, 29), (x, -3, 15)], 2.7)
-    s.tube([(21, 7, 68), (22, 6, 76), (27, 6, 79), (36, 6, 79),
-            (41, 6, 76), (42, 7, 68)], 2.2)
-    pack = Surface(s, (0, 26, 0))
-    pack.plate([(5, 0), (57, 0), (63, 5), (65, 45), (62, 58), (54, 66),
-                (42, 70), (22, 70), (10, 66), (4, 57), (1, 43), (0, 7)], 26)
-    pack.stroke([(6, 45), (10, 54), (19, 59), (31, 61),
-                 (44, 60), (54, 56), (59, 49)], EDGE)
-    pack.stroke([(12, 53), (14, 47)], EDGE)
-    pouch = Surface(s, (0, 29, 0))
-    pouch.plate(rounded(8, 6, 44, 27, 6), 4)
-    pouch.rules(13, 24, [33], ink=EDGE)
-    pouch.stroke([(17, 24), (17, 18)], EDGE)
-
-    s.tube([(56, 26, 55), (59, 30, 65), (66, 32, 69), (72, 31, 66)], 1.3)
-    tag = Surface(s, (51, 34, 6), rise=(-.08, .99), back=(0, -1, -.08))
-    tag.plate([(0, 0), (55, 0), (55, 49), (44, 60), (13, 60), (0, 49)], 3)
-    tag.oval(21, 54, 2.7, 2.7, EDGE)
-    s.tube([(72, 31, 66), (74, 30.5, 63), tag.point(21, 55)], 1.15)
-    tag.stroke([(8, 34), (20, 46), (29, 37), (36, 44), (47, 34)], BOLD)
-    tag.stroke([(12, 29), (26, 30), (25, 35), (35, 36)], DETAIL, dashed=True)
-    for v, width in ((23, 21), (15, 16), (7, 19)):
-        tag.rules(10, v, [width], ink=EDGE)
-        printed_check(tag, 43, v, 4.3)
+    W, D, H = 56, 34, 76
+    # Rolled mat across the top, behind the lid.
+    s.box(0, 0, 0, W, D, H, 8)
+    drum_x(s, -10, W + 10, D/2, H + 10, 10)
+    for x in (10, W - 14):
+        s.box(x, D/2 - 11, H + 8, 4, 22, 13, 1)
+    s.box(-1, 2, H - 16, W + 2, D, 18, 6)
+    f = fy(-1, D + 2, H - 16)
+    seg(s, f, (8, 4), (W - 6, 4))
+    s.box(24, D + 1, H - 22, 10, 3, 8, 1)
+    # Front pocket with a zip and the tag.
+    s.box(8, D, 10, W - 16, 10, 38, 5)
+    p = fy(8, D + 10, 10)
+    seg(s, p, (5, 30), (W - 21, 30))
+    rrect(s, p, 6, 6, W - 28, 18, 3, DETAIL)
+    tag = left_face(30, D + 11, 12)
+    s.line([p(W - 24, 30), p(W - 22, 22)], DETAIL)
+    panel(s, tag, 12, 16, .6, 1.5, BOLD)
+    for v in (11, 7, 3):
+        s.line([tag(2, v), tag(3.5, v - 1.5), tag(6, v + 1.5)], BOLD if v == 11 else DETAIL)
+    # Side pocket and bottle on the +x side.
+    turned(s, [(6, 0), (6, 26), (4, 30), (2.4, 32), (2.4, 36)], W + 4, D/2, 8)
+    s.box(W - 2, D/2 - 10, 6, 10, 20, 16, 3)
+    side = fx(W, D, 0)
+    for u in (4, D - 4):
+        seg(s, side, (u, 26), (u, H - 20))

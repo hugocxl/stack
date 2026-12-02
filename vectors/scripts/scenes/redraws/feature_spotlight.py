@@ -1,18 +1,29 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w4 import desktop_display, front_surface, upright
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, circle, drum_y, fz, keycap, oval, post, rrect, turned
 
-DESCRIPTION = "A small overhead spotlight casts a cone onto a single control on a display."
+DESCRIPTION = "A theatre spotlight on a yoke stand throws its beam onto a single knob on a mixing console."
 
 
 def draw(s):
-    angle = -14
-    stand = front_surface(s, angle=angle, y=0, z=22)
-    s.tube([stand.at(36, 51), stand.at(36, 95), stand.at(38, 99),
-            stand.at(49, 99)], 2.2)
-    face = desktop_display(s, width=98, height=63, angle=angle)
-    shade = [(38, 100), (42, 113), (56, 113), (60, 100)]
-    upright(s, shade, 9, 12, angle=angle)
-    face.line([(38, 78), (26, 23)], DETAIL)
-    face.line([(60, 78), (72, 23)], DETAIL)
-    face.frame(32, 17, 34, 16, 6, BOLD)
-    face.line([(42, 25), (56, 25)], EDGE)
+    # Spotlight behind the console, aimed toward +y.
+    for foot in ((-20, -60, 0), (20, -60, 0), (0, -30, 0)):
+        s.tube([(0, -48, 70), foot], 1.4)
+    post(s, 0, -48, 70, 14, 2)
+    s.tube([(-14, -48, 84), (-14, -48, 96), (14, -48, 96), (14, -48, 84)], 1.6)
+    drum_y(s, -64, -36, 0, 96, 12)
+    end = drum_y(s, -36, -32, 0, 96, 10, BOLD)
+    circle(s, end, 0, 0, 7, DETAIL)
+    # Console.
+    W, D = 120, 60
+    s.solid([(-W/2, 0), (W/2, 0), (W/2, D), (-W/2, D)], 0, 14, top=[(-W/2, 0), (W/2, 0), (W/2, D), (-W/2, D)])
+    top = fz(-W/2, 0, 14)
+    for i in range(10):
+        if i in (4, 5):
+            continue
+        rrect(s, top, 8 + i*11, 6, 4, 36, 2, DETAIL)
+        keycap(s, -W/2 + 7 + i*11, 10 + (i*13) % 24, 14, 6, 6, 2.4)
+    for i in range(6):
+        circle(s, top, 14 + i*18, D - 9, 3.4, DETAIL)
+    s.line([(a, 26 + b, 14) for a, b in oval(0, 0, 18, 18, count=60)], GUIDE)
+    for p in ((-10, -32, 102), (10, -32, 90)):
+        s.line([p, (0, 26 - 18 if p[0] < 0 else 26 + 18, 14)], GUIDE)
+    turned(s, [(7, 0), (7, 5), (5, 8), (.1, 8.5)], 0, 26, 14, ink=BOLD)
