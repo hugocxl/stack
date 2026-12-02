@@ -60,6 +60,8 @@ Local release builds notarize with the notarytool profile `notary` that `store-a
 
 Local dev builds sign with the Apple Development certificate through `templates/scripts/dev-signing.sh`, so macOS privacy permissions (Screen Recording, Accessibility, Camera, Microphone) survive rebuilds. Test hosts and validation builds stay ad-hoc and must use their own bundle ID, never the dev app's.
 
+Provisioning profiles are only needed for restricted entitlements (iCloud, push, keychain sharing). Apps without them (`tab`, `filmatte`, `quickshot`, `screen-director`) have none. Apps built in Xcode (`superroutine`) use automatic signing, which needs your Apple ID in Xcode > Settings > Accounts. `macbox` is built outside Xcode, so its Developer ID profile ("MacBox") is managed by hand: regenerate it in the developer portal whenever the Developer ID certificate rotates, then publish it with `macbox/scripts/publish-deps.sh`.
+
 ## License
 
 Each package carries its own `LICENSE` file. Made by [Hugo](https://github.com/hugocxl).
