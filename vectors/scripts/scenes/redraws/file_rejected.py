@@ -1,11 +1,9 @@
 from scenes.redraws._kit import badge
-from scenes.redraws.replace_file_failed import file_page
+from scenes.redraws._s3 import file_folder
 
-DESCRIPTION = "A folded file carries an X badge at its lower-right corner."
+DESCRIPTION = "A manila folder stands open with its papers showing, beside an x badge."
 
 
 def draw(s):
-    page = file_page(s)
-    for z, width in ((48, 20), (35, 33), (25, 26)):
-        page.line([(11, z), (11 + width, z)])
-    badge(s, "x", *page.point(54, 5), 12)
+    file_folder(s)
+    badge(s, "x", 84, 14, 12, 12)

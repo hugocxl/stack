@@ -1,23 +1,22 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._sf import ground, plate, smooth, squircle
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, panel, rrect, seg
+from scenes.redraws._sf import left_face
 
-DESCRIPTION = "A thick gift card is wrapped in a crossed ribbon tied in a two-loop bow."
+DESCRIPTION = "A gift card with a ribbon band lifts up out of its fitted paper sleeve."
 
 
 def draw(s):
-    w, d, h = 100, 64, 5
-    top = ground(-w/2, -d/2, h)
-    plate(s, top, squircle(w, d, 8), h, (0, 0, -1))
-    rx, ry = 62, 40
-    for u in (rx - 4, rx + 4):
-        s.line([top(u, 0), top(u, d)], EDGE)
-    for v in (ry - 4, ry + 4):
-        s.line([top(0, v), top(w, v)], EDGE)
-    # Two loops and two tails, drawn as smooth closed curves around the knot.
-    for loop in ([(0, 0), (-10, 9), (-22, 10), (-24, 1), (-12, -3)], [(0, 0), (10, 9), (22, 10), (24, 1), (12, -3)]):
-        pts = smooth(loop, 8, closed=True)
-        s.face([top(rx + a, ry + b, ) for a, b in pts], EDGE)
-    for tail in ([(-2, -2), (-8, -12), (-6, -20)], [(2, -2), (8, -12), (6, -20)]):
-        s.line([top(rx + a, ry + b) for a, b in smooth(tail, 6)], EDGE)
-    knot = [top(rx + a, ry + b) for a, b in squircle(6, 6, 2.5)]
-    s.face([(x - 3, y - 3, z) for x, y, z in knot], EDGE)
+    W = 90
+    s.box(0, 0, 0, W, 4, 58, 1)
+    card = left_face(6, 4.6, 26)
+    panel(s, card, W - 12, 52, 1, 4, BOLD)
+    for u in (22, 26):
+        seg(s, card, (u, 0), (u, 52), BOLD)
+    seg(s, card, (40, 40), (70, 40))
+    seg(s, card, (40, 34), (60, 34))
+    rrect(s, card, 50, 8, 20, 12, 2, DETAIL)
+    # The sleeve front, with a thumb notch.
+    s.box(0, 6, 0, W, 2, 46, 1)
+    f = fy(0, 8, 0)
+    rrect(s, f, 6, 6, 30, 10, 1.5, DETAIL)
+    seg(s, f, (6, 22), (40, 22))
+    s.line([f(W/2 - 10, 46), f(W/2 - 6, 40), f(W/2 + 6, 40), f(W/2 + 10, 46)], EDGE)

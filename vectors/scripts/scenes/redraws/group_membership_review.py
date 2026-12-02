@@ -1,20 +1,25 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import avatar_mark
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, circle, fz, rrect, seg
 from scenes.redraws.hotel_search import magnifier
 
-DESCRIPTION = "An indexed group directory shows three member entries with a magnifier centered on the middle entry."
+DESCRIPTION = "An open ring binder holds pages of member card sleeves, a magnifier raised over one card."
 
 
 def draw(s):
-    s.box(0, -13, 0, 59, 13, 68, 2)
-    for z in (9, 26, 43):
-        s.box(57, -8, z, 7, 5, 11, 1)
-    face = lambda x, z: (x, 0, z)
-    s.line([face(6.5, 3), face(6.5, 65)], EDGE)
-    for z, width in ((12.5, 24), (34, 22), (55, 25)):
-        avatar_mark(s, face, 18, z, .86)
-        s.line([face(31, z + 2), face(31 + width, z + 2)], EDGE)
-        s.line([face(31, z - 4), face(42, z - 4)], DETAIL)
-    for z in (24, 44):
-        s.line([face(9.5, z), face(55, z)], DETAIL)
-    magnifier(s, 22, 1, 34, 11.8)
+    W, D = 70, 92
+    s.box(0, 0, 0, 2*W + 10, D, 3, 2)
+    s.box(W, 0, 3, 10, D, 3, 1)
+    for x0 in (2, W + 8):
+        s.box(x0, 3, 3, W - 2, D - 6, 2.4, 1)
+        page = fz(x0, 3, 5.4)
+        for i in range(2):
+            for j in range(3):
+                u, v = 5 + i*31, 5 + j*28
+                rrect(s, page, u, v, 27, 24, 1.5, DETAIL)
+                circle(s, page, u + 7, v + 12, 3.4, DETAIL)
+                seg(s, page, (u + 13, v + 14), (u + 23, v + 14))
+                seg(s, page, (u + 13, v + 10), (u + 20, v + 10))
+    for k in range(3):
+        y = 16 + k*30
+        s.line([(W + 2 + a, y, 6 + b) for a, b in [(0, 0), (0, 4), (3, 7), (6, 7), (9, 4), (9, 0)]], EDGE)
+    rrect(s, fz(W + 8, 3, 5.6), 36, 33, 27, 24, 1.5, BOLD)
+    magnifier(s, W + 58, 56, 34, 14)

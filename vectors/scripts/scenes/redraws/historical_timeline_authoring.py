@@ -1,16 +1,23 @@
-from geometry import EDGE
-from scenes.redraws._w3 import book, pen_on
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, fy, fz, seg
 
-DESCRIPTION = "A bound timeline shows three event ticks and a pencil touching the newest entry."
+DESCRIPTION = "A long slotted timeline rail carries sliding event markers of different heights, a new marker being slotted in."
+
+
+def marker(s, x, h, ink=EDGE):
+    s.box(x - 3, 8, 8, 6, 8, h, .8, ink=ink)
+    s.box(x - 7, 6, 8 + h, 14, 12, 4, 1.2, ink=ink)
 
 
 def draw(s):
-    page = book(s, w=109, h=66, depth=10)
-    page.rules(15, 60, [42], ink=EDGE)
-    page.stroke([(15, 24), (98, 24)], EDGE)
-    for x in (24, 50, 76):
-        page.stroke([(x, 27), (x, 39)], EDGE)
-        page.oval(x, 24, 3, 3, EDGE)
-        page.rules(x - 7, 42, [14], ink=EDGE)
-        page.rules(x - 5, 48, [10])
-    pen_on(page, 82, 42, length=39, pencil=True)
+    L = 170
+    s.box(0, 0, 0, L, 24, 8, 2)
+    top = fz(0, 0, 8)
+    s.line([top(4, 12), top(L - 4, 12)], DETAIL)
+    f = fy(0, 24, 0)
+    for k in range(0, 34):
+        seg(s, f, (4 + k*5, 6 - (2 if k % 5 == 0 else 0)), (4 + k*5, 7), DETAIL)
+    for x, h in ((20, 16), (52, 28), (78, 12), (128, 22), (154, 14)):
+        marker(s, x, h)
+    s.line([(104, 12, 10), (104, 12, 40)], GUIDE, dashed=True)
+    s.box(101, 8, 48, 6, 8, 20, .8, ink=BOLD)
+    s.box(97, 6, 68, 14, 12, 4, 1.2, ink=BOLD)

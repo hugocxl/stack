@@ -1,20 +1,24 @@
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, closed_outline, printed_glyph, rule, upright_face
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, drum_x, fz, oval, seg, turned
 
-DESCRIPTION = "A clipped construction site plan sits above a short safety checklist on a clipboard."
+DESCRIPTION = "A hard hat sits on a plan table beside a spread blueprint and two rolled drawings."
 
 
 def draw(s):
-    def p(x, z):
-        return .79*x, -.21*x - .63*z, .7*z
-
-    upright_face(s, p, rounded(0, 0, 94, 96, 4), 7)
-    closed_outline(s, p, [(8, 9), (86, 9), (86, 88), (8, 88)], DETAIL)
-    upright_face(s, p, [(28, 83), (66, 83), (66, 91), (59, 91),
-                        (54, 98), (40, 98), (35, 91), (28, 91)], 3)
-    chart_line(s, p, [(19, 53), (19, 76), (73, 76), (73, 60), (49, 60),
-                      (49, 53), (19, 53)], EDGE)
-    chart_line(s, p, [(38, 76), (38, 63), (49, 63), (49, 60)], DETAIL)
-    for z, length in ((36, 41), (22, 34)):
-        printed_glyph(s, p, "check", 24, z, 6, EDGE)
-        rule(s, p, 37, z, length)
+    W, D = 140, 90
+    for x, y in ((4, 4), (W - 8, 4), (4, D - 8), (W - 8, D - 8)):
+        s.box(x, y, 0, 4, 4, 50, .5)
+    s.box(0, 0, 50, W, D, 4, 1.5)
+    top = fz(0, 0, 54)
+    sheet = fz(12, 10, 54.2)
+    s.face([sheet(u, v) for u, v in [(0, 0), (78, 0), (78, 62), (0, 62)]], EDGE)
+    s.line([sheet(u, v) for u, v in [(8, 8), (50, 8), (50, 30), (70, 30), (70, 54), (8, 54), (8, 8)]], DETAIL)
+    for u in (30,):
+        seg(s, sheet, (u, 8), (u, 54))
+    seg(s, sheet, (8, 30), (50, 30))
+    s.line([sheet(u, v) for u, v in [(8, 40), (20, 40)]], BOLD)
+    s.line([sheet(u, v) for u, v in [(60, 8), (60, 18)]], GUIDE)
+    drum_x(s, 96, 136, 14, 59, 5)
+    drum_x(s, 92, 134, 28, 59, 5)
+    # The hard hat: a dome with a brim and a ridge.
+    s.disk(110, 62, 54, 20, 20, 1.6)
+    turned(s, [(15, 0), (15, 4), (13, 12), (8, 17), (.1, 18.5)], 110, 62, 55.6, ink=BOLD)

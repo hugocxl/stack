@@ -1,23 +1,28 @@
-from geometry import DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, circle, fy, loop, panel, post, rrect, seg
+from scenes.redraws._sf import left_face
 
-DESCRIPTION = "An accordion-fold festival map with a winding route carries a download badge on its outer panel."
+DESCRIPTION = "A festival site map board on two posts shows the stage, tents and paths, with a download badge."
 
 
 def draw(s):
-    def point(x, z):
-        panel = min(int(x // 30), 2)
-        fraction = (x - 30 * panel) / 30
-        return x, 13 * (fraction if panel == 1 else 1 - fraction), z
-
-    # Alternate the crease depth so the map stands on its lower edge.
-    for x in (0, 30, 60):
-        s.face([point(x + u, v) for u, v in ((0, 0), (30, 0), (30, 65), (0, 65))])
-        for path in (((4, 57), (19, 46), (27, 47)), ((9, 3), (12, 16), (24, 22), (27, 30))):
-            s.line([point(x + u, v) for u, v in path], DETAIL)
-    route = [point(x, z) for x, z in ((5, 33), (20, 26), (30, 38), (45, 47),
-                                    (60, 38), (72, 42), (83, 52))]
-    s.line(route, EDGE, dashed=True)
-    Surface(s, route[0]).oval(0, 0, 3, 3, EDGE)
-    badge(s, "down", 88, 2, 25, 13)
+    for x in (6, 98):
+        post(s, x, -2, 0, 92, 2.4)
+    board = left_face(0, 0, 30)
+    panel(s, board, 104, 62, 3, 2)
+    rrect(s, board, 4, 4, 96, 54, 1.2, DETAIL)
+    # The site: a stage, a row of tents, paths, and a you-are-here mark.
+    loop(s, board, [(12, 40), (36, 40), (36, 52), (12, 52)], EDGE)
+    seg(s, board, (14, 44), (34, 44))
+    for k in range(4):
+        u = 50 + k*12
+        loop(s, board, [(u, 44), (u + 8, 44), (u + 4, 52)], DETAIL)
+    s.line([board(24, 40), board(24, 26), board(70, 26), board(70, 44)], GUIDE)
+    s.line([board(24, 26), board(24, 10)], GUIDE)
+    s.line([board(70, 26), board(90, 26), board(90, 10)], GUIDE)
+    for u, v in ((44, 12), (58, 12)):
+        rrect(s, board, u, v, 8, 6, 1, DETAIL)
+    circle(s, board, 70, 26, 3.4, BOLD)
+    circle(s, board, 70, 26, 1, BOLD)
+    s.box(-4, -5, 92, 112, 8, 3, 1)
+    badge(s, "down", 100, 6, 28, 11)

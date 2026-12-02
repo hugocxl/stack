@@ -1,10 +1,9 @@
-from geometry import BOLD
-from scenes.redraws._kit import arrow
-from scenes.redraws._w5 import ruled_file
+from scenes.redraws._kit import badge
+from scenes.redraws._s3 import file_folder
 
-DESCRIPTION = "A document has a large download arrow extending down from its lower edge."
+DESCRIPTION = "A manila folder stands open with its papers showing, beside a download badge."
 
 
 def draw(s):
-    ruled_file(s)
-    arrow(s, [(27, 1, 8), (27, 1, -17)], BOLD, head=8.5)
+    file_folder(s)
+    badge(s, "down", 84, 14, 12, 12)

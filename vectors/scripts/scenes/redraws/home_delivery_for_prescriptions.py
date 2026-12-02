@@ -1,16 +1,23 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w4 import Surface, capsule_mark
-from scenes.redraws.find_a_clinic import medical_cross
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, rrect, seg, turned
+from scenes.redraws.find_a_clinic import _Face, medical_cross
 
-DESCRIPTION = "A taped delivery parcel has a prominent capsule and a small medical cross on its front label."
+DESCRIPTION = "A stapled pharmacy bag printed with a cross stands at the door beside a capped pill bottle."
 
 
 def draw(s):
-    s.box(-25, -19, 0, 50, 38, 35, 2)
-    for x in (0, 8):
-        s.line([(x, -18, 35), (x, 19, 35), (x, 19, 29)], EDGE)
-    s.line([(0, 19, 29), (8, 19, 29)], EDGE)
-    label = Surface(s, lambda u, v: (u, 19, v))
-    label.frame(-18, 4, 36, 21, 2, EDGE)
-    capsule_mark(label, -5, 14, 10, BOLD)
-    medical_cross(label, 10, 14, 4, EDGE)
+    W, D, H = 56, 30, 70
+    s.solid([(0, 0), (W, 0), (W, D), (0, D)], 0, H)
+    s.face([(0, D, H), (W, D, H), (W, D/2, H + 14), (0, D/2, H + 14)], EDGE)
+    s.face([(0, D/2, H + 14), (W, D/2, H + 14), (W, D/2, H + 18), (0, D/2, H + 18)], EDGE)
+    for x in (16, 40):
+        s.line([(x, D/2 + .8, H + 12), (x, D/2 + .8, H + 16)], BOLD)
+    f = fy(0, D, 0)
+    medical_cross(_Face(s, f), W/2, 40, 10, BOLD)
+    for v in (18, 13):
+        seg(s, f, (12, v), (W - 12, v))
+    s.line([(0, D, H), (W/2 - 4, D, H - 6)], DETAIL)
+    turned(s, [(11, 0), (11, 34), (9, 36), (9, 38)], W + 22, D + 8, 0)
+    turned(s, [(11, 0), (11, 9), (10, 10)], W + 22, D + 8, 38)
+    from math import cos, radians, sin
+    for z in (12, 24):
+        s.line([(W + 22 + 11*cos(radians(a)), D + 8 + 11*sin(radians(a)), z) for a in range(0, 91, 5)], DETAIL)

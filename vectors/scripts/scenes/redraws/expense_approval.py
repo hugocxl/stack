@@ -1,18 +1,19 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import printed_stroke, rect, ruled_amounts
-from scenes.redraws.payment_reconciliation_proof import receipt_face, receipt_total
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fz, oval, rrect, seg, turned
 
-DESCRIPTION = "An itemized expense receipt shows a briefcase emblem and carries a check badge at its top corner."
+DESCRIPTION = "A rubber stamp stands beside an expense slip that already carries its stamped check mark."
 
 
 def draw(s):
-    face = receipt_face(s)
-    rect(s, face, 8, 51, 16, 9, 1.3)
-    printed_stroke(s, face, [(13, 60), (13, 63), (19, 63), (19, 60)], EDGE)
-    printed_stroke(s, face, [(8, 56), (24, 56)], DETAIL)
-    printed_stroke(s, face, [(29, 55), (42, 55)], EDGE)
-    ruled_amounts(s, face, ((43, 15), (34, 22), (25, 12)), 8, 47, width=10)
-    printed_stroke(s, face, [(8, 20), (47, 20)], EDGE)
-    receipt_total(s, face, 14)
-    badge(s, "check", *face(54, 65), 12)
+    slip = fz(0, 0, 0)
+    teeth = [(0, 0)] + [(i*4 + 2, -1.6 if i % 2 == 0 else 0) for i in range(11)] + [(44, 0), (44, 70), (0, 70)]
+    s.face([slip(u, v) for u, v in teeth], EDGE)
+    for k, v in enumerate((8, 13, 18, 23, 28)):
+        seg(s, slip, (5, v), (24, v), DETAIL)
+        seg(s, slip, (32, v), (39, v), DETAIL)
+    seg(s, slip, (5, 34), (39, 34), DETAIL)
+    rrect(s, slip, 6, 42, 32, 22, 3, BOLD)
+    s.line([slip(13, 52), slip(19, 58), slip(31, 46)], BOLD)
+    # The stamp: a block base with a turned wooden handle.
+    s.box(56, 26, 0, 26, 18, 4, 1, ink=DETAIL)
+    s.box(55, 25, 4, 28, 20, 8, 2)
+    turned(s, [(5, 0), (4, 6), (3.2, 14), (5.5, 20), (6.5, 25), (4.5, 29), (.1, 30)], 69, 35, 12)

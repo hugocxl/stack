@@ -1,23 +1,30 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._kit import glyph
+from math import cos, radians, sin
 
-DESCRIPTION = "A freestanding pool sign shows a ladder above two clock faces joined by a short line."
+from scenes.redraws._kit import coin
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, oval
+
+DESCRIPTION = "A hotel pool corner has a chrome ladder into the water and a wall clock on a post showing its opening hours."
 
 
 def draw(s):
-    for x in (10, 57):
-        s.box(x, -4, 0, 7, 10, 3, 1.2)
-        s.box(x + 1, -2, 3, 5, 5, 37, 1.2)
-    s.box(0, -4, 21, 74, 7, 44, 3)
-    y = 3
-    for x in (29, 37):
-        s.line([(x, y, 49), (x, y, 57), (x + 2, y, 59), (x + 5, y, 59)], BOLD)
-    s.line([(29, y, 54), (37, y, 54)], EDGE)
-    for z in (46, 50):
-        s.line([(x, y, z + dz) for x, dz in
-                ((20, 0), (24, 1.7), (28, 0), (32, -1.7), (36, 0), (40, 1.7), (44, 0), (48, -1.7), (52, 0))], EDGE)
-    for x in (24, 50):
-        s.line([(a, y, b) for a, b in oval(x, 33, 6.4, 6.4, count=35)], EDGE)
-    glyph(s, "clock", 24, y, 33, 5.6, DETAIL)
-    s.line([(50, y, 29), (50, y, 33), (46, y, 33)], DETAIL)
-    s.line([(34, y, 33), (40, y, 33)], EDGE)
+    # Pool basin cut into a deck.
+    s.box(0, 0, 0, 140, 90, 8, 2)
+    s.line([(14, 14, 8), (126, 14, 8), (126, 76, 8), (14, 76, 8), (14, 14, 8)], EDGE)
+    s.line([(14, 14, 8), (14, 14, 1)], DETAIL)
+    s.line([(14, 14, 1), (126, 14, 1)], DETAIL)
+    for x in range(30, 120, 16):
+        s.line([(x, 20, 4), (x + 8, 20, 4)], DETAIL)
+    # Ladder: two rails curving over the edge on the +y wall, rungs between.
+    for x in (60, 76):
+        s.tube([(x, 12, 0), (x, 12, 24), (x, 8, 28), (x, 4, 24), (x, 4, 8)], 1.4)
+    for z in (6, 12, 18):
+        s.line([(60, 14, z), (76, 14, z)], EDGE)
+    # The clock on a post.
+    s.tube([(6, 6, 8), (6, 6, 74)], 2)
+    coin(s, 6, 10, 92, 18, depth=4)
+    face = lambda u, v: (6 + u, 10.02, 92 + v)
+    for k in range(12):
+        a = radians(90 - k*30)
+        s.line([face(14*cos(a), 14*sin(a)), face(16*cos(a), 16*sin(a))], DETAIL)
+    s.line([face(0, 0), face(0, 12)], BOLD)
+    s.line([face(0, 0), face(8, -4)], BOLD)

@@ -1,7 +1,7 @@
 from geometry import DETAIL, EDGE, oval, rounded
 from scenes.redraws._w5 import basket_apple, rect, smooth_loop
 
-DESCRIPTION = "An open refrigerator separates bottled drinks, eggs, and fresh produce into three shelf zones."
+DESCRIPTION = "An open refrigerator, its door swung square to the side, separates bottled drinks, eggs, and fresh produce into three shelf zones."
 
 
 def draw(s):
@@ -9,9 +9,10 @@ def draw(s):
     s.box(0, 3, 0, 4, 21, 86, 1)
     for z in (0, 29, 53):
         s.box(3, 4, z, 41, 20, 3, 1)
-    door = lambda u, z: (1 - .38*u, 24 + u, z)
+    door = lambda u, z: (0, 24 + u, z)
     opening = [door(u, v) for u, v in rounded(0, 1, 32, 84, 2)]
     s.face([(x - 3, y, z) for x, y, z in opening])
+    s.face([(-3, 25, 1), (0, 25, 1), (0, 25, 85), (-3, 25, 85)])
     s.face(opening)
     rect(s, door, 4, 8, 23, 69, 2, DETAIL)
     for z in (19, 37):

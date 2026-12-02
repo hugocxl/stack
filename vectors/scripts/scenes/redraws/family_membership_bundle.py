@@ -1,16 +1,27 @@
-from geometry import EDGE
-from scenes.redraws.membership_renewal import member_pass
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, circle, fy, panel, rrect, seg
+from scenes.redraws._sf import left_face
 
-DESCRIPTION = "Three staggered membership passes fan out behind the front card, which carries a house emblem."
+DESCRIPTION = "A leather card wallet holds three membership cards staggered upright in its pockets, the front one raised."
+
+
+def card(s, x, y, z, ink=EDGE):
+    at = left_face(x, y, z)
+    panel(s, at, 76, 48, 1, 4, ink)
+    circle(s, at, 14, 34, 6, DETAIL)
+    seg(s, at, (26, 37), (52, 37), ink if ink == BOLD else DETAIL)
+    seg(s, at, (26, 31), (44, 31), DETAIL)
+    rrect(s, at, 56, 26, 12, 9, 1.5, DETAIL)
 
 
 def draw(s):
-    member_pass(s, (21, -15, 12), width=62, height=47, lean=.52)
-    member_pass(s, (11, -8, 5), width=78, height=56, lean=.38)
-    face = member_pass(s)
-    face.oval(27, 30, 17, 17)
-    face.stroke([(16, 30), (27, 40), (38, 30)], EDGE)
-    face.stroke([(19, 32), (19, 21), (35, 21), (35, 32)], EDGE)
-    face.stroke([(25, 21), (25, 27), (30, 27), (30, 21)], EDGE)
-    face.rules(53, 34, [25], ink=EDGE)
-    face.rules(53, 24, [18])
+    s.box(0, 0, 0, 96, 24, 50, 3)
+    card(s, 10, 6, 30)
+    s.box(2, 10, 0, 92, 1.5, 34, .6)
+    card(s, 10, 12, 18)
+    s.box(2, 16, 0, 92, 1.5, 28, .6)
+    card(s, 10, 18, 40, BOLD)
+    s.box(0, 22, 0, 96, 4, 26, 2)
+    f = fy(0, 26, 0)
+    rrect(s, f, 4, 4, 88, 18, 2, DETAIL)
+    for k in range(20):
+        s.line([f(6 + k*4.4, 2.2), f(7.6 + k*4.4, 2.2)], DETAIL)

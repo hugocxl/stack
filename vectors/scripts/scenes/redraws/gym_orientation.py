@@ -1,23 +1,26 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._kit import arrow
-from scenes.redraws._w4 import paper
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, fz, keys, rrect, seg, tilt
 
-DESCRIPTION = "A sloped gym directory shows a route from the entrance to a dumbbell-marked training room."
+DESCRIPTION = "A treadmill with a slatted belt, side rails and an angled console waits for a first session."
 
 
 def draw(s):
-    floor = paper(s, 78, pitch=.70, angle=-12, depth=9)
-    floor.slab(rounded(0, 0, 111, 78, 3), 9)
-    floor.line([(15, 59), (15, 10), (99, 10), (99, 66), (44, 66)], EDGE)
-    floor.line([(15, 31), (37, 31), (37, 10)], DETAIL)
-    floor.line([(99, 41), (65, 41), (65, 29)], EDGE)
-    floor.line([(65, 19), (65, 10)], EDGE)
-    floor.line([(40, 66), (40, 44), (54, 44)], DETAIL)
-    floor.line([(23, 65), (33, 65)], EDGE)
-
-    route = [(27, 59), (27, 39), (52, 39), (52, 24), (76, 24)]
-    floor.line(route[:-1], EDGE, dashed=True)
-    arrow(s, [floor.at(*p) for p in route[-2:]], EDGE, head=5)
-    floor.line([(82, 24), (91, 24)], BOLD)
-    for u in (79, 91):
-        floor.frame(u, 16, 4, 16, 1.5, EDGE)
+    W, D = 150, 56
+    # Uprights and console at the front (+x end).
+    for y in (4, D - 8):
+        s.box(W - 24, y, 10, 6, 4, 76, 1)
+    s.box(W - 34, 0, 82, 28, D, 8, 2)
+    top = fz(W - 34, 0, 90)
+    rrect(s, top, 4, 8, 20, D - 16, 2, EDGE)
+    rrect(s, top, 7, 12, 14, 14, 1, DETAIL)
+    keys(s, top, 2, 3, 8, 30, 5, 4, 1.4)
+    s.line([top(9, 15), top(13, 20), top(17, 17), top(19, 23)], BOLD)
+    # Deck and belt.
+    s.box(0, 0, 0, W - 20, D, 12, 3)
+    belt = fz(10, 8, 12)
+    for k in range(18):
+        seg(s, belt, (k*6, 0), (k*6, D - 16))
+    s.line([belt(0, 0), belt(W - 40, 0), belt(W - 40, D - 16), belt(0, D - 16), belt(0, 0)], EDGE)
+    for y in (2, D - 2):
+        s.tube([(W - 24, y, 64), (W - 74, y, 64)], 1.6)
+    f = fy(0, D, 0)
+    seg(s, f, (6, 6), (40, 6))

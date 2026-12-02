@@ -1,29 +1,31 @@
-from geometry import BOLD, EDGE, oval, rounded
-from scenes.redraws._w3 import Surface
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, fy, oval, rrect, seg
 
-DESCRIPTION = "A storefront with a scalloped awning displays three interlocking puzzle-piece shapes as software add-ons."
+DESCRIPTION = "A wall rail holds a row of tool cartridges with differently shaped tips, one lifted out of its clip."
+
+
+def cartridge(s, x, y, z, tip, ink=EDGE):
+    s.box(x, y, z, 14, 14, 34, 3, ink=ink)
+    f = fy(x, y + 14, z)
+    rrect(s, f, 3, 14, 8, 14, 1.5, DETAIL)
+    seg(s, f, (3, 6), (11, 6))
+    if tip == 0:
+        s.disk(x + 7, y + 7, z - 8, 3, 3, 8, ink=ink)
+    elif tip == 1:
+        s.solid(oval(x + 7, y + 7, 5, 5, count=30)[:-1], z - 6, 6, top=oval(x + 7, y + 7, 1, 1, count=30)[:-1], ink=ink, crease=False)
+    elif tip == 2:
+        s.box(x + 2, y + 5, z - 7, 10, 4, 7, .6, ink=ink)
+    else:
+        s.box(x + 4, y + 4, z - 9, 6, 6, 9, 1, ink=ink)
 
 
 def draw(s):
-    wall = Surface(s, (0, 0, 0))
-    wall.plate(rounded(0, 0, 113, 73, 3), 15)
-    wall.rect(7, 8, 99, 44, 3, EDGE)
-    for x in (40, 73):
-        wall.stroke([(x, 8), (x, 52)])
-    for x, raised in ((23, 0), (56, 3), (89, 0)):
-        v = 28 + raised
-        outline = [(x - 8, v - 9), (x + 8, v - 9), (x + 8, v - 4)]
-        outline += oval(x + 8, v, 5, 4, -90, 90, 14)
-        outline += [(x + 8, v + 9), (x + 3, v + 9)]
-        outline += oval(x, v + 9, 3, 5, 0, 180, 14)
-        outline += [(x - 8, v + 9), (x - 8, v + 4)]
-        outline += oval(x - 8, v, 4, 4, 90, -90, 14)
-        wall.stroke(outline, BOLD, closed=True)
-
-    awning = Surface(s, (-3, 13, 56), rise=(-.62, .78), back=(0, -.78, -.62))
-    lower_edge = [(0, 5)]
-    for center in (8.5, 25.5, 42.5, 59.5, 76.5, 93.5, 110.5):
-        lower_edge.extend(oval(center, 5, 8.5, 4, 180, 360, 12)[1:])
-    awning.plate([*lower_edge, (119, 24), (0, 24)], 3)
-    for x in (17, 34, 51, 68, 85, 102):
-        awning.stroke([(x, 6), (x, 23)])
+    s.box(-4, -8, 30, 120, 6, 50, 1)
+    s.box(-4, -2, 58, 120, 8, 6, 1)
+    for k in range(6):
+        x = 2 + k*18
+        s.box(x + 3, 4, 52, 8, 4, 6, 1)
+        if k == 3:
+            s.line([(x, 8, 28), (x + 14, 8, 28)], GUIDE, dashed=True)
+            continue
+        cartridge(s, x, 2, 30, k % 4)
+    cartridge(s, 56, 14, 4, 1, BOLD)

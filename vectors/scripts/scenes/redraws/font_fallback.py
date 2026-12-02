@@ -1,18 +1,29 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, printed_glyph, typeset_a
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, fz, seg
 
-DESCRIPTION = "An arrow leads from an empty glyph square on one piece of type to a capital A on another."
+DESCRIPTION = "A composing stick holds a line of metal sorts with a gap, a substitute sort lowered into place from above."
+
+
+def sort(s, x, y, z, w, ink=EDGE, nick=True):
+    s.box(x, y, z, w, 12, 22, .4, ink=ink)
+    if nick:
+        s.line([(x + .6, y + 12, z + 6), (x + w - .6, y + 12, z + 6)], DETAIL)
+    top = fz(x, y, z + 22)
+    s.line([top(w*.2, 3), top(w*.5, 9), top(w*.8, 3)], ink if ink == BOLD else DETAIL)
 
 
 def draw(s):
-    type_faces = Surface(s, (0, 0, 0), rise=(-.28, .96), back=(0, -.96, -.28),
-                         across=(.64, -.77))
-    for x in (0, 78):
-        block = Surface(s, type_faces.point(x, 0), rise=type_faces.rise, back=type_faces.back,
-                        across=type_faces.across)
-        block.plate(rounded(0, 0, 39, 47, 3), 17)
-        if x == 0:
-            block.rect(9, 11, 21, 25, 0, EDGE)
-        else:
-            typeset_a(block, 9, 11, 29)
-    printed_glyph(type_faces, "arrow", 62, 23, 10, BOLD)
+    s.box(-6, -4, 0, 130, 24, 3, .8)
+    s.box(-6, -4, 3, 130, 3, 24, .6)
+    s.box(-6, -1, 3, 5, 21, 18, .6)
+    x = 0
+    for k, w in enumerate((10, 8, 12, 9, 0, 11, 10, 8, 12)):
+        if w == 0:
+            s.line([(x, 0, 3), (x + 10, 0, 3), (x + 10, 12, 3), (x, 12, 3), (x, 0, 3)], GUIDE, dashed=True)
+            gap = x
+            x += 11
+            continue
+        sort(s, x, 0, 3, w)
+        x += w + 1
+    s.box(x + 2, -1, 3, 5, 21, 18, .6)
+    s.line([(gap + 5, 6, 30), (gap + 5, 6, 38)], GUIDE, dashed=True)
+    sort(s, gap, 0, 42, 10, BOLD)

@@ -1,9 +1,9 @@
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import ruled_file
+from scenes.redraws._s3 import file_folder
 
-DESCRIPTION = "A folded-corner file carries a right-pointing move arrow at its edge."
+DESCRIPTION = "A manila folder stands open with its papers showing, beside a move-arrow badge."
 
 
 def draw(s):
-    face = ruled_file(s)
-    badge(s, "arrow", *face(48, 23), 13)
+    file_folder(s)
+    badge(s, "arrow", 84, 14, 12, 12)

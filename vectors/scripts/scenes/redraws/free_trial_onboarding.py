@@ -1,21 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w4 import front_surface, printed_glyph, upright
+from math import cos, radians, sin
 
-DESCRIPTION = "A phone welcome screen shows a three-step progress track with its first step highlighted."
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, rrect
+
+DESCRIPTION = "A tripod turnstile between two cabinets holds one arm across the lane, the reader lamp lit on the near cabinet."
 
 
 def draw(s):
-    angle = 12
-    upright(s, rounded(0, 0, 60, 96, 8), 8, 10, angle=angle)
-    phone = front_surface(s, angle=angle, y=8)
-    phone.frame(5, 6, 50, 84, 5, DETAIL)
-    phone.rows(24, 84, (12,), ink=EDGE)
-    phone.frame(15, 43, 30, 22, 4, EDGE)
-    printed_glyph(phone, "play", 29, 54, 13, EDGE)
-    phone.rows(16, 35, (28, 19), step=-6)
-    for a, b in ((22.3, 27.6), (34.4, 39.6)):
-        phone.line([(a, 18), (b, 18)], DETAIL)
-    for x in (31, 43):
-        phone.oval(x, 18, 3.4, 3.4, EDGE)
-    phone.oval(18, 18, 4.3, 4.3, BOLD)
-    phone.oval(18, 18, 1.3, 1.3, EDGE)
+    for y in (-30, 40):
+        s.box(0, y, 0, 70, 14, 52, 3)
+        f = fy(0, y + 14, 0)
+        rrect(s, f, 6, 6, 58, 30, 2, DETAIL)
+        rrect(s, f, 50, 40, 12, 7, 1.5, BOLD if y == 40 else DETAIL)
+    # Tripod arms on a hub on the inner face of the far cabinet.
+    hub = (35, -16, 44)
+    for a in (210, 330):
+        s.tube([hub, (35 + 30*cos(radians(a)), -16 + 0, 44 + 30*sin(radians(a)))], 2.2)
+    s.tube([hub, (35, 20, 44)], 2.2, BOLD)
+    s.solid([(31, -18), (39, -18), (39, -14), (31, -14)], 38, 12, crease=False)

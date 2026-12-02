@@ -1,9 +1,9 @@
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import zip_file
+from scenes.redraws._s3 import letter_trays
 
-DESCRIPTION = "An export archive file with a zipper carries a clock badge on its lower corner."
+DESCRIPTION = "A stacked out-tray holds pages waiting to be exported, with a clock badge on its front."
 
 
 def draw(s):
-    zip_file(s)
-    badge(s, "clock", 53, -3, 9, 12)
+    right, front, top = letter_trays(s)
+    badge(s, "clock", right - 6, front + 2, 9, 11)

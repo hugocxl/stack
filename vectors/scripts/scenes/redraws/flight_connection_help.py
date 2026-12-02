@@ -1,27 +1,24 @@
-from geometry import DETAIL, EDGE, oval
-from scenes.redraws._kit import arrow
-from scenes.redraws.express_train_ticket import ticket
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, GUIDE, circle, drum_x, fx, oval, seg
 
-DESCRIPTION = "A boarding pass shows an airplane and a curved arrow connecting two airport markers."
-
-
-def airplane(s, x, y, z, scale, *, vertical=False):
-    outline = [(16, 0), (13, -2), (4, -2.4), (-3, -12), (-7, -12), (-3, -2.5),
-               (-11, -2.5), (-14, -6), (-17, -6), (-15, 0), (-17, 6), (-14, 6),
-               (-11, 2.5), (-3, 2.5), (-7, 12), (-3, 12), (4, 2.4), (13, 2)]
-    if vertical:
-        s.face([(x + a * scale, y, z + b * scale) for a, b in outline], EDGE)
-    else:
-        s.face([(x + a * scale, y + b * scale, z) for a, b in outline], EDGE)
+DESCRIPTION = "An airliner model stands on a display stand, a dashed route from its stand bending to a connecting-gate sign with an arrow."
 
 
 def draw(s):
-    ticket(s, 89, 53)
-    z = 2.5
-    airplane(s, 33, 16, z, .65)
-    for x in (12, 59):
-        s.ellipse(x, 36, z, 4.6, 4.6, EDGE)
-    path = oval(35.5, 38, 19, 10, 187, 353, 30)
-    arrow(s, [(x, y, z) for x, y in path], head=4.8)
-    for x, y, h in ((77, 12, 28), (80, 13, 23), (83, 12, 28)):
-        s.line([(x, y, z), (x, y + h, z)], DETAIL)
+    s.box(30, 14, 0, 40, 24, 4, 2)
+    s.box(48, 24, 4, 4, 4, 26, .6)
+    # Wings, flat, under the fuselage, and the tailplane.
+    s.face([(42, -30, 36), (52, -30, 36), (64, 0, 36), (64, 60, 36), (52, 90, 36), (42, 90, 36), (46, 30, 36)], EDGE)
+    s.face([(2, 12, 40), (10, 12, 40), (14, 30, 40), (10, 48, 40), (2, 48, 40), (6, 30, 40)], EDGE)
+    drum_x(s, 0, 100, 30, 40, 8)
+    drum_x(s, 100, 106, 30, 40, 6.5)
+    end = drum_x(s, 106, 110, 30, 40, 4)
+    s.face([(0, 30, 48), (14, 30, 48), (4, 30, 64), (0, 30, 64)], EDGE)
+    for x in range(30, 92, 7):
+        s.line([(x, 38, 42), (x + 3, 38, 42)], DETAIL)
+    s.line([(96, 38, 44), (100, 38, 42)], DETAIL)
+    s.line([(70, 38, 0), (150, 38, 0), (150, 96, 0)], GUIDE, dashed=True)
+    s.box(146, 96, 0, 8, 8, 3, 1)
+    s.box(148.5, 98.5, 3, 3, 3, 30, .5)
+    s.box(134, 98, 33, 30, 4, 16, 1.5, ink=BOLD)
+    s.line([(140, 102.02, 41), (156, 102.02, 41)], BOLD)
+    s.line([(152, 102.02, 45), (156, 102.02, 41), (152, 102.02, 37)], BOLD)

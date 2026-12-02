@@ -1,21 +1,17 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w3 import printed_check, sheet
+from scenes.redraws._s3 import BOLD, DETAIL, EDGE, fy, seg
 
-DESCRIPTION = "A rubric sheet aligns three criteria with rising score columns and a marked cell in each row."
+DESCRIPTION = "A stepped reference gauge block has a submitted test piece pushed against its steps to check each height."
 
 
 def draw(s):
-    face = sheet(s, 102, 81, rise=(-.45, .89))
-    face.rules(9, 68, [36], ink=BOLD)
-    face.rect(9, 9, 83, 49, 2, EDGE)
-    for x in (43, 59, 75):
-        face.stroke([(x, 9), (x, 58)], EDGE)
-    for v in (20, 32, 44):
-        face.stroke([(9, v), (92, v)], DETAIL)
-    for x, count in ((51, 1), (67, 2), (83, 3)):
-        for i in range(count):
-            bar_x = x + 4 * (i - (count - 1) / 2)
-            face.stroke([(bar_x, 48), (bar_x, 53)], EDGE)
-    for v, width, mark in ((38, 23, 67), (26, 19, 83), (14, 21, 51)):
-        face.rules(14, v, [width], ink=EDGE)
-        printed_check(face, mark, v, 5)
+    steps = [40, 32, 24, 16, 8]
+    for k, h in enumerate(steps):
+        x = k*18
+        s.box(x, 0, 0, 18, 40, h, .8)
+        f = fy(x, 40, 0)
+        for v in range(2, int(h) - 1, 4):
+            seg(s, f, (2, v), (6 if v % 8 else 9, v))
+    # The piece: its own stepped profile slid against the gauge from the front.
+    for k, h in enumerate((44, 34, 24, 17, 9)):
+        ink = BOLD if k == 1 else EDGE
+        s.box(k*18, 44, 0, 18, 20, h, .8, ink=ink)

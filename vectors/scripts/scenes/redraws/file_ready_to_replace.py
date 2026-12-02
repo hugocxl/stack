@@ -1,13 +1,9 @@
-from geometry import DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w3 import sheet
+from scenes.redraws._s3 import file_folder
 
-DESCRIPTION = "A foreground file with a clock badge overlaps an offset file behind it."
+DESCRIPTION = "A manila folder stands open with its papers showing, beside a refresh badge for replacement."
 
 
 def draw(s):
-    sheet(s, 60, 73, origin=(0, -2, 5), depth=4)
-    front = sheet(s, 60, 73, origin=(22, 5, 0), depth=4)
-    front.rules(10, 49, [24], ink=EDGE)
-    front.rules(10, 37, [37, 32, 21], gap=8, ink=DETAIL)
-    badge(s, "clock", *front.point(58, 14, -4), 14)
+    file_folder(s)
+    badge(s, "refresh", 84, 14, 12, 12)
