@@ -1,17 +1,20 @@
-from geometry import DETAIL, EDGE
+from scenes.redraws._kit import arrow
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, slab, rounded, tube, xz
 
-DESCRIPTION = "A long gentle ramp in front and a short flight of steps to the side both reach the same raised landing."
+DESCRIPTION = "A gently sloped, railed ramp runs beside a flight of steps, both reaching the same raised threshold of a doorway."
+
+H = 24
 
 
 def draw(s):
-    H = 24
-    s.box(0, -20, 0, 44, 40, H, 1.5)
-    # Steps climb to the landing from the right.
-    for i, h in enumerate((18, 12, 6)):
-        s.box(44 + i*11, -20, 0, 11, 40, h, .8)
-    # The ramp descends from the front edge of the landing toward the viewer.
-    s.face([(44, 20, 0), (44, 96, 0), (44, 20, H)], EDGE)
-    s.face([(0, 20, H), (44, 20, H), (44, 96, 0), (0, 96, 0)], EDGE)
-    for x in (0, 44):
-        s.line([(x, 96, 3), (x, 20, H + 3)], DETAIL)
-    s.line([(4, 92, .6), (40, 92, .6)], DETAIL)
+    slab(s, xz(0, -40, H), [(0, 0), (34, 0), (34, 46), (0, 46)], 4)
+    s.box(0, -40, 0, 40, 40, H, 2)
+    for k in range(4):
+        s.box(0, 0 + 10*k, 0, 40, 10, H - 6*(k + 1), 1)
+    s.face([(40, -40, H), (40, 0, H), (120, 0, 0), (120, -40, 0)], EDGE)
+    s.face([(40, 0, H), (120, 0, 0), (40, 0, 0)], EDGE)
+    for x in range(52, 120, 14):
+        z = H*(120 - x)/80
+        tube(s, [(x, 0, z), (x, 0, z + 18)], .9)
+    tube(s, [(44, 0, H + 18), (120, 0, 18)], 1.4)
+    arrow(s, [(112, -20, 2.6), (54, -20, H*(120 - 54)/80 + .4)], BOLD, 7)

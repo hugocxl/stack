@@ -1,15 +1,17 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w2 import plan_magnifier
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, GUIDE, loop, tube
 
-DESCRIPTION = "A magnifier frames the raised decision block where a workflow branches into two steps."
+DESCRIPTION = "A stylus traces the path between four stations through a clear sheet laid over a process board."
 
 
 def draw(s):
-    s.line([(17, 34, 4), (74, 34, 4)], EDGE)
-    s.line([(94, 9, 4), (74, 9, 4), (74, 64, 4), (94, 64, 4)], EDGE)
-    for x, y in ((0, 24), (90, -1), (90, 54)):
-        s.box(x, y, 0, 22, 20, 8, 2)
-        s.line([(x + 6, y + 10, 8), (x + 16, y + 10, 8)], DETAIL)
-    diamond = [(35, 34), (50, 19), (65, 34), (50, 49)]
-    s.solid(diamond, 0, 10)
-    plan_magnifier(s, 52, 36, 13, 19, direction=(0, 1))
+    s.box(0, 0, 0, 130, 92, 6, 5)
+    s.line([(26, 22, 6), (26, 66, 6), (98, 66, 6), (98, 30, 6)], DETAIL)
+    for x, y in ((18, 14), (18, 58), (90, 22), (90, 58)):
+        s.box(x, y, 6, 16, 16, 9, 3)
+    sheet = [(8, 6, 17), (122, 6, 17), (122, 86, 17), (8, 86, 17)]
+    s.line(loop(sheet), EDGE)
+    for x, y in ((8, 6), (122, 6), (8, 86)):
+        s.line([(x, y, 6), (x, y, 17)], GUIDE)
+    s.line([(26, 22, 17), (26, 66, 17), (66, 66, 17)], BOLD)
+    tube(s, [(66, 66, 17), (70, 60, 25)], 1.1)
+    tube(s, [(69, 61.5, 23), (96, 22, 72)], 3.4)

@@ -1,17 +1,24 @@
 from math import pi, sin
 
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import audio_deck, chart_line, recorder_trace
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, ring_plate, rounded, xz, yz
 
-DESCRIPTION = "An irregular waveform enters an inline filter and emerges as a clean repeating signal."
+DESCRIPTION = "A jagged waveform runs into a fixed comb on an audio deck and leaves it as one clean, continuous wave."
 
 
 def draw(s):
-    point = audio_deck(s)
-    rough = (0, 9, -10, 2, -4, 13, -12, 6, -6, 4, 11, -13, 0)
-    clean = [11*sin(i*pi/9) for i in range(37)]
-    recorder_trace(s, point, 13, 31, 3.7, rough, EDGE)
-    recorder_trace(s, point, 76, 31, 1.22, clean, BOLD)
-    s.face([point(x, z) for x, z in rounded(57, 19, 19, 24, 3)], EDGE)
-    chart_line(s, point, [(61, 35), (72, 35), (68, 31), (68, 26), (65, 26), (65, 31),
-                          (61, 35)], DETAIL)
+    s.box(0, 0, 0, 140, 60, 9, 5)
+    for x in (10, 18, 26):
+        s.line([(x, 60, 3), (x + 4, 60, 3)], DETAIL)
+    trace = xz(0, 30, 9)
+    rough = (0, 9, -7, 4, -11, 12, -3, 8, -12, 5, -6, 10, -9, 3, 0)
+    draw_on(s, trace, [(6 + 3.9*i, 24 + v*.9) for i, v in enumerate(rough)], EDGE)
+    comb = yz(68, 54, 9)
+    teeth = [(0, 0), (48, 0), (48, 42)]
+    for k in range(6):
+        u = 48 - 8*k
+        teeth += [(u - 3, 42), (u - 3, 34), (u - 5, 34), (u - 5, 42)]
+    teeth += [(0, 42)]
+    slot = rounded(18, 14, 12, 20, 3)
+    ring_plate(s, comb, teeth, [(u, v) for u, v in slot], 5)
+    clean = [(70 + 1.6*i, 24 + 9*sin(i*pi/8)) for i in range(41)]
+    draw_on(s, trace, clean, BOLD)

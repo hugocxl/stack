@@ -1,12 +1,13 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import clipboard
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, clipboard, draw_on, loop, pen, rounded
 
-DESCRIPTION = "A clipboard form shows a bold label directly above each of two input fields."
+DESCRIPTION = "A clipboard form shows a bold label directly above each of two input fields, a pen resting beside it."
 
 
 def draw(s):
-    form = clipboard(s, w=91, h=91)
-    for v, label, value in ((58, 19, 25), (29, 29, 32)):
-        form.rules(15, v + 8, [label], ink=BOLD)
-        form.rect(15, v - 16, 59, 17, 2, EDGE)
-        form.rules(21, v - 8, [value])
+    sheet = clipboard(s, rows=0)
+    for v in (58, 30):
+        draw_on(s, sheet, [(13, v + 14), (36, v + 14)], BOLD)
+        draw_on(s, sheet, loop(rounded(13, v, 52, 10, 2)), EDGE)
+        draw_on(s, sheet, [(17, v + 5), (30, v + 5)], DETAIL)
+    draw_on(s, sheet, [(13, 18), (60, 18)], DETAIL)
+    pen(s, (20, 22, 2.2), (72, 30, 2.2))

@@ -1,21 +1,24 @@
-from geometry import EDGE
-from scenes.redraws._w4 import nav_thumbnail, nav_window
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, circle, draw_on, rounded, slab, xz, yz
 
-DESCRIPTION = "A file browser has picture, document, and book tabs above the preview of the selected document."
+DESCRIPTION = "A two-shelf media bookcase keeps each format in its own bay: standing books above, record sleeves and a stack of tape cases below, one book pulled forward."
 
 
 def draw(s):
-    face = nav_window(s, width=107, height=94, angle=-20)
-    for u in (9, 69):
-        face.frame(u, 51, 29, 21, 2, EDGE)
-    face.outline([(8, 10), (99, 10), (99, 48), (66, 48), (66, 73),
-                  (41, 73), (41, 48), (8, 48)], EDGE)
-    nav_thumbnail(face, 14, 55, 19, 13)
-    face.outline([(47, 53), (60, 53), (60, 63), (55, 68), (47, 68)], EDGE)
-    face.line([(55, 68), (55, 63), (60, 63)], EDGE)
-    face.rows(50, 58, (7,))
-    face.outline([(74, 55), (74, 67), (79, 68), (83.5, 66), (88, 68), (93, 67),
-                  (93, 55), (88, 56), (83.5, 54), (79, 56)], EDGE)
-    face.line([(83.5, 54), (83.5, 66)], EDGE)
-    face.rows(17, 38, (42,), ink=EDGE)
-    face.rows(17, 30, (67, 58, 65), step=-6)
+    W, D, H = 120, 34, 110
+    slab(s, xz(0, 0, 0), rounded(0, 0, W, H, 1), 3)
+    s.box(0, 0, 0, 4, D, H, 1)
+    for z in (0, 52):
+        s.box(0, 0, z, W, D, 4, 1)
+    for x, h in ((8, 38), (17, 42), (26, 36), (35, 44), (56, 40), (65, 34)):
+        s.box(x, 4, 56, 8, 26, h, 1)
+        draw_on(s, xz(x, 30, 56), [(2, h - 7), (6, h - 7)], DETAIL)
+    s.box(44, 12, 56, 10, 26, 44, 1, BOLD)
+    for k in range(6):
+        face = slab(s, yz(8 + k*5, 30, 4), rounded(0, 0, 26, 36, 1), 1.2)
+    draw_on(s, face, circle(13, 18, 10, n=40), DETAIL)
+    draw_on(s, face, circle(13, 18, 2.6, n=16), EDGE)
+    for k in range(6):
+        s.box(66, 6, 4 + k*7, 40, 24, 6, 1.5)
+        draw_on(s, xz(66, 30, 4 + k*7), [(4, 3), (18, 3)], DETAIL)
+    s.box(0, 0, H - 4, W, D, 4, 1)
+    s.box(W - 4, 0, 0, 4, D, H, 1)

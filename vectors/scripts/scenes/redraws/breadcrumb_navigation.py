@@ -1,19 +1,17 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w4 import front_surface
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, GUIDE, draw_on, slab, tube, turned, xz
 
-DESCRIPTION = "A single breadcrumb strip leads from a home through a folder to a page, separated by two chevrons."
+DESCRIPTION = "Small marker posts trace a path across a cutaway block of terrain to a selected gate at its far end."
 
 
 def draw(s):
-    strip = front_surface(s, angle=7, z=10, lean=.21)
-    strip.slab(rounded(0, 0, 113, 35, 6), 8)
-    for x in (36, 72):
-        strip.line([(x, 0), (x + 9, 17.5), (x, 35)], EDGE)
-    strip.outline([(12, 16), (12, 10), (25, 10), (25, 16),
-                   (28, 16), (18.5, 25), (9, 16)], EDGE)
-    strip.line([(17, 10), (17, 15), (20, 15), (20, 10)])
-    strip.outline([(48, 11), (65, 11), (65, 21), (56, 21),
-                   (54, 24), (48, 24)], EDGE)
-    strip.outline([(87, 9), (101, 9), (101, 20), (95, 26), (87, 26)], BOLD)
-    strip.line([(95, 26), (95, 20), (101, 20)], EDGE)
-    strip.rows(90, 13, (8,))
+    s.box(0, 0, 0, 150, 70, 22, 3)
+    front = xz(0, 70, 0)
+    for v in (7, 14):
+        draw_on(s, front, [(2, v), (40, v + 2), (90, v - 1), (148, v + 1)], DETAIL)
+    path = [(10, 50), (40, 50), (40, 26), (80, 26), (80, 46), (118, 46)]
+    s.line([(x, y, 22) for x, y in path], GUIDE, dashed=True)
+    for x, y in path[:-1]:
+        turned(s, [(3, 0), (3, 8), (2, 10)], x, y, 22, steps=1)
+    for y in (36, 56):
+        tube(s, [(124, y, 22), (124, y, 52)], 2.2, BOLD)
+    tube(s, [(124, 34, 52), (124, 58, 52)], 2.2, BOLD)

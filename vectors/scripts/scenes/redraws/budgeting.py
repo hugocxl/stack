@@ -1,20 +1,18 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._w5 import panel, printed_stroke, ruled_amounts
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, loop, rounded, slab, xz, xy
 
-DESCRIPTION = "An open budget ledger shows a large allocation pie chart beside three aligned expense rows."
+DESCRIPTION = "An accordion cash organizer opens its separate compartments, notes standing in each, behind one pooled front pocket."
 
 
 def draw(s):
-    left = lambda x, z: (x, -.34 * z + x * .28, z)
-    right = lambda x, z: (x, -.34 * z - x * .16, z)
-    panel(s, [(-42, 2), (0, 0), (0, 54), (-42, 58)], left, 5)
-    panel(s, [(0, 0), (42, 3), (42, 58), (0, 54)], right, 5)
-    printed_stroke(s, left, [(-36, 50), (-11, 47)], DETAIL)
-    center = (-22, 26)
-    main = oval(*center, 13, 13, 26, 301, 35)
-    printed_stroke(s, left, [*main, center, main[0]], BOLD)
-    offset_center = (-19.4, 24)
-    wedge = oval(*offset_center, 13, 13, -59, 26, 12)
-    printed_stroke(s, left, [*wedge, offset_center, wedge[0]], EDGE)
-    ruled_amounts(s, right, ((39, 13), (30, 9), (21, 12)), 7, 35, width=7)
-    printed_stroke(s, right, [(7, 14), (35, 14)], EDGE)
+    s.box(0, 0, 0, 110, 70, 4, 4)
+    for k in range(5):
+        y = 6 + k*11
+        face = slab(s, xz(2, y, 4), [(0, 0), (106, 0), (106, 44 + k*2), (0, 44 + k*2)], .8)
+        draw_on(s, face, loop(rounded(8 + 18*k, 44 + k*2, 16, 5, 1.5)), DETAIL)
+        if k < 4:
+            slab(s, xz(14 + k*12, y + 5, 4), rounded(0, 0, 56, 54 + 2*k, 1), .5, BOLD if k == 2 else EDGE)
+    front = slab(s, xz(0, 70, 0), rounded(0, 0, 110, 20, 4), 3)
+    draw_on(s, front, loop(rounded(40, 10, 30, 5, 2.5)), EDGE)
+    draw_on(s, front, [(8, 14), (30, 14)], DETAIL)
+    s.box(0, 0, 4, 3, 70, 20, 1)
+    s.box(107, 0, 4, 3, 70, 20, 1)

@@ -12,14 +12,14 @@ def joint(s, p, r=7):
 def draw(s):
     turned(s, [(20, 0), (20, 7)], steps=1)
     turned(s, [(10, 7), (10, 30)], steps=1)
-    shoulder, elbow, wrist, tool = (0, 0, 32), (30, -8, 80), (68, -4, 62), (68, -4, 40)
+    shoulder, elbow, wrist, tool = (0, 0, 32), (30, 0, 80), (68, 0, 62), (68, 0, 40)
     joint(s, shoulder, 10)
     s.tube([shoulder, elbow], 6, EDGE)
     joint(s, elbow, 8)
     s.tube([elbow, wrist], 4.6, EDGE)
     joint(s, wrist, 6)
     s.tube([wrist, tool], 3, EDGE)
-    s.tube([(63, 1, 40), (73, -9, 40)], 2.4, EDGE)
+    s.tube([(61, 0, 40), (75, 0, 40)], 2.4, EDGE)
     for d in (-5, 5):
-        s.tube([(68 + d, -4 - d, 40), (68 + d*1.3, -4 - d*1.3, 26)], 1.6, EDGE)
-    s.box(60, -12, 0, 16, 16, 14, 2)
+        s.tube([(68 + d, 0, 40), (68 + d*1.3, 0, 26)], 1.6, EDGE)
+    s.box(60, -8, 0, 16, 16, 14, 2)

@@ -1,10 +1,9 @@
 from scenes.redraws._kit import badge
-from scenes.redraws._w1 import profile_card
+from scenes.redraws._s0 import card_reader
 
-DESCRIPTION = "Two profile cards stand one behind the other, the front one carrying a check badge."
+DESCRIPTION = "Two profile cards stand one behind the other in a desk card reader, a check badge on the front card."
 
 
 def draw(s):
-    profile_card(s, -22, -24, 0)
-    profile_card(s, -40, 0, 0)
-    badge(s, "check", 28, 0, 44, 12)
+    x, y, z = card_reader(s, cards=2)
+    badge(s, "check", x, y, z, 9)

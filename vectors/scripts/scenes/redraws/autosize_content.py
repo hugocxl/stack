@@ -1,21 +1,17 @@
-from math import sqrt
+from scenes.redraws._kit import arrow
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, GUIDE, draw_on, loop, portrait, rounded, xy
 
-from geometry import BOLD, GUIDE, rounded
-from scenes.redraws._kit import _strokes
-from scenes.redraws._w3 import Surface, selection_handle
-
-DESCRIPTION = "A content card sits inside a dashed bounding frame whose lower corner extends along a diagonal resize arrow."
+DESCRIPTION = "A content tile sits in a dashed bounding frame on a layout mat, a corner grip dragged out along a diagonal resize arrow."
 
 
 def draw(s):
-    card = Surface(s, (0, 0, 0), rise=(-.53, .85), back=(0, -.85, -.53),
-                   across=(.98, -.2))
-    card.plate(rounded(0, 0, 80, 57, 6), 7)
-    card.rules(12, 42, [40], ink=BOLD)
-    card.rules(12, 29, [52, 42, 49], gap=8)
-    card.stroke([(0, 0), (99, 0), (99, 69), (0, 69), (0, 0)], GUIDE, dashed=True)
-    # The diagonal uses the kit's arrow, rotated in the viewer's plane.
-    place = card.viewer_axes(88, 8)
-    for stroke in _strokes("arrow", 17):
-        card.stroke([place((u + v) / sqrt(2), (v - u) / sqrt(2)) for u, v in stroke], BOLD)
-    selection_handle(card, 0, 69, 5)
+    s.box(-10, -10, 0, 150, 110, 4, 6)
+    s.line([(0, 0, 4.2), (128, 0, 4.2), (128, 90, 4.2), (0, 90, 4.2), (0, 0, 4.2)], GUIDE, dashed=True)
+    s.box(6, 6, 4, 78, 56, 4, 3)
+    top = xy(6, 6, 8)
+    portrait(s, top, 14, 14, 8)
+    for k, length in enumerate((40, 34, 44)):
+        draw_on(s, top, [(28, 8 + 7*k), (28 + length, 8 + 7*k)], EDGE if k == 0 else DETAIL)
+    draw_on(s, top, loop(rounded(8, 36, 62, 12, 2)), DETAIL)
+    arrow(s, [(88, 66, 4.4), (118, 82, 4.4)], BOLD, 8)
+    s.box(121, 83, 4, 12, 12, 7, 3, BOLD)

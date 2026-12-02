@@ -1,23 +1,26 @@
-from geometry import DETAIL, EDGE, oval
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import upright_card
+from scenes.redraws._s0 import DETAIL, EDGE, GUIDE, circle, draw_on, loop, rounded, xy, xz
 
-DESCRIPTION = "A banknote with a stepped border and oval medallion carries a forward-arrow badge and trails three speed lines."
+DESCRIPTION = "A banded bundle of banknotes with a medallion on the top note races forward over speed lines, an arrow badge at its front."
 
 
 def draw(s):
-    upright_card(s, 84, 45, 2, 2.5)
-    border = [(x, 0, z) for x, z in ((5, 11), (11, 11), (11, 5), (73, 5),
-                                    (73, 11), (79, 11), (79, 34), (73, 34),
-                                    (73, 40), (11, 40), (11, 34), (5, 34))]
-    s.line(border + border[:1], DETAIL)
-    s.line([(x, 0, z) for x, z in oval(42, 22.5, 13, 11)], EDGE)
-    s.line([(x, 0, z) for x, z in oval(42, 22.5, 9.5, 7.5)], DETAIL)
-    for x in (17, 67):
-        for z in (19, 26):
-            s.line([(x - 4, 0, z), (x + 4, 0, z)], DETAIL)
-
-    for z, start in ((12, -15), (22, -22), (32, -13)):
-        s.line([(start, 0, z), (-5, 0, z)], DETAIL)
-
-    badge(s, "arrow", 81, 3, 45, 14)
+    for x0, y0, length in ((-60, 14, 40), (-52, 32, 30), (-64, 50, 46)):
+        s.line([(x0, y0, 0), (x0 + length, y0, 0)], GUIDE)
+    for k in range(7):
+        s.box(k*.6, k*.3, k*2.2, 96, 56, 2.2, 2)
+    z = 7*2.2
+    top = xy(3.6, 1.8, z)
+    draw_on(s, top, loop(rounded(5, 5, 86, 46, 2)), DETAIL)
+    draw_on(s, top, circle(62, 28, 13), EDGE)
+    draw_on(s, top, circle(62, 28, 9), DETAIL)
+    for k in range(4):
+        draw_on(s, top, [(12, 12 + k*4), (24, 12 + k*4)], DETAIL)
+        draw_on(s, top, [(72, 34 + k*4), (84, 34 + k*4)], DETAIL)
+    band = xy(3.6, 1.8, z + .05)
+    draw_on(s, band, [(24, -.6), (24, 56.6)], EDGE)
+    draw_on(s, band, [(36, -.6), (36, 56.6)], EDGE)
+    front = xz(0, 58.1, 0)
+    draw_on(s, front, [(28, 0), (28, z)], EDGE)
+    draw_on(s, front, [(40, 0), (40, z)], EDGE)
+    badge(s, "arrow", 110, 58, 14, 11)

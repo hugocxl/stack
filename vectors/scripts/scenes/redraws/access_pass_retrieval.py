@@ -1,16 +1,23 @@
-from geometry import EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w4 import standing_card
-from scenes.redraws.provider_profile import portrait
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, circle, draw_on, keycaps, loop, portrait, rounded, xy, xz
 
-DESCRIPTION = "A vertical visitor pass shows a portrait pictogram with an outward arrow badge at the lower edge."
+DESCRIPTION = "A visitor pass slides out of the slot of a pass dispenser, an outward arrow badge at its edge."
 
 
 def draw(s):
-    card = standing_card(s, 54, 77, angle=-31, lean=.37, depth=6)
-    card.frame(17, 65, 20, 5.5, 2.6, EDGE)
-    card.frame(9, 26, 36, 30, 4)
-    portrait(card, 27, 40, .88)
-    card.rows(12, 19, (26,), ink=EDGE)
-    card.rows(12, 12, (18,))
-    badge(s, "arrow", *card.at(53, 13), 13)
+    s.box(0, 0, 0, 64, 42, 84, 6)
+    front = xz(0, 42, 0)
+    draw_on(s, front, loop(rounded(8, 50, 48, 26, 3)), EDGE)
+    draw_on(s, front, [(14, 68), (36, 68)], DETAIL)
+    draw_on(s, front, [(14, 62), (44, 62)], DETAIL)
+    draw_on(s, front, loop(rounded(10, 24, 44, 6, 3)), EDGE)
+    for k in range(3):
+        draw_on(s, front, circle(20 + 12*k, 40, 2.4, n=18), DETAIL)
+    s.box(8, 8, 84, 48, 26, 3, 3)
+    s.box(14, 30, 26.2, 36, 30, 1.6, 2, BOLD)
+    top = xy(14, 30, 27.8)
+    portrait(s, top, 10, 18, 6.5)
+    draw_on(s, top, loop(rounded(15, 25, 6, 2, 1)), DETAIL)
+    draw_on(s, top, [(20, 16), (31, 16)], DETAIL)
+    draw_on(s, top, [(20, 11), (28, 11)], DETAIL)
+    badge(s, "arrow", 64, 60, 18, 8)

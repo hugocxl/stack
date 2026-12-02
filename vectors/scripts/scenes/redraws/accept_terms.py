@@ -1,17 +1,14 @@
-from geometry import DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w1 import file_card
+from scenes.redraws._s0 import BOLD, DETAIL, arc, clipboard, draw_on, loop, pen, rounded
 
-DESCRIPTION = "A folded-corner terms sheet carries a check badge at its signature line."
+DESCRIPTION = "A terms sheet on a leaning clipboard is signed on its last line beside a ticked box, a pen resting below and a check badge at the signature."
 
 
 def draw(s):
-    file_card(s, -31, 0, w=62, h=67, depth=5)
-    s.line([(-23, 0, 55), (-1, 0, 55)], EDGE)
-    for z, end in ((44, 18), (37, 13), (30, 19)):
-        s.line([(-23, 0, z), (end, 0, z)], DETAIL)
-    s.line([(-23, 0, 10), (22, 0, 10)], EDGE)
-    stroke = [(-18, 13), (-15, 20), (-12, 22), (-11, 19), (-13, 14),
-              (-9, 16), (-5, 18), (-3, 15), (1, 17), (7, 17)]
-    s.line([(x, 0, z) for x, z in stroke], EDGE)
-    badge(s, "check", 28, 0, 12, 12)
+    sheet = clipboard(s, rows=7)
+    draw_on(s, sheet, loop(rounded(13, 13, 8, 8, 1.5)), BOLD)
+    draw_on(s, sheet, [(14.5, 17), (16.5, 15), (20, 19.5)], BOLD)
+    draw_on(s, sheet, [(26, 14), (62, 14)], DETAIL)
+    draw_on(s, sheet, [(28, 16), *[(30 + k*3, 18 + (3 if k % 2 else -1)) for k in range(9)], (58, 17)], BOLD)
+    pen(s, (20, 22, 2.2), (72, 30, 2.2))
+    badge(s, "check", 70, 8, 22, 9)

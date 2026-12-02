@@ -1,25 +1,11 @@
-from geometry import EDGE, oval, rounded
 from scenes.redraws._kit import badge
-from scenes.redraws._w3 import loop, rule, upright
+from scenes.redraws._s0 import BOLD, hanging_key, key_cabinet
 
-DESCRIPTION = "An access request form shows a key over two fields and a check badge at the upper-right corner."
+DESCRIPTION = "A key is lifted off its hook in an open key cabinet, held out in front with a check badge."
 
 
 def draw(s):
-    s.face(upright(rounded(0, 0, 76, 87, 3)))
-
-    # The bow and the teeth form a single cut key silhouette.
-    bow = oval(25, 62, 11, 11, 24, 336, 40)
-    top, bottom = bow[0][1], bow[-1][1]
-    shaft = [(42, bottom), (42, 54), (47, 54), (47, bottom),
-             (51, bottom), (51, 52), (56, 52), (56, bottom),
-             (59, bottom), (59, top)]
-    s.face(upright([*bow, *shaft]),
-           openings=[upright(oval(22, 62, 3.5, 3.5, count=32)[:-1])])
-
-    for z, end in ((30, 52), (10, 44)):
-        rule(s, 11, 25, z + 14, EDGE)
-        loop(s, rounded(11, z, 53, 10, 2))
-        rule(s, 17, end, z + 5)
-
-    badge(s, "check", 77, 2, 78, 14)
+    hooks = key_cabinet(s, missing={(1, 1)})
+    x, z = hooks[(1, 1)]
+    hanging_key(s, x + 52, 34, z - 6, BOLD, 1.8)
+    badge(s, "check", x + 66, 38, z - 2, 8)

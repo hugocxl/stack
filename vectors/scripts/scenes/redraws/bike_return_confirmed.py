@@ -1,4 +1,4 @@
-from geometry import DETAIL
+from geometry import BOLD, DETAIL
 from scenes.redraws._kit import badge
 from scenes.redraws.bike_share import bicycle
 
@@ -6,9 +6,9 @@ DESCRIPTION = "A city bicycle locks into a docking post with a check badge besid
 
 
 def draw(s):
+    s.box(104, -14, 0, 14, 18, 3, 2)
+    s.box(106, -11, 3, 9, 11, 40, 2)
+    s.line([(115, -4, 34), (115, -4, 38)], DETAIL)
     bicycle(s)
-    s.box(100, -29, 0, 9, 15, 3, 2)
-    s.box(103, -26, 3, 7, 9, 33, 2)
-    s.tube([(105, -21, 28), (91, -21, 28), (79, -20, 28)], 1.8)
-    s.line([(106, -16.9, 29), (108, -16.9, 29)], DETAIL)
-    badge(s, "check", 112, -24, 39, 10.5)
+    s.tube([(106, -4, 30), (92, -4, 30), (80, 2, 30)], 1.8, BOLD)
+    badge(s, "check", 128, 2, 24, 10.5)
