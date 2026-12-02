@@ -58,6 +58,8 @@ scripts/sync-apple-secrets.sh                                                 # 
 
 Local release builds notarize with the notarytool profile `notary` that `store-api-key` saves (`NOTARY_KEYCHAIN_PROFILE=notary`).
 
+Local dev builds sign with the Apple Development certificate through `templates/scripts/dev-signing.sh`, so macOS privacy permissions (Screen Recording, Accessibility, Camera, Microphone) survive rebuilds. Test hosts and validation builds stay ad-hoc and must use their own bundle ID, never the dev app's.
+
 ## License
 
 Each package carries its own `LICENSE` file. Made by [Hugo](https://github.com/hugocxl).
