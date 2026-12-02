@@ -47,9 +47,9 @@
     "pack:check": "npm pack --dry-run"
   },
   "devDependencies": {
-    "@hugocxl/design-system": "^0.2.10",
-    "@hugocxl/icons": "^0.2.29",
-    "@hugocxl/sounds": "^0.1.3",
-    "@hugocxl/vectors": "^0.1.11"
+    "@hugocxl/design-system": "^0.3.23",
+    "@hugocxl/icons": "^0.2.46",
+    "@hugocxl/sounds": "^0.1.18",
+    "@hugocxl/vectors": "^0.1.30"
   }
 }

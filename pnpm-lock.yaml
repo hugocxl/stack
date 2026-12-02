@@ -169,17 +169,17 @@ importers:
   ai:
     devDependencies:
       '@hugocxl/design-system':
-        specifier: ^0.2.10
-        version: 0.2.10
+        specifier: ^0.3.23
+        version: 0.3.23(@hugocxl/sounds@0.1.18)
       '@hugocxl/icons':
-        specifier: ^0.2.29
-        version: 0.2.29(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
+        specifier: ^0.2.46
+        version: 0.2.46(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
       '@hugocxl/sounds':
-        specifier: ^0.1.3
-        version: 0.1.3
+        specifier: ^0.1.18
+        version: 0.1.18
       '@hugocxl/vectors':
-        specifier: ^0.1.11
-        version: 0.1.11(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
+        specifier: ^0.1.30
+        version: 0.1.30(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
 
   brand: {}
 
@@ -990,9 +990,6 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  '@hugocxl/design-system@0.2.10':
-    resolution: {integrity: sha512-O/f+cOG6Eg23V6BOhp1JH6iFVXyvj2smsJ5o62EIG7639MiBa7NcrypBAVicVrF0QuMKb8DmECNIPeUdonmvFg==}
-
   '@hugocxl/design-system@0.3.20':
     resolution: {integrity: sha512-U17190JsprezG+ZoUfZ/UE1+IhdtrEhPJrMLYvA2yFykniCNh+eBPbQYvuUTIIdxbpIW8jSXVWPwhHK8TtBIyg==}
     peerDependencies:
@@ -1001,18 +998,12 @@ packages:
       '@hugocxl/sounds':
         optional: true
 
-  '@hugocxl/icons@0.2.29':
-    resolution: {integrity: sha512-X0OaZ9LyV6jBSG3CAsEeF8eZEEN2fgpbYszwqOR+tAEBw5EMzkM0UoZjNiJ56V2+C8TmR6eAttl9GywEoX/tYQ==}
+  '@hugocxl/design-system@0.3.23':
+    resolution: {integrity: sha512-3Tabde4Wkzj40aYQ3KUXCm9rkIBIgLJS0Eh8GEF1krShw1g5Bk7vrGzy+wtuIwU2qSFFUjPyxG+06kURVTnQNw==}
     peerDependencies:
-      react: '>=18'
-      react-native: '>=0.72'
-      react-native-svg: '>=13'
+      '@hugocxl/sounds': ^0.1.14
     peerDependenciesMeta:
-      react:
-        optional: true
-      react-native:
-        optional: true
-      react-native-svg:
+      '@hugocxl/sounds':
         optional: true
 
   '@hugocxl/icons@0.2.41':
@@ -1029,11 +1020,25 @@ packages:
       react-native-svg:
         optional: true
 
+  '@hugocxl/icons@0.2.46':
+    resolution: {integrity: sha512-UbCdHnvc3nkA59aJHua32QMe+sZ8opx20oczwKx25GV+gu0jGZj3+Tq+WZMZCHZyZO0aIYTtArTKzXX2jheIpQ==}
+    peerDependencies:
+      react: '>=18'
+      react-native: '>=0.72'
+      react-native-svg: '>=13'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-native:
+        optional: true
+      react-native-svg:
+        optional: true
+
   '@hugocxl/sounds@0.1.14':
     resolution: {integrity: sha512-+3p5KRO/6xmFbaJoD01CZ+XRxdLm1XYVnoB3LVoYzqlLlcnxLIB/zX++J7uPDz7rQV5lH7mGpoSAAcWZzI5/1Q==}
 
-  '@hugocxl/sounds@0.1.3':
-    resolution: {integrity: sha512-WkdaxWh5i9niAytWUwYQRogz5dUDWTGSjYyuAhtMrS5WzQ0i2D2/gAg8TTJfC6BmJGbuW+ZzgIH3kRmA+hvWzw==}
+  '@hugocxl/sounds@0.1.18':
+    resolution: {integrity: sha512-Y5fh97boNbLm9KTBH5k9DcXKqvspJB62nITtJk69i/5Apr0LXKGQw2Gu+gTMRQtqTrwIBUmb2TUVilUZ6y77rQ==}
 
   '@hugocxl/vectors@0.1.0':
     resolution: {integrity: sha512-xhm92BnGzEC/aU3bjX8+3aiYN1yvNJcj62sJbGppKCEj7/fNKGOgN0whgBFtX2LKk+mr4WsYoBI6a2kRA1n/XA==}
@@ -1065,6 +1070,20 @@ packages:
 
   '@hugocxl/vectors@0.1.19':
     resolution: {integrity: sha512-+Tz7/fYogQRF0YU2u5dDHrcaQ6Mnvvph9AHn2xOi1f+FjSYa1uDBq3bsynnkkPv6qg0WsdEFo8Oc93KcY3J52g==}
+    peerDependencies:
+      react: '>=18'
+      react-native: '>=0.72'
+      react-native-svg: '>=13'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-native:
+        optional: true
+      react-native-svg:
+        optional: true
+
+  '@hugocxl/vectors@0.1.30':
+    resolution: {integrity: sha512-WRr+0Viap6Mu2/OUyOxA3yp+DHVfOh/XgteYH+y/Aw2cUCur/gO0l8AyT959obBlE2F2bEVIKW1DQYjfym5uDQ==}
     peerDependencies:
       react: '>=18'
       react-native: '>=0.72'
@@ -4172,8 +4191,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@hugocxl/design-system@0.2.10': {}
-
   '@hugocxl/design-system@0.3.20(@hugocxl/sounds@0.1.14)':
     optionalDependencies:
       '@hugocxl/sounds': 0.1.14
@@ -4182,11 +4199,9 @@ snapshots:
     optionalDependencies:
       '@hugocxl/sounds': link:sounds/packages/sounds
 
-  '@hugocxl/icons@0.2.29(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)':
+  '@hugocxl/design-system@0.3.23(@hugocxl/sounds@0.1.18)':
     optionalDependencies:
-      react: 19.3.1
-      react-native: 0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1)
-      react-native-svg: 15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
+      '@hugocxl/sounds': 0.1.18
 
   '@hugocxl/icons@0.2.41(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)':
     optionalDependencies:
@@ -4194,9 +4209,15 @@ snapshots:
       react-native: 0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1)
       react-native-svg: 15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
 
+  '@hugocxl/icons@0.2.46(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
+      react-native: 0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1)
+      react-native-svg: 15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
+
   '@hugocxl/sounds@0.1.14': {}
 
-  '@hugocxl/sounds@0.1.3': {}
+  '@hugocxl/sounds@0.1.18': {}
 
   '@hugocxl/vectors@0.1.0(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)':
     optionalDependencies:
@@ -4211,6 +4232,12 @@ snapshots:
       react-native-svg: 15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
 
   '@hugocxl/vectors@0.1.19(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
+      react-native: 0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1)
+      react-native-svg: 15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
+
+  '@hugocxl/vectors@0.1.30(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
       react-native: 0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1)
