@@ -1,13 +1,14 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w5 import policy_book, rect
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import binder, panel
 
-DESCRIPTION = "A standing policy binder shows a bar chart for estimated impact and two ruled clauses."
+DESCRIPTION = "A policy binder has a chart page pulled up from its rings, its tallest estimate bar in bold."
 
 
 def draw(s):
-    face = policy_book(s)
-    s.line([face(15, 44), face(15, 21), face(49, 21)], DETAIL)
-    for x, height in ((19, 8), (29, 13), (39, 21)):
-        rect(s, face, x, 21, 6, height, .6, EDGE)
-    for z, x in ((14, 45), (9, 37)):
-        s.line([face(15, z), face(x, z)], DETAIL)
+    c = binder(s, 0, 0, 0, tabs=(0, 2))
+    p = panel(s, 6, 12, 50, 44, 52, .8)
+    p.line([(5, 6), (39, 6)], DETAIL)
+    for i, h in enumerate((14, 22, 30, 38)):
+        p.box(7 + i*8.5, 6, 6, h, 0, BOLD if i == 3 else DETAIL)
+    c.box(10, 46, 36, 18, 1.5)
+    c.rows(14, 58, (26, 18), 5)

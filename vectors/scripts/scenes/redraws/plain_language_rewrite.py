@@ -1,17 +1,17 @@
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w2 import folded_sheet, rule
+from scenes.redraws._s6 import hcyl, sheet
 
-DESCRIPTION = "A downward rewrite arrow connects a dense paragraph to two short lines on the same document."
+DESCRIPTION = "A highlighter lies on a page where long tangled sentences give way to one short line marked in bold."
 
 
 def draw(s):
-    def p(x, z):
-        return .30*x, -.70*x - .39*z, .84*z
-
-    folded_sheet(s, p, 94, 97, fold=15, depth=8)
-    for z, length in ((77, 60), (71, 67), (65, 63), (59, 65), (53, 45)):
-        rule(s, p, 13, z, length, DETAIL)
-    arrow(s, [p(45, 48), p(45, 30)], BOLD, head=5.1)
-    rule(s, p, 13, 21, 57, EDGE)
-    rule(s, p, 13, 12, 32, EDGE)
+    f = sheet(s, 0, 0, 0, 80, 100, 1, fold=12)
+    f.rows(8, 84, (60, 62, 56, 64, 40), 5)
+    for j in range(5):
+        f.line([(8, 84 - j*5), (8 + (60, 62, 56, 64, 40)[j], 84 - j*5)], DETAIL)
+    f.box(6, 52, 46, 8, 1, BOLD)
+    f.line([(10, 56), (44, 56)], BOLD)
+    f.rows(8, 38, (50, 54, 30), 6)
+    hcyl(s, 46, 62, 5, 4.5, 34, "x")
+    hcyl(s, 80, 62, 5, 4.6, 12, "x")
+    s.line([(92, 62, 5), (97, 62, 3.4)], EDGE)

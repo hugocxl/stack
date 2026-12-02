@@ -1,9 +1,9 @@
-from scenes.redraws._kit import badge
-from scenes.redraws.permission_requested import access_pass
+from scenes.redraws.permission_requested import reader
+from scenes.redraws._s6 import door
 
-DESCRIPTION = "An upright access pass with a lanyard slot and a keyhole carries an X badge."
+DESCRIPTION = "A closed door has an access reader beside it whose display shows a bold X, the request declined."
 
 
 def draw(s):
-    face = access_pass(s)
-    badge(s, "x", *face.point(57, 58), 13)
+    door(s, 0, 4, 0, 44, 80, 5)
+    reader(s, "x")

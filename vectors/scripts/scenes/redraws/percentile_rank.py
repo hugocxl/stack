@@ -1,16 +1,17 @@
+from math import exp
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._w2 import axes, chart_line, chart_marker, desktop_monitor, response_curve
+from scenes.redraws._s6 import block, slab
 
-DESCRIPTION = "A monitor places a single marker on a cumulative curve and projects its height to the percentage scale."
+DESCRIPTION = "A bell-curve histogram of wooden blocks stands on a base, one bar near the top percentile in bold with a flag."
 
 
 def draw(s):
-    p = desktop_monitor(s, 130, 103)
-    x0, z0 = 18, 36
-    point = lambda x, z: p(x0 + .86*x, z0 + z)
-    axes(s, point, x=0, y=0, width=111, height=72)
-    for z in (20, 40, 60):
-        s.line([point(-5, z), point(0, z)], EDGE)
-    chart_line(s, point, [(1, 52), (73, 52), (73, 3)], DETAIL, dash=(4, 3))
-    chart_line(s, point, response_curve(), EDGE)
-    chart_marker(s, point, 73, 52, 5.8, BOLD)
+    base = slab(s, 0, 0, 0, 132, 36, 5, 3)
+    base.line([(4, 30), (128, 30)], DETAIL, dashed=True)
+    for i in range(11):
+        h = 6 + 62*exp(-((i - 5)/2.6)**2)
+        block(s, 6 + i*11.4, 10, 5, 9, 16, h, 0, BOLD if i == 8 else EDGE)
+    h = 6 + 62*exp(-((8 - 5)/2.6)**2)
+    x = 6 + 8*11.4 + 4.5
+    s.line([(x, 18, 5 + h), (x, 18, 5 + h + 28)], BOLD)
+    s.face([(x, 18, 5 + h + 28), (x + 16, 18, 5 + h + 28), (x + 12, 18, 5 + h + 23), (x + 16, 18, 5 + h + 18), (x, 18, 5 + h + 18)], BOLD)

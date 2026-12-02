@@ -1,14 +1,15 @@
 from geometry import BOLD, DETAIL, EDGE
-from scenes.systems_shapes import bezel
+from scenes.redraws._s6 import block, socket_strip, tube
 
-DESCRIPTION = "A battery has a segmented capacity gauge printed across its broad side."
+DESCRIPTION = "A power strip lies with plugs in three of its five sockets and their cords laid out side by side, the heaviest load in bold."
 
 
 def draw(s):
-    s.box(-40, -19, 0, 76, 23, 43, 4)
-    s.box(34, -13, 13, 10, 12, 18, 2)
-    for index in range(5):
-        x = -32 + index * 12
-        bezel(s, x, 4, 10, 9, 23, EDGE if index < 3 else DETAIL, 1.4)
-        if index < 3:
-            s.line([(x + 4.5, 4, 14), (x + 4.5, 4, 29)], BOLD)
+    tube(s, [(13, 0, 5), (13, -16, 5), (13, -22, 1.6), (13, -50, 1.6)], 2, EDGE)
+    f = socket_strip(s, 0, 0, 0, 5)
+    f.raise_(5, 124, 16, 8, 1.6, 2)
+    for i, ink in ((0, EDGE), (2, BOLD), (3, EDGE)):
+        y = 14 + i*24
+        tube(s, [(21, y, 17), (36, y, 17), (44, y, 14), (48, y, 6), (52, y, 1.6), (92, y, 1.6)], 1.6, ink)
+        b = block(s, 5, y - 7, 10, 16, 14, 13, 3, ink)
+        b.line([(4, 7), (12, 7)], DETAIL)

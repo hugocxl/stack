@@ -1,22 +1,20 @@
-from geometry import BOLD, EDGE, oval, rounded
-from scenes.redraws._w3 import Surface, profile_art
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import card, portrait
 
-DESCRIPTION = "A magnifying glass overlaps an account page with a profile avatar and a column of permission switches."
+DESCRIPTION = "A pair of reading glasses lies on a member profile card, previewing it through bold lenses."
 
 
 def draw(s):
-    page = Surface(s, (0, 0, 0), rise=(-.19, .98), back=(0, -.98, 0), across=(.96, -.28))
-    page.plate(rounded(0, 0, 77, 87, 6), 8)
-    page.oval(23, 67, 12, 12, EDGE)
-    profile_art(page, 23, 67, 14)
-    page.rules(43, 71, [24], ink=EDGE)
-    page.rules(43, 62, [17])
-    page.rules(8, 49, [61], ink=EDGE)
-    for v, width in ((35, 25), (23, 20), (11, 26)):
-        page.rules(13, v + 3, [width])
-        page.rect(47, v, 14, 6, 3)
-    lens = Surface(s, page.point(73, 37, -15), across=(.707, -.707))
-    align = lens.viewer_axes(0, 0)
-    s.tube([lens.point(*align(9, -9)), lens.point(*align(24, -24))], 3.1)
-    lens.plate([align(a, b) for a, b in oval(0, 0, 15, 15)[:-1]], 3)
-    lens.stroke([align(a, b) for a, b in oval(0, 0, 11, 11)], BOLD)
+    c = card(s, 0, 0, 0, 110, 70, 2.6, 5)
+    c.box(8, 10, 32, 42, 3, DETAIL)
+    portrait(c, 24, 31, 28, EDGE)
+    for j in range(3):
+        c.box(48, 12 + j*14, 8, 8, 1.5, DETAIL)
+        c.line([(60, 16 + j*14), (98, 16 + j*14)], DETAIL)
+    for x in (40, 72):
+        s.ring(x, 40, 3.2, 13, 13, 3, 1.8)
+    s.tube([(53, 40, 5), (59, 40, 5)], 1, BOLD)
+    s.tube([(27, 40, 5), (24, 28, 5), (24, -10, 7)], 1, EDGE)
+    s.tube([(85, 40, 5), (88, 28, 5), (88, -10, 7)], 1, EDGE)
+    for x in (40, 72):
+        s.line([(x + 11.2*__import__("math").cos(a/57.3), 40 + 11.2*__import__("math").sin(a/57.3), 6.2) for a in range(0, 361, 10)], BOLD)

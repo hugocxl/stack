@@ -1,15 +1,24 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import capsule_mark, standing_card
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, front, slab, tilted
 
-DESCRIPTION = "A bound medication record shows a capsule emblem and entry lines with a clock badge on its outer edge."
+DESCRIPTION = "A weekly pill organizer has seven compartments, the taken days' lids standing open over empty wells and today's lid in bold."
 
 
 def draw(s):
-    book = standing_card(s, 70, 83, angle=-16, lean=.39, depth=12)
-    book.line([(8, 2), (8, 81)], EDGE)
-    capsule_mark(book, 42, 56, 15, BOLD)
-    for v in (19, 27, 35):
-        book.oval(24, v, 1.3, 1.3, EDGE)
-        book.rows(31, v, (23,))
-    badge(s, "clock", *book.at(70, 34), 17)
+    W = 22
+    for i in range(3):
+        tilted(s, 3 + i*W, 3, 14, W - 3, 28, 12, 1.4, 2)
+    body = block(s, 0, 0, 0, 7*W + 3, 34, 14, 3)
+    for i in range(7):
+        x = 3 + i*W
+        if i < 3:
+            body.box(x, 4, W - 3, 26, 3, EDGE)
+            body.box(x + 2, 6, W - 7, 22, 2, DETAIL)
+        else:
+            lid = slab(s, x, 3, 14, W - 3, 28, 2, 3, BOLD if i == 3 else EDGE)
+            lid.raise_((W - 3)/2 - 4, 22, 8, 3, 1, 1.2)
+            if i == 3:
+                lid.oval((W - 3)/2, 12, 4, 4, BOLD)
+    f = front(s, 0, 34, 0)
+    for i in range(7):
+        f.oval(3 + i*W + (W - 3)/2, 7, 1.4, 1.4, DETAIL)

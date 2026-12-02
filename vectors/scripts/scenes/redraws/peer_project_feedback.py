@@ -1,18 +1,17 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w3 import Surface, speech_outline
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, picture, tilted
 
-DESCRIPTION = "A speech balloon attaches to a presentation easel displaying a simple project chart."
+DESCRIPTION = "A studio easel holds a member's drawing board with two sticky-note comments, the newest in bold."
 
 
 def draw(s):
-    s.tube([(35, 1, 2), (35, 17, 72)], 1.9, DETAIL)
-    s.tube([(6, 33, 2), (35, 17, 76), (64, 33, 2)], 2.2)
-    board = Surface(s, (0, 24, 26), rise=(-.18, .98), back=(0, -.98, -.18))
-    board.plate(rounded(0, 0, 71, 48, 3), 4)
-    board.stroke([(9, 38), (30, 38)], EDGE)
-    board.stroke([(13, 28), (13, 11), (61, 11)])
-    board.stroke([(18, 15), (29, 23), (42, 19), (57, 34)], BOLD)
-    s.tube([board.point(2, 0), board.point(68, 0)], 1.55)
-    bubble = Surface(s, (0, 21, 26), rise=board.rise, back=board.back)
-    bubble.plate(speech_outline(49, 42, 36, 27), 2)
-    bubble.rules(56, 60, [22, 15], gap=7, ink=EDGE)
+    s.tube([(46, -14, 0), (46, -2, 96)], 2.2, EDGE)
+    board = tilted(s, 0, 14, 22, 92, 70, 12, 3, 1)
+    for x in (12, 80):
+        s.tube([(x, 22, 0), (x, 13, 40)], 2.2, EDGE)
+    block(s, -4, 12, 18, 100, 8, 4)
+    picture(board, 8, 8, 60, 50)
+    n = board.raise_(54, 34, 26, 24, 1, 0, EDGE)
+    n.rows(4, 18, (16, 12), 5)
+    n2 = board.raise_(64, 6, 24, 22, 1, 0, BOLD)
+    n2.rows(4, 16, (16, 10), 5)

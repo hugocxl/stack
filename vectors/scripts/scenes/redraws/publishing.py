@@ -1,21 +1,22 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import face_arrow
-from scenes.redraws._w4 import landscape, paper
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, front, picture, side, tilted
 
-DESCRIPTION = "An outward arrow leaves a folded newspaper with a masthead, a lead photograph, and article columns."
+DESCRIPTION = "A street newspaper vending box shows the day's front page behind its window, the coin slot in bold."
 
 
 def draw(s):
-    page = paper(s, 96, pitch=.55, run=.69, angle=-11, depth=8)
-    page.slab(rounded(0, 0, 91, 96, 2), 8)
-    page.line([(3, 94), (88, 94)], DETAIL)
-    page.rows(9, 13, (58,), ink=EDGE)
-    page.line([(9, 22), (82, 22)], DETAIL)
-    landscape(page, 9, 30, 39, 33)
-    page.rows(55, 33, (26, 20, 26, 22, 18), step=6.5)
-    page.rows(9, 71, (73, 62, 48), step=7)
-
-    def point(x, v):
-        return page.at(x, 96 - v)
-
-    face_arrow(s, point, [(91, 48), (102, 48), (110, 54), (126, 68)], BOLD, head=10)
+    for x, y in ((4, 4), (50, 4), (4, 42), (50, 42)):
+        block(s, x, y, 0, 4, 4, 24)
+    block(s, 0, 0, 24, 58, 50, 50, 2)
+    lid = tilted(s, 0, 50, 74, 58, 18, 60, 3, 2)
+    del lid
+    f = front(s, 0, 50, 24)
+    f.box(4, 6, 40, 38, 2, EDGE)
+    pg = f.at(8, 10, .1)
+    picture(pg, 2, 6, 18, 14)
+    pg.rows(2, 28, (28, 24), 4)
+    pg.rows(24, 18, (8, 8, 6), 4)
+    f.box(46, 30, 8, 14, 1.5, BOLD)
+    f.line([(50, 34), (50, 40)], BOLD)
+    f.box(46, 10, 8, 6, 1, DETAIL)
+    side(s, 58, 50, 24).box(6, 6, 38, 38, 2, DETAIL)

@@ -3,9 +3,6 @@ from math import cos, radians, sin
 from geometry import BOLD, DETAIL
 from scenes.redraws._w4 import Surface
 
-DESCRIPTION = "An upright folded map outlines a single deployment district across its folds."
-
-
 def folded_map(s):
     panels = []
     folds = ((0, 0), (31, 13), (61, -3), (93, 10))
@@ -21,12 +18,28 @@ def folded_map(s):
     return panels
 
 
+# Redrawn as a true isometric drawing.
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, front, side, slab
+
+DESCRIPTION = "A data-centre floor plate holds three server racks in separate zones, the newest region's rack in bold."
+
+
+def rack(s, x, y, ink=EDGE):
+    block(s, x, y, 4, 24, 30, 64, 1, ink)
+    f = front(s, x, y + 30, 4)
+    for j in range(8):
+        f.box(3, 6 + j*7, 18, 5, .5, DETAIL)
+        f.oval(17, 8.5 + j*7, .8, .8, ink)
+    sd = side(s, x + 24, y + 30, 4)
+    for j in range(10):
+        sd.line([(4, 8 + j*5), (26, 8 + j*5)], DETAIL)
+
+
 def draw(s):
-    west, center, east = folded_map(s)
-    west.line([(0, 23), (13, 25), (22, 15), (31, 15)], DETAIL)
-    center.line([(31, 15), (44, 13), (57, 20), (61, 19)], DETAIL)
-    east.line([(61, 19), (73, 16), (83, 25), (93, 22)], DETAIL)
-    west.line([(31, 50), (20, 54), (11, 43), (20, 30), (31, 27)], BOLD)
-    center.line([(31, 50), (45, 57), (55, 49), (61, 49)], BOLD)
-    center.line([(31, 27), (43, 31), (55, 27), (61, 32)], BOLD)
-    east.line([(61, 49), (75, 47), (82, 37), (69, 32), (61, 32)], BOLD)
+    g = slab(s, 0, 0, 0, 170, 130, 4, 3)
+    g.line([(86, 0), (86, 130)], DETAIL, dashed=True)
+    g.line([(0, 66), (86, 66)], DETAIL, dashed=True)
+    rack(s, 30, 14)
+    rack(s, 120, 30, BOLD)
+    rack(s, 30, 84)

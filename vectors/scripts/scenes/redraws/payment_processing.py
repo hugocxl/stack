@@ -1,9 +1,10 @@
-from scenes.redraws._kit import badge
-from scenes.redraws.payment_methods import chip_card
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import pos_terminal
 
-DESCRIPTION = "A chip payment card carries a clock badge at its upper-right corner."
+DESCRIPTION = "A card payment terminal holds a card in its slot while its screen shows a bold clock face."
 
 
 def draw(s):
-    chip_card(s)
-    badge(s, "clock", 92, 2, 30, 14)
+    scr = pos_terminal(s)
+    scr.oval(17, 12, 8, 8, DETAIL)
+    scr.glyph("clock", 17, 12, 7, BOLD)

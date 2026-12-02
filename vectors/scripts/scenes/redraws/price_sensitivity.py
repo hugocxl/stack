@@ -1,22 +1,19 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w2 import currency
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, front, panel
 
-DESCRIPTION = "A price tag hangs from a bidirectional slider with wide adjustment marks."
+DESCRIPTION = "A store shelf holds the same product at three sizes, each with a price tag on the shelf edge, the middle tag in bold."
 
 
 def draw(s):
-    s.box(0, 0, 0, 105, 22, 10, 5)
-    for x in (17, 34, 51, 68, 85):
-        s.line([(x, 6, 10), (x, 11, 10)], EDGE)
-    s.tube([(18, 15, 10), (87, 15, 10)], 1.6)
-    s.box(44, 6, 10, 15, 16, 7, 3)
-    for a, b in ((37, 14), (65, 88)):
-        arrow(s, [(a, 10, 28), (b, 10, 28)], EDGE, head=7)
-    s.tube([(51, 21, 14), (51, 31, 11), (54, 40, 25)], 1.4)
-    y = 42
-    shape = [(44, 0), (44, 25), (55, 35), (72, 35), (83, 25), (83, 0)]
-    s.face([(x, y - 3, z + 2) for x, z in shape])
-    s.face([(x, y, z) for x, z in shape])
-    s.line([(x, y, z) for x, z in ((51, 25), (54, 28), (58, 25), (54, 22), (51, 25))], EDGE)
-    currency(s, lambda x, z: (x, y, z), 64, 15, 1.25, BOLD)
+    panel(s, -6, 0, 0, 152, 90, 3)
+    block(s, -6, 0, 20, 152, 46, 4)
+    for i, (w, h) in enumerate(((26, 30), (32, 40), (38, 50))):
+        x = 6 + i*48
+        block(s, x, 8, 24, w, 24, h, 2)
+        f = front(s, x, 32, 24)
+        f.box(4, h*.3, w - 8, h*.4, 1.5, DETAIL)
+        f.line([(6, h*.5), (w - 6, h*.5)], DETAIL)
+    block(s, -6, 0, 0, 152, 46, 20)
+    for i in range(3):
+        t = panel(s, 8 + i*48, 47.5, 12, 26, 12, 1.5, 1, BOLD if i == 1 else EDGE)
+        t.line([(4, 6), (16, 6)], BOLD if i == 1 else DETAIL)

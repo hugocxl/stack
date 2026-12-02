@@ -1,18 +1,15 @@
-from geometry import DETAIL, rounded
-from scenes.redraws._w5 import panel, rect, train_mark
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import block, wedge
 
-DESCRIPTION = "A standing rail pass in a desk holder displays a train pictogram above two linked calendar blocks."
+DESCRIPTION = "A station ticket validator post has a season pass resting on its reader, the reader's ring lit in bold."
 
 
 def draw(s):
-    s.box(1, -14, 0, 54, 25, 8, 3)
-    face = lambda x, z: (x, 3 - .17*z, z)
-    panel(s, rounded(5, 6, 46, 52, 4), face, 3)
-    train_mark(s, face, 28, 41, 1.05)
-    for x in (13, 32):
-        rect(s, face, x, 13, 12, 12, 1.4)
-        s.line([face(x, 21), face(x + 12, 21)], DETAIL)
-        for offset in (3, 9):
-            s.line([face(x + offset, 23), face(x + offset, 27)], DETAIL)
-    s.line([face(26, 18), face(31, 18)], DETAIL)
-    s.box(1, 3, 3, 54, 8, 6, 2)
+    block(s, -6, -6, 0, 52, 46, 4, 2)
+    block(s, 4, 4, 4, 32, 26, 92, 3)
+    top = wedge(s, 0, 0, 96, 40, 34, 8, 22)
+    top.box(4, 4, 32, 22, 3, DETAIL)
+    top.oval(20, 15, 9, 7, BOLD)
+    c = top.raise_(6, 6, 28, 18, .8, 2)
+    c.box(3, 10, 6, 5, 1, DETAIL)
+    c.rows(12, 13, (12, 10), 4)

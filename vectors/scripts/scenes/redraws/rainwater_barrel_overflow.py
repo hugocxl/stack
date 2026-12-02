@@ -1,27 +1,17 @@
-from math import sqrt
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, panel, tube, turned
 
-from geometry import DETAIL, EDGE
-from scenes.redraws._sf import lip, turned
-
-DESCRIPTION = "A ribbon of water spills over the rim and down the side of a hooped rain barrel into a puddle."
-
-
-def radius(z):
-    return 26 + 4*(1 - ((z - 30)/30)**2)
+DESCRIPTION = "A rain barrel under a downspout fills to its brim, its overflow hose spilling onto the ground in bold."
 
 
 def draw(s):
-    s.ellipse(22, 22, 0, 26, 18, DETAIL)
-    turned(s, [(26, 0), (29, 14), (30, 30), (29, 46), (26, 60)], steps=4)
-    for z in (14, 46):
-        lip(s, 0, 0, z, 29.2, DETAIL, -40, 130)
-    lip(s, 0, 0, 60, 22, DETAIL, -40, 130)
-    n = (1/sqrt(2), 1/sqrt(2))
-    t = (1/sqrt(2), -1/sqrt(2))
-    def at(z, w, out=1.2):
-        r = radius(z) + out
-        return (n[0]*r + t[0]*w, n[1]*r + t[1]*w, z)
-    left = [at(z, -(6 + (60 - z)*.08)) for z in range(60, 1, -4)]
-    right = [at(z, 6 + (60 - z)*.08) for z in range(2, 61, 4)]
-    top = [(n[0]*20 + t[0]*w, n[1]*20 + t[1]*w, 61) for w in (6, -6)]
-    s.face([top[1]] + left + right + [top[0]], EDGE)
+    panel(s, -40, -30, 0, 130, 130, 3)
+    tube(s, [(10, -24, 130), (10, -24, 106), (10, 0, 96), (10, 0, 82)], 5, EDGE)
+    block(s, -16, -10, 0, 52, 52, 10, 2)
+    turned(s, [(22, 0), (24, 10), (25, 30), (24, 50), (22, 60)], 10, 16, 10)
+    s.line([(10 + 22*__import__("math").cos(a/57.3), 16 + 22*__import__("math").sin(a/57.3), 70) for a in range(0, 361, 10)], EDGE)
+    for zz in (24, 54):
+        s.line([(10 + 25*__import__("math").cos(a/57.3), 16 + 25*__import__("math").sin(a/57.3), zz) for a in range(-45, 136, 8)], DETAIL)
+    s.line([(10 + 17*__import__("math").cos(a/57.3), 16 + 17*__import__("math").sin(a/57.3), 69) for a in range(0, 361, 10)], BOLD)
+    tube(s, [(32, 30, 64), (44, 36, 64), (52, 44, 48), (56, 60, 1)], 2.2, BOLD)
+    s.line([(48 + 14*__import__("math").cos(a/57.3), 66 + 8*__import__("math").sin(a/57.3), 1) for a in range(0, 361, 15)], BOLD)

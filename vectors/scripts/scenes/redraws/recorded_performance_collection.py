@@ -1,16 +1,21 @@
-from geometry import EDGE, rounded
-from scenes.redraws._kit import badge
-from scenes.redraws._w3 import Surface
-from scenes.redraws.performance_stage_pass import curtain
+from math import cos, radians, sin
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import Face
 
-DESCRIPTION = "A stack of video thumbnails shows stage curtains on the leading card beside a play badge."
+DESCRIPTION = "A stack of film reel canisters holds recorded performances, the top can opened to show its reel in bold."
 
 
 def draw(s):
-    for x, y, z in ((7, -13, 1), (3, -7, 1), (0, 0, 0)):
-        face = Surface(s, (x, y, z), rise=(-.42, .91), back=(0, -.91, -.42))
-        face.plate(rounded(0, 0, 94, 63, 5), 3)
-    curtain(face, 7, 12, 79, 44)
-    face.rules(11, 6, [33], ink=EDGE)
-    face.rules(47, 6, [29])
-    badge(s, "play", *face.point(91, 17, -3), 12)
+    for k in range(4):
+        s.disk(0, 0, k*8, 40, 40, 6.6)
+        s.disk(0, 0, k*8 + 6.6, 38.5, 38.5, 1.4)
+    t = Face(s, (0, 0, 32))
+    s.disk(40, 30, 0, 40, 40, 5)
+    reel = Face(s, (40, 30, 5))
+    reel.oval(0, 0, 34, 34, BOLD)
+    reel.oval(0, 0, 7, 7, BOLD)
+    for a in range(0, 360, 60):
+        reel.oval(18*cos(radians(a)), 18*sin(radians(a)), 6, 6, DETAIL)
+    reel.oval(0, 0, 24, 24, DETAIL)
+    t.oval(0, 0, 30, 30, DETAIL)
+    t.line([(-14, -6), (14, -6)], DETAIL)

@@ -1,16 +1,12 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import glyph, warning
-from scenes.redraws._w5 import hardback, rect
 
-DESCRIPTION = "A bound policy checklist carries a warning triangle at its lower corner."
+from scenes.redraws._s6 import binder, warning
+
+DESCRIPTION = "Two policy binders stand side by side with clashing bold index tabs and a warning triangle in front of them."
 
 
 def draw(s):
-    face = hardback(s, 54, 66)
-    s.line([face(13, 54), face(42, 54)], EDGE)
-    for z, width in ((40, 22), (28, 25), (16, 19)):
-        rect(s, face, 13, z - 3.5, 7, 7, .8, DETAIL)
-        s.line([face(25, z), face(25 + width, z)], DETAIL)
-    glyph(s, "check", *face(16.5, 40), 4.5, EDGE)
-    glyph(s, "check", *face(16.5, 28), 4.5, EDGE)
-    warning(s, 49, 2, 6, 26)
+    binder(s, 0, 0, 0, tabs=(0, 2), bold_tab=2)
+    c = binder(s, 0, 24, 0, tabs=(1, 2), bold_tab=2)
+    c.box(10, 46, 36, 18, 1.5)
+    c.rows(14, 58, (26, 18), 5)
+    warning(s, 82, 84, 0, 34, 4)

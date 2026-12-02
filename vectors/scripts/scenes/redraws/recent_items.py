@@ -1,16 +1,15 @@
-from geometry import EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import front_surface
+from geometry import BOLD, EDGE
+from scenes.redraws._s6 import badge, block, slab, tube
 
-DESCRIPTION = "A stack of three document cards carries a history clock badge on the front card."
+DESCRIPTION = "A bulldog clip holds a short stack of recently used notes, the top note in bold, beside a clock badge."
 
 
 def draw(s):
-    for u, v, depth in ((0, 12, -13), (7, 6, -6), (14, 0, 1)):
-        page = front_surface(s, angle=-30, y=depth, z=5, lean=.23)
-        page.slab([(u, v), (u + 67, v), (u + 67, v + 43),
-                   (u + 54, v + 56), (u, v + 56)], 4)
-    page.line([(68, 56), (68, 43), (81, 43)], EDGE)
-    page.rows(25, 43, (28,), ink=EDGE)
-    page.rows(25, 29, (38, 28, 32), step=-8)
-    badge(s, "clock", *page.at(80, 25), 13)
+    for k in range(4):
+        n = slab(s, k*3, -k*4, k*1.4, 80, 96, 1, 0, BOLD if k == 3 else EDGE)
+    n.rows(8, 50, (60, 54, 62, 40, 56), 7)
+    block(s, 20, -18, 6, 40, 14, 4, 2)
+    for x in (26, 54):
+        tube(s, [(x, -12, 10), (x, -12, 22), (x, -30, 28)], 1.4, EDGE)
+    tube(s, [(26, -30, 28), (54, -30, 28)], 1.4, EDGE)
+    badge(s, "clock", 104, 96, 16, 13)

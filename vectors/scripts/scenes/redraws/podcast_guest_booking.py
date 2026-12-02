@@ -1,9 +1,8 @@
-from scenes.redraws._kit import badge
-from scenes.redraws._w4 import broadcast_mic
+from scenes.redraws._s6 import badge, studio_mic
 
-DESCRIPTION = "A broadcast microphone on a weighted stand carries an attached clock badge."
+DESCRIPTION = "A broadcast microphone in its shock mount waits for a guest, beside a clock badge for the booked slot."
 
 
 def draw(s):
-    broadcast_mic(s)
-    badge(s, "clock", 44, 7, 57, 16)
+    studio_mic(s, 0, 0, 0)
+    badge(s, "clock", 34, 26, 20, 13)

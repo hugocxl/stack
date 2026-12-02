@@ -1,9 +1,12 @@
-from scenes.redraws._kit import _screen, badge
-from scenes.redraws.notification_read import notification_bell
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import alarm_clock, badge
 
-DESCRIPTION = "A flared notification bell carries a crescent moon badge at its shoulder."
+DESCRIPTION = "A twin-bell alarm clock sits silent with its hands at the start of quiet hours, beside a moon badge."
 
 
 def draw(s):
-    notification_bell(s)
-    badge(s, "moon", *_screen(0, 0, 0, 25, 40), 13.6)
+    f = alarm_clock(s)
+    f.line([(0, 0), (0, 16)], BOLD)
+    f.line([(0, 0), (-10, -6)], BOLD)
+    f.oval(0, 0, 1.6, 1.6, DETAIL)
+    badge(s, "moon", 46, 20, 24, 13)

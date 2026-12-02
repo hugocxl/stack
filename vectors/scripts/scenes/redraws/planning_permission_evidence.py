@@ -1,23 +1,18 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w2 import chart_line, closed_outline, face_magnifier, folded_sheet
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import hcyl, sheet
 
-DESCRIPTION = "A magnifier frames the proposed building outline on a site plan with a clearly marked parcel boundary."
+DESCRIPTION = "A planning drawing lies unrolled beside its drawing tube, a house plan on it with the extension outlined in bold."
 
 
 def draw(s):
-    def point(x, z):
-        return .74*x, -.26*x - .76*z, .55*z
-
-    folded_sheet(s, point, 97, 78, fold=9, depth=5)
-    closed_outline(s, point, [(10, 14), (69, 10), (83, 28), (75, 64), (17, 67)], EDGE)
-    closed_outline(s, point, [(29, 26), (50, 26), (50, 34), (60, 34),
-                              (60, 53), (29, 53)], EDGE)
-    chart_line(s, point, [(18, 9), (69, 5), (89, 27)], DETAIL)
-    chart_line(s, point, [(33, 26), (32, 14)], DETAIL)
-    chart_line(s, point, [(40, 26), (39, 14)], DETAIL)
-
-    def glass(x, z):
-        a, b, c = point(x, z)
-        return a, b + 2, c + 5
-
-    face_magnifier(s, glass, 45, 39, 24, direction=(.76, -.65))
+    hcyl(s, -6, -16, 6, 6, 140, "x")
+    f = sheet(s, 0, 0, 0, 130, 90, .8)
+    f.box(20, 16, 56, 50, 0, EDGE)
+    f.line([(48, 16), (48, 44), (20, 44)], DETAIL)
+    f.line([(48, 52), (76, 52)], DETAIL)
+    f.box(76, 30, 30, 36, 0, BOLD)
+    f.line([(20, 76), (106, 76)], DETAIL)
+    for u in (20, 106):
+        f.line([(u, 73), (u, 79)], DETAIL)
+    f.box(96, 78, 30, 8, 0, DETAIL)
+    hcyl(s, 0, 104, 7, 7, 130, "x")

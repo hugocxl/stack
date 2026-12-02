@@ -1,18 +1,24 @@
-from geometry import EDGE, oval, rounded
-from scenes.redraws._kit import arrow, badge
-from scenes.redraws._w4 import front_surface
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, circle, gear, prism
 
-DESCRIPTION = "A raised start node, process block, and decision diamond lead to a final block with a check badge."
+DESCRIPTION = "Three meshing gears turn on axles across a mounting plate, the driving gear in bold."
+
+
+def cog(s, x, y, z, r, teeth, ink=EDGE, phase=0):
+    from math import cos, radians, sin
+    pts = []
+    for u, v in gear(r, teeth):
+        a = radians(phase)
+        pts.append((x + u*cos(a) - v*sin(a), y + u*sin(a) + v*cos(a), z))
+    prism(s, pts, (0, 0, 6), ink, sharp=False)
+    s.line([(x + a, y + b, z + 6.05) for a, b in circle(r*.55) + circle(r*.55)[:1]], DETAIL)
+    s.disk(x, y, z + 6, 4, 4, 5)
 
 
 def draw(s):
-    flow = front_surface(s, angle=-27, z=5)
-    flow.slab(oval(21, 69, 17, 11)[:-1], 5)
-    flow.slab(rounded(66, 57, 33, 24, 4), 5)
-    flow.slab([(82.5, 12), (99, 25), (82.5, 38), (66, 25)], 5)
-    flow.slab(rounded(4, 13, 34, 24, 4), 5)
-
-    for start, end in (((39, 69), (64, 69)), ((82.5, 55), (82.5, 40)),
-                       ((64, 25), (40, 25))):
-        arrow(s, [flow.at(*start), flow.at(*end)], EDGE, head=5.5)
-    badge(s, "check", *flow.at(7, 18), 12)
+    p = block(s, -10, -10, 0, 150, 96, 4, 3)
+    for u, v in ((4, 4), (136, 4), (4, 82), (136, 82)):
+        p.oval(u, v, 2, 2, DETAIL)
+    cog(s, 28, 26, 4, 26, 16, EDGE)
+    cog(s, 72, 52, 4, 20, 12, EDGE, 15)
+    cog(s, 108, 30, 4, 16, 10, BOLD, 6)

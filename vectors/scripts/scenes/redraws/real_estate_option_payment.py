@@ -1,24 +1,17 @@
-from geometry import EDGE, rounded
-from scenes.redraws._w2 import closed_outline, currency, folded_sheet, rule, upright_face
-from scenes.redraws.homebuyer_closing_packet import house_emblem
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import coin_stack, house, slab
 
-DESCRIPTION = "A house-marked property agreement sits behind a payment stub with a large currency symbol."
+DESCRIPTION = "A model house stands on a signed option cheque beside a stack of deposit coins, the top coin in bold."
 
 
 def draw(s):
-    def agreement(x, z):
-        return x, -.42*z, .87*z
-
-    folded_sheet(s, agreement, 74, 74, fold=13, depth=5)
-    house_emblem(s, agreement, 25, 51, 13)
-    for z, width in ((55, 17), (46, 15), (34, 51)):
-        rule(s, agreement, 43 if z > 40 else 12, z, width)
-
-    def stub(x, z):
-        return 4 + .84*x, 15 - .16*x - .30*z, 2 + .92*z
-
-    upright_face(s, stub, rounded(0, 0, 83, 29, 2), 3.2)
-    closed_outline(s, stub, rounded(55, 4, 24, 21, 2), EDGE)
-    currency(s, stub, 67, 14.5, 1.05, EDGE)
-    rule(s, stub, 8, 19, 28, EDGE)
-    rule(s, stub, 8, 10, 38)
+    c = slab(s, 0, 0, 0, 140, 70, 1.2, 1)
+    c.rows(8, 60, (50,), 5)
+    c.line([(80, 18), (130, 18)], DETAIL)
+    c.box(96, 46, 36, 12, 1, DETAIL)
+    f = house(s, 14, 14, 1.2, 46, 36, 30, 20)
+    f.box(18, 0, 10, 18, 0, DETAIL)
+    f.box(4, 14, 8, 8, 0, DETAIL)
+    f.box(34, 14, 8, 8, 0, DETAIL)
+    top = coin_stack(s, 104, 30, 1.2, 13, 5)
+    top.oval(0, 0, 9, 9, BOLD)

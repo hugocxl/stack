@@ -1,16 +1,25 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w5 import currency_mark, open_guide, printed_stroke, ruled_amounts
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s6 import block, panel, tube
 
-DESCRIPTION = "An open ledger aligns entries and totals across two facing pages with a check badge beside the matched balance."
+DESCRIPTION = "A wooden abacus balances two ledgers in its rows of beads, one matched bead slid across in bold."
 
 
 def draw(s):
-    left, right = open_guide(s)
-    for face, x in ((left, 0), (right, 40)):
-        currency_mark(s, face, x + 28, 38, 4.4)
-        printed_stroke(s, face, [(x + 6, 31), (x + 34, 31)], DETAIL)
-        ruled_amounts(s, face, ((25, 9), (18, 10)), x + 6, x + 34, width=8)
-        printed_stroke(s, face, [(x + 6, 12), (x + 34, 12)], EDGE)
-        printed_stroke(s, face, [(x + 24, 6), (x + 34, 6)], EDGE)
-    badge(s, "check", *right(85, 6), 10.5)
+    W, H = 140, 90
+    block(s, -6, 0, 0, 12, 24, 6, 1)
+    block(s, W - 6, 0, 0, 12, 24, 6, 1)
+    panel(s, -4, 14, 6, 8, H, 8)
+    for j in range(6):
+        zz = 18 + j*12
+        tube(s, [(4, 10, zz), (W - 4, 10, zz)], .6, EDGE)
+        n = (4, 6, 3, 5, 2, 4)[j]
+        for k in range(n):
+            ink = BOLD if (j, k) == (2, 2) else EDGE
+            xx = 10 + k*9 if not (j, k) == (2, 2) else W - 20
+            block(s, xx - 4, 6, zz - 4.5, 8, 8, 9, 4, ink)
+        for k in range(8 - n):
+            block(s, W - 14 - k*9 - 12, 6, zz - 4.5, 8, 8, 9, 4)
+    panel(s, W - 4, 14, 6, 8, H, 8)
+    panel(s, -4, 14, 6 + H, W + 8, 8, 8)
+    panel(s, -4, 14, 6, W + 8, 6, 8)
+    panel(s, 66, 14, 6, 4, H, 8)

@@ -1,13 +1,20 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._kit import badge
-from scenes.redraws._w1 import code_rows, file_card
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import badge, block, slab
 
-DESCRIPTION = "A folded-corner backup-code sheet carries three rows of grouped marks and a check badge."
+DESCRIPTION = "A printed pad of recovery codes lies ready with tear-off stubs along its edge, one stub torn loose in bold."
 
 
 def draw(s):
-    file_card(s, -26, 0, w=52, h=65, depth=4)
-    s.line([(-18, 0, 53), (3, 0, 53)], EDGE)
-    s.line([(-18, 0, 46), (19, 0, 46)], DETAIL, dashed=True)
-    code_rows(s, -17, 0, 35)
-    badge(s, "check", 28, 0, 61, 12.5)
+    block(s, 0, 0, 0, 80, 100, 10, 1)
+    f = slab(s, 0, 0, 10, 80, 100, .8)
+    f.line([(0, 16), (80, 16)], DETAIL, dashed=True)
+    f.box(0, 0, 80, 16, 0, DETAIL)
+    for j in range(5):
+        for i in range(2):
+            f.box(8 + i*36, 24 + j*14, 28, 9, 1, DETAIL)
+            for k in range(4):
+                f.oval(13 + i*36 + k*6, 28.5 + j*14, 1.1, 1.1, DETAIL)
+    st = slab(s, 90, 70, 0, 40, 22, .8, 0, BOLD)
+    for k in range(4):
+        st.oval(10 + k*6, 11, 1.1, 1.1, BOLD)
+    badge(s, "check", 104, 40, 20, 13)

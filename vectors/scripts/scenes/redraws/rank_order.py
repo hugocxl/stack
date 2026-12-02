@@ -1,12 +1,15 @@
-from geometry import BOLD, EDGE, oval
+from geometry import BOLD, DETAIL
+from scenes.redraws._s6 import block, front, trophy
 
-DESCRIPTION = "A three-level winners’ podium shows one pip on the highest tier, two on the next and three on the lowest."
+DESCRIPTION = "A three-step winners' podium holds a trophy on each step, the tallest cup on the top step in bold."
 
 
 def draw(s):
-    for index, (height, count) in enumerate(((36, 2), (57, 1), (23, 3))):
-        x = index * 29
-        s.box(x, 0, 0, 29, 36, height, 1.1, BOLD if count == 1 else EDGE)
-        for i in range(count):
-            center = x + 14.5 + (i - (count - 1) / 2) * 7.3
-            s.line([(u, 36, v) for u, v in oval(center, height / 2, 2.15, 2.15, count=20)], EDGE)
+    for x, h in ((0, 28), (40, 46), (80, 18)):
+        block(s, x, 0, 0, 40, 40, h)
+    for i, (x, h) in enumerate(((0, 28), (40, 46), (80, 18))):
+        f = front(s, x, 40, 0)
+        f.box(12, h*.35, 16, h*.4, 1, DETAIL)
+    trophy(s, 20, 20, 28, .8)
+    trophy(s, 60, 20, 46, 1.0, BOLD)
+    trophy(s, 100, 20, 18, .7)

@@ -1,25 +1,19 @@
-
+from math import cos, radians, sin
 from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import coin, glyph
-from scenes.redraws._w2 import chart_marker, front_bar
+from scenes.redraws._s6 import Face, block, hcyl
 
-DESCRIPTION = "A stopwatch displays a binned response-time histogram across its face."
+DESCRIPTION = "A stopwatch stands beside a histogram of timing blocks, its hand and the slowest bar in bold."
 
 
 def draw(s):
-    s.box(-8, -6, 74, 16, 12, 11, 2)
-    s.box(-10, -7, 82, 20, 14, 5, 2)
-    s.box(25, -5, 66, 9, 10, 8, 2)
-    coin(s, 0, 0, 38, 38, depth=9)
-
-    def p(x, z):
-        return x, 0, z
-
-    chart_marker(s, p, 0, 38, 33, DETAIL)
-    glyph(s, "clock", 0, 0, 59, 9, EDGE)
-    s.line([p(-24, 25), p(25, 25)], EDGE)
-    for i, height in enumerate((8, 17, 23, 15, 9, 5)):
-        x = -23 + i*8
-        front_bar(s, p, x, 25.5, 7, height, BOLD if i == 2 else EDGE)
-        s.line([p(x, 25), p(x, 21)], EDGE)
-    s.line([p(25, 25), p(25, 21)], EDGE)
+    for i, h in enumerate((10, 24, 34, 28, 18, 12, 8, 14)):
+        block(s, 54 + i*12, 20, 0, 10, 14, h, 0, BOLD if i == 7 else EDGE)
+    hcyl(s, 22, 20, 34, 32, 10, "y")
+    block(s, 18, 22, 66, 8, 6, 6, 1)
+    block(s, 15, 21, 72, 14, 8, 4, 2)
+    f = Face(s, (22, 30, 34), (1, 0, 0), (0, 0, 1))
+    f.oval(0, 0, 27, 27, DETAIL)
+    for a in range(0, 360, 30):
+        f.line([(23*cos(radians(a)), 23*sin(radians(a))), (26*cos(radians(a)), 26*sin(radians(a)))], DETAIL)
+    f.line([(0, 0), (16*cos(radians(30)), 16*sin(radians(30)))], BOLD)
+    f.oval(0, 0, 2, 2, BOLD)
