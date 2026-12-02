@@ -1,9 +1,9 @@
 from scenes.redraws._kit import badge
-from scenes.redraws._w1 import profile_card
+from scenes.redraws._s0 import card_reader
 
-DESCRIPTION = "A profile card carries an open padlock badge at its upper corner."
+DESCRIPTION = "A profile card stands in a desk card reader with an open padlock badge on its corner."
 
 
 def draw(s):
-    profile_card(s, -34, 0, 0)
-    badge(s, "unlock", 34, 0, 44, 12)
+    x, y, z = card_reader(s)
+    badge(s, "unlock", x, y, z, 9)

@@ -1,16 +1,15 @@
-from math import cos, exp, radians, sin
-
-from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._sf import chart_board, dot, smooth
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, slab, tube, xz
 
-DESCRIPTION = "A standing chart steps up through three milestone dots to a check badge."
+DESCRIPTION = "Three plinths step up like stairs, each planting a milestone flag, the highest flag bold with a check badge."
 
 
 def draw(s):
-    f = chart_board(s)
-    pts = [(14, 16), (40, 16), (40, 34), (66, 34), (66, 52), (92, 52)]
-    s.line([f(u, v) for u, v in pts], BOLD)
-    for u, v in ((40, 16), (66, 34), (92, 52)):
-        dot(s, f, u, v, 3.4)
-    badge(s, "check", *f(100, 64), 11)
+    for k in range(3):
+        x, h = k*34, 14 + 18*k
+        s.box(x, 0, 0, 30, 30, h, 2)
+        s.line([(x + 4, 30, 4), (x + 12, 30, 4)], DETAIL)
+        ink = BOLD if k == 2 else EDGE
+        tube(s, [(x + 8, 15, h), (x + 8, 15, h + 44)], 1.2, ink)
+        slab(s, xz(x + 8, 15, h + 28), [(0, 0), (22, 0), (17, 7), (22, 14), (0, 14)], 1.6, ink)
+    badge(s, "check", 104, 24, 74, 9)

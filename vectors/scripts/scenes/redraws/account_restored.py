@@ -1,9 +1,9 @@
 from scenes.redraws._kit import badge
-from scenes.redraws._w1 import profile_card
+from scenes.redraws._s0 import card_reader
 
-DESCRIPTION = "A profile card with a printed avatar carries a refresh badge at its upper corner."
+DESCRIPTION = "A profile card stands back in its desk card reader with a refresh badge on its corner."
 
 
 def draw(s):
-    profile_card(s, -34, 0, 0)
-    badge(s, "refresh", 34, 0, 44, 12)
+    x, y, z = card_reader(s)
+    badge(s, "refresh", x, y, z, 9)

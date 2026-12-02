@@ -1,36 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_line, upright_face
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, GUIDE, draw_on, loop, rounded, slab, smooth, xz
 
-DESCRIPTION = "A pear cutout stands forward from an exposed checkerboard transparency field."
+DESCRIPTION = "A pear cutout stands forward from a checkerboard backing, leaving an open pear-shaped hole behind."
+
+PEAR = [(44, 4), (56, 7), (63, 16), (63, 27), (57, 36), (54, 44), (53, 52), (49, 58), (44, 59), (39, 58),
+        (35, 52), (34, 44), (31, 36), (25, 27), (25, 16), (32, 7)]
 
 
 def draw(s):
-    def point(x, z):
-        return .76*x, -.24*x - .25*z, z
-
-    upright_face(s, point, rounded(0, 0, 89, 72, 4), 7)
-    for row in range(4):
-        for col in range(5):
-            if (row + col) % 2 == 0:
-                x, z = 7 + 15*col, 7 + 14*row
-                s.face([point(u, v) for u, v in rounded(x, z, 15, 14, .3)], DETAIL)
-
-    def cutout(x, z):
-        a, b, c = point(x, z)
-        return a - 3, b + 19, c + 34
-
-    pear = [(43, 12), (33, 13), (25, 17), (20, 24), (20, 32), (23, 39),
-            (31, 47), (34, 54), (39, 58), (46, 58), (52, 54), (54, 46),
-            (61, 39), (65, 31), (64, 23), (59, 17), (52, 13)]
-    curve = []
-    for i, (x, z) in enumerate(pear):
-        x0, z0 = pear[i - 1]
-        x2, z2 = pear[(i + 1) % len(pear)]
-        for j in range(5):
-            t = j/5
-            curve.append(((1 - t)**2 * (x0 + x)/2 + 2*t*(1 - t)*x + t*t*(x + x2)/2,
-                          (1 - t)**2 * (z0 + z)/2 + 2*t*(1 - t)*z + t*t*(z + z2)/2))
-    s.face([cutout(x, z) for x, z in curve], BOLD)
-    chart_line(s, cutout, [(44, 57), (45, 65), (50, 71)], EDGE)
-    s.face([cutout(x, z) for x, z in
-            [(45, 65), (53, 70), (63, 72), (58, 65), (52, 62)]], EDGE)
+    board = slab(s, xz(0, 0, 0), rounded(0, 0, 90, 72, 3), 4)
+    for k in range(1, 6):
+        draw_on(s, board, [(15*k, 2), (15*k, 70)], GUIDE)
+    for k in range(1, 5):
+        draw_on(s, board, [(2, 14.4*k), (88, 14.4*k)], GUIDE)
+    pear = smooth(PEAR, 5, closed=True)
+    draw_on(s, board, loop(pear), EDGE)
+    front = slab(s, xz(-8, 24, 14), pear, 3, BOLD)
+    draw_on(s, front, [(44, 59), (45, 64), (49, 68)], EDGE)
+    draw_on(s, front, loop(smooth([(47, 63), (54, 68), (62, 67), (56, 62)], 4, closed=True)), DETAIL)

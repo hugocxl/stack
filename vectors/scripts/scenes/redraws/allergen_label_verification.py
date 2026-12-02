@@ -1,22 +1,19 @@
-from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import printed_stroke, rect
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, loop, rounded, turned
 
-DESCRIPTION = "A food-package label shows a peanut and ingredient lines, with a check next to the allergen row."
+DESCRIPTION = "A food jar's wraparound label lists its ingredients, the allergen line set bold and confirmed with a check badge."
 
 
 def draw(s):
-    s.box(0, 0, 0, 65, 23, 51, 3)
-    s.box(0, 0, 48, 65, 23, 4, 2)
-    label = lambda x, z: (x, 23, z)
-    rect(s, label, 5, 6, 54, 37, 2, EDGE)
-    peanut = [(-1, 10), (-5, 8), (-6, 4), (-4, 0), (-5, -3), (-5, -7),
-              (-2, -9), (2, -9), (5, -6), (5, -3), (3, 1), (5, 5),
-              (4, 8), (2, 10), (-1, 10)]
-    printed_stroke(s, label, [(16 + u, 26 + v) for u, v in peanut], EDGE)
-    for u, v in ((15, 19), (18, 22), (15, 30), (17, 33)):
-        printed_stroke(s, label, [(u - 1, v), (u + 1, v + .5)], DETAIL)
-    printed_stroke(s, label, [(27, 34), (52, 34)], DETAIL)
-    printed_stroke(s, label, [(27, 25), (47, 25)], BOLD)
-    printed_stroke(s, label, [(27, 16), (47, 16)], DETAIL)
-    badge(s, "check", *label(58, 25), 7.7)
+    r = 30
+    turned(s, [(r, 0), (r, 64), (r - 4, 68), (r - 6, 70)], 0, 0, 0, steps=3)
+    turned(s, [(r - 4, 70), (r - 4, 82)], 0, 0, 0, steps=1)
+    s.ellipse(0, 0, 82, r - 4, r - 4, EDGE)
+    for k in range(6):
+        s.ellipse(0, 0, 72 + 2*k, r - 3.6, r - 3.6, DETAIL, -40, 130)
+    for z in (12, 54):
+        s.ellipse(0, 0, z, r + .1, r + .1, EDGE, -45, 135)
+    for k, (a0, a1) in enumerate(((-10, 80), (-20, 100), (-20, 60), (-20, 95))):
+        z = 46 - 8*k
+        s.ellipse(0, 0, z, r + .1, r + .1, BOLD if k == 2 else DETAIL, a0, a1)
+    badge(s, "check", 24, 34, 30, 9)

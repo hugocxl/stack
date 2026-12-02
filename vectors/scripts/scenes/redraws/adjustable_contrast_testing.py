@@ -1,26 +1,22 @@
-from math import sqrt
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, loop, ring_plate, rounded, tube, xy, xz
 
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._sf import BACK, capsule, plate, screen
-
-DESCRIPTION = "A contrast dial with a hatched half sits above a slider whose knob sets the level."
+DESCRIPTION = "A dark hatched plate and a light plate slide apart along a grooved track beneath a lit sample frame."
 
 
 def draw(s):
-    at = screen()
-    d = lambda u, v: at(u, v + 22)
-    plate(s, d, oval(0, 0, 36, 36, count=96)[:-1], 7, BACK)
-    r = 28
-    s.line([d(0, r), d(0, -r)], EDGE)
-    s.line([d(u, v) for u, v in oval(0, 0, r, r, count=96)], EDGE)
-    for k in range(-7, 3):
-        c = k*6
-        disc = 2*r*r - c*c
-        if disc > 0:
-            lo, hi = (-c - sqrt(disc))/2, min((-c + sqrt(disc))/2, -c)
-            if hi - lo > 1.5:
-                s.line([d(lo + c, lo), d(hi + c, hi)], DETAIL)
-    t = lambda u, v: at(u - 48, v - 40)
-    plate(s, t, capsule(96, 12), 4, BACK)
-    s.line([t(8, 6), t(60, 6)], BOLD)
-    plate(s, lambda u, v: t(60 + u, 6 + v), oval(0, 0, 10, 10, count=40)[:-1], 4, BACK)
+    s.box(0, 0, 0, 140, 44, 6, 4)
+    top = xy(0, 0, 6)
+    draw_on(s, top, [(6, 22), (134, 22)], DETAIL)
+    for x in (44, 96):
+        tube(s, [(x, 20, 6), (x, 20, 62)], 1.5)
+    ring_plate(s, xz(0, 22, 0), rounded(36, 56, 68, 50, 3), rounded(42, 62, 56, 38, 2), 3, BOLD)
+    for k in range(5):
+        u = 48 + k*11
+        s.line([(u, 25, 112), (u - 4, 25, 120)][:1] + [(u, 25, 116)], DETAIL)
+    s.box(8, 8, 6, 50, 28, 3, 2)
+    dark = xy(8, 8, 9)
+    for k in range(1, 12):
+        a = k*6.5
+        draw_on(s, dark, [(max(0, a - 28) + 1, min(a, 28) - 1), (min(a, 50) - 1, max(0, a - 50) + 1)], DETAIL)
+    s.box(84, 8, 6, 50, 28, 3, 2)
+    draw_on(s, xy(84, 8, 9), loop(rounded(4, 4, 42, 20, 1.5)), DETAIL)

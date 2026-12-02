@@ -1,9 +1,9 @@
 from scenes.redraws._kit import warning
-from scenes.redraws._w1 import profile_card
+from scenes.redraws._s0 import card_reader
 
-DESCRIPTION = "A profile card with a printed avatar carries a warning triangle at its upper corner."
+DESCRIPTION = "A profile card stands in a desk card reader with a warning triangle at its upper corner."
 
 
 def draw(s):
-    profile_card(s, -34, 0, 0)
-    warning(s, 34, 0, 34, 26)
+    x, y, z = card_reader(s, led=0)
+    warning(s, x, y, z - 8, 22)

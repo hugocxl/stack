@@ -1,25 +1,19 @@
-from math import cos, radians, sin
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, circle, draw_on, rounded, slab, xz
 
-from geometry import DETAIL, EDGE, rounded
-from scenes.redraws._w2 import chart_marker, rule, upright_face
-
-DESCRIPTION = "Three fanned campaign banners move the same round motif between left, right, and center layouts."
+DESCRIPTION = "Three campaign banners stand on the steps of a display riser, the same round motif moving from left to right to centre."
 
 
 def draw(s):
-    layouts = (
-        (0, -12, 45, 12, 21, 20, (40,)),
-        (3, -6, 27, 3, 82, 16, (11,)),
-        (6, 0, 10, -8, 51, 16, (13, 68)),
-    )
-    for x, y, z, angle, motif_x, motif_z, positions in layouts:
-        ca, sa = cos(radians(angle)), sin(radians(angle))
-
-        def point(u, v):
-            return (x + .68*u*ca - v*sa, y - .32*u*ca, z + u*sa + v*ca)
-
-        upright_face(s, point, rounded(0, 0, 104, 32, 3), 3)
-        chart_marker(s, point, motif_x, motif_z, 9, EDGE)
-        for start in positions:
-            rule(s, point, start, 19, 23, EDGE)
-            rule(s, point, start, 12, 17, DETAIL)
+    layouts = ((2, 18, (52, 74)), (1, 86, (10, 34)), (0, 52, (8, 76)))
+    for step, motif, rows in layouts:
+        y, z = -step*22, step*24
+        s.box(-6, y - 22, 0, 116, 22, z + 6, 3)
+    for step, motif, rows in layouts:
+        y, z = -step*22, step*24 + 6
+        s.box(-2, y - 8, z, 108, 5, 3, 1.5)
+        face = slab(s, xz(0, y - 4, z + 1), rounded(0, 0, 104, 32, 3), 2.5, EDGE)
+        ink = BOLD if step == 0 else EDGE
+        draw_on(s, face, circle(motif, 16, 9), ink)
+        for start in rows:
+            draw_on(s, face, [(start, 20), (start + 20, 20)], EDGE)
+            draw_on(s, face, [(start, 13), (start + 14, 13)], DETAIL)

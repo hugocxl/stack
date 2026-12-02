@@ -1,22 +1,16 @@
-from geometry import DETAIL, EDGE, oval, rounded
-from scenes.redraws._w4 import Surface, printed_glyph
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, arc, circle, draw_on, hanging_key, leaning, loop, rounded, slab, xz
 
-DESCRIPTION = "A toothed room key is halfway into the top slot of a moon-marked drop box."
+DESCRIPTION = "A toothed room key with its tag slides halfway into the slot of a wall-mounted drop box marked with a crescent moon."
 
 
 def draw(s):
-    width, depth, height = 70, 38, 47
-    slot = [(*p, height) for p in rounded(20, 13, 32, 11, 2)]
-    s.face([(0, 0, height), (width, 0, height), (width, depth, height), (0, depth, height)],
-           openings=[slot])
-    s.face([(width, 0, 0), (width, depth, 0), (width, depth, height), (width, 0, height)])
-    s.face([(0, depth, 0), (width, depth, 0), (width, depth, height), (0, depth, height)])
-    front = Surface(s, lambda u, v: (u, depth, v))
-    printed_glyph(front, "moon", 35, 24, 15, EDGE)
-    front.line([(0, 8), (70, 8)], DETAIL)
-
-    key = Surface(s, lambda u, v: (32 + u + .29*v, 19 - .35*v, height + v))
-    bow = oval(0, 28, 11, 11, -67, 247, count=40)
-    key.slab([*bow, (-4.3, 0), (5, 0), (5, 4), (10, 4),
-              (10, 8), (5, 8), (5, 12), (9, 12), (9, 15), (4.3, 15)], 2)
-    key.oval(0, 28, 4, 4, DETAIL)
+    slab(s, xz(-8, -4, -10), rounded(0, 0, 92, 110, 2), 3)
+    s.box(0, 0, 0, 76, 40, 70, 4)
+    top = slab(s, leaning(0, 40, 70, 1.1), rounded(0, 0, 76, 26, 2), 3)
+    draw_on(s, top, loop(rounded(16, 12, 44, 5, 2.5)), EDGE)
+    front = xz(0, 40, 0)
+    draw_on(s, front, loop(rounded(8, 8, 60, 50, 3)), DETAIL)
+    draw_on(s, front, circle(60, 16, 2.4, n=16), EDGE)
+    draw_on(s, front, arc(36, 36, 11, 60, 300, 24) + arc(42, 36, 9, 260, 100, 20)[1:], EDGE)
+    hanging_key(s, 38, 56, 104, BOLD, 1.7)
+    slab(s, xz(44, 56.5, 80), rounded(0, 0, 14, 22, 3), 1.2, EDGE)

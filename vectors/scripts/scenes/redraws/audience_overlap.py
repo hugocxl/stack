@@ -1,18 +1,17 @@
-from math import cos, radians, sin
+from scenes.redraws._s0 import BOLD, EDGE, circle, ring_plate, turned, xy
 
-from geometry import DETAIL
-from scenes.redraws._sf import BACK, person, plate, screen
-
-DESCRIPTION = "Two thick rings overlap, and a member figure stands in the space they share."
+DESCRIPTION = "Two thick hoops overlap on the floor, game pawns standing in each and one bold pawn in the space they share."
 
 
-def ring(r, w):
-    return ([((r + w/2)*cos(radians(a)), (r + w/2)*sin(radians(a))) for a in range(0, 361, 4)] +
-            [((r - w/2)*cos(radians(a)), (r - w/2)*sin(radians(a))) for a in range(360, -1, -4)])
+def pawn(s, x, y, ink=EDGE, k=1.0):
+    turned(s, [(7*k, 0), (7*k, 2*k), (4*k, 4*k), (2.6*k, 12*k), (4.4*k, 13.5*k), (2.4*k, 15*k)], x, y, 4, ink, steps=3)
+    from scenes.redraws._s0 import sphere
+    sphere(s, x, y, 4 + 20*k, 5*k, ink)
 
 
 def draw(s):
-    at = screen()
-    for u in (-26, 26):
-        plate(s, lambda a, b, u=u: at(u + a, b), ring(40, 7), 5, BACK)
-    person(s, at, 0, -1, 17)
+    ring_plate(s, xy(0, 0, 4), circle(0, 0, 50, n=96), circle(0, 0, 42, n=96), 4)
+    ring_plate(s, xy(0, 0, 4), circle(60, 30, 50, n=96), circle(60, 30, 42, n=96), 4)
+    for x, y in ((-20, -10), (-6, -28), (-24, 16), (80, 30), (66, 56), (90, 10)):
+        pawn(s, x, y)
+    pawn(s, 30, 14, BOLD, 1.3)

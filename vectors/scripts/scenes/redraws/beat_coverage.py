@@ -1,24 +1,34 @@
-from geometry import EDGE, oval
-from scenes.redraws._w4 import upright
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, plane, sphere, tube, turned
 
-DESCRIPTION = "A reporter microphone stands at a covered location on a folded street map."
+DESCRIPTION = "A reporter's microphone on a desk stand rises from one covered block of a folded street map."
+
+PANEL = 34
+RISE = 10
+
+
+def panel(k):
+    """Accordion panels alternate up and down about lines parallel to y."""
+    x0 = k*PANEL
+    z0 = 0 if k % 2 == 0 else RISE
+    dz = RISE if k % 2 == 0 else -RISE
+    run = (PANEL*PANEL - dz*dz) ** .5
+    n = (run*run + dz*dz) ** .5
+    return plane((x0, 0, z0), (run/n, 0, dz/n), (0, 1, 0)), run
 
 
 def draw(s):
-    # The folded panels join edge to edge, with two valleys touching the ground.
-    folds = ((0, 16), (32, 0), (64, 16), (96, 0))
-    for (x, z), (end, top) in zip(folds, folds[1:]):
-        s.face([(x, 0, z), (end, 0, top), (end, 73, top), (x, 73, z)])
-        for y in (17, 34, 52):
-            s.line([(x + 3, y, z + (top-z)*3/32),
-                    (end - 3, y + 4, top + (z-top)*3/32)])
-        for step in (12, 22):
-            height = z + (top-z)*step/32
-            s.line([(x + step, 7, height), (x + step, 61, height)])
-    s.line([(x, y, abs(x - 32)*.5 + .3) for x, y in oval(32, 42, 9, 7)], EDGE)
-    upright(s, [(32, 2), (25, 14), (24, 44), (38, 44), (37, 14)], 43, 6)
-    s.box(21, 36, 33, 21, 14, 12, 2)
-    upright(s, [(21, 46), (19, 52), (20, 61), (25, 67), (32, 70), (39, 67),
-                (44, 61), (45, 53), (42, 46)], 46, 13)
-    for z, width in ((51, 14), (57, 19), (63, 13)):
-        s.line([(32 - width/2, 46, z), (32 + width/2, 46, z)])
+    for k in range(4):
+        face, run = panel(k)
+        s.face([face(0, 0), face(PANEL, 0), face(PANEL, 90), face(0, 90)], EDGE)
+        for v in (22, 48, 70):
+            draw_on(s, face, [(1, v), (PANEL - 1, v)], DETAIL)
+        draw_on(s, face, [(PANEL*.55, 1), (PANEL*.55, 89)], DETAIL)
+    face, _ = panel(2)
+    draw_on(s, face, [(4, 52), (16, 52), (16, 66), (4, 66), (4, 52)], BOLD)
+    base = face(10, 59)
+    x, y, z = base
+    turned(s, [(9, 0), (9, 3), (3, 4)], x, y, z, steps=1)
+    tube(s, [(x, y, z + 3), (x, y, z + 50)], 1.4)
+    s.box(x - 7, y - 7, z + 34, 14, 14, 11, 2)
+    turned(s, [(3, 48), (4.5, 60)], x, y, z, steps=1)
+    sphere(s, x, y, z + 68, 9, BOLD)

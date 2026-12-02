@@ -1,20 +1,30 @@
-from geometry import BOLD, EDGE, rounded
-from scenes.redraws._w3 import Surface, speaker_art
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, arc, circle, draw_on, loop, xy
 
-DESCRIPTION = "A visual verification puzzle includes a dedicated loudspeaker key for its audio challenge."
+DESCRIPTION = "A verification keypad of nine picture tiles has a separate, larger loudspeaker key for its audio challenge."
+
+MARKS = ("circle", "tri", "square", "tri", "circle", "bar", "square", "bar", "circle")
+
+
+def mark(s, top, kind, u, v):
+    if kind == "circle":
+        draw_on(s, top, circle(u, v, 3, n=20), DETAIL)
+    elif kind == "tri":
+        draw_on(s, top, loop([(u - 3, v - 2.5), (u + 3, v - 2.5), (u, v + 3)]), DETAIL)
+    elif kind == "square":
+        draw_on(s, top, loop([(u - 2.6, v - 2.6), (u + 2.6, v - 2.6), (u + 2.6, v + 2.6), (u - 2.6, v + 2.6)]), DETAIL)
+    else:
+        draw_on(s, top, [(u - 3, v), (u + 3, v)], DETAIL)
 
 
 def draw(s):
-    card = Surface(s, (0, 0, 0), rise=(-.36, .93), back=(0, -.93, -.36))
-    card.plate(rounded(0, 0, 107, 72, 6), 11)
-    card.rules(10, 60, [36], ink=EDGE)
-    card.rect(9, 10, 59, 41, 4, EDGE)
-    for x, v in ((13, 33), (42, 33), (13, 14), (42, 14)):
-        card.rect(x, v, 21, 14, 2)
-    card.oval(23.5, 40, 4.5, 4.5, EDGE)
-    card.rect(49, 36, 7, 8, 1, EDGE)
-    card.stroke([(19, 17), (28, 17), (24, 24)], EDGE, closed=True)
-    card.stroke([(48, 21), (52, 25), (57, 21), (52, 17)], EDGE, closed=True)
-    button = Surface(s, card.point(0, 0, -3), rise=card.rise, back=card.back)
-    button.plate(rounded(71, 14, 29, 33, 5), 3, EDGE)
-    speaker_art(button, 85.5, 30, 20, BOLD)
+    s.box(0, 0, 0, 104, 66, 8, 6)
+    for k, kind in enumerate(MARKS):
+        i, j = k % 3, k // 3
+        x, y = 6 + i*19, 6 + j*19
+        s.box(x, y, 8, 16, 16, 3, 2)
+        mark(s, xy(x, y, 11), kind, 8, 8)
+    s.box(66, 10, 8, 32, 46, 6, 4, BOLD)
+    top = xy(66, 10, 14)
+    draw_on(s, top, loop([(8, 19), (12, 19), (18, 13), (18, 33), (12, 27), (8, 27)]), BOLD)
+    for r in (5, 9):
+        draw_on(s, top, arc(18, 23, r, -50, 50, 12), BOLD)

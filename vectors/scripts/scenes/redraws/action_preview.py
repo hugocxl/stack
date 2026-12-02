@@ -1,15 +1,14 @@
-from geometry import DETAIL, EDGE
-from scenes.redraws._w2 import card, magnifier, outline
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, lens, loop, monitor, portrait, rounded
 
-
-DESCRIPTION = "A magnifier covers the command row on an action summary card."
+DESCRIPTION = "A magnifier held before a desktop display enlarges the row of command buttons under an action summary."
 
 
 def draw(s):
-    card(s, 94, 67)
-    s.line([(13, 0, 57), (60, 0, 57)], DETAIL)
-    outline(s, 8, 0, 23, 74, 22, ink=EDGE)
-    s.line([(23, 0, 41), (30, 0, 34), (23, 0, 27)], EDGE)
-    s.line([(34, 0, 27), (42, 0, 27)], EDGE)
-    s.line([(13, 0, 9), (44, 0, 9)], DETAIL)
-    magnifier(s, 37, 3, 37, 21)
+    face = monitor(s)
+    portrait(s, face, 18, 50, 7)
+    draw_on(s, face, [(32, 56), (70, 56)], EDGE)
+    for k, length in enumerate((60, 48, 66)):
+        draw_on(s, face, [(32, 49 - 6*k), (32 + length*.9, 49 - 6*k)], DETAIL)
+    for u, w in ((10, 26), (40, 26), (70, 30)):
+        draw_on(s, face, loop(rounded(u, 12, w, 9, 3)), BOLD if u == 70 else EDGE)
+    lens(s, 80, 24, 34, 17, (1, -1.2))

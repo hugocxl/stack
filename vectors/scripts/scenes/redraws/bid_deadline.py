@@ -1,22 +1,25 @@
-from geometry import EDGE
 from scenes.redraws._kit import badge
-from scenes.redraws._w4 import currency_mark, front_surface, wrench_mark
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, loop, rounded, xy
 
-DESCRIPTION = "An estimate in an open bid folder has a clock badge on its boxed due-date row."
+DESCRIPTION = "An estimate lies in an open bid folder, its boxed due-date row bold beside a clock badge."
 
 
 def draw(s):
-    back = front_surface(s, angle=-22, z=6, lean=.4)
-    back.slab([(0, 0), (95, 0), (95, 66), (41, 66), (35, 75),
-               (3, 75), (0, 70)], 6)
-    page = front_surface(s, angle=-22, y=5, z=4, lean=.36)
-    page.slab([(8, 4), (83, 4), (83, 88), (8, 88)], 3)
-    wrench_mark(page, 27, 72, .31)
-    currency_mark(page, 48, 72, .62)
-    page.rows(58, 70, (15,), ink=EDGE)
-    page.rows(18, 56, (53,))
-    page.frame(17, 35, 55, 14, 2, EDGE)
-    page.rows(23, 42, (24,), ink=EDGE)
-    flap = front_surface(s, angle=-22, y=10, z=5, lean=.32)
-    flap.slab([(0, 0), (95, 0), (95, 29), (43, 29), (34, 24), (0, 24)], 4)
-    badge(s, "clock", *page.at(80, 41), 14)
+    s.box(0, 0, 0, 72, 96, 2.4, 3)
+    s.box(-70, 0, 0, 72, 96, 2.4, 3)
+    draw_on(s, xy(-70, 0, 2.4), loop(rounded(36, 84, 24, 8, 2)), DETAIL)
+    for k in range(4):
+        s.box(-62 + k*.5, 8 + k*.3, 2.4 + k*.9, 54, 76, .9, 1)
+    left = xy(-60, 9.2, 6)
+    for k in range(5):
+        draw_on(s, left, [(6, 62 - 8*k), (40, 62 - 8*k)], DETAIL)
+    s.box(8, 6, 2.4, 58, 82, 1, 1)
+    sheet = xy(8, 6, 3.4)
+    for k, (a, b) in enumerate(((6, 30), (6, 46), (6, 40))):
+        draw_on(s, sheet, [(a, 10 + 7*k), (b, 10 + 7*k)], DETAIL)
+    for k in range(4):
+        draw_on(s, sheet, [(6, 40 + 6*k), (36, 40 + 6*k)], DETAIL)
+        draw_on(s, sheet, [(42, 40 + 6*k), (52, 40 + 6*k)], EDGE)
+    draw_on(s, sheet, loop(rounded(4, 66, 50, 10, 1.5)), BOLD)
+    draw_on(s, sheet, [(8, 71), (26, 71)], BOLD)
+    badge(s, "clock", 66, 84, 12, 9)

@@ -1,18 +1,33 @@
-from geometry import BOLD, DETAIL, EDGE
-from scenes.redraws._kit import arrow
-from scenes.redraws._w2 import chart_marker, rule, sparkle, speech_bubble
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, circle, draw_on, sphere, tube, turned, xy, yz
 
-DESCRIPTION = "An agent conversation bubble shows a progress arrow descending past three task rows."
+DESCRIPTION = "Three tool heads on a gantry drill, probe and stamp one workpiece while a single threaded control rod advances the steps."
 
 
 def draw(s):
-    def p(x, z):
-        return x*.73, -x*.27, z
-
-    speech_bubble(s, p, 100, 87, depth=9)
-    sparkle(s, p, 20, 67, 8, EDGE)
-    rule(s, p, 34, 67, 40, EDGE)
-    for z, length in ((48, 47), (33, 39), (18, 43)):
-        chart_marker(s, p, 35, z, 2.4, DETAIL)
-        rule(s, p, 45, z, length - 5)
-    arrow(s, [p(17, 50), p(17, 15)], BOLD, head=5)
+    s.box(0, 0, 0, 150, 70, 10, 4)
+    top = xy(0, 0, 10)
+    for k in range(1, 7):
+        draw_on(s, top, [(k*21, 6), (k*21, 64)], DETAIL)
+    for x in (4, 140):
+        s.box(x, 6, 10, 6, 10, 70, 1.5)
+    tube(s, [(4, 11, 74), (146, 11, 74)], 2.4)
+    s.box(40, 24, 10, 72, 32, 10, 2)
+    piece = xy(40, 24, 20)
+    for u, v in ((14, 16), (36, 16), (58, 16)):
+        draw_on(s, piece, circle(u, v, 3.6, n=20), DETAIL)
+    for k, x in enumerate((54, 76, 98)):
+        s.box(x - 7, 4, 66, 14, 14, 14, 2)
+        ink = BOLD if k == 1 else EDGE
+        tube(s, [(x, 11, 66), (x, 11, 36)], 2.2, ink)
+        if k == 0:
+            turned(s, [(.3, 26), (2.6, 30), (2.6, 36)], x, 11, 0, steps=1)
+        elif k == 1:
+            sphere(s, x, 11, 32, 3.6, BOLD)
+        else:
+            s.box(x - 5, 6, 28, 10, 10, 6, 1.5)
+    tube(s, [(0, 64, 18), (150, 64, 18)], 2)
+    for x in range(6, 150, 6):
+        s.line([(x, 66, 16), (x + 3, 66, 20)], DETAIL)
+    turned(s, [(7, -4), (7, 4)][:1] + [(7, 4)], 154, 64, 14, steps=1)
+    end = yz(158, 64, 18)
+    draw_on(s, end, circle(0, 0, 7), EDGE)

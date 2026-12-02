@@ -4,7 +4,7 @@ DESCRIPTION = "A step-through city bicycle carries a wire front basket and a sma
 
 
 def bike_point(x, y, z):
-    return x, y - x * .28, z
+    return x, y, z
 
 
 def bicycle(s):

@@ -1,10 +1,10 @@
 from scenes.redraws._kit import badge
-from scenes.redraws._w5 import access_form, credential_rows
+from scenes.redraws._s0 import key_cabinet
 
-DESCRIPTION = "A key heads a clipboard form with two input fields and a plus badge at its corner."
+DESCRIPTION = "An open key cabinet holds rows of hanging keys, one hook empty with a plus badge asking for its key."
 
 
 def draw(s):
-    face = access_form(s)
-    credential_rows(s, face, 10, 27)
-    badge(s, "plus", *face(53, 56), 12)
+    hooks = key_cabinet(s, missing={(1, 1)})
+    x, z = hooks[(1, 1)]
+    badge(s, "plus", x, 22, z - 14, 8)

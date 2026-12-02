@@ -1,27 +1,21 @@
-from geometry import BOLD, DETAIL, EDGE, oval
-from scenes.redraws._kit import _strokes
-from geometry import project
-from scenes.redraws._sf import left_face, plate, screen, squircle
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, loop, rounded, slab, smooth, xy, xz
 
-DESCRIPTION = "A standing photo splits down a bold seam into a faint sketch and a finished landscape, with a slider knob."
+DESCRIPTION = "A rough blank enters one side of a two-part die press while a finished casting emerges from the other side."
 
 
 def draw(s):
-    w, h = 120, 80
-    face = left_face(0, 0, 0)
-    plate(s, face, squircle(w, h, 7), 6, (0, -1, 0))
-    m = w/2
-    hills = [(8, 18), (30, 44), (46, 28), (60, 40)]
-    s.line([face(u, v) for u, v in hills], DETAIL, dashed=True)
-    s.line([face(u, v) for u, v in [(60, 40), (76, 54), (94, 32), (112, 46)]], EDGE)
-    s.line([face(92 + a, 62 + b) for a, b in oval(0, 0, 6, 6, count=32)], EDGE)
-    s.line([face(22 + a, 62 + b) for a, b in oval(0, 0, 6, 6, count=32)], DETAIL, dashed=True)
-    s.line([face(m, -6), face(m, h + 6)], BOLD)
-    at = screen()
-    centre = project(face(m, h/2))
-    from scenes.redraws._kit import _screen
-    cx, cy, cz = face(m, h/2)
-    knob = lambda u, v: _screen(cx, cy + 2, cz, u, v)
-    plate(s, knob, oval(0, 0, 11, 11, count=48)[:-1], 3, (0, -1, 0))
-    for sign in (-1, 1):
-        s.line([knob(sign*2.6, 4.6), knob(sign*7, 0), knob(sign*2.6, -4.6)], BOLD)
+    s.box(0, 0, 0, 150, 50, 8, 3)
+    s.box(4, 10, 8, 40, 30, 8, 3)
+    s.box(10, 14, 16, 26, 20, 10, 1)
+    draw_on(s, xy(10, 14, 26), [(3, 4), (9, 8), (6, 14), (14, 16), (20, 10)], DETAIL)
+    s.box(50, 0, 8, 50, 50, 16, 3)
+    for x in (54, 94):
+        s.box(x, 4, 24, 4, 4, 50, 1)
+    s.box(50, 0, 50, 50, 50, 16, 3)
+    s.box(46, -4, 74, 58, 58, 6, 3)
+    draw_on(s, xz(50, 50, 24), [(4, 2), (46, 2)], DETAIL)
+    draw_on(s, xz(50, 50, 24), [(4, 24), (46, 24)], DETAIL)
+    s.box(104, 10, 8, 40, 30, 8, 3)
+    body = smooth([(4, 4), (22, 2), (24, 14), (12, 18), (2, 12)], 4, closed=True)
+    slab(s, xy(110, 14, 30), body, 14, BOLD)
+    draw_on(s, xy(110, 14, 30), smooth([(8, 8), (16, 7), (17, 12), (10, 13)], 3, closed=True), DETAIL)

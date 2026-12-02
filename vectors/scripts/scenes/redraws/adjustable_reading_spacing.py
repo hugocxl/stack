@@ -1,15 +1,16 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w3 import reader_page
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, leaning, loop, rounded, slab
 
-DESCRIPTION = "A double-headed vertical arrow spans the gap between text lines on a reading folio."
+DESCRIPTION = "An e-reader leans on its stand, its upper paragraph set tight and its lower paragraph opened up by a bold spacing bracket."
 
 
 def draw(s):
-    page = reader_page(s)
-    page.rules(11, 52, [34, 33, 27], gap=22, ink=EDGE)
-    place = page.viewer_axes(58, 34)
-    for sign in (-1, 1):
-        page.stroke([place(-6, 13.5 * sign), place(6, 13.5 * sign)], EDGE)
-        page.stroke([place(-4.5, 6 * sign), place(0, 10.5 * sign),
-                     place(4.5, 6 * sign)], BOLD)
-    page.stroke([place(0, -10.5), place(0, 10.5)], BOLD)
+    s.box(10, -30, 0, 60, 40, 4, 4)
+    page = slab(s, leaning(0, 6, 4, .32), rounded(0, 0, 80, 108, 7), 4)
+    draw_on(s, page, loop(rounded(6, 10, 68, 90, 2.5)), DETAIL)
+    for k in range(5):
+        draw_on(s, page, [(12, 90 - 4.5*k), (12 + (56 if k < 4 else 34), 90 - 4.5*k)], DETAIL)
+    for k in range(4):
+        draw_on(s, page, [(12, 60 - 10*k), (12 + (52 if k < 3 else 30), 60 - 10*k)], EDGE)
+    draw_on(s, page, [(70, 62), (72, 62), (72, 28), (70, 28)], BOLD)
+    draw_on(s, page, [(72, 45), (75, 45)], BOLD)
+    draw_on(s, page, loop(rounded(34, 3, 12, 3.4, 1.7)), DETAIL)

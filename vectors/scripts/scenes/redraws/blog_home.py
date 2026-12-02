@@ -1,14 +1,21 @@
-from geometry import BOLD, EDGE
-from scenes.redraws._w2 import browser_page
-from scenes.redraws._w4 import Surface, landscape
+from scenes.redraws._s0 import BOLD, DETAIL, EDGE, draw_on, leaning, loop, rounded, slab
 
-DESCRIPTION = "A browser window shows a lead blog article with a headline, thumbnail, and short excerpt."
+DESCRIPTION = "A recent issue is propped up on a magazine rack in front of folded back issues of different page proportions."
+
+
+def issue(s, x, y, w, h, ink=EDGE, lean=.3, z=6):
+    face = slab(s, leaning(x, y, z, lean), rounded(0, 0, w, h, 1), 2, ink)
+    draw_on(s, face, [(6, h - 10), (w - 6, h - 10)], ink)
+    draw_on(s, face, loop(rounded(6, h*.35, w - 12, h*.38, 1)), DETAIL)
+    for k in range(3):
+        draw_on(s, face, [(6, h*.28 - 5*k), (w*(.8 if k % 2 else .6), h*.28 - 5*k)], DETAIL)
+    return face
 
 
 def draw(s):
-    at = browser_page(s, 108, 88, depth=9)
-    browser = Surface(s, lambda u, v: at(u, 88 - v))
-    browser.rows(11, 27, (69,), ink=BOLD)
-    browser.rows(11, 36, (37,), ink=EDGE)
-    landscape(browser, 11, 45, 33, 28)
-    browser.rows(52, 48, (44, 38, 44, 30), step=7)
+    s.box(0, -40, 0, 140, 76, 6, 3)
+    issue(s, 70, -28, 56, 74, EDGE, .2)
+    issue(s, 10, -14, 64, 60, EDGE, .25)
+    issue(s, 80, -6, 44, 56, EDGE, .25)
+    s.box(0, 22, 6, 140, 4, 10, 1)
+    issue(s, 30, 14, 60, 82, BOLD, .32)
