@@ -12,6 +12,7 @@
   "dependencies": {
     "@astrojs/react": "^7.1.9",
     "@hugocxl/components": "workspace:*",
+    "@hugocxl/design-system": "workspace:*",
     "@hugocxl/icons": "workspace:*",
     "@hugocxl/sounds": "workspace:*",
     "@hugocxl/vectors": "workspace:*",

@@ -1,25 +1,22 @@
 ---
 import Stack from "../../layouts/Stack.astro";
-import { BentoGrid, BentoTile, Closer, CodeBlock, Hero, HeroGrid, Meta, PageSection, Showcase, Stats } from "@hugocxl/components/react";
+import { BentoGrid, BentoTile, Closer, CodeBlock, Hero, HeroGrid, PageSection, Showcase, Stats } from "@hugocxl/components/react";
 import { IconSpecimen } from "../../sections/icons/IconSpecimen";
-import { facts, features, meta, specimen, titles } from "../../content/icons";
-import { url } from "../../lib/site";
+import { credit, facts, features, leads, specimen } from "../../content/icons";
 import { subnav } from "./_subnav";
 ---
 <Stack title="@hugocxl/icons" path="icons/" section="icons" subnav={subnav("home")} description={`@hugocxl/icons is a free family of ${facts.count} rounded icons in three styles, for websites and apps built with SVG, JavaScript, React, React Native and Swift.`}>
   <HeroGrid client:visible preset="bloom" seed={18}>
-    <Hero eyebrow="@hugocxl/icons" accent="every interface." subhead={`A free family of ${facts.count} rounded icons for websites and apps. They share one set of shapes and proportions, so a toolbar, a settings screen and an empty state all look like they belong together.`}
-      primary={{ label: `Browse all ${facts.count} icons`, href: url("icons/browse.html") }} secondary={{ label: "Read the docs", href: url("icons/docs.html") }}>Rounded icons that feel at home in</Hero>
-    <Meta items={meta} />
+    <Hero eyebrow={`@hugocxl/icons · v${facts.version}`} period subhead={`A free family of ${facts.count} rounded icons for websites and apps. One set of shapes and proportions, so a toolbar, a settings screen and an empty state look like they belong together.`} command="pnpm add @hugocxl/icons">Rounded icons for every interface</Hero>
   </HeroGrid>
   <Showcase>
-    <PageSection id="styles" index="(01) Styles" title={titles.styles} description={`Duotone adds a quiet second tone for depth, Solid brings emphasis and Stroke keeps things light. ${facts.full} icons come in all three; the ${facts.brands} brand marks keep their original look in Duotone.`}>
+    <PageSection id="styles" index="01 · Styles" title="Three styles, one family." description={leads.styles}>
       <IconSpecimen client:visible styles={specimen} />
     </PageSection>
-    <PageSection id="features" index="(02) Features" title={titles.features}>
+    <PageSection id="features" index="02 · Features" title="Drawn once, used everywhere." description={leads.features}>
       <BentoGrid>{features.map((tile) => <BentoTile {...tile} />)}</BentoGrid>
     </PageSection>
-    <PageSection id="numbers" index="(03) Coverage" title={titles.coverage}>
+    <PageSection id="numbers" index="03 · Coverage" title="Every corner of a product." description={leads.coverage}>
       <Stats items={[
         { value: facts.count, label: "Rounded icons on one 16 px grid" },
         { value: facts.styles, label: "Styles: Duotone, Solid and Stroke" },
@@ -27,13 +24,9 @@ import { subnav } from "./_subnav";
         { value: facts.brands, label: "Brand marks in their original look" },
       ]} />
     </PageSection>
-    <PageSection id="install" index="(04) Install" title="Add them in one line." description="Import one icon at a time, so a page only ships the icons it draws. The docs cover every platform.">
-      <CodeBlock client:visible code={'npm install @hugocxl/icons\nimport { SearchIcon } from "@hugocxl/icons/react/search";'} />
+    <PageSection id="install" index="04 · Install" title="Add them in one line." description={leads.install}>
+      <CodeBlock client:visible label="React" code={'import { SearchIcon } from "@hugocxl/icons/react/search";\n\n<SearchIcon aria-hidden />'} />
     </PageSection>
-    <Closer index="(05) Next" title="Label what people can do." description="Icons name actions and kinds of things. For a whole idea or a state, reach for a vector." links={[
-      { title: "Browse the icons", description: "Search, preview and copy", href: url("icons/browse.html") },
-      { title: "Read the docs", description: "SVG, React, React Native and Swift", href: url("icons/docs.html") },
-      { title: "Vectors", description: "Illustrations in the same line", href: url("vectors/") },
-    ]} />
+    <Closer title="Label what people can do" quote="“For a whole idea or a state, reach for a vector.”" credit={credit} />
   </Showcase>
 </Stack>

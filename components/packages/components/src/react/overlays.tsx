@@ -37,7 +37,7 @@ export type TooltipProps = {
   className?: string;
 };
 
-/** Names what a control does on hover and focus, in a small ink label. Escape hides it. */
+/** Names what a control does on hover and focus, in a small square elevated label. Escape hides it. */
 export function Tooltip({ content, children, side = "top", delay, className }: TooltipProps) {
   const id = useId();
   const [hidden, setHidden] = useState(false);
@@ -75,7 +75,7 @@ export type ToastProps = Omit<ComponentPropsWithoutRef<"div">, "title"> & {
 
 const toastIcons = { success: CircleCheckIcon, warning: TriangleAlertIcon, error: CircleXIcon, info: CircleInfoIcon, neutral: CircleInfoIcon };
 
-/** A short message about something that just happened, on an elevated card that leaves by itself. */
+/** A short message about something that just happened, on a square elevated panel that leaves by itself. */
 export function Toast({ tone = "neutral", title, description, action, onDismiss, className, ...props }: ToastProps) {
   const Icon = tone === "loading" ? null : toastIcons[tone];
   return (

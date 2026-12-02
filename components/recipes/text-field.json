@@ -2,15 +2,16 @@
   "name": "text-field",
   "title": "Text field",
   "group": "inputs",
-  "summary": "Lets people type a value in a rounded frame, with its label above and help or an error below.",
+  "summary": "Lets people type a value in a square field on the surface, with a small muted label above and help or an error below.",
   "use": [
     "For short values (one line) or longer text (multiline)."
   ],
   "anatomy": [
-    "Label",
-    "Field in an inset well",
+    "Label (sans 0.75rem, muted)",
+    "Square field on the surface with a 1px edge",
+    "Optional leading and trailing affix (mono units)",
     "Optional trailing action (icon button)",
-    "Help or error line"
+    "Help (0.75rem, muted) or an error dot and message"
   ],
   "options": [
     {
@@ -70,7 +71,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "36, 44 or 52 px."
+      "description": "32, 40 or 48 px."
     },
     {
       "name": "variant",
@@ -79,7 +80,7 @@
         "underline"
       ],
       "default": "outline",
-      "description": "A rounded frame, or the quiet hairline for editorial forms."
+      "description": "outline: the square field on the surface. underline: a single hairline, for editorial forms."
     },
     {
       "name": "leading",
@@ -106,18 +107,26 @@
     "disabled"
   ],
   "tokens": [
-    "rule",
-    "ink",
+    "surface",
+    "edge",
     "faint",
+    "ink",
     "muted",
     "error",
+    "ring",
+    "sans",
+    "mono",
+    "size-control",
+    "size-label",
+    "radius-field",
     "target",
-    "space-3",
-    "space-4"
+    "space-2",
+    "space-3"
   ],
   "rules": [
     "An error says what to do, not only what is wrong.",
-    "The field is a well: inset, its edge darkening on focus and turning to error when invalid."
+    "Square, on the surface, with a 1px edge; the edge turns faint on hover and ink on focus, with the 2px ring.",
+    "Invalid turns the edge to the error role and puts a dot before the message."
   ],
   "accessibility": [
     "The label is tied to the field.",

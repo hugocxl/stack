@@ -53,6 +53,47 @@ test("status and notice carry their tone and role", () => {
   assert.match(html(h(C.Notice, { tone: "info", title: "Heads up" })), /role="status"/);
 });
 
+test("status is the tag: a dot and words, in ink, the live signal or a status hue", () => {
+  assert.equal(html(h(C.Status, { tone: "ink" }, "On device")), '<span class="dsc-status" data-tone="ink" data-appearance="label"><span class="dsc-status-dot" aria-hidden="true"></span>On device</span>');
+  assert.match(html(h(C.Status, { appearance: "mono", pulse: true }, "v0.4.0")), /data-tone="accent" data-appearance="mono" data-pulse=""/);
+  // Notices show a status dot and the state's name above the title; the icon is opt-in.
+  const notice = html(h(C.Notice, { tone: "warning", title: "Check the token" }));
+  assert.match(notice, /<p class="dsc-notice-label"><span class="dsc-status-dot" aria-hidden="true"><\/span>Warning<\/p><p class="dsc-notice-title">Check the token<\/p>/);
+  assert.doesNotMatch(html(h(C.Notice, { title: "x", label: false })), /dsc-notice-label/);
+  assert.match(html(h(C.Notice, { tone: "error", title: "x", mark: "icon" })), /^<div[^>]*data-mark="icon"[^>]*><svg/);
+  assert.match(html(h(C.Banner, { tone: "info" }, "Released")), /<span class="dsc-status-dot" aria-hidden="true"><\/span><p class="dsc-banner-text">Released/);
+  assert.match(html(h(C.Meter, { value: 0.5 })), /data-tone="ink"/);
+});
+
+test("command chips and code blocks copy only the command", () => {
+  const chip = html(h(C.Command, { command: "pnpm add @hugocxl/components" }));
+  assert.match(chip, /^<div class="dsc-command"><span class="dsc-command-prompt" aria-hidden="true">\$<\/span><code class="dsc-command-text">pnpm add @hugocxl\/components<\/code><span class="dsc-command-caret" aria-hidden="true"><\/span><button type="button" class="dsc-command-copy" aria-label="Copy the command" title="Copy the command"><svg/);
+  assert.match(chip, /<span class="dsc-visually-hidden" aria-live="polite"><\/span><\/div>$/);
+  const bare = html(h(C.Command, { command: "ls", prompt: false, caret: false, copyable: false, size: "sm" }));
+  assert.equal(bare, '<div class="dsc-command" data-size="sm"><code class="dsc-command-text">ls</code></div>');
+  const code = html(h(C.CodeBlock, { code: "pnpm i\npnpm test", prompt: true, label: "Shell", copyLabel: "Copy the command" }));
+  assert.match(code, /<span class="dsc-code-label">Shell<\/span>/);
+  assert.equal((code.match(/<span class="dsc-code-prompt" aria-hidden="true">\$ <\/span>/g) ?? []).length, 2);
+  assert.match(code, /<button type="button" class="dsc-code-copy" aria-live="polite"><svg[^>]*class="dsc-icon"[^>]*>.*<\/svg>Copy the command<\/button>/);
+});
+
+test("go-links and buttons end in a text arrow", () => {
+  assert.match(html(h(C.Button, { arrow: true }, "Open docs")), /Open docs<span class="dsc-arrow" aria-hidden="true">→<\/span><\/button>/);
+  assert.match(html(h(C.Link, { href: "/a", arrow: true }, "Read")), /Read<span class="dsc-arrow" aria-hidden="true">→<\/span><\/a>/);
+  const external = html(h(C.Link, { href: "https://x.dev", external: true }, "x"));
+  assert.match(external, /target="_blank"/);
+  assert.match(external, /<span class="dsc-link-external" aria-hidden="true">↗<\/span><span class="dsc-visually-hidden">\(opens in a new tab\)<\/span>/);
+  assert.match(html(h(C.List, { items: [{ title: "Docs", href: "/docs" }] })), /<span class="dsc-list-trailing"><span class="dsc-arrow" aria-hidden="true">→<\/span><\/span>/);
+  assert.match(html(h(C.Text, { variant: "eyebrow" }, "01 · Listen")), /^<p class="dsc-text" data-variant="eyebrow">01 · Listen<\/p>$/);
+});
+
+test("Night is the default theme; only a stored choice turns the page to Paper", () => {
+  // Night carries no attribute: the script only ever sets Paper, from a stored choice.
+  assert.match(C.themeScript, /==="light"\)document\.documentElement\.dataset\.theme="light"/);
+  assert.doesNotMatch(C.themeScript, /"dark"/);
+  assert.doesNotMatch(C.themeScript, /prefers-color-scheme/);
+});
+
 test("progress exposes its value", () => {
   assert.match(html(h(C.Progress, { value: 0.5, label: "Upload" })), /aria-valuenow="50"/);
   assert.doesNotMatch(html(h(C.Progress, { label: "Working" })), /aria-valuenow/);
@@ -62,8 +103,13 @@ test("content components", () => {
   assert.match(html(h(C.Title, { byline: "Team" }, "Name")), /<hgroup class="dsc-title"><h1>Name<\/h1><p>Team<\/p><\/hgroup>/);
   const hero = html(h(C.Hero, { eyebrow: "Fieldwork", accent: "every day.", subhead: "Notes.", primary: { label: "Download", href: "/download" }, secondary: { label: "Docs", href: "/docs" } }, "Ship"));
   assert.match(hero, /<section class="dsc-hero"><p class="dsc-eyebrow">Fieldwork<\/p><h1 class="dsc-hero-headline">Ship <span class="dsc-accent">every day.<\/span><\/h1>/);
-  assert.match(hero, /<a class="dsc-button" data-variant="primary" href="\/download">Download<\/a>/);
-  assert.match(hero, /<a class="dsc-more" href="\/docs">Docs<svg[^>]*class="dsc-icon"/);
+  assert.match(hero, /<div class="dsc-hero-foot"><p class="dsc-hero-subhead">Notes.<\/p><div class="dsc-actions">/);
+  assert.match(hero, /<a class="dsc-button" data-variant="primary" href="\/download">Download<span class="dsc-arrow" aria-hidden="true">→<\/span><\/a>/);
+  assert.match(hero, /<a class="dsc-more" href="\/docs">Docs<span class="dsc-arrow" aria-hidden="true">→<\/span><\/a>/);
+  // The Night hero: a muted period and the command chip on the right of the row.
+  const night = html(h(C.Hero, { period: true, subhead: "Components.", command: "pnpm add @hugocxl/components" }, "Build calm interfaces"));
+  assert.match(night, /<h1 class="dsc-hero-headline">Build calm interfaces<span class="dsc-hero-period">.<\/span><\/h1>/);
+  assert.match(night, /<div class="dsc-actions"><div class="dsc-command">/);
   // The statement is a deprecated alias that draws the hero's headline.
   assert.match(html(h(C.Statement, { accent: "every day." }, "Ship")), /<h1 class="dsc-hero-headline">Ship <span class="dsc-accent">every day.<\/span><\/h1>/);
   assert.match(html(h(C.Section, { heading: "About" }, "x")), /<section class="dsc-section"><h2>About<\/h2>/);
@@ -99,7 +145,7 @@ test("masthead and footer follow the design system's nav bar and footer", () => 
   assert.match(masthead, /<a href="..\/brand\/" aria-current="page"><svg class="dsc-icon"><\/svg>Brand<\/a>/);
   assert.match(masthead, /<details class="dsc-menu"><summary><svg class="dsc-icon"><\/svg>Libraries<svg[^>]*class="dsc-icon"/);
   assert.match(masthead, /<div class="dsc-menu-panel"><a href="..\/icons\/"><svg class="dsc-icon"><\/svg><strong>Icons<\/strong><small>Label what people can do<\/small><\/a>/);
-  assert.match(masthead, /<\/nav><a class="dsc-masthead-link" href="https:\/\/github.com\/hugocxl">GitHub<\/a>/);
+  assert.match(masthead, /<\/nav><a class="dsc-masthead-link" href="https:\/\/github.com\/hugocxl">GitHub<span class="dsc-arrow" aria-hidden="true">→<\/span><\/a>/);
   assert.match(masthead, /aria-label="Sound" aria-pressed="false"/);
   assert.match(masthead, /aria-label="Switch theme"/);
   const footer = html(h(C.Footer, { links: [{ label: "© 2026 Hugo Corta" }], secondary: [{ label: "npm", href: "https://www.npmjs.com/~hugocxl" }] }));
@@ -289,4 +335,24 @@ test("page building blocks render on the server", () => {
   assert.match(glyphs, /aria-label="Icons"/);
   assert.match(glyphs, /<button type="button" class="dsc-glyph-cell" aria-label="bold">/);
   assert.match(html(h(C.Prose, { html: "<p>Hi</p>" })), /^<div class="dsc-prose"><p>Hi<\/p><\/div>$/);
+});
+
+test("night blocks: numbered rows, closer, cell grid, tabs and highlighted charts", () => {
+  const rows = html(h(C.LinkList, { prefix: "3", items: [{ title: "Voice turns", href: "/v", description: "Out loud.", tag: "Always on", tone: "accent" }] }));
+  assert.match(rows, /<span class="dsc-links-label">3\.1<\/span><strong>Voice turns<span class="dsc-links-arrow" aria-hidden="true">→<\/span><\/strong><small>Out loud\.<\/small>/);
+  assert.match(rows, /class="dsc-links-tag" data-tone="accent"><span class="dsc-links-dot" aria-hidden="true"><\/span>Always on/);
+  const closer = html(h(C.Closer, { title: "Give it a body", quote: "“Hey.”", credit: "Built by @hugocxl" }));
+  assert.match(closer, /<h2 class="dsc-closer-title">Give it a body<span class="dsc-caret dsc-closer-caret" aria-hidden="true"><\/span><\/h2>/);
+  assert.match(closer, /class="dsc-closer-quote">“Hey\.”[\s\S]*class="dsc-closer-credit">Built by @hugocxl/);
+  assert.doesNotMatch(html(h(C.Closer, { title: "Done", caret: false })), /dsc-closer-caret/);
+  assert.match(html(h(C.BentoTile, { label: "The body", meta: "Live", metaTone: "accent", title: "A face." })), /class="dsc-bento-tag" data-tone="accent"><span class="dsc-bento-dot" aria-hidden="true"><\/span>Live/);
+  assert.match(html(h(C.HeroGrid, { preset: "current" }, "x")), /<canvas class="dsc-hero-grid" data-preset="current" aria-hidden="true">/);
+  assert.match(html(h(C.Tabs, { label: "Ways in", variant: "box", items: [{ value: "a", label: "The terminal", content: "x" }] })), /data-variant="box"/);
+  assert.match(html(h(C.Breadcrumb, { items: [{ label: "Docs", href: "/d" }, { label: "Tabs" }] })), /class="dsc-breadcrumb-sep" aria-hidden="true">\/</);
+  assert.match(html(h(C.CommandMenu, { open: false, onClose() {}, items: [] })), /<dialog class="dsc-dialog dsc-command-menu"/);
+  const series = [{ key: "a", label: "A" }, { key: "b", label: "B" }];
+  assert.match(html(h(C.Sparkline, { label: "x", values: [1, 2] })), /class="dsc-sparkline"/);
+  assert.equal(Object.keys(C.gridPresets).length, 8);
+  assert.ok(C.gridPresets.current.blobs.length > 0);
+  for (const Chart of [C.LineChart, C.BarChart]) assert.match(html(h(Chart, { label: "V", series, data: [{ label: "Mon", a: 1, b: 2 }], highlight: "b" })), /class="dsc-chart-legend"/);
 });

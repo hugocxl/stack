@@ -1,97 +1,67 @@
-// The hero grid engine: layers of marks on a grid, each kept or dropped by a noise field whose
-// phase drifts, so islands, contours and bands grow, travel and dissolve. Colours are tokens
-// (`ink`, `muted`, `faint`, `rule`, or a hue) read from the canvas's CSS, so a theme switch
-// repaints it. Motion stops under prefers-reduced-motion and while the canvas is off screen.
+// The hero grid engine: a glyph field. A dot-matrix of mono glyphs (· - = + and a rare brighter
+// mark) on a fixed cell grid, in --ds-glyph at low opacity. Density and brightness fall off from
+// a few soft blobs that drift slowly, edges broken up by noise, with a gentle lift under the
+// pointer. The colour is read from the canvas's CSS, so a theme switch repaints it. Motion
+// stops under prefers-reduced-motion (one static frame), while the canvas is off screen and
+// while the tab is hidden. Glyphs are drawn from pre-rendered sprites, so a frame is cheap.
 //
 // design-system/system/grid.js is this file without types; keep the two the same.
 
-export type GridShape = "dot" | "square" | "tile" | "triangle" | "star" | "ring" | "cross" | "glyph";
-export type GridMode = "smooth" | "fractal" | "snakes" | "blobs" | "drift" | "fade" | "random";
-export type GridZone = "full" | "diagonal" | "upper" | "lower" | "crosscurrent" | "orbit";
-export type GridTone = "ink" | "muted" | "faint" | "rule" | "red" | "orange" | "yellow" | "green" | "blue" | "purple";
+/** A soft blob of glyphs. Position and radii are fractions of the field's width and height. */
+export type GlyphBlob = {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  /** Peak strength, 0–1. */
+  weight?: number;
+  /** Draw a ring at this share of the radius instead of a filled blob, 0–1. */
+  ring?: number;
+};
 
-export type GridLayer = {
-  shape: GridShape;
-  mode: GridMode;
-  tone: GridTone;
-  /** Mark size in CSS pixels. */
-  size: number;
-  /** Space between marks; negative values overlap them. */
-  gap: number;
-  /** Width over height for squares and glyphs. */
-  aspect?: number;
-  /** The share of the field that is cut away, 0–100. */
-  cut: number;
-  /** How much a mark shrinks where the field is weak, 0–100. */
-  range?: number;
-  /** The share of grid cells that may hold a mark, 0–100. */
+export type GlyphField = {
+  blobs: GlyphBlob[];
+  /** Glyphs from the quietest to the brightest. */
+  glyphs?: string;
+  /** The rare brighter mark. Empty for none. */
+  mark?: string;
+  /** Row height in CSS pixels; columns are three quarters of it, like a mono cell. */
+  cell?: number;
+  /** How many cells may hold a glyph where the field is full, 0–1. */
   density?: number;
-  /** The size of the noise features in pixels. */
-  scale: number;
-  /** Drift speed; 1 is the playground's default pace. */
-  speed?: number;
-  zone?: GridZone;
-  /** Grid offset in pixels. */
-  x?: number;
-  y?: number;
-  /** Outline instead of fill, with this stroke width. */
-  stroke?: number;
-  chars?: string;
-  /** Layers that share a salt share their noise, so their cuts nest. */
-  salt?: number;
+  /** The opacity of the brightest glyph, 0–1. */
+  opacity?: number;
+  /** Drift speed; 0 holds the field still. */
+  drift?: number;
+  /** How much noise breaks up the edges, 0–1. */
+  grain?: number;
 };
 
 export type GridPreset = "current" | "contour" | "bloom" | "halftone" | "weave" | "rings" | "signal" | "lattice";
 /** The first preset names, kept so existing pages keep a pattern. */
 export type GridLegacyPreset = "halftone-fade" | "swiss-cross" | "pixel-matrix" | "radar-rings" | "editorial-grain";
+/** @deprecated The layered grid is gone; layers are ignored. Use a preset or a GlyphField. */
+export type GridLayer = Record<string, unknown>;
 
-const L = (layer: GridLayer): GridLayer => layer;
+const B = (x: number, y: number, rx: number, ry: number, weight = 1, ring?: number): GlyphBlob => ({ x, y, rx, ry, weight, ring });
 
-export const gridPresets: Record<GridPreset, GridLayer[]> = {
-  // A diagonal current of pixels, a contour line, clustered dots and a triangle crosscurrent.
-  current: [
-    L({ shape: "square", mode: "drift", tone: "rule", zone: "diagonal", size: 14, gap: -1, cut: 42, density: 92, scale: 80 }),
-    L({ shape: "square", mode: "snakes", tone: "faint", size: 5, gap: 2, cut: 66, scale: 170, salt: 2 }),
-    L({ shape: "dot", mode: "blobs", tone: "muted", zone: "lower", size: 6, gap: 3, cut: 46, scale: 80, range: 32, salt: 3 }),
-    L({ shape: "triangle", mode: "fractal", tone: "ink", zone: "crosscurrent", size: 18, gap: -2, density: 70, cut: 50, scale: 130, salt: 4 }),
-    L({ shape: "dot", mode: "smooth", tone: "faint", zone: "crosscurrent", size: 14, gap: 3, cut: 58, density: 45, scale: 110, x: 9, y: 8, salt: 5 }),
-  ],
-  // Three isolines at different scales, like a survey map.
-  contour: [
-    L({ shape: "square", mode: "snakes", tone: "rule", size: 5, gap: 2, cut: 60, scale: 240, salt: 11 }),
-    L({ shape: "square", mode: "snakes", tone: "faint", size: 5, gap: 2, cut: 64, scale: 160, salt: 12 }),
-    L({ shape: "square", mode: "snakes", tone: "ink", size: 5, gap: 2, cut: 70, scale: 110, salt: 13 }),
-  ],
-  // Three cuts of one noise field nest into concentric blooms, with sparse pollen on top.
-  bloom: [
-    L({ shape: "tile", mode: "blobs", tone: "rule", size: 13, gap: 2, cut: 6, scale: 180, salt: 5 }),
-    L({ shape: "tile", mode: "blobs", tone: "faint", size: 13, gap: 2, cut: 38, scale: 180, salt: 5 }),
-    L({ shape: "tile", mode: "blobs", tone: "ink", size: 13, gap: 2, cut: 70, scale: 180, salt: 5 }),
-    L({ shape: "dot", mode: "random", tone: "muted", size: 5, gap: 10, cut: 0, density: 8, scale: 100, x: 3, y: 3, salt: 77 }),
-  ],
-  // Halftone dots that grow and shrink with the field and thin out towards the bottom.
-  halftone: [L({ shape: "dot", mode: "fade", tone: "faint", size: 11, gap: 2, cut: 0, range: 100, scale: 130 })],
-  // Warp and weft bars with knots where they cross.
-  weave: [
-    L({ shape: "square", aspect: 0.3, mode: "drift", tone: "rule", size: 22, gap: 4, cut: 44, scale: 170, salt: 21 }),
-    L({ shape: "square", aspect: 3.2, mode: "drift", tone: "faint", size: 6, gap: 5, cut: 52, scale: 150, salt: 22 }),
-    L({ shape: "square", mode: "smooth", tone: "ink", size: 5, gap: 21, cut: 56, scale: 90, salt: 23 }),
-  ],
-  // Outlined rings breathing over a few solid cores.
-  rings: [
-    L({ shape: "ring", stroke: 1.6, mode: "smooth", tone: "faint", size: 28, gap: 4, cut: 30, range: 85, scale: 150, salt: 31 }),
-    L({ shape: "dot", mode: "snakes", tone: "ink", size: 6, gap: 26, cut: 50, scale: 120, x: 14, y: 14, salt: 32 }),
-  ],
-  // Glyphs: a field of crosses with a winding line of slashes through it.
-  signal: [
-    L({ shape: "glyph", chars: "+·", mode: "fade", tone: "rule", size: 16, gap: 4, cut: 10, range: 60, scale: 160, salt: 41 }),
-    L({ shape: "glyph", chars: "/\\", mode: "snakes", tone: "ink", size: 16, gap: 4, cut: 70, scale: 130, salt: 42 }),
-  ],
-  // A quiet dot field under clusters of four-point stars.
-  lattice: [
-    L({ shape: "dot", mode: "random", tone: "rule", size: 3, gap: 14, cut: 0, density: 70, range: 60, scale: 100, x: 6, y: 6, salt: 51 }),
-    L({ shape: "star", mode: "blobs", tone: "faint", size: 22, gap: 4, cut: 24, range: 55, scale: 150, salt: 52 }),
-  ],
+export const gridPresets: Record<GridPreset, GlyphField> = {
+  // A wide dotted ellipse over the upper start and a sliver at the far edge.
+  current: { blobs: [B(0.22, 0.3, 0.3, 0.42), B(1.01, 0.42, 0.05, 0.24, 0.7)] },
+  // One wide band across the middle, like a horizon line.
+  contour: { blobs: [B(0.5, 0.44, 0.62, 0.16), B(0.5, 0.44, 0.4, 0.5, 0.5, 0.82)], glyphs: "·-=" },
+  // Two blobs that meet and part.
+  bloom: { blobs: [B(0.3, 0.35, 0.26, 0.4), B(0.74, 0.62, 0.22, 0.34, 0.85)] },
+  // One soft field, densest at the top, thinning towards the words.
+  halftone: { blobs: [B(0.6, 0.12, 0.7, 0.55)], glyphs: "·", mark: "" },
+  // Long horizontal runs of dashes.
+  weave: { blobs: [B(0.3, 0.25, 0.5, 0.1), B(0.7, 0.55, 0.5, 0.08, 0.8), B(0.4, 0.82, 0.45, 0.07, 0.6)], glyphs: "-=", grain: 0.2 },
+  // Concentric rings, like a ripple.
+  rings: { blobs: [B(0.72, 0.42, 0.26, 0.44, 1, 0.55), B(0.72, 0.42, 0.42, 0.72, 0.7, 0.85)], glyphs: "·+" },
+  // A chain of small blobs on a diagonal.
+  signal: { blobs: [B(0.15, 0.2, 0.1, 0.16), B(0.36, 0.38, 0.12, 0.18, 0.9), B(0.58, 0.56, 0.12, 0.18, 0.8), B(0.82, 0.74, 0.12, 0.18, 0.7)], glyphs: "·+" },
+  // A quiet even field over everything.
+  lattice: { blobs: [B(0.5, 0.5, 1.2, 1.4, 0.55)], glyphs: "·+", grain: 0.15 },
 };
 
 const legacy: Record<GridLegacyPreset, GridPreset> = {
@@ -102,7 +72,7 @@ const legacy: Record<GridLegacyPreset, GridPreset> = {
   "editorial-grain": "contour",
 };
 
-export function gridLayers(preset: string | undefined): GridLayer[] {
+export function gridField(preset: string | undefined): GlyphField {
   const name = (legacy as Record<string, GridPreset>)[preset ?? ""] ?? preset;
   return gridPresets[name as GridPreset] ?? gridPresets.current;
 }
@@ -127,195 +97,167 @@ function noise(x: number, y: number, s: number) {
   return (a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v;
 }
 const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
-
-function field(l: GridLayer, x: number, y: number, h: number, s: number, i: number, j: number, phase: number) {
-  const u = x / l.scale + phase;
-  const v = y / l.scale + phase * 0.41;
-  const n = noise(u, v, s);
-  switch (l.mode) {
-    case "random": return hash(i, j, s + 19);
-    case "smooth": return n;
-    case "fractal": return n * 0.62 + noise(u * 2, v * 2, s + 8) * 0.26 + noise(u * 4, v * 4, s + 12) * 0.12;
-    case "blobs": return clamp((n + 0.25 * noise(u * 2, v * 2, s + 3) - 0.41) * 2.3);
-    case "snakes": return clamp(1 - Math.abs(n + 0.16 * noise(u * 2, v * 2, s + 9) - 0.56) * 6);
-    case "drift": return clamp(0.55 + 0.33 * Math.sin(3 * v + u + 5 * n) + 0.35 * (n - 0.5));
-    case "fade": return clamp(1.18 - (1.55 * y) / h + 1.15 * (n - 0.5));
-    default: return n;
-  }
-}
-
-function inside(zone: GridZone, x: number, y: number, w: number, h: number, s: number) {
-  if (zone === "full") return true;
-  let u = x / w;
-  let v = y / h;
-  const wobble = 0.085 * (noise(u * 7, v * 7, s) - 0.5);
-  u += wobble;
-  v += wobble;
-  switch (zone) {
-    case "diagonal": return Math.abs(v - (0.19 + 0.65 * u + 0.1 * Math.sin(u * 8))) < 0.08 + 0.12 * Math.sin(u * 3) ** 2;
-    case "upper": return ((u - 0.55) / 0.5) ** 2 + ((v - 0.22) / 0.3) ** 2 < 1;
-    case "lower": return ((u - 0.6) / 0.45) ** 2 + ((v - 0.72) / 0.26) ** 2 < 1;
-    case "crosscurrent": return Math.abs(v - (0.64 - 0.28 * u + 0.11 * Math.sin(u * 9))) < 0.13;
-    case "orbit": return ((u - 0.6) / 0.42) ** 2 + ((v - 0.48) / 0.4) ** 2 < 1;
-    default: return true;
-  }
-}
-
-function mark(p: Path2D, shape: GridShape, x: number, y: number, w: number, h: number) {
-  const a = w / 2;
-  const b = h / 2;
-  switch (shape) {
-    case "dot":
-    case "ring":
-      p.moveTo(x + a, y);
-      p.arc(x, y, a, 0, Math.PI * 2);
-      break;
-    case "triangle":
-      p.moveTo(x, y - b);
-      p.lineTo(x + a, y + b);
-      p.lineTo(x - a, y + b);
-      p.closePath();
-      break;
-    case "square":
-      p.rect(x - a, y - b, w, h);
-      break;
-    case "tile":
-      p.roundRect(x - a, y - b, w, h, w * 0.28);
-      break;
-    case "cross": {
-      const t = Math.max(1, w * 0.16);
-      p.rect(x - a, y - t / 2, w, t);
-      p.rect(x - t / 2, y - b, t, h);
-      break;
-    }
-    case "star":
-      p.moveTo(x, y - b);
-      p.quadraticCurveTo(x + a * 0.16, y - b * 0.16, x + a, y);
-      p.quadraticCurveTo(x + a * 0.16, y + b * 0.16, x, y + b);
-      p.quadraticCurveTo(x - a * 0.16, y + b * 0.16, x - a, y);
-      p.quadraticCurveTo(x - a * 0.16, y - b * 0.16, x, y - b);
-      p.closePath();
-      break;
-    case "glyph":
-      break;
-  }
-}
-
-function moving(l: GridLayer) {
-  return (l.speed ?? 1) > 0 && l.mode !== "random" && (l.cut > 0 || (l.range ?? 0) > 0);
-}
+const smooth = (v: number) => v * v * (3 - 2 * v);
 
 export type MountGridOptions = {
-  preset?: string;
+  preset?: GridPreset | GridLegacyPreset | string;
+  /** Same seed, same field. */
   seed?: number;
+  /** Your own field, or parts of one, over the preset. */
+  field?: Partial<GlyphField>;
+  glyphs?: string;
+  density?: number;
+  cell?: number;
+  opacity?: number;
+  drift?: number;
+  /** Let the pointer lift the glyphs near it. Defaults to true. */
+  pointer?: boolean;
+  /** center mirrors the field around the middle, for centred headers. */
+  align?: "start" | "center";
+  /** @deprecated Ignored. */
   layers?: GridLayer[];
-  /** Content the grid keeps clear of: the canvas gets --dsc-grid-clear, where that text ends. */
+  /** @deprecated Ignored: the field no longer clears a space for the words. */
   clear?: HTMLElement | null;
 };
 
-/** How far from the canvas's left edge the words in `clear` reach, in pixels. */
-function textEdge(canvas: HTMLCanvasElement, clear: HTMLElement) {
-  const left = canvas.getBoundingClientRect().left;
-  const walker = document.createTreeWalker(clear, NodeFilter.SHOW_TEXT);
-  const range = document.createRange();
-  let right = 0;
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (!node.textContent?.trim()) continue;
-    range.selectNodeContents(node);
-    for (const rect of range.getClientRects()) right = Math.max(right, rect.right);
-  }
-  for (const control of clear.querySelectorAll("a, button")) right = Math.max(right, control.getBoundingClientRect().right);
-  return right ? right - left : 0;
-}
+const LEVELS = 8;
 
-/** Draw a hero grid on the canvas and keep it moving. Returns a function that stops it. */
+/** Draw a glyph field on the canvas and keep it drifting. Returns a function that stops it. */
 export function mountGrid(canvas: HTMLCanvasElement, options: MountGridOptions = {}): () => void {
   const ctx = canvas.getContext("2d");
   if (!ctx || typeof window === "undefined") return () => {};
-  const layers = (options.layers ?? gridLayers(options.preset)).map((l, index) => ({ ...l, salt: l.salt ?? 101 * index }));
+  const base = gridField(options.preset);
+  const f: Required<GlyphField> = {
+    glyphs: "·-=+",
+    mark: "▪",
+    cell: 12,
+    density: 0.9,
+    opacity: 0.34,
+    drift: 1,
+    grain: 0.5,
+    ...base,
+    ...options.field,
+    ...(options.glyphs !== undefined && { glyphs: options.glyphs }),
+    ...(options.density !== undefined && { density: options.density }),
+    ...(options.cell !== undefined && { cell: options.cell }),
+    ...(options.opacity !== undefined && { opacity: options.opacity }),
+    ...(options.drift !== undefined && { drift: options.drift }),
+  };
+  const blobs = (f.blobs.length ? f.blobs : gridPresets.current.blobs).map((b) => (options.align === "center" ? { ...b, x: 0.5 + (b.x - 0.5) * 0.4 } : b));
+  const glyphs = Array.from(f.glyphs || "·");
+  const mark = Array.from(f.mark ?? "")[0] ?? "";
   const seed = options.seed ?? 74;
-  const phases = layers.map(() => 0);
+  const usePointer = options.pointer !== false;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const animated = layers.some(moving);
-  let colors: Record<string, string> = {};
-  let font = "sans-serif";
+  const rowH = Math.max(6, f.cell);
+  const colW = Math.max(5, Math.round(rowH * 0.75));
+  const radius = rowH * 11;
+  let sprites: HTMLCanvasElement[][] = [];
   let width = 0;
   let height = 0;
+  let dpr = 1;
   let frame = 0;
   let last = 0;
+  let time = hash(seed, 3, 7) * 100;
   let visible = true;
+  const pointer = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, k: 0, tk: 0 };
 
-  const readColors = () => {
+  // One small canvas per glyph and brightness level, so a frame is drawImage calls only.
+  const buildSprites = () => {
     const style = getComputedStyle(canvas);
-    colors = {};
-    for (const l of layers) colors[l.tone] ||= style.getPropertyValue(`--ds-${l.tone}`).trim() || style.color;
-    font = style.getPropertyValue("--ds-sans").trim() || "sans-serif";
+    const color = style.getPropertyValue("--ds-glyph").trim() || style.getPropertyValue("--ds-ink").trim() || style.color;
+    const font = style.getPropertyValue("--ds-mono").trim() || "ui-monospace, monospace";
+    const chars = mark ? [...glyphs, mark] : glyphs;
+    sprites = chars.map((ch) =>
+      Array.from({ length: LEVELS }, (_, level) => {
+        const sprite = document.createElement("canvas");
+        sprite.width = Math.ceil(colW * dpr);
+        sprite.height = Math.ceil(rowH * dpr);
+        const c = sprite.getContext("2d")!;
+        c.scale(dpr, dpr);
+        c.globalAlpha = ((level + 1) / LEVELS) * (ch === mark ? Math.min(1, f.opacity * 1.8) : f.opacity);
+        c.fillStyle = color;
+        c.font = `400 ${Math.round(rowH * 0.9)}px ${font}`;
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(ch, colW / 2, rowH / 2);
+        return sprite;
+      }),
+    );
+  };
+
+  // The field's strength at a point, 0–1.
+  const strength = (x: number, y: number, t: number) => {
+    let value = 0;
+    for (let n = 0; n < blobs.length; n++) {
+      const b = blobs[n];
+      const p = hash(n, seed, 11) * 6.283;
+      const cx = (b.x + 0.025 * Math.sin(t * 0.21 + p)) * width;
+      const cy = (b.y + 0.035 * Math.cos(t * 0.17 + p * 1.3)) * height;
+      const dx = (x - cx) / Math.max(1, b.rx * width);
+      const dy = (y - cy) / Math.max(1, b.ry * height);
+      let d = Math.sqrt(dx * dx + dy * dy);
+      if (b.ring !== undefined) d = Math.abs(d - b.ring) / Math.max(0.12, 1 - b.ring);
+      if (d >= 1.25) continue;
+      const v = smooth(clamp(1 - d)) * (b.weight ?? 1);
+      if (v > value) value = v;
+    }
+    // Noise frays the edges and opens holes inside, but never scatters glyphs outside a blob.
+    if (f.grain > 0 && value > 0) value *= 1 + (noise(x / 80 + t * 0.06, y / 80 - t * 0.04, seed) - 0.5) * 2 * f.grain;
+    if (pointer.k > 0.01) {
+      const dx = x - pointer.x;
+      const dy = y - pointer.y;
+      const d = Math.sqrt(dx * dx + dy * dy) / radius;
+      if (d < 1) value += smooth(1 - d) * 0.45 * pointer.k;
+    }
+    return clamp(value);
   };
 
   const draw = () => {
-    ctx.clearRect(0, 0, width, height);
-    layers.forEach((l, index) => {
-      const s = seed + (l.salt ?? 0);
-      const h = l.size;
-      const w = l.size * (l.shape === "square" || l.shape === "glyph" ? l.aspect ?? 1 : 1);
-      const dx = Math.max(3, w + l.gap);
-      const dy = Math.max(3, h + l.gap);
-      const ox = l.x ?? 0;
-      const oy = l.y ?? 0;
-      const density = (l.density ?? 100) / 100;
-      const cut = l.cut / 100;
-      const range = (l.range ?? 0) / 100;
-      const zone = l.zone ?? "full";
-      const phase = phases[index];
-      const path = new Path2D();
-      const glyphs: [string, number, number, number, number][] = [];
-      const chars = Array.from(l.chars ?? "+");
-      for (let j = Math.floor((-h - oy) / dy); j <= (height + h - oy) / dy; j++) {
-        const y = j * dy + oy;
-        for (let i = Math.floor((-w - ox) / dx); i <= (width + w - ox) / dx; i++) {
-          const x = i * dx + ox;
-          if (density < 1 && hash(i, j, s + 1) >= density) continue;
-          if (!inside(zone, x, y, width, height, s)) continue;
-          const f = field(l, x, y, height, s, i, j, phase);
-          if (f < cut) continue;
-          const k = 1 - (1 - f) * range;
-          if (h * k < 0.35) continue;
-          if (l.shape === "glyph") glyphs.push([chars[Math.floor(hash(i, j, s + 34) * chars.length)], x, y, Math.max(1, Math.round(h * k)), w * k]);
-          else mark(path, l.shape, x, y, w * k, h * k);
-        }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!sprites.length) return;
+    const cols = Math.ceil(width / colW) + 1;
+    const rows = Math.ceil(height / rowH) + 1;
+    const sw = colW * dpr;
+    const sh = rowH * dpr;
+    for (let j = 0; j < rows; j++) {
+      const y = j * rowH + rowH / 2;
+      for (let i = 0; i < cols; i++) {
+        const x = i * colW + colW / 2;
+        const v = strength(x, y, time);
+        if (v <= 0.06) continue;
+        const keep = hash(i, j, seed);
+        if (keep > v * f.density + 0.04) continue;
+        // Quiet glyphs everywhere, the brighter ones only towards a blob's core.
+        const tone = clamp(0.8 * v ** 2.5 + (hash(i, j, seed + 5) - 0.5) * 0.3);
+        let g = Math.min(glyphs.length - 1, Math.floor(tone * glyphs.length));
+        if (mark && hash(i, j, seed + 9) < 0.006 * v) g = glyphs.length;
+        const level = Math.min(LEVELS - 1, Math.floor((0.2 + 0.8 * v) * LEVELS));
+        ctx.drawImage(sprites[g][level], Math.round(i * colW * dpr), Math.round(j * rowH * dpr), sw, sh);
       }
-      ctx.fillStyle = ctx.strokeStyle = colors[l.tone];
-      if (l.shape === "glyph") {
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        let size = 0;
-        for (const [ch, x, y, gh, gw] of glyphs) {
-          if (gh !== size) ctx.font = `500 ${(size = gh)}px ${font}`;
-          ctx.fillText(ch, x, y, gw);
-        }
-      } else if (l.shape === "ring" || l.stroke) {
-        ctx.lineWidth = l.stroke ?? 1.5;
-        ctx.stroke(path);
-      } else ctx.fill(path);
-    });
+    }
   };
 
+  const settling = () => Math.abs(pointer.tk - pointer.k) > 0.01 || (pointer.k > 0.01 && Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.5);
+  const moving = () => !reduced.matches && (f.drift > 0 || (usePointer && settling()));
   const tick = (now: number) => {
     frame = 0;
-    if (!visible || reduced.matches) return;
-    // About 30 frames a second, like the playground: smooth enough, half the work.
-    if (now - last >= 32) {
+    if (!visible || document.hidden || reduced.matches) return;
+    // About 24 frames a second: the drift is slow, so more would only cost battery.
+    if (now - last >= 40) {
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
-      layers.forEach((l, index) => {
-        if (moving(l)) phases[index] += dt * (l.speed ?? 1) * 0.32;
-      });
+      time += dt * f.drift * 0.5;
+      pointer.x += (pointer.tx - pointer.x) * 0.18;
+      pointer.y += (pointer.ty - pointer.y) * 0.18;
+      pointer.k += (pointer.tk - pointer.k) * 0.12;
       draw();
       last = now;
     }
-    frame = requestAnimationFrame(tick);
+    if (moving()) frame = requestAnimationFrame(tick);
   };
   const start = () => {
-    if (!frame && animated && visible && !reduced.matches) {
+    if (!frame && visible && !document.hidden && moving()) {
       last = 0;
       frame = requestAnimationFrame(tick);
     }
@@ -325,25 +267,43 @@ export function mountGrid(canvas: HTMLCanvasElement, options: MountGridOptions =
     frame = 0;
   };
 
-  const keepClear = () => {
-    if (options.clear) canvas.style.setProperty("--dsc-grid-clear", `${Math.round(textEdge(canvas, options.clear) + 24)}px`);
-  };
   const resize = () => {
-    keepClear();
     const rect = canvas.getBoundingClientRect();
     width = Math.max(1, rect.width);
     height = Math.max(1, rect.height);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildSprites();
     draw();
   };
   const repaint = () => {
-    readColors();
+    buildSprites();
     draw();
   };
-  const onMotion = () => (reduced.matches ? stop() : start());
+  const onMotion = () => {
+    if (reduced.matches) {
+      stop();
+      pointer.k = pointer.tk = 0;
+      draw();
+    } else start();
+  };
+  const onPointer = (event: PointerEvent) => {
+    if (reduced.matches || !visible) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
+    if (inside && pointer.k < 0.01) {
+      pointer.x = x;
+      pointer.y = y;
+    }
+    pointer.tx = x;
+    pointer.ty = y;
+    pointer.tk = inside ? 1 : 0;
+    start();
+  };
+  const onVisibility = () => (document.hidden ? stop() : start());
 
   const resizer = new ResizeObserver(resize);
   resizer.observe(canvas);
@@ -354,22 +314,22 @@ export function mountGrid(canvas: HTMLCanvasElement, options: MountGridOptions =
   });
   viewer.observe(canvas);
   const themer = new MutationObserver(repaint);
-  themer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-  scheme.addEventListener("change", repaint);
+  themer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
   reduced.addEventListener("change", onMotion);
+  document.addEventListener("visibilitychange", onVisibility);
+  if (usePointer) window.addEventListener("pointermove", onPointer, { passive: true });
 
-  readColors();
   resize();
   start();
-  document.fonts?.ready.then(keepClear);
+  document.fonts?.ready.then(repaint);
 
   return () => {
     stop();
     resizer.disconnect();
     viewer.disconnect();
     themer.disconnect();
-    scheme.removeEventListener("change", repaint);
     reduced.removeEventListener("change", onMotion);
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pointermove", onPointer);
   };
 }

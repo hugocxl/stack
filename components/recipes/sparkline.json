@@ -2,14 +2,14 @@
   "name": "sparkline",
   "title": "Sparkline",
   "group": "instruments",
-  "summary": "A trend in a word's space: the shape and the latest point, beside a figure.",
+  "summary": "A trend in a word's space: an ink line and the latest point in the yellow signal, beside a figure.",
   "use": [
     "Use beside a number in a stat, a table row or a card, where the trend matters more than values."
   ],
   "anatomy": [
-    "1.5px line",
-    "Optional wash",
-    "Dot on the latest value"
+    "1.5px ink line",
+    "Optional faint wash",
+    "Yellow dot on the latest value"
   ],
   "options": [
     {
@@ -33,7 +33,9 @@
     "rest"
   ],
   "tokens": [
-    "blue"
+    "ink",
+    "accent",
+    "canvas"
   ],
   "rules": [
     "No axes or labels: the figure beside it carries the value.",

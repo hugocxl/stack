@@ -8,10 +8,10 @@
     "Lie it down for long labels or a ranking."
   ],
   "anatomy": [
-    "Bars at most 24px thick with a 4px rounded end and a square base",
+    "Square bars at most 24px thick",
     "2px gaps between touching bars and stacked segments",
-    "Baseline, hairline grid, muted labels",
-    "Tooltip and legend"
+    "Edge baseline, hairline grid, mono tick labels",
+    "Square elevated tooltip and legend"
   ],
   "options": [
     {
@@ -37,6 +37,14 @@
       ],
       "default": "false",
       "description": "Values at the bar ends, single series only."
+    },
+    {
+      "name": "highlight",
+      "values": [
+        "string"
+      ],
+      "default": "none",
+      "description": "The series (or slice) the chart is about: drawn in the yellow signal, the rest in greys."
     }
   ],
   "states": [
@@ -46,15 +54,24 @@
   "tokens": [
     "ink",
     "muted",
-    "blue",
-    "orange",
-    "purple",
-    "green"
+    "faint",
+    "rule",
+    "edge",
+    "accent",
+    "canvas",
+    "elevated",
+    "lift",
+    "serif",
+    "sans",
+    "mono",
+    "size-label",
+    "size-quote"
   ],
   "rules": [
-    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "Series are monochrome: ink, then muted, faint and a dim grey (lines past the second also dash). The one series the chart is about can be highlighted in the yellow signal (--dsc-series-highlight); never more than one. Fold a fifth series into Other.",
     "One axis only; no dual axes.",
-    "A legend for two or more series; text stays in ink and muted, never the series color."
+    "A legend for two or more series; text stays in ink and muted, never the series colour.",
+    "Hairline grid and baseline, tick labels in mono; square marks, no rounded bars or caps."
   ],
   "accessibility": [
     "The figure is labelled; a visually hidden table holds every value.",

@@ -3,7 +3,7 @@
 //
 // Usage: node scripts/check-recipes.mjs
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -17,9 +17,13 @@ const recipes = readdirSync(join(root, "recipes"))
   .map((file) => ({ file, recipe: JSON.parse(readFileSync(join(root, "recipes", file), "utf8")) }));
 
 // 1. Shape
-const tokens = new Set(
-  [...readFileSync(join(root, "node_modules/@hugocxl/design-system/dist/tokens.css"), "utf8").matchAll(/--ds-([\w-]+):/g)].map((m) => m[1]),
-);
+// Recipe tokens must exist in the design system: the published package, or the design system in
+// this repository when a new design-system version ships from the same branch as the recipes.
+const tokenSources = [
+  join(root, "node_modules/@hugocxl/design-system/dist/tokens.css"),
+  join(root, "../design-system/system/ds.css"),
+].filter((file) => existsSync(file));
+const tokens = new Set(tokenSources.flatMap((file) => [...readFileSync(file, "utf8").matchAll(/--ds-([\w-]+):/g)].map((m) => m[1])));
 for (const { file, recipe } of recipes) {
   for (const field of fields) if (!(field in recipe)) problems.push(`${file}: missing ${field}`);
   if (`${recipe.name}.json` !== file) problems.push(`${file}: name is ${recipe.name}`);

@@ -1,14 +1,15 @@
 import SwiftUI
 
-// Displays: what an instrument shows, as opposed to what you touch. A screen is an always-dark
-// LCD whose type and marks are lit in the accent; a data table is a light well of rows in tabular figures.
+// Displays: what an instrument shows, as opposed to what you touch. A screen is a square of the
+// surface in a 1px rule, its type in mono and its marks in ink, with the one signal for what is
+// live; a data table is rows of mono figures between 1px rules.
 
-/// The colors of a screen. It stays dark in both themes, like hardware.
+/// The colors of a screen: the surface and, for unlit marks, the edge.
 public enum DSScreenTokens {
-    /// The glass of the screen.
-    public static let glass = DSColorToken(light: 0x0C0C0BFF, dark: 0x080808FF)
-    /// Unlit segments and dim type: the accent barely glowing.
-    public static let unlit = DSColorToken(light: 0xFE936926, dark: 0xFE936922)
+    /// The glass of the screen: the surface role.
+    public static let glass = DSColorTokens.surface
+    /// Unlit segments and dim marks: the edge role.
+    public static let unlit = DSColorTokens.edge
 }
 
 extension DSColor {
@@ -16,13 +17,12 @@ extension DSColor {
     public static var unlit: Color { DSScreenTokens.unlit.color }
 }
 
-/// Lit type: the accent with a faint glow.
+/// Lit type is ink; unlit type is muted.
 struct DSLit: ViewModifier {
     let lit: Bool
 
     func body(content: Content) -> some View {
-        content
-            .foregroundColor(lit ? DSColor.accent : Color.white.opacity(0.42))
+        content.foregroundColor(lit ? DSColor.ink : DSColor.muted)
     }
 }
 
@@ -31,8 +31,8 @@ extension View {
     public func dsLit(_ lit: Bool = true) -> some View { modifier(DSLit(lit: lit)) }
 }
 
-/// An LCD screen: dark glass in a well, content lit in the accent. Use it for live readouts,
-/// levels and status, never for forms.
+/// A screen: a square of the surface in a 1px rule, readouts in mono and marks in ink. Use it for
+/// live readouts, levels and status, never for forms.
 public struct DSScreen<Content: View>: View {
     let content: Content
     @Environment(\.dsDensity) private var density
@@ -45,12 +45,12 @@ public struct DSScreen<Content: View>: View {
         VStack(alignment: .leading, spacing: density.metrics.unit) { content }
             .padding(density.metrics.unit)
             .frame(maxWidth: .infinity, alignment: .topLeading)
-            .dsInset(RoundedRectangle(cornerRadius: DSRadius.control), fill: DSColor.screen)
-            .environment(\.colorScheme, .dark)
+            .dsCard()
     }
 }
 
-/// The mode tabs along the top of a screen: the picked one lit, the rest dim, over a dim rule.
+/// The mode tabs along the top of a screen: the picked one in ink over a 1px ink underline, the
+/// rest muted, over a 1px rule.
 public struct DSScreenTabs<Value: Hashable>: View {
     let label: Text
     @Binding var selection: Value
@@ -73,9 +73,10 @@ public struct DSScreenTabs<Value: Hashable>: View {
                     selection = option.value
                 } label: {
                     option.title
-                        .font(DSFont.of(.label, density))
+                        .font(DSFont.of(.small, density))
                         .dsLit(picked)
                         .frame(height: density.metrics.control)
+                        .overlay(alignment: .bottom) { if picked { Rectangle().fill(DSColor.ink).frame(height: 1) } }
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -84,14 +85,14 @@ public struct DSScreenTabs<Value: Hashable>: View {
             Spacer(minLength: 0)
         }
         .overlay(alignment: .bottom) {
-            Rectangle().fill(DSColor.unlit).frame(height: 1)
+            Rectangle().fill(DSColor.rule).frame(height: 1)
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }
 }
 
-/// One live value on a screen: a dim label over a lit figure in tabular figures.
+/// One live value on a screen: a muted sans label over the figure in mono.
 public struct DSScreenReadout: View {
     let label: Text
     let value: String
@@ -106,7 +107,7 @@ public struct DSScreenReadout: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: DSSpace.s1) {
-            label.font(DSFont.of(.label, density)).dsLit(false)
+            label.font(DSFont.of(.label, density)).foregroundColor(DSColor.muted)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(value)
                     .font(DSFont.figure(density))
@@ -114,17 +115,18 @@ public struct DSScreenReadout: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 if let unit {
-                    Text(unit).font(DSFont.of(.label, density))
+                    Text(unit).font(DSFont.of(.index, density)).foregroundColor(DSColor.muted)
                 }
             }
-            .dsLit()
+            .foregroundColor(DSColor.ink)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 }
 
-/// Levels over time as columns of LED segments, lit up to each value.
+/// Levels over time as columns of square segments, in ink up to each value. The latest column
+/// carries the signal.
 public struct DSScreenBars: View {
     let values: [Double]
     let segments: Int
@@ -139,12 +141,13 @@ public struct DSScreenBars: View {
 
     public var body: some View {
         HStack(alignment: .bottom, spacing: density == .regular ? 4 : 3) {
-            ForEach(Array(values.enumerated()), id: \.offset) { _, value in
+            ForEach(Array(values.enumerated()), id: \.offset) { column, value in
                 let lit = Int((value * Double(segments)).rounded())
+                let latest = column == values.count - 1
                 VStack(spacing: 2) {
                     ForEach((0..<segments).reversed(), id: \.self) { index in
                         Rectangle()
-                            .fill(index < lit ? DSColor.accent : DSColor.unlit)
+                            .fill(index < lit ? (latest ? DSColor.accent : DSColor.ink) : DSColor.rule)
                     }
                 }
             }
@@ -158,8 +161,8 @@ public struct DSScreenBars: View {
 
 // MARK: - Data table
 
-/// Rows people scan in a light well: a header over a dashed rule, cells in tabular figures, and the
-/// active row lit in the accent between two dashes, like a cursor on a hardware list.
+/// Rows people scan: a muted sans header, cells in mono, 1px rules between rows, and the active
+/// row in ink with the signal's small tick before it, like a cursor.
 public struct DSDataTable: View {
     let columns: [Text]
     let rows: [[String]]
@@ -178,7 +181,7 @@ public struct DSDataTable: View {
 
     public var body: some View {
         let metrics = density.metrics
-        let mark: CGFloat = density == .regular ? 20 : 14
+        let mark: CGFloat = density == .regular ? 16 : 12
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: DSSpace.s3) {
                 ForEach(Array(columns.enumerated()), id: \.offset) { index, column in
@@ -188,9 +191,7 @@ public struct DSDataTable: View {
             }
             .padding(.horizontal, mark + DSSpace.s1)
             .frame(height: metrics.control)
-            .overlay(alignment: .bottom) {
-                Rectangle().stroke(DSColor.ruleStrong, style: StrokeStyle(lineWidth: 1, dash: [2, 2])).frame(height: 1)
-            }
+            .overlay(alignment: .bottom) { DSDivider() }
             ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                 let isActive = index == active
                 let line = HStack(spacing: DSSpace.s3) {
@@ -199,11 +200,14 @@ public struct DSDataTable: View {
                             .frame(maxWidth: .infinity, alignment: cell == row.count - 1 && row.count > 2 ? .trailing : .leading)
                     }
                 }
-                .foregroundColor(isActive ? DSColor.accentText : DSColor.ink)
+                .foregroundColor(isActive || active == nil ? DSColor.ink : DSColor.muted)
                 .padding(.horizontal, mark + DSSpace.s1)
                 .frame(height: metrics.control)
-                .overlay(alignment: .leading) { if isActive { Rectangle().fill(DSColor.accent).frame(width: mark - 4, height: 2) } }
-                .overlay(alignment: .trailing) { if isActive { Rectangle().fill(DSColor.accent).frame(width: mark - 4, height: 2) } }
+                .background(isActive ? DSColor.raised : .clear)
+                .overlay(alignment: .leading) {
+                    if isActive { Rectangle().fill(DSColor.accent).frame(width: density.metrics.dot, height: density.metrics.dot).padding(.leading, (mark - density.metrics.dot) / 2 + DSSpace.s1 / 2) }
+                }
+                .overlay(alignment: .bottom) { if index < rows.count - 1 { DSDivider() } }
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(isActive ? .isSelected : [])
@@ -214,15 +218,14 @@ public struct DSDataTable: View {
                 }
             }
         }
-        .padding(.vertical, DSSpace.s1)
-        .dsInset(RoundedRectangle(cornerRadius: DSRadius.control))
+        .overlay(Rectangle().strokeBorder(DSColor.rule, lineWidth: 1))
     }
 }
 
 // MARK: - Drum
 
-/// A drum select, like a hardware roller: the options in a short column, the picked one lit
-/// between two marks, the others fading away from it. Drag or scroll to turn it, click a
+/// A drum select, like a hardware roller: the options in a short mono column, the picked one in
+/// ink between two small ticks, the others fading away from it. Drag or scroll to turn it, click a
 /// neighbour to pick it, or use the arrow keys.
 public struct DSDrum<Value: Hashable>: View {
     let label: Text
@@ -254,7 +257,7 @@ public struct DSDrum<Value: Hashable>: View {
     public var body: some View {
         let row = density == .regular ? density.metrics.control * 0.7 : 20
         let half = visible / 2
-        let markWidth: CGFloat = density == .regular ? 24 : 16
+        let markWidth: CGFloat = density == .regular ? 16 : 12
         VStack(spacing: 0) {
             ForEach(-half...half, id: \.self) { offset in
                 let position = index + offset
@@ -264,7 +267,7 @@ public struct DSDrum<Value: Hashable>: View {
                         Button { pick(position) } label: {
                             options[position].title
                                 .font(DSFont.of(.code, density)).monospacedDigit()
-                                .foregroundColor(picked ? DSColor.accentText : DSColor.muted)
+                                .foregroundColor(picked ? DSColor.ink : DSColor.muted)
                                 .opacity(picked ? 1 : max(0.25, 1 - Double(abs(offset)) * 0.35))
                                 .scaleEffect(picked ? 1 : 1 - CGFloat(abs(offset)) * 0.06)
                                 .frame(maxWidth: .infinity)
@@ -280,16 +283,16 @@ public struct DSDrum<Value: Hashable>: View {
         }
         .overlay {
             HStack {
-                Rectangle().fill(DSColor.accent).frame(width: markWidth, height: 1.5)
+                Rectangle().fill(DSColor.ink).frame(width: markWidth, height: 1)
                 Spacer()
-                Rectangle().fill(DSColor.accent).frame(width: markWidth, height: 1.5)
+                Rectangle().fill(DSColor.ink).frame(width: markWidth, height: 1)
             }
             .padding(.horizontal, DSSpace.s2)
             .allowsHitTesting(false)
         }
         .padding(.vertical, DSSpace.s1)
-        .dsInset(RoundedRectangle(cornerRadius: DSRadius.media))
-        .clipShape(RoundedRectangle(cornerRadius: DSRadius.media))
+        .dsInset(Rectangle())
+        .clipped()
         .contentShape(Rectangle())
         .gesture(
             DragGesture(minimumDistance: 4)

@@ -2,14 +2,14 @@
   "name": "meta",
   "title": "Meta",
   "group": "content",
-  "summary": "One to three muted labels under the title: status, version, date.",
+  "summary": "One to three small muted mono labels under the title: status, version, date.",
   "use": ["Under a title or hero."],
-  "anatomy": ["Labels, the status one first"],
+  "anatomy": ["Labels in 0.75rem mono, muted, separated by middle dots; the status one first"],
   "options": [
     { "name": "items", "values": ["text or status"], "default": null, "description": "One to three." }
   ],
   "states": [],
-  "tokens": ["size-label", "muted", "space-2", "space-5", "space-6"],
+  "tokens": ["mono", "size-label", "muted", "faint", "space-2", "space-4", "space-5"],
   "rules": ["Only the status label takes a dot, and it comes first.", "Dates are written out: 5 October 2026."],
   "accessibility": ["A list, so its length is announced."],
   "platforms": { "react": "Meta", "swift": "DSMeta" }

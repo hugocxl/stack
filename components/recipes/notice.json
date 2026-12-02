@@ -2,15 +2,15 @@
   "name": "notice",
   "title": "Notice",
   "group": "feedback",
-  "summary": "A short message about the page or a task, with a status icon, that stays until the task changes.",
+  "summary": "A short message about the page or a task, in a square 1px frame, that stays until the task changes.",
   "use": [
     "For something people should know before going on: a result, a warning, a failure, a tip."
   ],
   "anatomy": [
-    "Hairline frame",
-    "Status icon",
-    "Title",
-    "Optional sentence",
+    "Square frame: 1px rule on the surface (filled) or 1px edge on the canvas (outline)",
+    "A status dot and the state's name (0.75rem, muted)",
+    "Title in ink",
+    "Optional muted sentence",
     "Optional action and dismiss button"
   ],
   "options": [
@@ -58,19 +58,46 @@
         "outline"
       ],
       "default": "filled",
-      "description": "On the surface like a callout, or a hairline frame."
+      "description": "On the surface like a callout, or a 1px edge frame on the canvas."
+    },
+    {
+      "name": "mark",
+      "values": [
+        "dot",
+        "icon"
+      ],
+      "default": "dot",
+      "description": "dot: a status dot and the state's name above the title. icon: the status icon beside it."
+    },
+    {
+      "name": "label",
+      "values": [
+        "text",
+        "false"
+      ],
+      "default": "the tone's name",
+      "description": "The words next to the dot: Note, Done, Warning or Error by default."
     }
   ],
   "states": [],
   "tokens": [
     "rule",
-    "radius-control",
+    "edge",
+    "surface",
+    "ink",
     "muted",
+    "info",
+    "success",
+    "warning",
+    "error",
+    "radius-media",
+    "size-small",
+    "size-label",
     "space-4",
     "space-5"
   ],
   "rules": [
-    "No fills: the frame is a hairline and only the icon is colored.",
+    "Square and monochrome: only the dot takes a color, and words name the state.",
     "One notice per view."
   ],
   "accessibility": [

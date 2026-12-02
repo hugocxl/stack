@@ -2,16 +2,17 @@
   "name": "button",
   "title": "Button",
   "group": "actions",
-  "summary": "Starts an action. The primary button is the one filled action on a view, in the action role.",
+  "summary": "Starts an action. Square; the primary button is the one white fill on a view (black on Paper).",
   "use": [
     "primary for the main action of a view, at most one.",
     "secondary for the other actions next to it.",
     "ghost for quiet actions in toolbars and lists."
   ],
   "anatomy": [
-    "Container",
+    "Square container",
     "Optional leading icon",
-    "Label"
+    "Label in sans 0.875rem",
+    "Optional trailing text arrow “→” for an action that goes somewhere"
   ],
   "options": [
     {
@@ -55,7 +56,7 @@
         false
       ],
       "default": false,
-      "description": "An action that removes or discards: its words take the error role, on a hairline."
+      "description": "An action that removes or discards: its words take the error role, on a 1px edge; never a fill."
     },
     {
       "name": "variant",
@@ -70,7 +71,7 @@
         "link"
       ],
       "default": "primary",
-      "description": "Emphasis: one primary per view; destructive for deleting; link reads inline."
+      "description": "primary: the white fill. secondary and outline: a 1px edge on the canvas. tinted: the quiet grey fill. ghost: nothing until hover. plain: words only. destructive: error words on an edge. link: ink words underlined 4px below."
     },
     {
       "name": "size",
@@ -82,7 +83,7 @@
         "xl"
       ],
       "default": "md",
-      "description": "28, 32, 40, 44 or 52 px; lg sits beside fields."
+      "description": "28, 32, 36, 40 or 48 px; md (36) is the default, lg sits beside fields."
     },
     {
       "name": "loading",
@@ -98,7 +99,15 @@
         "ReactNode"
       ],
       "default": "none",
-      "description": "An icon after the words, such as an arrow."
+      "description": "An icon after the words, such as a chevron. A “go” arrow is the arrow option instead."
+    },
+    {
+      "name": "arrow",
+      "values": [
+        "boolean"
+      ],
+      "default": false,
+      "description": "A text “→” after the words, for an action that goes somewhere."
     }
   ],
   "states": [
@@ -113,26 +122,38 @@
     "on-action",
     "ink",
     "muted",
-    "rule",
-    "surface",
+    "edge",
+    "raised",
+    "hover",
+    "secondary",
+    "error",
+    "canvas",
+    "sans",
+    "size-control",
+    "size-label",
     "radius-control",
     "target",
-    "size-control",
+    "ring",
+    "ease",
     "space-2",
+    "space-3",
     "space-4"
   ],
   "rules": [
     "One primary button per view.",
+    "Square corners, one weight: hierarchy comes from fill and edge, never bold.",
     "Labels are a verb or a verb and a noun, in sentence case.",
-    "Pressed scales to 96% unless the reader prefers reduced motion.",
+    "Primary is the action fill with on-action words; hover dims it slightly toward the canvas.",
+    "Secondary and outline are a 1px edge on the canvas; hover fills them with raised.",
     "A destructive action is never the filled button; its words take the error role.",
-    "Primary and secondary are raised caps that sink when pressed; ghost is flat until pressed.",
-    "Press scales to 96% on a 200 ms spring; plain and link do not move.",
-    "Disabled is 50% opacity and out of the pointer path."
+    "The yellow signal never fills a button.",
+    "A “go” arrow is text (→) after the words, not an icon.",
+    "Press settles to 98% over 150 ms with no bounce; plain and link do not move.",
+    "Disabled is 40% opacity and out of the pointer path."
   ],
   "accessibility": [
-    "At least 44 × 44pt.",
-    "Focus shows a 2px accent outline."
+    "A target of at least 36px visual height, extended to 44 × 44pt where the layout allows.",
+    "Focus shows a 2px ring outline, 2px from the button."
   ],
   "platforms": {
     "react": "Button",

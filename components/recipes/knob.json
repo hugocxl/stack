@@ -7,11 +7,11 @@
     "For values people tune by feel and compare side by side: tone, mix, gain, intensity."
   ],
   "anatomy": [
-    "Ring of ticks over 270°, lit up to the value",
-    "Flat disc with a hairline",
-    "Indicator dot (accent)",
-    "Reading (tabular figures)",
-    "Label (muted)"
+    "Ring of hairline ticks over 270°, lit in ink up to the value",
+    "Flat disc on the surface with a 1px edge",
+    "Indicator dot (ink; yellow while it is turned)",
+    "Reading (mono)",
+    "Label (sans, muted)"
   ],
   "options": [
     {
@@ -55,7 +55,7 @@
         "arc"
       ],
       "default": "ticks",
-      "description": "A ring of ticks in ink with an accent dot, or a segmented accent arc like a lit ring with an ink pointer."
+      "description": "A ring of hairline ticks with an ink dot, or a segmented arc in ink with a pointer."
     },
     {
       "name": "centered",
@@ -92,21 +92,21 @@
     "disabled"
   ],
   "tokens": [
-    "canvas",
-    "rule",
-    "ink",
+    "surface",
+    "edge",
     "faint",
+    "ink",
+    "muted",
     "accent",
     "sans",
-    "size-code",
+    "mono",
     "size-label",
     "target"
   ],
   "rules": [
     "Drag up or right to raise, down or left to lower; never circular dragging.",
-    "The accent marks only the indicator dot.",
-    "The disc is a raised cap with a faint inner ring; only its pointer takes the accent.",
-    "In the arc style the arc is the live mark in the accent and the pointer stays ink."
+    "Monochrome hardware: the pointer turns yellow only while it is being turned.",
+    "The disc is flat with a 1px edge; no raised cap or shadow."
   ],
   "accessibility": [
     "Exposed as a slider: arrow keys step, Page Up and Down take ten steps, Home and End jump to the ends; VoiceOver adjusts it with swipes."

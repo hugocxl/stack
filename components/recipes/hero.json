@@ -2,17 +2,17 @@
   "name": "hero",
   "title": "Hero",
   "group": "content",
-  "summary": "Opens a home page: the product name, one display headline with an optional accent phrase, a muted subhead and two actions.",
+  "summary": "Opens a home page: a huge serif headline with an optional muted period, a full-width hairline, then the muted lead on the left and a command chip or actions on the right.",
   "use": [
     "Home pages and welcome screens only, in place of a title.",
     "Followed by a wide figure or a figure grid on a home page."
   ],
   "anatomy": [
-    "Eyebrow: the product name, muted",
-    "Headline: one sentence at display size",
-    "Optional accent phrase of two or three words at the end of the headline",
-    "Subhead: one muted sentence",
-    "Actions: the primary button, then a secondary button with arrow-right after its words"
+    "Optional eyebrow: a small mono index or product name",
+    "Headline: one sentence in serif at display size, with an optional muted phrase and a muted trailing period",
+    "A full-width hairline",
+    "Subhead: muted sans, at most 34 characters a line, emphasis in ink",
+    "On the right: the command chip, the primary button “Label →” and a go-link “Label →”"
   ],
   "options": [
     {
@@ -21,7 +21,7 @@
         "text"
       ],
       "default": null,
-      "description": "The product name."
+      "description": "A small mono index or the product name."
     },
     {
       "name": "headline",
@@ -37,7 +37,7 @@
         "text"
       ],
       "default": null,
-      "description": "The last two or three words, in the accent."
+      "description": "The last words of the headline, in muted grey."
     },
     {
       "name": "subhead",
@@ -53,7 +53,7 @@
         "label, href or action"
       ],
       "default": null,
-      "description": "The page's one filled button."
+      "description": "The page's one white square button, with a text “→”."
     },
     {
       "name": "secondary",
@@ -61,31 +61,51 @@
         "label, href or action"
       ],
       "default": null,
-      "description": "A wash of rule with muted words and arrow-right after them."
+      "description": "A go-link: ink words underlined 4px below, with a text “→”."
+    },
+    {
+      "name": "period",
+      "values": [
+        "boolean"
+      ],
+      "default": false,
+      "description": "End the headline with a muted period."
+    },
+    {
+      "name": "command",
+      "values": [
+        "string",
+        "CommandProps"
+      ],
+      "default": null,
+      "description": "A command chip on the right of the row, such as “pnpm add @hugocxl/components”."
     }
   ],
   "states": [],
   "tokens": [
+    "serif",
+    "sans",
+    "mono",
     "size-display",
-    "size-lead",
-    "size-control",
+    "leading-display",
+    "tracking-display",
+    "size-small",
+    "size-label",
     "ink",
     "muted",
-    "accent-text",
+    "rule",
     "action",
     "on-action",
-    "rule",
-    "radius-control",
-    "target",
-    "space-2",
-    "space-4",
+    "space-5",
     "space-6",
+    "space-7",
     "space-8"
   ],
   "rules": [
     "Left aligned on the column, like everything else; never centered.",
     "The headline is the largest text on any page, and the only text at display size.",
-    "One accent phrase per page, at the end of the headline.",
+    "One weight: the headline is regular serif, never bold.",
+    "The yellow signal never colors the headline; the accent phrase and the period are muted.",
     "The primary button here is the page's one filled button."
   ],
   "accessibility": [

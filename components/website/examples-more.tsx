@@ -1,5 +1,5 @@
-// Live examples for the components added in the suiss/ui alignment, and new examples for the
-// options added to existing components. main.tsx merges these into examples.tsx's.
+// Live examples for the later components, and new examples for the options added to existing
+// components. main.tsx merges these into examples.tsx's.
 import { useState, type ReactNode } from "react";
 import {
   ActionBar,
@@ -174,9 +174,9 @@ function PromiseToastDemo() {
 function ImageViewerDemo() {
   const [index, setIndex] = useState<number | null>(null);
   const images = [
-    { src: "swift/button-light.png", alt: "Buttons in SwiftUI, light theme", caption: "Button, SwiftUI" },
-    { src: "swift/notice-light.png", alt: "Notices in SwiftUI, light theme", caption: "Notice, SwiftUI" },
-    { src: "swift/slider-light.png", alt: "A slider in SwiftUI, light theme", caption: "Slider, SwiftUI" },
+    { src: "swift/button-dark.png", alt: "Buttons in SwiftUI, Night theme", caption: "Button, SwiftUI" },
+    { src: "swift/notice-dark.png", alt: "Notices in SwiftUI, Night theme", caption: "Notice, SwiftUI" },
+    { src: "swift/slider-dark.png", alt: "A slider in SwiftUI, Night theme", caption: "Slider, SwiftUI" },
   ];
   return (
     <>
@@ -506,13 +506,13 @@ export const moreExamples: Record<string, RecipeExamples> = {
   tabs: {
     examples: [
       {
-        title: "Pill and vertical",
+        title: "Box and vertical",
         fill: true,
         render: () => (
           <Stack>
             <Tabs
               label="Billing period"
-              variant="pill"
+              variant="box"
               items={[
                 { value: "m", label: "Monthly", content: <p className="dsc-muted">Billed every month. Cancel any time.</p> },
                 { value: "y", label: "Yearly", content: <p className="dsc-muted">Two months free, billed once a year.</p> },
@@ -530,7 +530,7 @@ export const moreExamples: Record<string, RecipeExamples> = {
           </Stack>
         ),
         react: code`
-          <Tabs label="Billing period" variant="pill" items={items} />
+          <Tabs label="Billing period" variant="box" items={items} />
           <Tabs label="Settings" orientation="vertical" items={items} />
         `,
       },
@@ -890,9 +890,9 @@ export const moreExamples: Record<string, RecipeExamples> = {
       {
         title: "Two series with a crosshair",
         fill: true,
-        render: () => <LineChart title="Visits" description="Last 7 days" label="Visits per day on web and app, last 7 days" series={[{ key: "web", label: "Web" }, { key: "app", label: "App" }]} data={visits} curve />,
+        render: () => <LineChart title="Visits" description="Last 7 days" label="Visits per day on web and app, last 7 days" series={[{ key: "web", label: "Web" }, { key: "app", label: "App" }]} data={visits} curve highlight="app" />,
         react: code`
-          <LineChart title="Visits" label="Visits per day, last 7 days" curve
+          <LineChart title="Visits" label="Visits per day, last 7 days" curve highlight="app"
             series={[{ key: "web", label: "Web" }, { key: "app", label: "App" }]} data={visits} />
         `,
       },
@@ -929,8 +929,8 @@ export const moreExamples: Record<string, RecipeExamples> = {
       {
         title: "Plan mix",
         fill: true,
-        render: () => <PieChart title="Accounts by plan" label="Accounts by plan" data={plans} centerLabel="Accounts" />,
-        react: code`<PieChart label="Accounts by plan" data={plans} centerLabel="Accounts" />`,
+        render: () => <PieChart title="Accounts by plan" label="Accounts by plan" data={plans} centerLabel="Accounts" highlight="Pro" />,
+        react: code`<PieChart label="Accounts by plan" data={plans} centerLabel="Accounts" highlight="Pro" />`,
       },
     ],
   },

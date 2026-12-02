@@ -4,12 +4,12 @@
   "group": "inputs",
   "summary": "Filters what is on screen as people type: a search icon, the field and a clear button.",
   "use": ["Above a list or browser it filters."],
-  "anatomy": ["Search icon", "Field on a hairline", "Clear button while there is text"],
+  "anatomy": ["Search icon (muted)", "Square field on the surface with a 1px edge", "Clear button while there is text, or a key hint"],
   "options": [
     { "name": "label", "values": ["text"], "default": "Search", "description": "Read by assistive technology and used as placeholder." }
   ],
   "states": ["empty", "filled", "focus", "disabled"],
-  "tokens": ["ink", "muted", "faint", "rule", "target", "space-2"],
+  "tokens": ["surface", "edge", "ink", "muted", "faint", "ring", "radius-field", "target", "space-2"],
   "rules": ["Filter as people type; never require a submit.", "Show what the field filters in the placeholder."],
   "accessibility": ["The clear button is labelled Clear."],
   "platforms": { "react": "SearchField", "swift": "DSSearchField" }

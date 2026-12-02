@@ -1,7 +1,11 @@
 ---
 // Every stack page: the head, the stack bar (an island), the page content and the footer.
 // Everything visible comes from @hugocxl/components; this file only places it.
-import "@hugocxl/components/styles.css";
+// The website uses the workspace design system (fonts and tokens), so a change to it shows here
+// before it is released; the components bring only their own CSS.
+import "@hugocxl/design-system/fonts.css";
+import "@hugocxl/design-system/tokens.css";
+import "@hugocxl/components/components.css";
 import "../styles/site.css";
 import { themeScript } from "@hugocxl/components/react";
 import { StackBar, StackFooter, type ChromeProps } from "../chrome/Chrome";

@@ -2,16 +2,16 @@
   "name": "masthead",
   "title": "Masthead",
   "group": "layout",
-  "summary": "The fixed nav bar: the wordmark, up to three items with an icon before their words, a menu for more, one page link and the sound and theme switches.",
+  "summary": "The fixed nav bar: the serif wordmark on the left; muted links, a menu, the page link as a small white square button “Label →” and the switches on the right.",
   "use": [
     "First thing on every web page and on site-like screens.",
     "Apps with the platform's own navigation leave it out."
   ],
   "anatomy": [
-    "Wordmark (home)",
-    "Up to three items, each an icon before its words",
-    "Optional menu: an item with chevron-down after its words, opening an elevated card of links, each an icon tile, a name and one line",
-    "Optional page link at the end, in ink",
+    "Wordmark in serif, ink (home)",
+    "Up to three muted sans links (their icons alone on narrow screens)",
+    "Optional menu: an item with chevron-down after its words, opening a square elevated panel of links, each a square icon tile, a name and one line",
+    "Optional page link: a small white square button “Label →”",
     "Optional sound switch (volume, volume-off)",
     "Theme switch (contrast)"
   ],
@@ -46,7 +46,7 @@
         "label, href"
       ],
       "default": null,
-      "description": "One page link at the end, such as Download or GitHub."
+      "description": "The bar's one action, as a small white square button “Label →”, such as Docs or GitHub."
     },
     {
       "name": "sound",
@@ -75,15 +75,22 @@
   "tokens": [
     "material",
     "rule",
+    "edge",
     "ink",
     "muted",
+    "action",
+    "on-action",
     "elevated",
     "lift",
+    "hover",
+    "serif",
+    "sans",
     "bar",
     "target",
     "size-nav",
-    "radius-control",
+    "size-reading",
     "radius-media",
+    "ease",
     "space-1",
     "space-2",
     "space-3",
@@ -91,11 +98,12 @@
     "space-5"
   ],
   "rules": [
-    "Sticky at the top on the material, blurred on the web; a hairline appears once the page has scrolled.",
+    "Sticky at the top; transparent at first, then the blurred material and a bottom hairline once the page has scrolled.",
     "Never more than three items in the bar; more go in the menu.",
-    "Items are muted and turn ink on hover and when current; the page link is ink.",
+    "Items are muted and turn ink on hover and when current.",
+    "The page link is the bar's only filled control.",
     "One bar only: a page names itself with its title or hero.",
-    "Below 640px items show only their icons; below 400px the page link steps out."
+    "Below 920px items show only their icons; below 400px the page link steps out."
   ],
   "accessibility": [
     "A banner landmark with a nav labelled Main.",

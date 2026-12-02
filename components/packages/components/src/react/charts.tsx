@@ -1,7 +1,8 @@
-// Charts: thin marks, recessive axes, a legend for two or more series, a hover layer on every
-// plot and a table for assistive technology. Series colours are --dsc-series-1 to 4 (blue,
-// orange, purple, green, checked for colour-blind separation in both themes); a fifth series
-// and beyond are drawn in faint ink, so fold small ones into "Other" before they get there.
+// Charts: thin marks, hairline axes with mono ticks, square bars, a legend for two or more
+// series, a hover layer on every plot and a table for assistive technology. Series are
+// monochrome: --dsc-chart-1 to 4 run from ink to a dim grey (lines past the second also dash),
+// and the one series a chart is about can be highlighted in the yellow signal. A fifth series
+// and beyond are drawn in the dimmest grey, so fold small ones into "Other" before they get there.
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./utils.js";
 
@@ -10,7 +11,10 @@ export type ChartDatum = { label: string } & Record<string, number | string>;
 
 type Format = (value: number) => string;
 const defaultFormat: Format = (v) => (Math.abs(v) >= 10000 ? new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 }).format(v) : new Intl.NumberFormat().format(v));
-const seriesColor = (index: number) => (index < 4 ? `var(--dsc-series-${index + 1})` : "var(--ds-faint)");
+const greys = (index: number) => `var(--dsc-chart-${Math.min(index, 3) + 1})`;
+/** The colour of series `index`; the highlighted one is the signal, the rest step down the greys. */
+const paint = (index: number, key?: string, highlight?: string) => (highlight === undefined ? greys(index) : key === highlight ? "var(--dsc-series-highlight)" : greys(index + 1));
+const dashFor = (index: number) => (index === 2 ? "6 4" : index >= 3 ? "1 4" : undefined);
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -39,13 +43,13 @@ function niceTicks(max: number, min = 0, count = 4) {
   return ticks;
 }
 
-function Legend({ series }: { series: ChartSeries[] }) {
+function Legend({ series, highlight }: { series: ChartSeries[]; highlight?: string }) {
   if (series.length < 2) return null;
   return (
     <ul className="dsc-chart-legend">
       {series.map((s, i) => (
         <li key={s.key}>
-          <span className="dsc-chart-swatch" style={{ background: seriesColor(i) }} aria-hidden="true" />
+          <span className="dsc-chart-swatch" style={{ background: paint(i, s.key, highlight) }} aria-hidden="true" />
           {s.label}
         </li>
       ))}
@@ -133,6 +137,8 @@ export type LineChartProps = {
   stacked?: boolean;
   /** Draw curves through the points instead of straight segments. */
   curve?: boolean;
+  /** The key of the series the chart is about: drawn in the yellow signal, the rest in greys. */
+  highlight?: string;
   className?: string;
 };
 
@@ -154,7 +160,7 @@ function pathFor(points: [number, number][], curve?: boolean) {
 }
 
 /** Change over time for one to four series, with a crosshair that reads every value at a point. */
-export function LineChart({ data, series, label, title, description, height = 240, format = defaultFormat, area, stacked, curve, className }: LineChartProps) {
+export function LineChart({ data, series, label, title, description, height = 240, format = defaultFormat, area, stacked, curve, highlight, className }: LineChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const pad = { top: 12, right: 12, bottom: 28, left: 44 };
@@ -185,7 +191,7 @@ export function LineChart({ data, series, label, title, description, height = 24
           x: x(hover),
           y: pad.top,
           title: data[hover].label,
-          rows: series.map((s, i) => ({ label: s.label, value: format(Number(data[hover][s.key] ?? 0)), color: seriesColor(i) })),
+          rows: series.map((s, i) => ({ label: s.label, value: format(Number(data[hover][s.key] ?? 0)), color: paint(i, s.key, highlight) })),
         };
   return (
     <ChartFrame title={title} description={description} className={className} label={label}>
@@ -212,16 +218,16 @@ export function LineChart({ data, series, label, title, description, height = 24
                 const upper = points.map(([, v], i) => [x(i), y(v)] as [number, number]);
                 const lower = points.map(([b], i) => [x(i), y(b)] as [number, number]).reverse();
                 const d = `${pathFor(upper, curve)}L${lower.map(([px, py]) => `${px},${py}`).join("L")}Z`;
-                return <path key={series[si].key} d={d} fill={seriesColor(si)} className="dsc-chart-area" />;
+                return <path key={series[si].key} d={d} fill={paint(si, series[si].key, highlight)} className="dsc-chart-area" />;
               })}
             {values.map((points, si) => (
-              <path key={series[si].key} d={pathFor(points.map(([, v], i) => [x(i), y(v)]), curve)} stroke={seriesColor(si)} className="dsc-chart-line" />
+              <path key={series[si].key} d={pathFor(points.map(([, v], i) => [x(i), y(v)]), curve)} stroke={paint(si, series[si].key, highlight)} strokeDasharray={series[si].key === highlight ? undefined : dashFor(si)} className="dsc-chart-line" data-highlight={series[si].key === highlight ? "" : undefined} />
             ))}
             {hover !== null && (
               <g>
                 <line className="dsc-chart-crosshair" x1={x(hover)} x2={x(hover)} y1={pad.top} y2={pad.top + innerH} />
                 {values.map((points, si) => (
-                  <circle key={series[si].key} className="dsc-chart-dot" cx={x(hover)} cy={y(points[hover][1])} r={4} fill={seriesColor(si)} />
+                  <circle key={series[si].key} className="dsc-chart-dot" cx={x(hover)} cy={y(points[hover][1])} r={3.5} fill={paint(si, series[si].key, highlight)} />
                 ))}
               </g>
             )}
@@ -242,7 +248,7 @@ export function LineChart({ data, series, label, title, description, height = 24
         )}
         <Tooltip tip={tip} width={width} />
       </div>
-      <Legend series={series} />
+      <Legend series={series} highlight={highlight} />
       <DataTable caption={label} data={data} series={series} format={format} />
     </ChartFrame>
   );
@@ -269,11 +275,13 @@ export type BarChartProps = {
   horizontal?: boolean;
   /** Show each bar's value at its end (single series only). */
   showValues?: boolean;
+  /** The key of the series the chart is about: drawn in the yellow signal, the rest in greys. */
+  highlight?: string;
   className?: string;
 };
 
 /** Compares amounts across labels, grouped or stacked, upright or lying down. */
-export function BarChart({ data, series, label, title, description, height, format = defaultFormat, stacked, horizontal, showValues, className }: BarChartProps) {
+export function BarChart({ data, series, label, title, description, height, format = defaultFormat, stacked, horizontal, showValues, highlight, className }: BarChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const h = height ?? (horizontal ? data.length * 36 + 36 : 240);
@@ -295,14 +303,13 @@ export function BarChart({ data, series, label, title, description, height, form
           x: horizontal ? pad.left + scale(stacked ? totals[hover] : Number(data[hover][series[0].key])) / 2 : pad.left + band * (hover + 0.5),
           y: horizontal ? pad.top + band * hover : pad.top,
           title: data[hover].label,
-          rows: series.map((s, i) => ({ label: s.label, value: format(Number(data[hover][s.key] ?? 0)), color: seriesColor(i) })),
+          rows: series.map((s, i) => ({ label: s.label, value: format(Number(data[hover][s.key] ?? 0)), color: paint(i, s.key, highlight) })),
         };
-  // A bar with a 4px rounded data end and a square base.
-  const bar = (x0: number, y0: number, w: number, len: number, round: boolean) => {
-    const r = Math.min(4, round ? Math.min(w / 2, len) : 0);
+  // A square bar: no rounded ends.
+  const bar = (x0: number, y0: number, w: number, len: number) => {
     if (len <= 0) return "";
-    if (horizontal) return `M${x0},${y0}h${len - r}a${r},${r} 0 0 1 ${r},${r}v${w - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(len - r)}Z`;
-    return `M${x0},${y0}v${-(len - r)}a${r},${r} 0 0 1 ${r},${-r}h${w - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${len - r}Z`;
+    if (horizontal) return `M${x0},${y0}h${len}v${w}h${-len}Z`;
+    return `M${x0},${y0}v${-len}h${w}v${len}Z`;
   };
   return (
     <ChartFrame title={title} description={description} className={className} label={label}>
@@ -336,13 +343,12 @@ export function BarChart({ data, series, label, title, description, height, form
                     const len = scale(v);
                     const offset = stacked ? -thick / 2 : -((groups * thick + (groups - 1) * 2) / 2) + si * (thick + 2);
                     const base = stacked ? scale(acc) + (acc > 0 ? 2 : 0) : 0;
-                    const isTop = !stacked || si === series.length - 1;
                     acc += v;
                     const shown = Math.max(0, len - (stacked && base > 0 ? 2 : 0));
                     return horizontal ? (
-                      <path key={s.key} d={bar(pad.left + base, center + offset, thick, shown, isTop)} fill={seriesColor(si)} />
+                      <path key={s.key} d={bar(pad.left + base, center + offset, thick, shown)} fill={paint(si, s.key, highlight)} />
                     ) : (
-                      <path key={s.key} d={bar(center + offset, pad.top + innerH - base, thick, shown, isTop)} fill={seriesColor(si)} />
+                      <path key={s.key} d={bar(center + offset, pad.top + innerH - base, thick, shown)} fill={paint(si, s.key, highlight)} />
                     );
                   })}
                   {showValues && series.length === 1 && (
@@ -376,7 +382,7 @@ export function BarChart({ data, series, label, title, description, height, form
         )}
         <Tooltip tip={tip} width={width} />
       </div>
-      <Legend series={series} />
+      <Legend series={series} highlight={highlight} />
       <DataTable caption={label} data={data} series={series} format={format} />
     </ChartFrame>
   );
@@ -396,11 +402,13 @@ export type PieChartProps = {
   format?: Format;
   /** The words under the total in the middle. */
   centerLabel?: ReactNode;
+  /** The label of the slice the chart is about: drawn in the yellow signal, the rest in greys. */
+  highlight?: string;
   className?: string;
 };
 
 /** Parts of one whole as a ring, with the total in the middle and each part in the legend. */
-export function PieChart({ data, label, title, description, size = 200, format = defaultFormat, centerLabel = "Total", className }: PieChartProps) {
+export function PieChart({ data, label, title, description, size = 200, format = defaultFormat, centerLabel = "Total", highlight, className }: PieChartProps) {
   const [hover, setHover] = useState<number | null>(null);
   const total = data.reduce((sum, d) => sum + d.value, 0) || 1;
   const r = size / 2;
@@ -415,7 +423,7 @@ export function PieChart({ data, label, title, description, size = 200, format =
     const large = a1 - a0 > Math.PI ? 1 : 0;
     const p = (a: number, rad: number) => `${r + rad * Math.cos(a)},${r + rad * Math.sin(a)}`;
     const d0 = data.length === 1 ? `M${p(0, r)}A${r},${r} 0 1 1 ${p(Math.PI, r)}A${r},${r} 0 1 1 ${p(0, r)}M${p(0, inner)}A${inner},${inner} 0 1 0 ${p(Math.PI, inner)}A${inner},${inner} 0 1 0 ${p(0, inner)}Z` : `M${p(a0, r)}A${r},${r} 0 ${large} 1 ${p(a1, r)}L${p(a1, inner)}A${inner},${inner} 0 ${large} 0 ${p(a0, inner)}Z`;
-    return { d: d0, color: seriesColor(i), datum: d };
+    return { d: d0, color: paint(i, d.label, highlight), datum: d };
   });
   const shown = hover === null ? null : data[hover];
   return (
@@ -435,7 +443,7 @@ export function PieChart({ data, label, title, description, size = 200, format =
         <ul className="dsc-chart-legend" data-layout="column">
           {data.map((d, i) => (
             <li key={d.label} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)}>
-              <span className="dsc-chart-swatch" style={{ background: seriesColor(i) }} aria-hidden="true" />
+              <span className="dsc-chart-swatch" style={{ background: arcs[i].color }} aria-hidden="true" />
               <span>{d.label}</span>
               <span className="dsc-chart-legend-value">{format(d.value)}</span>
               <span className="dsc-chart-legend-share">{Math.round((d.value / total) * 100)}%</span>
@@ -461,11 +469,13 @@ export type RadarChartProps = {
   max?: number;
   size?: number;
   format?: Format;
+  /** The key of the series the chart is about: drawn in the yellow signal, the rest in greys. */
+  highlight?: string;
   className?: string;
 };
 
 /** Compares a few things across several qualities at once, as overlapping shapes on a web. */
-export function RadarChart({ data, series, label, title, description, max, size = 280, format = defaultFormat, className }: RadarChartProps) {
+export function RadarChart({ data, series, label, title, description, max, size = 280, format = defaultFormat, highlight, className }: RadarChartProps) {
   const [hover, setHover] = useState<number | null>(null);
   const top = max ?? (niceTicks(Math.max(...data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0)))), 0, 4).at(-1) || 1);
   const c = size / 2;
@@ -497,18 +507,18 @@ export function RadarChart({ data, series, label, title, description, max, size 
           })}
           {series.map((s, si) => (
             <g key={s.key}>
-              <polygon className="dsc-chart-area" fill={seriesColor(si)} points={data.map((d, i) => point(i, Number(d[s.key] ?? 0)).join(",")).join(" ")} />
-              <polygon className="dsc-chart-line" stroke={seriesColor(si)} points={data.map((d, i) => point(i, Number(d[s.key] ?? 0)).join(",")).join(" ")} />
-              {hover !== null && <circle className="dsc-chart-dot" cx={point(hover, Number(data[hover][s.key] ?? 0))[0]} cy={point(hover, Number(data[hover][s.key] ?? 0))[1]} r={4} fill={seriesColor(si)} />}
+              <polygon className="dsc-chart-area" fill={paint(si, s.key, highlight)} points={data.map((d, i) => point(i, Number(d[s.key] ?? 0)).join(",")).join(" ")} />
+              <polygon className="dsc-chart-line" stroke={paint(si, s.key, highlight)} strokeDasharray={s.key === highlight ? undefined : dashFor(si)} points={data.map((d, i) => point(i, Number(d[s.key] ?? 0)).join(",")).join(" ")} />
+              {hover !== null && <circle className="dsc-chart-dot" cx={point(hover, Number(data[hover][s.key] ?? 0))[0]} cy={point(hover, Number(data[hover][s.key] ?? 0))[1]} r={3.5} fill={paint(si, s.key, highlight)} />}
             </g>
           ))}
         </svg>
         <Tooltip
           width={size}
-          tip={hover === null ? null : { x: c, y: 0, title: data[hover].label, rows: series.map((s, i) => ({ label: s.label, value: format(Number(data[hover][s.key] ?? 0)), color: seriesColor(i) })) }}
+          tip={hover === null ? null : { x: c, y: 0, title: data[hover].label, rows: series.map((s, i) => ({ label: s.label, value: format(Number(data[hover][s.key] ?? 0)), color: paint(i, s.key, highlight) })) }}
         />
       </div>
-      <Legend series={series} />
+      <Legend series={series} highlight={highlight} />
       <DataTable caption={label} data={data} series={series} format={format} />
     </ChartFrame>
   );
@@ -524,11 +534,13 @@ export type RadialChartProps = {
   description?: ReactNode;
   size?: number;
   format?: Format;
+  /** The label of the ring the chart is about: drawn in the yellow signal, the rest in greys. */
+  highlight?: string;
   className?: string;
 };
 
 /** Progress towards a few goals as concentric rings, each with its share in the legend. */
-export function RadialChart({ data, label, title, description, size = 180, format = defaultFormat, className }: RadialChartProps) {
+export function RadialChart({ data, label, title, description, size = 180, format = defaultFormat, highlight, className }: RadialChartProps) {
   const id = useId();
   const c = size / 2;
   const stroke = Math.max(8, Math.min(14, size / 14));
@@ -545,7 +557,7 @@ export function RadialChart({ data, label, title, description, size = 180, forma
             return (
               <g key={d.label} transform={`rotate(-90 ${c} ${c})`}>
                 <circle cx={c} cy={c} r={r} className="dsc-radial-track" strokeWidth={stroke} fill="none" />
-                <circle cx={c} cy={c} r={r} stroke={seriesColor(i)} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={`${length * share} ${length}`} className="dsc-radial-value" />
+                <circle cx={c} cy={c} r={r} stroke={paint(i, d.label, highlight)} strokeWidth={stroke} fill="none" strokeLinecap="butt" strokeDasharray={`${length * share} ${length}`} className="dsc-radial-value" />
               </g>
             );
           })}
@@ -553,7 +565,7 @@ export function RadialChart({ data, label, title, description, size = 180, forma
         <ul className="dsc-chart-legend" data-layout="column" id={`${id}-legend`}>
           {data.map((d, i) => (
             <li key={d.label}>
-              <span className="dsc-chart-swatch" style={{ background: seriesColor(i) }} aria-hidden="true" />
+              <span className="dsc-chart-swatch" style={{ background: paint(i, d.label, highlight) }} aria-hidden="true" />
               <span>{d.label}</span>
               <span className="dsc-chart-legend-value">
                 {format(d.value)}
@@ -584,7 +596,7 @@ export type SparklineProps = {
   style?: CSSProperties;
 };
 
-/** A trend in a word's space: no axes, just the shape and the latest point, beside a figure. */
+/** A trend in a word's space: no axes, just the ink line and the latest point in the yellow signal, beside a figure. */
 export function Sparkline({ values, label, width = 96, height = 28, area, showEnd = true, className, style }: SparklineProps) {
   const min = Math.min(...values);
   const max = Math.max(...values);

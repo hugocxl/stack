@@ -2,16 +2,17 @@
   "name": "link-list",
   "title": "Link list",
   "group": "blocks",
-  "summary": "Where to go next: numbered rows between hairlines with a large name, one muted line and an arrow.",
+  "summary": "Numbered rows between hairlines: a mono number, a serif name with a text arrow, one muted line and a tag with a dot.",
   "use": [
     "Use to index the parts of a product, or the next steps at the end of a page.",
     "Use the compact size inside a Closer."
   ],
   "anatomy": [
-    "Rows between hairlines, on the section head's columns",
-    "Label: 01, 02… in muted",
-    "Name at title size with one muted line",
-    "arrow-up-right in a hairline circle"
+    "Rows between full-width hairlines, about 1.5rem of padding",
+    "Mono number in muted: 01, 02… or 3.1, 3.2…",
+    "Name in serif 1.5rem with a muted '→' that nudges on hover",
+    "One muted sans line",
+    "Tag at the end: a 6px dot and a 0.75rem muted label"
   ],
   "options": [
     {
@@ -38,6 +39,25 @@
       ],
       "default": "regular",
       "description": "compact drops the label and uses the heading size."
+    },
+    {
+      "name": "prefix",
+      "values": [
+        "string"
+      ],
+      "default": "none",
+      "description": "Numbers the rows as a section's points: '3' gives 3.1, 3.2…"
+    },
+    {
+      "name": "tag / tone (per item)",
+      "values": [
+        "ReactNode",
+        "ink",
+        "accent",
+        "StatusTone"
+      ],
+      "default": "none",
+      "description": "A short tag at the row's end after a dot, muted, ink, the yellow signal or a status tone."
     }
   ],
   "states": [
@@ -49,16 +69,23 @@
     "rule",
     "ink",
     "muted",
-    "faint",
-    "size-title",
+    "accent",
+    "serif",
+    "sans",
+    "mono",
     "size-heading",
+    "size-quote",
+    "size-small",
     "size-label",
     "space-5",
-    "space-6"
+    "space-6",
+    "space-8"
   ],
   "rules": [
     "The whole row is one link.",
-    "Two to eight rows; more belong in a table or a list."
+    "Two to eight rows; more belong in a table or a list.",
+    "The arrow is text, not an icon.",
+    "The yellow dot marks at most one row."
   ],
   "accessibility": [
     "An ordered list of links; the arrow is decorative."

@@ -1,0 +1,21 @@
+{
+  "name": "command",
+  "title": "Command",
+  "group": "content",
+  "summary": "One shell command in a square chip: a faint “$”, the command in mono ink, a blinking block caret and an icon button that copies it.",
+  "use": ["The install or create command beside a hero's lead.", "One command people will paste, anywhere a whole code block is too much."],
+  "anatomy": ["Square chip with a 1px edge on the surface", "Prompt “$” in faint mono", "The command in mono ink (500)", "A blinking block caret", "An icon-only copy button (copy, then copy-check), muted until hover"],
+  "options": [
+    { "name": "command", "values": ["text"], "default": null, "description": "Required. The exact command that is shown and copied." },
+    { "name": "prompt", "values": ["text", false], "default": "$", "description": "The faint sign before the command; never copied." },
+    { "name": "caret", "values": [true, false], "default": true, "description": "The blinking block caret after the command; still under reduced motion." },
+    { "name": "copyable", "values": [true, false], "default": true, "description": "The icon-only copy button." },
+    { "name": "copyLabel", "values": ["text"], "default": "Copy the command", "description": "The copy button's accessible name and tooltip." },
+    { "name": "size", "values": ["sm", "md"], "default": "md", "description": "32 or 40 px tall." }
+  ],
+  "states": ["default", "hover", "focus", "copied"],
+  "tokens": ["surface", "edge", "ink", "muted", "faint", "hover", "mono", "size-code", "size-label", "radius-control", "ring", "space-1", "space-3", "space-4"],
+  "rules": ["One command per chip, on one line; longer or several commands go in a code block.", "The prompt and the caret are decoration: only the command is copied.", "The command is the only mono text at weight 500.", "The caret blinks once a second in steps, never fades, and stops under reduced motion."],
+  "accessibility": ["The copy button is labelled “Copy the command” and says Copied, through a polite live region, after a press.", "The prompt and the caret are hidden from assistive technology."],
+  "platforms": { "react": "Command", "swift": "DSCommand" }
+}

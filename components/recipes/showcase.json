@@ -2,23 +2,25 @@
   "name": "showcase",
   "title": "Showcase",
   "group": "layout",
-  "summary": "The 75rem frame every page shares: sections, tiles and closers sit inside it.",
+  "summary": "The 70rem frame every page shares: sections, cell grids and the closer sit inside it, between full-bleed hairlines.",
   "use": [
     "Use once per home page, after the hero, around its numbered sections and closer."
   ],
   "anatomy": [
-    "A centred block 75rem wide"
+    "A centred block 70rem wide",
+    "Page sections and the closer inside it, separated by hairlines that run to the viewport's edges"
   ],
   "options": [],
   "states": [
     "default"
   ],
   "tokens": [
-    "wide",
+    "showcase",
+    "rule",
     "space-9"
   ],
   "rules": [
-    "Nothing on a page is wider or narrower than the frame, except full-bleed heroes."
+    "Nothing on a page is wider or narrower than the frame, except full-bleed bands and rules."
   ],
   "accessibility": [
     "A plain container; it adds no landmark."

@@ -82,11 +82,12 @@ export type MeterProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   format?: (value: number) => string;
   segments?: number;
   variant?: "bars" | "dots";
+  /** The lit segments: ink (the default), the yellow signal for a live level, or a status hue. */
   tone?: Exclude<StatusTone, "neutral">;
 };
 
-/** A level read at a glance: segments that light up to the value. */
-export function Meter({ value, label, format, segments = 24, variant = "bars", tone = "accent", className, ...props }: MeterProps) {
+/** A level read at a glance: hairline segments that light up to the value, with a mono reading. */
+export function Meter({ value, label, format, segments = 24, variant = "bars", tone = "ink", className, ...props }: MeterProps) {
   const level = clamp(value, 0, 1);
   const lit = Math.round(level * segments);
   const reading = format ? format(level) : `${Math.round(level * 100)}%`;
@@ -142,7 +143,9 @@ export function Knob({ value, defaultValue, onValueChange, min = 0, max = 100, s
   const angle = -135 + range.fraction * 270;
   const point = (degrees: number, radius: number) => {
     const radians = ((degrees - 90) * Math.PI) / 180;
-    return [center + radius * Math.cos(radians), center + radius * Math.sin(radians)];
+    // Rounded so the server and the browser print the same coordinates (no hydration mismatch).
+    const round = (n: number) => Math.round(n * 1000) / 1000;
+    return [round(center + radius * Math.cos(radians)), round(center + radius * Math.sin(radians))];
   };
   const [dotX, dotY] = point(angle, disc / 2 - (size === "small" ? 8 : 11));
   const reading = format ? format(range.current) : String(range.current);
@@ -228,7 +231,7 @@ export type SliderProps = RangeProps &
     centered?: boolean;
   };
 
-/** A fader on a ruler: a hairline track filled in ink up to an accent pointer. */
+/** A fader on a ruler: a hairline track filled in ink up to a thin ink pointer that turns yellow while it is dragged. */
 export function Slider({ value, defaultValue, onValueChange, min = 0, max = 100, step = 1, disabled, label, format, hideValue, ticks = 21, majorEvery = 5, marks = [], centered, className, ...props }: SliderProps) {
   const range = useRange({ value, defaultValue, onValueChange, min, max, step, disabled });
   const track = useRef<HTMLDivElement>(null);
@@ -384,20 +387,20 @@ export type ReadoutProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   unit?: ReactNode;
   /** In faint, for a value that is off or not in use. */
   dim?: boolean;
-  /** An accent dot after the label, for the value being set now. */
+  /** The yellow live dot after the label, for the value being set now. */
   live?: boolean;
   /** Makes the readout a button, to open what changes it. */
   onPress?: () => void;
   selected?: boolean;
 };
 
-/** One setting read at a distance: a label over a large value in tabular figures. */
+/** One setting read at a distance: a small muted label over the value in mono. */
 export function Readout({ label, value, unit, dim, live, onPress, selected, className, ...props }: ReadoutProps) {
   const content = (
     <>
       <span className="dsc-readout-label">
         {label}
-        {live && <span className="dsc-readout-live" aria-label="(live)" />}
+        {live && <span className="dsc-readout-live" role="img" aria-label="(live)" />}
       </span>
       <span className="dsc-readout-value">
         {value}

@@ -8,9 +8,9 @@
     "Use a bar chart to compare parts precisely."
   ],
   "anatomy": [
-    "Ring with 2px gaps between parts",
-    "Total and its label in the middle; the hovered part's value and share instead while pointing",
-    "Legend with each value and share"
+    "Ring in greys with 2px canvas gaps between parts; the highlighted part in the signal",
+    "Total in serif and its label in the middle; the hovered part's value and share instead while pointing",
+    "Legend rows between hairlines with mono values and shares"
   ],
   "options": [
     {
@@ -20,6 +20,14 @@
       ],
       "default": "Total",
       "description": "Words under the total."
+    },
+    {
+      "name": "highlight",
+      "values": [
+        "string"
+      ],
+      "default": "none",
+      "description": "The series (or slice) the chart is about: drawn in the yellow signal, the rest in greys."
     }
   ],
   "states": [
@@ -29,16 +37,24 @@
   "tokens": [
     "ink",
     "muted",
+    "faint",
     "rule",
-    "blue",
-    "orange",
-    "purple",
-    "green"
+    "edge",
+    "accent",
+    "canvas",
+    "elevated",
+    "lift",
+    "serif",
+    "sans",
+    "mono",
+    "size-label",
+    "size-quote"
   ],
   "rules": [
-    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "Series are monochrome: ink, then muted, faint and a dim grey (lines past the second also dash). The one series the chart is about can be highlighted in the yellow signal (--dsc-series-highlight); never more than one. Fold a fifth series into Other.",
     "One axis only; no dual axes.",
-    "A legend for two or more series; text stays in ink and muted, never the series color."
+    "A legend for two or more series; text stays in ink and muted, never the series colour.",
+    "Hairline grid and baseline, tick labels in mono; square marks, no rounded bars or caps."
   ],
   "accessibility": [
     "Every value and share is in the legend as text."

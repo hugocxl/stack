@@ -16,60 +16,97 @@ final class ComponentsTests: XCTestCase {
         #elseif canImport(AppKit)
         XCTAssertEqual(NSFont(name: DSFonts.postScriptName, size: 17)?.familyName, DSFonts.familyName)
         #endif
-    }
-
-    /// Allo is variable with no named instances, so each style sets its weight on the wght axis.
-    func testStylesUseAlloAtTheirWeights() {
-        let wght = 0x7767_6874
-        let weights: [DSTextVariant: CGFloat] = [.reading: 400, .small: 400, .label: 400, .code: 400, .control: 500, .heading: 600, .title: 600]
-        for variant in DSTextVariant.allCases {
-            XCTAssertEqual(variant.weight, weights[variant], variant.rawValue)
-            let font = DSFonts.ctFont(size: variant.size, weight: variant.weight)
-            XCTAssertEqual(CTFontCopyFamilyName(font) as String, DSFonts.familyName, variant.rawValue)
-            let variation = CTFontCopyVariation(font) as? [Int: Double] ?? [:]
-            XCTAssertEqual(variation[wght] ?? 400, Double(variant.weight), variant.rawValue)
+        XCTAssertEqual(DSFonts.familyName, "Hedvig Letters Sans")
+        for face in DSFace.allCases {
+            XCTAssertEqual(CTFontCopyFamilyName(DSFonts.ctFont(face, size: 16)) as String, face.familyName, face.rawValue)
         }
-        let wordmark = DSFonts.ctFont(size: 17, weight: 700)
-        XCTAssertEqual((CTFontCopyVariation(wordmark) as? [Int: Double])?[wght], 700)
+        XCTAssertEqual(CTFontCopyFamilyName(DSFonts.ctFont(.mono, size: 16, italic: true)) as String, "JetBrains Mono")
+        XCTAssertTrue(CTFontGetSymbolicTraits(DSFonts.ctFont(.mono, size: 16, italic: true)).contains(.traitItalic))
+        XCTAssertEqual([DSFontTokens.serif, DSFontTokens.sans, DSFontTokens.mono], ["Hedvig Letters Serif", "Hedvig Letters Sans", "JetBrains Mono"])
     }
 
-    /// Labels are sentence case without tracking; there is no monospace style any more.
-    @available(*, deprecated)
+    /// Serif speaks, sans explains, mono labels; every style is the one weight, 400.
+    func testStylesUseTheirFacesAtOneWeight() {
+        let faces: [DSTextVariant: DSFace] = [
+            .display: .serif, .title: .serif, .lead: .serif, .heading: .serif, .quote: .serif,
+            .reading: .sans, .small: .sans, .label: .sans, .control: .sans,
+            .code: .mono, .index: .mono,
+        ]
+        for variant in DSTextVariant.allCases {
+            XCTAssertEqual(variant.face, faces[variant], variant.rawValue)
+            XCTAssertEqual(variant.weight, 400, variant.rawValue)
+            let font = DSFonts.ctFont(variant.face, size: variant.size, weight: variant.weight)
+            XCTAssertEqual(CTFontCopyFamilyName(font) as String, variant.face.familyName, variant.rawValue)
+            XCTAssertFalse(CTFontGetSymbolicTraits(font).contains(.traitBold), variant.rawValue)
+        }
+        // The serif's optical size follows the point size, within its 12–24 axis.
+        let opsz = 0x6F70_737A
+        XCTAssertEqual((CTFontCopyVariation(DSFonts.ctFont(.serif, size: 52)) as? [Int: Double])?[opsz] ?? 24, 24)
+        XCTAssertEqual((CTFontCopyVariation(DSFonts.ctFont(.serif, size: 14)) as? [Int: Double])?[opsz], 14)
+        // Mono alone goes heavier, for a command people copy.
+        let wght = 0x7767_6874
+        XCTAssertEqual((CTFontCopyVariation(DSFonts.ctFont(.mono, size: 14, weight: 500)) as? [Int: Double])?[wght], 500)
+    }
+
+    /// Labels are sentence case without tracking; mono is the code style.
     func testLabelsAreSentenceCaseAndMonoIsCode() {
         XCTAssertEqual(DSTextVariant.label.tracking(.regular), 0)
         XCTAssertEqual(DSTextVariant.mono, .code)
         XCTAssertFalse(DSTextVariant.allCases.map(\.rawValue).contains("mono"))
+        XCTAssertEqual(DSTextVariant.label.defaultTone, .muted)
+        XCTAssertEqual(DSTextVariant.index.defaultTone, .muted)
+        XCTAssertEqual(DSTextVariant.lead.defaultTone, .muted)
     }
 
+    /// Night is the default: `dsTheme()` asks for the dark appearance unless the app says otherwise.
+    func testNightIsTheDefaultAppearance() {
+        XCTAssertEqual(DSTheme().appearance, .dark)
+        XCTAssertEqual(DSAppearance.night, .dark)
+        XCTAssertEqual(DSAppearance.paper, .light)
+        XCTAssertNil(DSAppearance.system.colorScheme)
+    }
+
+    /// Night (dark) and Paper (light) come from the design system's :root and
+    /// :root[data-theme=light] blocks; everything is square.
     func testTokensDecode() {
-        XCTAssertEqual(DSColorTokens.canvas.light, 0xF8F8F8FF)
-        XCTAssertEqual(DSColorTokens.ink.dark, 0xFFFFFFFF)
-        XCTAssertEqual(DSColorTokens.accent.light, 0xF31A7CFF)
-        XCTAssertEqual(DSColorTokens.action.light, 0x151515FF)
-        XCTAssertEqual(DSColorTokens.onAction.light, 0xFFFFFFFF)
-        XCTAssertEqual(DSSpace.s5, 20)
-        XCTAssertEqual(DSRadius.control, 8)
-        XCTAssertEqual(DSRadius.media, 12)
-        XCTAssertEqual(DSLayout.target, 40)
+        XCTAssertEqual(DSColorTokens.canvas.dark, 0x0D0D0DFF)
+        XCTAssertEqual(DSColorTokens.canvas.light, 0xFAFAFAFF)
+        XCTAssertEqual(DSColorTokens.ink.dark, 0xFAFAFAFF)
+        XCTAssertEqual(DSColorTokens.rule.dark, 0x1D1D1DFF)
+        XCTAssertEqual(DSColorTokens.accent.dark, 0xF5C518FF)
+        XCTAssertEqual(DSColorTokens.action.dark, 0xFAFAFAFF)
+        XCTAssertEqual(DSColorTokens.onAction.dark, 0x171717FF)
+        XCTAssertEqual(DSColorTokens.action.light, 0x0D0D0DFF)
+        XCTAssertEqual(DSSpace.s5, 24)
+        XCTAssertEqual(DSRadius.control, 0)
+        XCTAssertEqual(DSRadius.field, 0)
+        XCTAssertEqual(DSRadius.media, 0)
+        XCTAssertEqual(DSRadius.pill, 999)
+        XCTAssertEqual(DSLayout.target, 36)
+        XCTAssertEqual(DSLayout.index, 208)
+        XCTAssertEqual(DSTypeSize.display.max, 148)
+        XCTAssertEqual(DSLeading.display, 0.98)
+        XCTAssertEqual(DSTracking.title, -0.015)
     }
 
-    /// Compact keeps every ratio and role and only steps sizes down.
+    /// Compact keeps every role and face and only steps sizes down.
     func testCompactDensityScalesTypeAndTargets() {
-        XCTAssertEqual(DSTextVariant.reading.size(.regular), 17)
+        XCTAssertEqual(DSTextVariant.reading.size(.regular), 16)
         XCTAssertEqual(DSTextVariant.reading.size(.compact), 13)
-        XCTAssertEqual(DSTextVariant.title.size(.compact), 17)
-        XCTAssertEqual(DSTextVariant.label.size(.compact), 13, "one size: labels read at the reading size")
-        XCTAssertEqual(DSTextVariant.small.size(.compact), DSTextVariant.reading.size(.compact))
+        XCTAssertEqual(DSTextVariant.title.size(.regular), 36)
+        XCTAssertEqual(DSTextVariant.heading.size(.regular), 24)
+        XCTAssertEqual(DSTextVariant.label.size(.regular), 12)
         XCTAssertEqual(DSTextVariant.reading.size, DSTextVariant.reading.size(.regular))
         XCTAssertEqual(DSDensity.regular.metrics.target, 44)
         XCTAssertEqual(DSDensity.compact.metrics.target, 28)
         for variant in DSTextVariant.allCases {
             XCTAssertLessThanOrEqual(variant.size(.compact), variant.size(.regular), variant.rawValue)
-            XCTAssertLessThanOrEqual(variant.size(.compact), DSTextVariant.title.size(.compact), "nothing is larger than the title")
+            for density in DSDensity.allCases {
+                XCTAssertLessThanOrEqual(variant.size(density), DSTextVariant.display.size(density), "nothing is larger than the display")
+            }
         }
         XCTAssertEqual(DSTextVariant.label.tracking(.compact), 0)
-        let sizes = Set(DSTextVariant.allCases.filter { $0 != .title }.map { $0.size(.compact) })
-        XCTAssertEqual(sizes.count, 1, "every style but the title is the reading size")
+        XCTAssertLessThan(DSTextVariant.display.tracking, 0)
     }
 
     /// Spacing in compact comes from the token scale, never free numbers.
@@ -131,6 +168,7 @@ final class ComponentsTests: XCTestCase {
             ("switch", AnyView(DSSwitch("Sounds", isOn: .constant(true)))),
             ("checkbox", AnyView(DSCheckbox("Loop", isOn: .constant(false)))),
             ("menu", AnyView(DSMenu("Sort") { Button("Name") {} })),
+            ("command", AnyView(DSCommand("pnpm add @hugocxl/components"))),
         ]
         for density in DSDensity.allCases {
             for (name, view) in controls {

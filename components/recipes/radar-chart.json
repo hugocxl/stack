@@ -8,8 +8,8 @@
   ],
   "anatomy": [
     "Concentric hairline web and spokes",
-    "Axis names at the rim",
-    "A washed shape and a 2px outline per series",
+    "Axis names at the rim in mono",
+    "A faint washed shape and a 1.5px outline per series, in greys or the signal",
     "Tooltip per axis and legend"
   ],
   "options": [
@@ -20,6 +20,14 @@
       ],
       "default": "rounded largest value",
       "description": "The value at the rim."
+    },
+    {
+      "name": "highlight",
+      "values": [
+        "string"
+      ],
+      "default": "none",
+      "description": "The series (or slice) the chart is about: drawn in the yellow signal, the rest in greys."
     }
   ],
   "states": [
@@ -29,14 +37,24 @@
   "tokens": [
     "ink",
     "muted",
-    "blue",
-    "orange",
-    "purple"
+    "faint",
+    "rule",
+    "edge",
+    "accent",
+    "canvas",
+    "elevated",
+    "lift",
+    "serif",
+    "sans",
+    "mono",
+    "size-label",
+    "size-quote"
   ],
   "rules": [
-    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "Series are monochrome: ink, then muted, faint and a dim grey (lines past the second also dash). The one series the chart is about can be highlighted in the yellow signal (--dsc-series-highlight); never more than one. Fold a fifth series into Other.",
     "One axis only; no dual axes.",
-    "A legend for two or more series; text stays in ink and muted, never the series color."
+    "A legend for two or more series; text stays in ink and muted, never the series colour.",
+    "Hairline grid and baseline, tick labels in mono; square marks, no rounded bars or caps."
   ],
   "accessibility": [
     "The figure is labelled; a visually hidden table holds every value.",

@@ -8,10 +8,10 @@
     "Use Dialog for a decision."
   ],
   "anatomy": [
-    "Modal panel from the end or bottom edge on the elevated surface",
-    "Header with title, description and close",
+    "Square modal panel from an edge on --ds-elevated, a 1px edge where it meets the page, and the lift",
+    "Header with a serif title, a muted description and close",
     "Scrolling body",
-    "Actions on a hairline"
+    "Actions above a hairline"
   ],
   "options": [
     {
@@ -48,13 +48,19 @@
   ],
   "tokens": [
     "elevated",
+    "edge",
     "rule",
     "canvas",
+    "lift",
     "ink",
     "muted",
-    "lift",
+    "serif",
+    "sans",
+    "size-heading",
+    "size-small",
     "space-4",
-    "space-6"
+    "space-5",
+    "ease-out"
   ],
   "rules": [
     "Escape and a click on the veil close it."

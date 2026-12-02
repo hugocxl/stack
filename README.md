@@ -15,7 +15,7 @@ The `@hugocxl` stack: six independently published libraries, the `@hugocxl/ai` C
 | Folder | Package | What it does |
 | --- | --- | --- |
 | [`brand/`](brand) | [@hugocxl/brand](https://hugocxl.github.io/stack/brand/) | Positioning, pillars, voice, naming, wordmark, imagery, and sound rules |
-| [`design-system/`](design-system) | [@hugocxl/design-system](https://hugocxl.github.io/stack/design-system/) | Allo type, color, spacing, layout, and the sound of every control |
+| [`design-system/`](design-system) | [@hugocxl/design-system](https://hugocxl.github.io/stack/design-system/) | Night: Hedvig Letters Serif and Sans with JetBrains Mono in one weight, monochrome color with one yellow signal, square hairline layout, and the sound of every control |
 | [`icons/`](icons) | [@hugocxl/icons](https://hugocxl.github.io/stack/icons/) | Rounded icons for web, React, React Native, and Swift |
 | [`vectors/`](vectors) | [@hugocxl/vectors](https://hugocxl.github.io/stack/vectors/) | Isometric line illustrations for web, React, React Native, and Swift |
 | [`sounds/`](sounds) | [@hugocxl/sounds](https://hugocxl.github.io/stack/sounds/) | Multi-sampled tactile interface sounds |

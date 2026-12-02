@@ -2,24 +2,55 @@
   "name": "docs-shell",
   "title": "Docs shell",
   "group": "layout",
-  "summary": "A calm two-column documentation layout with a sticky tick-marked sidebar and an airy reading canvas.",
+  "summary": "A two-column documentation layout: a sticky sidebar of mono group titles and hairline-ticked links, the current page in ink on a yellow tick, beside the reading column.",
   "use": [
     "Use on documentation, component reference, and brand guideline pages."
   ],
   "anatomy": [
-    "Sticky left navigation rail with grouped links and fine horizontal ruler ticks",
-    "Main content column with generous whitespace"
+    "Sticky sidebar in the --ds-index column",
+    "Group titles in 0.75rem mono, faint",
+    "Links in muted sans, each after a short hairline tick",
+    "The current page in ink, its tick longer and in the yellow signal",
+    "Main reading column"
   ],
   "options": [
-    { "name": "sidebar", "values": ["DocsNavGroup[]"], "default": [], "description": "Grouped navigation links rendered with tick indicators." }
+    {
+      "name": "sidebar",
+      "values": [
+        "DocsNavGroup[]"
+      ],
+      "default": [],
+      "description": "Grouped navigation links rendered with tick indicators."
+    }
   ],
-  "states": ["default", "active-link"],
-  "tokens": ["canvas", "ink", "muted", "rule", "accent", "accent-text", "space-5"],
+  "states": [
+    "default",
+    "active-link"
+  ],
+  "tokens": [
+    "canvas",
+    "ink",
+    "muted",
+    "faint",
+    "edge",
+    "accent",
+    "mono",
+    "sans",
+    "index",
+    "size-label",
+    "size-small",
+    "space-6",
+    "space-7"
+  ],
   "rules": [
-    "Mark the current page with aria-current=page so its tick elongates and highlights in the accent color."
+    "Mark the current page with aria-current=page: it turns ink and its tick lengthens in the yellow signal.",
+    "One weight: the current page is never bold."
   ],
   "accessibility": [
     "Sidebar uses <aside aria-label='Documentation navigation'> with native anchor elements."
   ],
-  "platforms": { "react": "DocsShell", "swift": null }
+  "platforms": {
+    "react": "DocsShell",
+    "swift": null
+  }
 }

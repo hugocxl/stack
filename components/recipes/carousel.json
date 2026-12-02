@@ -10,7 +10,7 @@
   "anatomy": [
     "Scrolling track with snap points",
     "One or more slides in view, a peek of the next on phones",
-    "Page dots and previous and next buttons"
+    "Controls above a hairline: page dots and square previous and next buttons"
   ],
   "options": [
     {
@@ -32,7 +32,6 @@
   ],
   "tokens": [
     "space-4",
-    "radius-media",
     "ink",
     "rule"
   ],

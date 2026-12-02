@@ -8,7 +8,7 @@
     "Use Spinner or Progress when it is not."
   ],
   "anatomy": [
-    "Text lines, a block or a circle in the hover wash",
+    "Square text lines or blocks on the raised fill; circles for avatars",
     "A slow pulse"
   ],
   "options": [
@@ -43,8 +43,9 @@
     "loading"
   ],
   "tokens": [
+    "raised",
     "radius-pill",
-    "radius-media"
+    "space-10"
   ],
   "rules": [
     "Match the real content's shape and size so nothing jumps.",

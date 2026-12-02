@@ -7,9 +7,9 @@
     "Use on documentation pages to show a component working beside the code that draws it."
   ],
   "anatomy": [
-    "Optional heading",
+    "Optional heading in serif",
     "Preview and Code tabs (plus more, such as Swift)",
-    "The specimen on the surface stage"
+    "The specimen on a square surface stage with a 1px rule"
   ],
   "options": [
     {
@@ -52,6 +52,9 @@
   ],
   "tokens": [
     "surface",
+    "rule",
+    "serif",
+    "size-quote",
     "radius-media",
     "space-6"
   ],

@@ -2,15 +2,15 @@
   "name": "toast",
   "title": "Toast",
   "group": "feedback",
-  "summary": "A short message about something that just happened, on an elevated card that leaves by itself.",
+  "summary": "A short message about something that just happened, on a square elevated panel that leaves by itself.",
   "use": [
     "Use to confirm an action that happened away from where people look, with Undo where it helps.",
     "Use Notice for messages that must stay."
   ],
   "anatomy": [
-    "Elevated card with the lift",
+    "Square panel on --ds-elevated with a 1px edge and the lift",
     "Status icon",
-    "Title and one muted line",
+    "Title in ink and one muted line",
     "Optional ghost action and dismiss button"
   ],
   "options": [
@@ -51,13 +51,14 @@
   ],
   "tokens": [
     "elevated",
-    "rule",
+    "edge",
+    "lift",
     "ink",
     "muted",
-    "lift",
-    "radius-media",
+    "sans",
     "size-small",
-    "space-4"
+    "space-4",
+    "ease-out"
   ],
   "rules": [
     "At most three on screen; newest last.",

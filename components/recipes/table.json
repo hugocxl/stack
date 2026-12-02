@@ -2,16 +2,16 @@
   "name": "table",
   "title": "Table",
   "group": "content",
-  "summary": "Rows and columns of data on hairlines, with muted headings and tabular figures.",
+  "summary": "Rows and columns of data on hairlines, with muted headings and mono numbers.",
   "use": ["For data people compare across columns: plans, specs, limits."],
-  "anatomy": ["Muted column headings", "Row headers in ink", "Cells", "Hairlines between rows"],
+  "anatomy": ["Muted sans column headings over an edge hairline", "Row headers in ink", "Cells in sans; end-aligned number cells in mono", "Hairlines between rows"],
   "options": [
     { "name": "columns", "values": ["text"], "default": null, "description": "Column headings." },
     { "name": "rows", "values": ["cells"], "default": null, "description": "The first cell is the row header." }
   ],
   "states": [],
-  "tokens": ["rule", "muted", "size-small", "size-label", "space-3", "space-4"],
-  "rules": ["Numbers are right aligned only when compared; otherwise everything aligns left."],
+  "tokens": ["rule", "edge", "ink", "muted", "sans", "mono", "size-small", "size-label", "space-3", "space-4"],
+  "rules": ["Numbers are right aligned only when compared, and then set in mono.", "No zebra stripes or fills; hairlines separate rows."],
   "accessibility": ["Real table markup with column and row headers; scrolls sideways when narrow."],
   "platforms": { "react": "Table", "swift": null }
 }

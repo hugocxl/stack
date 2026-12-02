@@ -9,9 +9,9 @@
   ],
   "anatomy": [
     "Label",
-    "Dashed drop area with an upload icon and words",
+    "Dashed 1px edge drop area on the surface with an upload icon and words",
     "Help or error",
-    "List of chosen files, each with its size and a remove button"
+    "List of chosen files between hairlines, each with its size in mono and a remove button"
   ],
   "options": [
     {
@@ -39,16 +39,20 @@
     "disabled"
   ],
   "tokens": [
+    "edge",
     "rule",
     "surface",
+    "raised",
     "ink",
     "muted",
-    "accent",
+    "faint",
     "error",
+    "mono",
     "radius-media"
   ],
   "rules": [
     "The whole area is one label for a real file input, so a click browses.",
+    "Dragging over turns the edge solid ink.",
     "Never upload on drop without showing the list first."
   ],
   "accessibility": [

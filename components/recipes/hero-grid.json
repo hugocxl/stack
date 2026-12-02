@@ -2,16 +2,16 @@
   "name": "hero-grid",
   "title": "Hero grid",
   "group": "blocks",
-  "summary": "A moving generative grid behind a jumbo header, after gridplayground.com: layers of dots, bars, triangles and glyphs drift through a noise field.",
+  "summary": "The opening band of a page: a glyph field (a dot-matrix of mono glyphs · - = + and a rare brighter mark) drifting behind the Hero, with one hairline under it.",
   "use": [
-    "Use as the opening jumbo header of a showcase or library landing page.",
-    "Pick one preset per page (halftone-fade, swiss-cross, pixel-matrix, radar-rings, editorial-grain) so each section has its own calm atmospheric texture."
+    "Use as the opening band of a showcase or library landing page, around a Hero.",
+    "Pick one preset per page; the field stays quiet so the serif headline speaks."
   ],
   "anatomy": [
-    "Full-bleed band with a hairline below",
-    "Canvas of layered marks in ink, muted, faint and rule, drifting at about 30 frames a second",
-    "A mask that keeps the grid clear behind the words",
-    "Foreground content: eyebrow, display headline, subhead, actions, meta"
+    "Full-bleed band with a full-width hairline below",
+    "Canvas glyph field on a fixed mono cell grid, in --ds-glyph at low opacity, densest in a few soft blobs and fraying at their edges",
+    "Slow drift and a gentle lift under the pointer; a fade before the bottom hairline",
+    "Foreground content: the Hero (display headline, hairline, lead and command or actions)"
   ],
   "options": [
     {
@@ -36,15 +36,15 @@
         "lattice"
       ],
       "default": "current",
-      "description": "The pattern: a system of layers drifting through a noise field. The first names (halftone-fade, swiss-cross, pixel-matrix, radar-rings, editorial-grain) still work."
+      "description": "Where the glyphs gather: a named arrangement of soft blobs (current is a wide ellipse at the upper start and a sliver at the far edge). The first names (halftone-fade, swiss-cross, pixel-matrix, radar-rings, editorial-grain) still work."
     },
     {
-      "name": "layers",
+      "name": "field",
       "values": [
-        "GridLayer[]"
+        "Partial<GlyphField>"
       ],
       "default": "none",
-      "description": "Your own layers instead of a preset: shape, noise mode, tone, size, gap, cut, scale, zone."
+      "description": "Your own blobs ({ x, y, rx, ry, weight, ring } as fractions of the band) and settings over the preset. The old layers prop is ignored."
     },
     {
       "name": "seed",
@@ -53,24 +53,69 @@
       ],
       "default": "74",
       "description": "Same seed, same pattern."
+    },
+    {
+      "name": "glyphs",
+      "values": [
+        "string"
+      ],
+      "default": "·-=+",
+      "description": "Glyphs from the quietest to the brightest."
+    },
+    {
+      "name": "density",
+      "values": [
+        "0–1"
+      ],
+      "default": "0.9",
+      "description": "How full the blobs are."
+    },
+    {
+      "name": "cell",
+      "values": [
+        "number"
+      ],
+      "default": "12",
+      "description": "Row height of the glyph cells in pixels; columns are three quarters of it."
+    },
+    {
+      "name": "drift",
+      "values": [
+        "number"
+      ],
+      "default": "1",
+      "description": "Drift speed; 0 holds the field still."
+    },
+    {
+      "name": "pointer",
+      "values": [
+        "boolean"
+      ],
+      "default": "true",
+      "description": "Let the pointer lift the glyphs near it."
     }
   ],
   "states": [
-    "animated",
-    "reduced-motion (static frame)",
-    "offscreen-paused"
+    "drifting",
+    "pointer lift",
+    "reduced-motion (one static frame)",
+    "paused off screen or in a hidden tab"
   ],
   "tokens": [
-    "surface",
-    "edge",
-    "ink",
-    "radius-media",
-    "space-6"
+    "glyph",
+    "mono",
+    "canvas",
+    "rule",
+    "space-8",
+    "space-10",
+    "showcase"
   ],
   "rules": [
-    "The canvas is decorative and must keep aria-hidden=true.",
-    "Respect prefers-reduced-motion by rendering a single static frame.",
-    "Pause animation whenever the banner scrolls out of the viewport."
+    "The canvas is decorative and keeps aria-hidden=true.",
+    "Respect prefers-reduced-motion with one static frame and no pointer response.",
+    "Pause whenever the band is off screen or the tab is hidden; the device pixel ratio is capped at 2.",
+    "The glyph colour is --ds-glyph read from CSS, so a theme switch repaints it.",
+    "Glyphs never become bright enough to compete with the headline: low opacity, the brightest marks rare."
   ],
   "accessibility": [
     "Canvas carries aria-hidden=true so screen readers skip it.",

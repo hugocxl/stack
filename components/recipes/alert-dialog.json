@@ -8,9 +8,9 @@
     "Use Dialog for tasks; never use an alert dialog for information alone."
   ],
   "anatomy": [
-    "Modal card above a dimmed veil",
-    "Optional icon",
-    "Title as a question",
+    "Square panel above the veil",
+    "Optional icon in a square 1px edge tile",
+    "Title in serif, as a question",
     "One muted sentence on the consequence",
     "Cancel and the confirming button, named by what it does"
   ],
@@ -21,7 +21,7 @@
         "boolean"
       ],
       "default": "false",
-      "description": "The confirming button is red."
+      "description": "The confirming button takes the error role on its words."
     },
     {
       "name": "busy",
@@ -48,9 +48,11 @@
   "tokens": [
     "elevated",
     "lift",
+    "edge",
     "error",
     "ink",
     "muted",
+    "serif",
     "radius-media"
   ],
   "rules": [

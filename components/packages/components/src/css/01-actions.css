@@ -1,0 +1,111 @@
+/* ─── Actions ────────────────────────────────────────────────────────── */
+/* Square buttons in five heights. Primary is the white fill (Paper inverts it), secondary and
+   outline a 1px edge, ghost nothing until hover, link an underline 4px below the words. One
+   primary per view; a trailing "→" is text. */
+.dsc-button {
+  --dsc-h: var(--dsc-h-md);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
+  min-height: var(--dsc-h); padding: 0 calc(var(--ds-space-3) + var(--ds-space-1) / 2);
+  border: 1px solid transparent; border-radius: var(--ds-radius-control);
+  color: var(--ds-on-action); background: var(--ds-action);
+  font: 400 var(--ds-size-control)/1 var(--ds-sans); letter-spacing: 0;
+  text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none;
+}
+.dsc-button[data-size=xs] { --dsc-h: var(--dsc-h-xs); gap: var(--ds-space-1); padding-inline: var(--ds-space-2); font-size: var(--ds-size-label) }
+.dsc-button[data-size=sm] { --dsc-h: var(--dsc-h-sm); padding-inline: var(--ds-space-3) }
+.dsc-button[data-size=lg] { --dsc-h: var(--dsc-h-lg); padding-inline: var(--ds-space-4) }
+.dsc-button[data-size=xl] { --dsc-h: var(--dsc-h-xl); padding-inline: var(--ds-space-5); font-size: var(--ds-size-reading) }
+.dsc-button > .dsc-icon { font-size: 1.0625em }
+.dsc-button:is([data-variant=primary], :not([data-variant])):hover { background: color-mix(in srgb, var(--ds-action) 90%, var(--ds-canvas)) }
+.dsc-button:is([data-variant=secondary], [data-variant=outline]) { color: var(--ds-ink); background: transparent; border-color: var(--ds-edge) }
+.dsc-button:is([data-variant=secondary], [data-variant=outline]):hover, .dsc-button[aria-expanded=true]:is([data-variant=secondary], [data-variant=outline]) { background: var(--ds-raised) }
+.dsc-button[data-variant=tinted] { color: var(--ds-ink); background: var(--ds-secondary) }
+.dsc-button[data-variant=tinted]:hover { background: color-mix(in srgb, var(--ds-secondary) 94%, var(--ds-ink)) }
+.dsc-button[data-variant=ghost] { color: var(--ds-ink); background: transparent; padding-inline: var(--ds-space-3) }
+.dsc-button[data-variant=ghost]:hover, .dsc-button[aria-expanded=true][data-variant=ghost] { background: var(--ds-hover) }
+.dsc-button[data-variant=plain] { min-height: auto; padding: 0; border: 0; color: var(--ds-ink); background: none }
+.dsc-button[data-variant=plain]:hover { color: var(--ds-muted) }
+/* Destructive is never a filled button: its words take the error role, on the edge. */
+.dsc-button[data-variant=destructive] { color: var(--ds-error); background: transparent; border-color: var(--ds-edge) }
+.dsc-button[data-variant=destructive]:hover { border-color: var(--ds-error); background: color-mix(in srgb, var(--ds-error) 8%, transparent) }
+.dsc-button[data-variant=link] {
+  min-height: auto; padding: 0; border: 0; color: var(--ds-ink); background: none;
+  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ds-muted); text-underline-offset: 4px;
+}
+.dsc-button[data-variant=link]:hover { text-decoration-color: var(--ds-ink) }
+.dsc-button > .dsc-arrow { margin-inline-start: calc(-1 * var(--ds-space-1)) }
+.dsc-button[data-full-width] { display: flex; width: 100% }
+.dsc-button:is(:disabled, [aria-disabled=true]) { opacity: var(--dsc-disabled); cursor: not-allowed; pointer-events: none }
+.dsc-button[data-loading] { opacity: 1; cursor: progress }
+.dsc-button[data-loading] > .dsc-spinner { border-color: color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor }
+.dsc-button-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) }
+.dsc-button-group[data-align=end] { justify-content: flex-end }
+.dsc-button-group[data-attached] { flex-wrap: nowrap; gap: 0 }
+.dsc-button-group[data-attached] > .dsc-button { position: relative; border-radius: 0 }
+.dsc-button-group[data-attached] > .dsc-button + .dsc-button { margin-left: -1px }
+.dsc-button-group[data-attached] > .dsc-button:is(:hover, :focus-visible) { z-index: 1 }
+@media (max-width: 30rem) {
+  .dsc-dialog-actions.dsc-button-group, .dsc-sheet-actions.dsc-button-group { flex-direction: column-reverse; align-items: stretch }
+}
+
+/* Icon buttons are square: a 1px edge (outline), nothing (ghost), the grey fill (secondary) or the
+   white fill (primary). */
+.dsc-icon-button {
+  --dsc-h: var(--dsc-h-md);
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--dsc-h); height: var(--dsc-h); padding: 0;
+  border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-control);
+  color: var(--ds-ink); background: transparent; font: inherit; font-size: calc(var(--dsc-h) * .44); cursor: pointer;
+}
+.dsc-icon-button[data-size=xs] { --dsc-h: var(--dsc-h-xs) }
+.dsc-icon-button[data-size=sm] { --dsc-h: var(--dsc-h-sm) }
+.dsc-icon-button[data-size=lg] { --dsc-h: var(--dsc-h-lg) }
+.dsc-icon-button[data-variant=ghost] { border-color: transparent; color: var(--ds-muted) }
+.dsc-icon-button[data-variant=secondary] { border-color: transparent; background: var(--ds-secondary) }
+.dsc-icon-button[data-variant=primary] { border-color: transparent; color: var(--ds-on-action); background: var(--ds-action) }
+.dsc-icon-button:hover { background: var(--ds-raised); color: var(--ds-ink) }
+.dsc-icon-button[data-variant=ghost]:hover { background: var(--ds-hover) }
+.dsc-icon-button[data-variant=secondary]:hover { background: var(--ds-raised) }
+.dsc-icon-button[data-variant=primary]:hover { color: var(--ds-on-action); background: color-mix(in srgb, var(--ds-action) 90%, var(--ds-canvas)) }
+.dsc-icon-button:disabled { opacity: var(--dsc-disabled); cursor: not-allowed; pointer-events: none }
+
+/* Links: ink words with a 1px muted underline 4px below; the underline turns ink on hover. */
+.dsc-link { color: var(--ds-ink); text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ds-muted); text-underline-offset: 4px }
+.dsc-link:hover { text-decoration-color: var(--ds-ink) }
+.dsc-link > .dsc-icon { margin-inline-end: var(--ds-space-2) }
+.dsc-link > .dsc-arrow { margin-inline-start: .25em; text-decoration: none }
+.dsc-link[data-variant=standalone] { display: inline-flex; align-items: center; min-height: var(--ds-target); text-decoration: none }
+.dsc-link[data-variant=standalone]:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px }
+.dsc-link-external { display: inline-block; margin-inline-start: .15em; color: var(--ds-muted); font-size: .85em; text-decoration: none }
+
+/* Toggle: a square button that stays pressed. Muted off, ink on a raised cell when on. */
+.dsc-toggle {
+  --dsc-h: var(--dsc-h-md);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
+  min-width: var(--dsc-h); min-height: var(--dsc-h); padding: 0 var(--ds-space-3);
+  border: 1px solid transparent; border-radius: var(--ds-radius-control);
+  color: var(--ds-muted); background: transparent;
+  font: 400 var(--ds-size-control)/1 var(--ds-sans); cursor: pointer; white-space: nowrap;
+}
+.dsc-toggle[data-size=sm] { --dsc-h: var(--dsc-h-sm); padding-inline: var(--ds-space-2) }
+.dsc-toggle[data-size=lg] { --dsc-h: var(--dsc-h-lg) }
+.dsc-toggle[data-icon-only] { padding: 0; font-size: var(--ds-size-reading) }
+.dsc-toggle[data-variant=outline] { border-color: var(--ds-edge) }
+.dsc-toggle:hover { color: var(--ds-ink); background: var(--ds-hover) }
+.dsc-toggle[aria-pressed=true] { color: var(--ds-ink); background: var(--ds-raised) }
+.dsc-toggle:disabled { opacity: var(--dsc-disabled); cursor: not-allowed; pointer-events: none }
+/* The group is one 1px frame with hairlines between the cells. */
+.dsc-toggle-group { display: inline-flex; gap: 0 }
+.dsc-toggle-group[data-variant=outline] { border: 1px solid var(--ds-edge) }
+.dsc-toggle-group > .dsc-toggle { border: 0; border-radius: 0 }
+.dsc-toggle-group[data-variant=outline] > .dsc-toggle + .dsc-toggle { border-left: 1px solid var(--ds-rule) }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dsc-button, .dsc-icon-button, .dsc-toggle, .dsc-field-control, .dsc-segmented button, .dsc-check-box, .dsc-switch-track, .dsc-switch-track::after, .dsc-list-action, .dsc-tabs-list button, .dsc-calendar-day, .dsc-popover-item, .dsc-sidebar-item, .dsc-command-copy, .dsc-code-copy {
+    transition: transform var(--dsc-press), background-color var(--ds-ease), border-color var(--ds-ease), text-decoration-color var(--ds-ease), opacity var(--ds-ease), color var(--ds-ease);
+  }
+  .dsc-button:active, .dsc-icon-button:active, .dsc-toggle:active, .dsc-segmented button:active, .dsc-calendar-day:active { transform: scale(var(--dsc-press-scale)) }
+  .dsc-button:is([data-variant=plain], [data-variant=link]):active { transform: none }
+  .dsc-button > .dsc-arrow, .dsc-link > .dsc-arrow, .dsc-more > .dsc-arrow { transition: transform var(--ds-ease) }
+  .dsc-button:hover > .dsc-arrow, .dsc-link:hover > .dsc-arrow, .dsc-more:hover > .dsc-arrow { transform: translateX(var(--dsc-tick)) }
+}

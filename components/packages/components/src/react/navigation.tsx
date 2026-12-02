@@ -29,7 +29,7 @@ export type SubnavProps = Omit<ComponentPropsWithoutRef<"nav">, "children"> & {
   current?: boolean;
 };
 
-/** A product's own pages on a second bar under the masthead: its name, then its pages. */
+/** A product's own pages on a second bar under the masthead: its serif name, then its pages, muted. */
 export function Subnav({ name, href = "./", links = [], current, className, ...props }: SubnavProps) {
   return (
     <nav aria-label={typeof name === "string" ? name : "Section"} {...props} className={cx("dsc-subnav", className)}>
@@ -51,7 +51,7 @@ export type BreadcrumbItem = { label: ReactNode; href?: string };
 
 export type BreadcrumbProps = Omit<ComponentPropsWithoutRef<"nav">, "children"> & { items: BreadcrumbItem[] };
 
-/** Where this page sits: each parent as a muted link, the page itself in ink. */
+/** Where this page sits: each parent as a muted link between mono slashes, the page itself in ink. */
 export function Breadcrumb({ items, className, ...props }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" {...props} className={cx("dsc-breadcrumb", className)}>
@@ -61,7 +61,11 @@ export function Breadcrumb({ items, className, ...props }: BreadcrumbProps) {
           return (
             <li key={index}>
               {last || !item.href ? <span aria-current={last ? "page" : undefined}>{item.label}</span> : <a href={item.href}>{item.label}</a>}
-              {!last && <ChevronRightIcon className="dsc-icon" aria-hidden="true" />}
+              {!last && (
+                <span className="dsc-breadcrumb-sep" aria-hidden="true">
+                  /
+                </span>
+              )}
             </li>
           );
         })}
@@ -130,8 +134,8 @@ export type TabsProps = {
   onValueChange?: (value: string) => void;
   /** Names the tab list for screen readers. */
   label: string;
-  /** line underlines the current tab on a hairline; pill raises it in a rounded track. */
-  variant?: "line" | "pill";
+  /** line underlines the current tab in ink on a hairline; pill sets the tabs in square bordered cells; box frames the cells and the panel in one hairline box. */
+  variant?: "line" | "pill" | "box";
   /** vertical puts the tabs in a column beside the panel. */
   orientation?: "horizontal" | "vertical";
   className?: string;
@@ -213,7 +217,7 @@ export type MenuProps = {
   className?: string;
 };
 
-/** Opens a short list of actions from a ghost button or an icon, on an elevated card. */
+/** Opens a short list of actions from a ghost button or an icon, on a square elevated panel with mono shortcuts. */
 export function Menu({ label, ariaLabel, icon, items, align = "start", className }: MenuProps) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -381,7 +385,7 @@ export function CommandMenu({ open, onClose, items, placeholder = "Search for an
   return (
     <dialog
       ref={dialog}
-      className="dsc-dialog dsc-command"
+      className="dsc-dialog dsc-command-menu"
       aria-label="Command menu"
       onCancel={(event) => {
         event.preventDefault();
@@ -508,7 +512,7 @@ function SidebarRow({ item, collapsed, depth }: { item: SidebarItem; collapsed?:
   );
 }
 
-/** An app's main navigation in a column: sections of destinations, nested groups, counts. */
+/** An app's main navigation in a column: mono section titles, destinations, nested groups, counts; the current one in ink on a yellow tick. */
 export function Sidebar({ label, sections, header, footer, collapsed, className, ...props }: SidebarProps) {
   return (
     <nav {...props} className={cx("dsc-sidebar", className)} aria-label={label} data-collapsed={collapsed ? "" : undefined}>
@@ -544,7 +548,7 @@ export type PageIndicatorProps = {
   className?: string;
 };
 
-/** Dots for the pages of a carousel or onboarding, the current one long. */
+/** Dots for the pages of a carousel or onboarding, the current one a short ink bar. */
 export function PageIndicator({ count, value, onValueChange, label = "Pages", className }: PageIndicatorProps) {
   if (!onValueChange) {
     return (

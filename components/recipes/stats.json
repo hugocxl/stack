@@ -2,16 +2,15 @@
   "name": "stats",
   "title": "Stats",
   "group": "content",
-  "summary": "Figures people check at a glance: a number at title size over one muted line, between hairlines.",
+  "summary": "Figures people check at a glance: a serif number over one muted line, in cells that share their hairlines.",
   "use": [
     "Use for two to four real numbers: counts, coverage, results.",
     "Use SpecList for facts that are not numbers."
   ],
   "anatomy": [
-    "Grid of columns, at least 12rem each",
-    "Hairline above each column and under the row",
-    "Number at title size, 600, tabular",
-    "One muted line; optional trend with a status dot"
+    "Grid of cells, at least the index column wide, sharing 1px rules",
+    "Number in serif at title size, tabular",
+    "One muted sans line; optional trend with a status dot"
   ],
   "options": [
     {
@@ -30,11 +29,13 @@
     "rule",
     "ink",
     "muted",
+    "serif",
+    "sans",
     "size-title",
     "size-small",
-    "space-2",
-    "space-5",
-    "space-6"
+    "index",
+    "space-3",
+    "space-5"
   ],
   "rules": [
     "Every number comes from the brief or the data; never invent or round up.",

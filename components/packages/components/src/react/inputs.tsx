@@ -28,9 +28,9 @@ type FieldOwnProps = {
   help?: ReactNode;
   /** Replaces the help with an error dot and the message. */
   error?: ReactNode;
-  /** sm 36px, md 44px (the default), lg 52px. */
+  /** sm 32px, md 40px (the default), lg 48px. */
   size?: "sm" | "md" | "lg";
-  /** outline is a rounded frame; underline is a single hairline, for quiet forms. */
+  /** outline is a square frame on the surface with a 1px edge; underline is a single hairline, for quiet forms. */
   variant?: "outline" | "underline";
   className?: string;
 };
@@ -74,7 +74,7 @@ export type TextFieldProps = FieldOwnProps & {
   onValueChange?: (value: string) => void;
 } & Omit<InputHTMLAttributes<HTMLInputElement> & TextareaHTMLAttributes<HTMLTextAreaElement>, "className" | "size">;
 
-/** Lets people type a value, on a hairline, with its label above and help or an error below. */
+/** Lets people type a value in a square field on the surface, with a small muted label above and help or an error below. */
 export const TextField = forwardRef<HTMLInputElement & HTMLTextAreaElement, TextFieldProps>(function TextField(
   { label, help, error, multiline, action, leading, trailing, size, variant, className, id, disabled, onChange, onValueChange, rows, ...props },
   ref,
@@ -232,7 +232,7 @@ export function Checkbox(props: CheckboxProps) {
 }
 
 export type SwitchProps = ChoiceProps & { size?: "sm" | "md" };
-/** Turns a setting on or off immediately. */
+/** Turns a setting on or off immediately: an ink thumb on a grey track that turns ink when on. */
 export function Switch(props: SwitchProps) {
   return <Choice {...props} kind="switch" />;
 }
@@ -299,7 +299,7 @@ export type SegmentedControlProps = {
   className?: string;
 };
 
-/** Switches between two to five views or modes, in a hairline pill. */
+/** Switches between two to five views or modes: square cells in one 1px frame, the chosen one raised. */
 export function SegmentedControl({ label, options, value, onValueChange, className }: SegmentedControlProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const enabled = options.filter((option) => !option.disabled);

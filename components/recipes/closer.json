@@ -2,15 +2,16 @@
   "name": "closer",
   "title": "Closer",
   "group": "blocks",
-  "summary": "A page's last word before the footer: a surface band with the next step on the left and a few link rows on the right.",
+  "summary": "A page's last word before the footer: a huge serif line with a blinking block caret, then a muted serif quote at the start and a credit at the end.",
   "use": [
     "Use once, at the end of a home or library page.",
     "Never on documentation pages."
   ],
   "anatomy": [
-    "Surface band with the bento radius",
-    "Index, headline and one muted sentence",
-    "Compact link list with two to four rows"
+    "A 7.5rem band after a full-bleed hairline",
+    "Huge serif line (up to display size) with a blinking ink block caret",
+    "Optional muted serif lead, actions and compact link rows",
+    "Foot: a muted serif quote at the start, the credit in faint sans at the end with the handle in ink"
   ],
   "options": [
     {
@@ -43,7 +44,7 @@
         "LinkListItem[]"
       ],
       "default": [],
-      "description": "Two to four next steps."
+      "description": "Two to four next steps, as compact rows. Optional."
     },
     {
       "name": "actions",
@@ -52,23 +53,56 @@
       ],
       "default": null,
       "description": "Optional buttons."
+    },
+    {
+      "name": "quote",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "A short muted serif line at the bottom start."
+    },
+    {
+      "name": "credit",
+      "values": [
+        "ReactNode"
+      ],
+      "default": "none",
+      "description": "The credit at the bottom end, such as 'Built by @hugocxl'."
+    },
+    {
+      "name": "caret",
+      "values": [
+        "boolean"
+      ],
+      "default": "true",
+      "description": "The blinking block caret after the line."
     }
   ],
   "states": [
     "default"
   ],
   "tokens": [
-    "surface",
-    "rule",
     "ink",
     "muted",
+    "faint",
+    "rule",
+    "serif",
+    "sans",
+    "size-display",
+    "size-lead",
+    "size-small",
+    "size-label",
+    "leading-display",
+    "tracking-display",
     "space-6",
-    "space-8",
+    "space-7",
     "space-9"
   ],
   "rules": [
-    "It never holds the page's one filled button if the hero already has it.",
-    "It comes last before the footer."
+    "It comes last before the footer.",
+    "The caret blinks in 1s steps and holds still under reduced motion.",
+    "It never holds the page's one filled button if the hero already has it."
   ],
   "accessibility": [
     "A section with a heading, so it shows in the page outline."

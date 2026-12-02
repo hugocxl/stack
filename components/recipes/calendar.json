@@ -8,10 +8,10 @@
     "Use DatePicker inside forms."
   ],
   "anatomy": [
-    "Month and year with previous and next buttons",
-    "Weekday initials",
-    "Six weeks of days; today marked with a dot",
-    "Chosen days in the action color, a range between on a quiet fill"
+    "Month and year in sans with previous and next buttons",
+    "Weekday initials in mono",
+    "Six weeks of days in square cells, in mono; today marked with a short yellow tick",
+    "Chosen days in the action fill, a range between on the secondary fill"
   ],
   "options": [
     {
@@ -72,11 +72,16 @@
     "faint",
     "action",
     "on-action",
+    "secondary",
+    "hover",
+    "accent",
+    "mono",
     "radius-control"
   ],
   "rules": [
-    "Days outside the month stay pickable, in faint ink.",
-    "Disabled days are struck through as well as dimmed."
+    "Days outside the month stay pickable, in faint.",
+    "Disabled days are struck through as well as dimmed.",
+    "Today's tick is the only yellow on the calendar."
   ],
   "accessibility": [
     "role=grid with rows and gridcells; each day button is named by its full date.",

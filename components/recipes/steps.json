@@ -7,8 +7,8 @@
     "Use for a task of three to six steps, such as checkout or onboarding."
   ],
   "anatomy": [
-    "One segment per step on a 2px rule, ink up to the current step",
-    "Number in a circle; a check once done",
+    "One segment per step on a 1px rule, ink up to the current step",
+    "Number in mono in a square box; a check once done",
     "Label and an optional muted line"
   ],
   "options": [
@@ -45,9 +45,12 @@
   ],
   "tokens": [
     "rule",
+    "edge",
     "ink",
     "muted",
     "canvas",
+    "sans",
+    "mono",
     "size-small",
     "size-label",
     "space-3",

@@ -2,16 +2,16 @@
   "name": "readout",
   "title": "Readout",
   "group": "instruments",
-  "summary": "One setting read at a distance: a label over a large value in tabular figures with its unit.",
+  "summary": "One setting read at a distance: a small muted label over the value in mono with its unit.",
   "use": [
     "For the settings that define a state: lens 24 mm, mode AUTO, ISO 250, tempo 128.0.",
     "Group them in a grid of hairline cells; tap one to change it."
   ],
   "anatomy": [
-    "Label (muted)",
-    "Value (large, tabular)",
-    "Optional unit (small, raised)",
-    "Optional live dot (accent)"
+    "Label (sans 0.75rem, muted)",
+    "Value in mono",
+    "Optional unit (mono, muted)",
+    "Optional live dot (the yellow signal)"
   ],
   "options": [
     {
@@ -54,7 +54,7 @@
         false
       ],
       "default": false,
-      "description": "An accent dot after the label, for the value being set now."
+      "description": "The yellow live dot after the label, for the value being set now."
     }
   ],
   "states": [
@@ -67,15 +67,19 @@
     "faint",
     "muted",
     "accent",
+    "raised",
+    "rule",
     "sans",
-    "size-title",
+    "mono",
+    "size-heading",
     "size-label",
-    "space-1",
+    "radius-pill",
     "space-2"
   ],
   "rules": [
-    "The value is at title size, never larger.",
-    "At most one live readout at a time."
+    "The value is mono at 1.5rem, never larger.",
+    "At most one live readout at a time.",
+    "In a grid, readouts sit in cells with shared hairlines; the selected cell is raised with a yellow tick under it."
   ],
   "accessibility": [
     "The label and value are read together, as “Lens, 24 mm”."

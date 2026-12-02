@@ -2,15 +2,15 @@
   "name": "theme",
   "title": "Theme",
   "group": "foundations",
-  "summary": "Loads the tokens and Allo, the one face, follows the system appearance and lets people switch between light and dark.",
+  "summary": "Loads the tokens and the three faces and switches between Night, the default, and Paper, its exact inverse.",
   "use": ["Set it up once at the root of every app or site, before any other component."],
-  "anatomy": ["Tokens for the light and dark appearance", "Allo, a variable face (weight and optical size) for every word", "The theme toggle (an icon button with the contrast icon)"],
+  "anatomy": ["Tokens for Night (the default, on :root) and Paper ([data-theme=light])", "Hedvig Letters Serif, Hedvig Letters Sans and JetBrains Mono", "The theme toggle (an icon button with the contrast icon)"],
   "options": [
-    { "name": "appearance", "values": ["system", "light", "dark"], "default": "system", "description": "Follow the system until the person picks one. The choice is remembered." }
+    { "name": "appearance", "values": ["system", "light", "dark"], "default": "system", "description": "Night by default; a stored choice of Paper wins. The system appearance never switches it. system forgets the choice and returns to Night." }
   ],
   "states": [],
-  "tokens": ["canvas", "ink", "sans"],
-  "rules": ["Every color comes from a token, so both appearances work without extra code.", "The toggle always uses the contrast icon and is labelled “Switch theme”."],
+  "tokens": ["canvas", "ink", "serif", "sans", "mono"],
+  "rules": ["Night is the default; only an explicit or stored choice turns a page to Paper.", "Every color comes from a token, so both appearances work without extra code.", "The toggle always uses the contrast icon and is labelled “Switch theme”."],
   "accessibility": ["The toggle has an accessible label and a 44pt target."],
   "platforms": { "react": "ThemeToggle", "swift": "DSTheme" }
 }

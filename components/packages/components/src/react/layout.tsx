@@ -1,15 +1,13 @@
-import { useEffect, useRef, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { ChevronDownIcon } from "@hugocxl/icons/react/chevron-down";
 import { VolumeIcon } from "@hugocxl/icons/react/volume";
 import { VolumeOffIcon } from "@hugocxl/icons/react/volume-off";
 import { ThemeToggle } from "./theme.js";
-import { cx, renderIcon } from "./utils.js";
+import { arrow, cx, renderIcon } from "./utils.js";
 
 export type PageProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
-  /** field adds the textured panel, for a personal home page only. */
-  layout?: "plain" | "field";
-  /** The image behind the field panel, such as @hugocxl/design-system/system/images/gray-folds.png. */
-  fieldImage?: string;
+  /** The page layout. Night has one: plain. */
+  layout?: "plain";
   masthead?: ReactNode;
   footer?: ReactNode;
   /** Wrap the content in the reading column with the opening space. Defaults to true. */
@@ -17,11 +15,10 @@ export type PageProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   children?: ReactNode;
 };
 
-/** The canvas, gutter and reading column every page sits in. */
-export function Page({ layout = "plain", fieldImage, masthead, footer, column = true, className, style, children, ...props }: PageProps) {
-  const pageStyle = fieldImage ? ({ "--dsc-field-image": `url("${fieldImage}")`, ...style } as CSSProperties) : style;
+/** The Night canvas, gutter and reading column every page sits in. */
+export function Page({ layout = "plain", masthead, footer, column = true, className, children, ...props }: PageProps) {
   return (
-    <div {...props} className={cx("dsc-page", className)} data-layout={layout} style={pageStyle}>
+    <div {...props} className={cx("dsc-page", className)} data-layout={layout}>
       {masthead}
       <main>{column ? <article className="dsc-column dsc-opening">{children}</article> : children}</main>
       {footer}
@@ -29,7 +26,7 @@ export function Page({ layout = "plain", fieldImage, masthead, footer, column = 
   );
 }
 
-/** A link in the masthead's nav: an icon from @hugocxl/icons/react before its words. */
+/** A link in the masthead's nav: its words on wide screens, its icon (from @hugocxl/icons/react) alone on narrow ones. */
 export type NavLink = { label: ReactNode; href: string; current?: boolean; icon?: ReactNode };
 
 /** A link in the masthead's menu: an icon tile, a name and one line. */
@@ -45,11 +42,11 @@ export type MastheadProps = Omit<ComponentPropsWithoutRef<"header">, "children">
   wordmark: ReactNode;
   /** Where the wordmark goes: home. */
   href?: string;
-  /** Up to three items, each with an icon before its words. */
+  /** Up to three items: muted sans words, each with an icon for narrow screens. */
   links?: NavLink[];
   /** More items, in a menu after the links. */
   menu?: NavMenu;
-  /** One page link at the end of the bar, in ink, such as Download or GitHub. */
+  /** The bar's one action, as a small white square button "Label →", such as Docs or GitHub. */
   pageLink?: NavLink;
   /** The sound switch. Leave it out on sites that play no sounds. */
   sound?: SoundSwitch;
@@ -65,9 +62,10 @@ export type MastheadProps = Omit<ComponentPropsWithoutRef<"header">, "children">
 };
 
 /**
- * The fixed nav bar: the wordmark, up to three items with an icon before their words, an
- * optional menu for more, one page link and the sound and theme switches. It sits on the
- * material and shows a hairline once the page has scrolled under it.
+ * The fixed nav bar: the serif wordmark on the left; muted sans links, an optional menu, the page
+ * link as a small white square button "Label →" and the sound and theme switches on the right.
+ * Transparent at the top, it takes the blurred material and a bottom hairline once the page has
+ * scrolled under it.
  */
 export function Masthead({ wordmark, href = "/", links = [], menu, pageLink, sound, themeToggle = true, nav, className, children, ...props }: MastheadProps) {
   const ref = useRef<HTMLElement>(null);
@@ -146,6 +144,7 @@ export function Masthead({ wordmark, href = "/", links = [], menu, pageLink, sou
         <a className="dsc-masthead-link" href={pageLink.href} aria-current={pageLink.current ? "page" : undefined}>
           {renderIcon(pageLink.icon)}
           {pageLink.label}
+          {arrow()}
         </a>
       )}
       {children}
@@ -176,7 +175,7 @@ export type FooterProps = Omit<ComponentPropsWithoutRef<"footer">, "children"> &
   secondary?: FooterItem[];
 };
 
-/** A hairline, then small muted words at both ends. Never a list of projects or pages. */
+/** One hairline, then small muted sans words at both ends. Never a list of projects or pages. */
 export function Footer({ links, secondary = [], className, ...props }: FooterProps) {
   const group = (items: FooterItem[]) => (
     <ul>

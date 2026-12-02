@@ -2,13 +2,13 @@
   "name": "progress",
   "title": "Progress",
   "group": "feedback",
-  "summary": "Shows how far a task has come, or that it is working, on a hairline track.",
+  "summary": "Shows how far a task has come, or that it is working, on a square hairline track.",
   "use": [
     "For uploads, imports and anything over a second."
   ],
   "anatomy": [
-    "Optional label and value",
-    "Track (rule)",
+    "Optional label (sans, muted) and value (mono, ink)",
+    "Square track in the rule",
     "Fill (ink)"
   ],
   "options": [
@@ -36,7 +36,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "A 3, 6 or 10 px rounded track."
+      "description": "A 1, 2 or 4 px square track."
     }
   ],
   "states": [
@@ -46,12 +46,14 @@
   "tokens": [
     "rule",
     "ink",
-    "radius-pill",
-    "size-label"
+    "muted",
+    "mono",
+    "size-label",
+    "ease-out"
   ],
   "rules": [
-    "The fill is ink, never the accent.",
-    "The track is an inset groove."
+    "The fill is ink, never the yellow signal.",
+    "Square ends: the track is a hairline, not a groove."
   ],
   "accessibility": [
     "Exposed as a progress bar with its value."

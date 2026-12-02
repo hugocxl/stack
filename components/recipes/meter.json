@@ -8,9 +8,9 @@
     "Not for task progress; that is a progress bar."
   ],
   "anatomy": [
-    "Label (muted)",
-    "Reading (tabular figures)",
-    "Segments: lit to the value, unlit on the rule"
+    "Label (sans, muted)",
+    "Reading (mono, ink)",
+    "Segments: thin square ticks, lit to the value, unlit in the edge"
   ],
   "options": [
     {
@@ -41,14 +41,15 @@
     {
       "name": "tone",
       "values": [
+        "ink",
         "accent",
         "success",
         "warning",
         "error",
         "info"
       ],
-      "default": "accent",
-      "description": "The color of the lit segments. A status tone when the level has a meaning."
+      "default": "ink",
+      "description": "The color of the lit segments: ink by default; accent (the yellow signal) for a live level; a status tone when the level has a meaning."
     },
     {
       "name": "orientation",
@@ -65,19 +66,20 @@
     "live"
   ],
   "tokens": [
-    "accent",
-    "rule",
-    "muted",
     "ink",
+    "edge",
+    "muted",
+    "accent",
     "sans",
+    "mono",
     "size-label",
-    "space-2",
+    "radius-pill",
     "space-3"
   ],
   "rules": [
-    "Only lit segments take a color; everything else is ink, muted or rule.",
+    "Only lit segments take a color; everything else is ink, muted or edge.",
     "The reading always shows the number, so color never carries the level alone.",
-    "Segments sit in an inset strip; lit segments may glow faintly in their tone."
+    "Flat: no glow, no inset strip."
   ],
   "accessibility": [
     "Exposed as a meter with its value, minimum and maximum."

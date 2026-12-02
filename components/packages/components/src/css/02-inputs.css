@@ -1,0 +1,132 @@
+/* ─── Inputs ─────────────────────────────────────────────────────────── */
+/* Fields are square: the surface with a 1px edge, ink words, a faint placeholder and a small
+   muted label above. Focus turns the edge ink and draws the 2px ring. The underline variant keeps
+   a single hairline for long editorial forms. */
+.dsc-field { --dsc-fh: var(--dsc-field-md); position: relative; display: block; width: 100%; border: 0; min-width: 0 }
+.dsc-field[data-size=sm] { --dsc-fh: var(--dsc-field-sm) }
+.dsc-field[data-size=lg] { --dsc-fh: var(--dsc-field-lg) }
+.dsc-field-label { display: block; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-field-control {
+  display: flex; align-items: center; gap: var(--ds-space-2);
+  min-height: var(--dsc-fh); margin-top: var(--ds-space-2); padding: 0 var(--ds-space-3);
+  border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-field);
+  color: var(--ds-ink); background: var(--ds-surface);
+  font: 400 var(--ds-size-control)/var(--ds-leading-ui) var(--ds-sans);
+}
+.dsc-field[data-size=lg] .dsc-field-control { font-size: var(--ds-size-reading) }
+.dsc-field-control:hover { border-color: var(--ds-faint) }
+.dsc-field-control:focus-within { border-color: var(--ds-ink) }
+.dsc-field-control:has(:focus-visible) { outline: var(--dsc-ring-width) solid var(--dsc-ring); outline-offset: var(--dsc-ring-offset) }
+.dsc-field[data-variant=underline] .dsc-field-control { margin-top: var(--ds-space-2); padding: 0; border-width: 0 0 1px; background: transparent }
+.dsc-field[data-variant=underline] .dsc-field-control:has(:focus-visible) { outline: 0; box-shadow: 0 1px 0 var(--ds-ink) }
+.dsc-field-control :where(input, textarea, select) {
+  flex: 1; min-width: 0; min-height: calc(var(--dsc-fh) - 2px); margin: 0; padding: 0;
+  border: 0; border-radius: 0; outline: none;
+  color: inherit; background: transparent; font: inherit; letter-spacing: inherit; appearance: none;
+}
+.dsc-field-control[data-multiline] { align-items: flex-start }
+.dsc-field-control textarea { padding-block: var(--ds-space-2); resize: vertical; field-sizing: content; min-height: calc(var(--dsc-fh) * 2) }
+.dsc-field-control :where(input, textarea)::placeholder { color: var(--ds-muted) }
+.dsc-field-control select { padding-right: var(--ds-space-6); cursor: pointer }
+.dsc-field-control select option { color: var(--ds-ink); background: var(--ds-elevated) }
+.dsc-field-control select + .dsc-icon { margin-left: calc(-1 * var(--ds-space-6)); pointer-events: none; color: var(--ds-muted); font-size: var(--ds-size-reading) }
+.dsc-field-control > .dsc-icon-button { --dsc-h: calc(var(--dsc-fh) - var(--ds-space-2)); margin-right: calc(-1 * var(--ds-space-2)); border: 0 }
+.dsc-field-affix { display: inline-flex; align-items: center; flex: none; color: var(--ds-muted); font: 400 var(--ds-size-small)/1 var(--ds-mono); white-space: nowrap }
+.dsc-field-affix > .dsc-icon { font-size: var(--ds-size-reading) }
+.dsc-field[data-invalid] .dsc-field-control { border-color: var(--ds-error) }
+.dsc-field[data-invalid] .dsc-field-control:has(:focus-visible) { outline-color: var(--ds-error) }
+.dsc-field[data-disabled] { opacity: var(--dsc-disabled) }
+.dsc-field[data-disabled] .dsc-field-control { border-style: dashed }
+.dsc-field-help { display: flex; align-items: baseline; gap: var(--ds-space-2); margin-top: var(--ds-space-2); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-field-help[data-status]::before { content: ""; flex: none; width: var(--dsc-dot); height: var(--dsc-dot); border-radius: var(--ds-radius-pill); background: var(--ds-error); transform: translateY(-.1em) }
+.dsc-field-help[data-status] { color: var(--ds-ink) }
+.dsc-stack { display: flex; flex-direction: column; gap: var(--ds-space-6) }
+
+/* A field-shaped button that opens a picker. */
+.dsc-field-trigger { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: var(--ds-space-2); min-width: 0; min-height: calc(var(--dsc-fh) - 2px); padding: 0; border: 0; color: inherit; background: none; font: inherit; text-align: left; cursor: pointer; outline: none }
+.dsc-field-trigger [data-placeholder] { color: var(--ds-muted) }
+.dsc-field-trigger > .dsc-icon { color: var(--ds-muted); font-size: var(--ds-size-reading) }
+.dsc-field-control:has(.dsc-field-trigger:focus-visible) { outline: var(--dsc-ring-width) solid var(--dsc-ring); outline-offset: var(--dsc-ring-offset) }
+
+/* Number field: minus, the value in mono, plus. */
+.dsc-field[data-kind=number] .dsc-field-control { padding: 0 }
+.dsc-field[data-kind=number] input { font-family: var(--ds-mono); text-align: center; font-variant-numeric: tabular-nums slashed-zero }
+.dsc-number-step { display: inline-grid; place-items: center; flex: none; width: calc(var(--dsc-fh) - 2px); height: calc(var(--dsc-fh) - 2px); padding: 0; border: 0; border-radius: 0; color: var(--ds-muted); background: none; font-size: var(--ds-size-reading); cursor: pointer }
+.dsc-field[data-kind=number] .dsc-number-step:first-child { border-right: 1px solid var(--ds-rule) }
+.dsc-field[data-kind=number] .dsc-number-step:last-child { border-left: 1px solid var(--ds-rule) }
+.dsc-number-step:hover { color: var(--ds-ink); background: var(--ds-hover) }
+.dsc-number-step:disabled { opacity: var(--dsc-disabled); cursor: not-allowed }
+
+/* File drop: a dashed edge on the surface; dragging over turns it ink. */
+.dsc-file-drop-area { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-space-2); margin-top: var(--ds-space-2); padding: var(--ds-space-6) var(--ds-space-5); border: 1px dashed var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface); color: var(--ds-muted); font-size: var(--ds-size-small); text-align: center; cursor: pointer }
+.dsc-file-drop-area > .dsc-icon { font-size: var(--ds-size-quote); color: var(--ds-ink) }
+.dsc-file-drop-area strong { color: var(--ds-ink); font-weight: 400 }
+.dsc-file-drop-area:hover { border-color: var(--ds-faint); background: var(--ds-raised) }
+.dsc-file-drop-area[data-over] { border-style: solid; border-color: var(--ds-ink); background: var(--ds-raised) }
+.dsc-file-drop-area:has(:focus-visible) { outline: var(--dsc-ring-width) solid var(--dsc-ring); outline-offset: var(--dsc-ring-offset) }
+.dsc-file-drop[data-invalid] .dsc-file-drop-area { border-color: var(--ds-error) }
+.dsc-file-list { margin: var(--ds-space-3) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ds-rule) }
+.dsc-file-list li { display: flex; align-items: center; gap: var(--ds-space-3); min-height: var(--ds-target); border-bottom: 1px solid var(--ds-rule); font-size: var(--ds-size-small) }
+.dsc-file-list .dsc-icon { color: var(--ds-muted) }
+.dsc-file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.dsc-file-size { color: var(--ds-muted); font: 400 var(--ds-size-label)/1 var(--ds-mono); font-variant-numeric: tabular-nums }
+
+/* Checkbox, radio and switch rows */
+.dsc-choice { position: relative; display: flex; align-items: flex-start; gap: var(--ds-space-3); min-height: var(--ds-target); padding-block: calc((var(--ds-target) - 1.43em) / 2); font-size: var(--ds-size-control); line-height: var(--ds-leading-ui); cursor: pointer }
+.dsc-choice[data-disabled] { opacity: var(--dsc-disabled); cursor: not-allowed }
+.dsc-choice > input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none }
+.dsc-choice-text { display: flex; flex-direction: column; flex: 1; min-width: 0 }
+.dsc-choice-description { margin-top: var(--ds-space-1); font-size: var(--ds-size-label); line-height: 1.33; color: var(--ds-muted) }
+.dsc-choice[data-kind=switch] { gap: var(--ds-space-5) }
+
+/* The check box is a square with a 1px faint edge; on, it fills ink with a canvas tick. */
+.dsc-check-box {
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--dsc-box); height: var(--dsc-box); margin-top: calc((1.43em - var(--dsc-box)) / 2);
+  border: 1px solid var(--ds-faint); border-radius: var(--dsc-radius-box);
+  color: var(--ds-canvas); background: var(--ds-surface); font-size: calc(var(--dsc-box) * .75);
+}
+.dsc-check-box > .dsc-icon { opacity: 0 }
+.dsc-choice:hover .dsc-check-box, .dsc-selection-row:hover .dsc-check-box { border-color: var(--ds-muted) }
+:is(.dsc-choice, .dsc-selection-row) > input:is(:checked, :indeterminate) + .dsc-check-box { border-color: var(--ds-ink); background: var(--ds-ink) }
+:is(.dsc-choice, .dsc-selection-row) > input:is(:checked, :indeterminate) + .dsc-check-box > .dsc-icon { opacity: 1 }
+.dsc-choice > input[type=radio] + .dsc-check-box { border-radius: var(--ds-radius-pill) }
+.dsc-choice > input[type=radio]:checked + .dsc-check-box { border-color: var(--ds-ink); background: radial-gradient(circle, var(--ds-ink) 0 34%, var(--ds-surface) 40%) }
+:is(.dsc-choice, .dsc-selection-row) > input:focus-visible + :is(.dsc-check-box, .dsc-switch-track) { outline: var(--dsc-ring-width) solid var(--dsc-ring); outline-offset: var(--dsc-ring-offset) }
+
+/* The switch: a round grey track with an ink thumb; on, the track turns ink and the thumb the
+   canvas. It slides on the standard curve, with no bounce. */
+.dsc-switch-track {
+  --dsc-sw: var(--dsc-track-w); --dsc-sh: var(--dsc-track-h);
+  position: relative; flex: none; order: 2;
+  width: var(--dsc-sw); height: var(--dsc-sh); margin-top: calc((1.43em - var(--dsc-sh)) / 2);
+  border-radius: var(--ds-radius-pill); background: var(--dsc-track); box-shadow: inset 0 0 0 1px var(--ds-edge);
+}
+.dsc-choice[data-size=sm] .dsc-switch-track { --dsc-sw: var(--dsc-h-sm); --dsc-sh: var(--ds-space-4) }
+.dsc-switch-track::after {
+  content: ""; position: absolute; top: var(--dsc-tick); left: var(--dsc-tick);
+  width: calc(var(--dsc-sh) - 2 * var(--dsc-tick)); height: calc(var(--dsc-sh) - 2 * var(--dsc-tick));
+  border-radius: var(--ds-radius-pill); background: var(--dsc-thumb); box-shadow: var(--dsc-thumb-shadow);
+}
+.dsc-choice:hover .dsc-switch-track { box-shadow: inset 0 0 0 1px var(--ds-faint) }
+.dsc-choice > input:checked + .dsc-switch-track { background: var(--dsc-track-on); box-shadow: none }
+.dsc-choice > input:checked + .dsc-switch-track::after { background: var(--dsc-thumb-on); transform: translateX(calc(var(--dsc-sw) - var(--dsc-sh))) }
+
+.dsc-radio-group { border: 0; margin: 0; padding: 0; min-width: 0 }
+.dsc-radio-group > legend { padding: 0; margin-bottom: var(--ds-space-2); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+
+/* Segmented control: one 1px edge frame, hairlines between the cells; the chosen cell is raised
+   and in ink. */
+.dsc-segmented { display: inline-flex; max-width: 100%; padding: 0; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-control); background: transparent }
+.dsc-segmented button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
+  min-width: var(--ds-target); min-height: calc(var(--dsc-h-md) - 2px); padding: 0 var(--ds-space-4);
+  border: 0; border-radius: 0;
+  color: var(--ds-muted); background: transparent;
+  font: 400 var(--ds-size-control)/1 var(--ds-sans); letter-spacing: 0; white-space: nowrap; cursor: pointer;
+}
+.dsc-segmented button + button { border-left: 1px solid var(--ds-rule) }
+.dsc-segmented button:hover { color: var(--ds-ink); background: var(--ds-hover) }
+.dsc-segmented button[aria-checked=true] { color: var(--ds-ink); background: var(--ds-raised) }
+.dsc-segmented button:disabled { opacity: var(--dsc-disabled); cursor: not-allowed }
+.dsc-segmented button > .dsc-icon { font-size: var(--ds-size-reading) }

@@ -2,15 +2,16 @@
   "name": "section-head",
   "title": "Section head",
   "group": "blocks",
-  "summary": "Opens a section on two columns: a numbered index, then a large headline whose second sentence is muted, and one muted line.",
+  "summary": "Opens a section on two columns: a mono index in the index column, then a serif title and a muted serif lead whose key phrase is in ink.",
   "use": [
     "Use to open each section of a home or library page, numbered (01), (02)…",
     "Use Section for documentation, where headings are smaller."
   ],
   "anatomy": [
-    "Index: (01) and a word, uppercase small label",
-    "Headline: up to 2.85rem, 600, tight tracking; a second sentence wrapped in Muted",
-    "Optional muted description"
+    "Index: '01 · Name' in 0.75rem mono, muted, normal case, in the 13rem --ds-index column",
+    "Title: serif at --ds-size-title, --ds-leading-title, --ds-tracking-title",
+    "Lead: serif at --ds-size-lead, muted, at most 30em; the phrase that matters in ink (<strong>)",
+    "One column under 820px"
   ],
   "options": [
     {
@@ -19,7 +20,7 @@
         "ReactNode"
       ],
       "default": null,
-      "description": "The section number and name, such as (01) Approach."
+      "description": "'01 · Approach', in mono in the index column."
     },
     {
       "name": "title",
@@ -27,7 +28,7 @@
         "ReactNode"
       ],
       "default": null,
-      "description": "One or two short sentences."
+      "description": "The serif headline."
     },
     {
       "name": "description",
@@ -35,7 +36,7 @@
         "ReactNode"
       ],
       "default": null,
-      "description": "One muted sentence."
+      "description": "The muted serif lead; wrap the phrase that matters in <strong> to set it in ink."
     },
     {
       "name": "as",
@@ -53,14 +54,22 @@
   "tokens": [
     "ink",
     "muted",
-    "space-2",
-    "space-3",
-    "space-6"
+    "serif",
+    "mono",
+    "index",
+    "size-title",
+    "size-lead",
+    "size-label",
+    "leading-title",
+    "leading-lead",
+    "tracking-title",
+    "space-7",
+    "space-8"
   ],
   "rules": [
-    "Number sections in order on a page, starting at (01).",
-    "Nothing on the page is larger than these headlines except the hero.",
-    "The second sentence is muted, never in the accent."
+    "Number sections in order on a page: '01 · Listen', '02 · Think'.",
+    "Nothing on the page is larger than these titles except the hero and the closer.",
+    "One weight: emphasis is the phrase in ink, never bold or the accent."
   ],
   "accessibility": [
     "The headline is a real heading, h2 by default, so the outline stays correct."

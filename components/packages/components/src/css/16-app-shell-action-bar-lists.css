@@ -1,0 +1,62 @@
+/* ─── App shell and split view ───────────────────────────────────────── */
+/* Square frames divided by hairlines; the sidebar a hair below the canvas. */
+.dsc-app-shell { position: relative; display: grid; grid-template-columns: calc(var(--ds-index) + var(--ds-space-6)) minmax(0, 1fr); min-height: calc(3 * var(--ds-space-10)); overflow: hidden; border: 1px solid var(--ds-rule); border-radius: 0; background: var(--ds-canvas) }
+.dsc-app-shell[data-collapsed] { grid-template-columns: calc(var(--ds-target) + 2 * var(--ds-space-3)) minmax(0, 1fr) }
+.dsc-app-shell[data-collapsed] .dsc-sidebar { padding-inline: var(--ds-space-2) }
+.dsc-app-shell[data-collapsed] .dsc-sidebar :is(.dsc-sidebar-label, .dsc-sidebar-badge, .dsc-sidebar-chevron, .dsc-sidebar-title, .dsc-sidebar-list[data-depth="1"]) { display: none }
+.dsc-app-shell[data-collapsed] .dsc-sidebar-item { justify-content: center; padding: 0 }
+.dsc-app-shell[data-collapsed] :is(.dsc-sidebar-header, .dsc-sidebar-footer) { overflow: hidden; padding-inline: 0; text-align: center }
+.dsc-app-shell-sidebar { min-width: 0; border-right: 1px solid var(--ds-rule); background: var(--ds-surface) }
+.dsc-app-shell-main { display: flex; flex-direction: column; min-width: 0 }
+.dsc-app-shell-header { display: flex; align-items: center; gap: var(--ds-space-3); min-height: var(--ds-space-7); padding: 0 var(--ds-space-4) 0 var(--ds-space-2); border-bottom: 1px solid var(--ds-rule); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-app-shell-content { flex: 1; min-width: 0; padding: var(--ds-space-5); overflow: auto }
+.dsc-app-shell-scrim { display: none }
+@media (max-width: 760px) {
+  .dsc-app-shell, .dsc-app-shell[data-collapsed] { grid-template-columns: minmax(0, 1fr) }
+  .dsc-app-shell-sidebar { position: absolute; inset: 0 auto 0 0; z-index: 2; width: min(calc(var(--ds-index) + var(--ds-space-7)), 85%); translate: -100% 0; transition: translate 240ms var(--ds-ease-out) }
+  .dsc-app-shell[data-drawer] .dsc-app-shell-sidebar { translate: 0 0; box-shadow: var(--ds-lift) }
+  .dsc-app-shell[data-drawer] .dsc-app-shell-scrim { display: block; position: absolute; inset: 0; z-index: 1; border: 0; background: color-mix(in srgb, var(--ds-canvas) 60%, transparent) }
+}
+
+.dsc-split { display: grid; grid-template-columns: minmax(0, var(--dsc-split)) auto minmax(0, 1fr); min-height: calc(2 * var(--ds-space-9) + var(--ds-space-4)); overflow: hidden; border: 1px solid var(--ds-rule); border-radius: 0 }
+.dsc-split[data-orientation=vertical] { grid-template-columns: none; grid-template-rows: minmax(0, var(--dsc-split)) auto minmax(0, 1fr) }
+.dsc-split-pane { min-width: 0; min-height: 0; overflow: auto; padding: var(--ds-space-5) }
+.dsc-split-divider { position: relative; width: 1px; background: var(--ds-rule); cursor: col-resize; touch-action: none; transition: background-color var(--ds-ease) }
+.dsc-split[data-orientation=vertical] .dsc-split-divider { width: auto; height: 1px; cursor: row-resize }
+.dsc-split-divider::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--ds-space-1)) }
+.dsc-split[data-orientation=vertical] .dsc-split-divider::after { inset: calc(-1 * var(--ds-space-1)) 0 }
+.dsc-split-divider:hover, .dsc-split[data-dragging] .dsc-split-divider, .dsc-split-divider:focus-visible { background: var(--ds-ink); outline: 0; box-shadow: 0 0 0 1px var(--ds-ink) }
+.dsc-split[data-dragging] { user-select: none }
+
+/* ─── Action bar ─────────────────────────────────────────────────────── */
+/* A square elevated bar at the bottom of the view: a mono count, a rule, the actions. */
+.dsc-action-bar { position: sticky; bottom: var(--ds-space-5); z-index: 30; display: flex; align-items: center; gap: var(--ds-space-3); width: max-content; max-width: calc(100% - 2 * var(--ds-space-4)); margin-inline: auto; padding: var(--ds-space-1) var(--ds-space-1) var(--ds-space-1) var(--ds-space-4); border: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-ink); background: var(--ds-elevated); box-shadow: var(--ds-lift); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-action-bar-count { color: var(--ds-muted); font: 400 var(--ds-size-label)/1 var(--ds-mono); white-space: nowrap; font-variant-numeric: tabular-nums }
+.dsc-action-bar-actions { display: flex; gap: var(--ds-space-1); padding-left: var(--ds-space-3); border-left: 1px solid var(--ds-rule) }
+.dsc-action-bar :is(.dsc-button, .dsc-icon-button) { --dsc-h: var(--dsc-h-sm) }
+.dsc-action-bar .dsc-button[data-variant=destructive] { color: var(--ds-error) }
+@media (prefers-reduced-motion: no-preference) {
+  .dsc-action-bar { animation: dsc-action-bar-rise 200ms var(--ds-ease-out) }
+  @keyframes dsc-action-bar-rise { from { opacity: 0; translate: 0 var(--ds-space-2) } }
+}
+
+/* ─── Reorder and selection lists ────────────────────────────────────── */
+/* Rows between hairlines; a faint grip; mono positions and meta. */
+.dsc-reorder, .dsc-selection { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ds-rule) }
+.dsc-reorder-item, .dsc-selection-row { display: flex; align-items: center; gap: var(--ds-space-3); min-height: var(--ds-space-8); padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) 0; border-bottom: 1px solid var(--ds-rule); background: var(--ds-canvas); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-reorder-item[data-grabbed] { position: relative; z-index: 1; border: 1px solid var(--ds-edge); background: var(--ds-elevated); box-shadow: var(--ds-lift) }
+.dsc-reorder-handle { display: inline-grid; place-items: center; width: var(--dsc-h-sm); height: var(--dsc-h-sm); padding: 0; border: 0; border-radius: 0; color: var(--ds-muted); background: none; font-size: var(--ds-size-reading); cursor: grab; touch-action: none }
+.dsc-reorder-handle:hover, .dsc-reorder-handle[aria-pressed=true] { color: var(--ds-ink); background: var(--ds-hover) }
+.dsc-reorder-handle:active { cursor: grabbing }
+:is(.dsc-reorder-text, .dsc-selection-text) { display: flex; flex: 1; flex-direction: column; min-width: 0; color: var(--ds-ink) }
+:is(.dsc-reorder-text, .dsc-selection-text) small { color: var(--ds-muted); font-size: var(--ds-size-small) }
+.dsc-reorder-position, .dsc-selection-meta { color: var(--ds-muted); font: 400 var(--ds-size-label)/1 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-selection-row { position: relative; padding-left: var(--ds-space-2); cursor: pointer; transition: background-color var(--ds-ease) }
+.dsc-selection-row > input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none }
+.dsc-selection-row:hover { background: var(--ds-hover) }
+.dsc-selection-row[data-selected] { background: var(--ds-raised) }
+.dsc-selection-row:has(> input:focus-visible) { outline: var(--dsc-ring-width) solid var(--ds-ring); outline-offset: calc(-1 * var(--dsc-ring-width)) }
+.dsc-selection-row[data-head] { min-height: var(--ds-space-7); color: var(--ds-muted) }
+.dsc-selection-row[data-head] .dsc-selection-text { color: var(--ds-muted) }
+.dsc-selection-row[data-disabled] { opacity: var(--dsc-disabled); cursor: not-allowed }
+.dsc-selection-row .dsc-check-box { margin-top: 0 }

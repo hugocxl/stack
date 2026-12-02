@@ -2,14 +2,18 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import { cx } from "./utils.js";
 
 /**
- * The system's type styles, all in Allo. `code` sets code in Allo with tabular, slashed figures:
- * the design system has no monospace face. `mono` is the name `code` had before design system
- * 0.3 and renders the same; prefer `code`.
+ * The system's type styles, in one weight. Serif speaks: display, title, lead (muted, with ink
+ * emphasis) and heading. Sans explains: reading (1rem/1.6) and small (0.875rem/1.43). Mono labels:
+ * eyebrow (0.75rem muted, "01 · Listen") and code. label is the 0.75rem muted sans label. `mono`
+ * is an older name for `code` and renders the same.
  */
-export type TextVariant = "reading" | "heading" | "title" | "small" | "label" | "code" | "mono";
+export type TextVariant = "display" | "title" | "lead" | "heading" | "reading" | "small" | "label" | "eyebrow" | "code" | "mono";
 export type TextTone = "ink" | "muted" | "accent";
 
 const defaultElement: Record<TextVariant, ElementType> = {
+  display: "h1",
+  lead: "p",
+  eyebrow: "p",
   reading: "p",
   heading: "h3",
   title: "h1",
@@ -38,7 +42,7 @@ export function Muted({ className, ...props }: ComponentPropsWithoutRef<"span">)
   return <span {...props} className={cx("dsc-muted", className)} />;
 }
 
-/** The accent phrase, at title size only. */
+/** The signal phrase: the yellow at small sizes; inside a title or headline it turns muted. */
 export function Accent({ className, ...props }: ComponentPropsWithoutRef<"span">) {
   return <span {...props} className={cx("dsc-accent", className)} />;
 }

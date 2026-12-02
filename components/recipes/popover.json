@@ -9,7 +9,7 @@
   ],
   "anatomy": [
     "Trigger button",
-    "Elevated panel with the lift, below or above it",
+    "Square panel on --ds-elevated with a 1px edge and the lift, below or above it",
     "Any content"
   ],
   "options": [
@@ -39,9 +39,11 @@
   ],
   "tokens": [
     "elevated",
+    "edge",
     "lift",
-    "rule",
-    "radius-media"
+    "sans",
+    "size-small",
+    "space-4"
   ],
   "rules": [
     "It closes on Escape, on a press outside, and returns focus to the trigger."

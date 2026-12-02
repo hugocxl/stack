@@ -2,17 +2,17 @@
   "name": "card",
   "title": "Card",
   "group": "blocks",
-  "summary": "A self-contained group on a borderless surface: a label, content, a title and one muted line.",
+  "summary": "A self-contained group in a hairline frame, a hair below the canvas: a tiny label, content, a serif name and one muted line.",
   "use": [
     "Use for items in a grid people scan and open: projects, posts, integrations.",
     "Use BentoTile for a figure-led feature."
   ],
   "anatomy": [
-    "Surface with the bento radius, or a hairline outline",
-    "Head: muted label and meta",
+    "Square box on the surface with a 1px rule; hover raises the fill and the edge",
+    "Head: tiny muted label and meta",
     "Body",
-    "Title and one muted line",
-    "Optional footer actions"
+    "Serif name at 1.5rem and one muted sans line",
+    "Optional footer: a link with a text arrow, or one small button"
   ],
   "options": [
     {
@@ -55,7 +55,7 @@
         "raised"
       ],
       "default": "surface",
-      "description": "Borderless tile, hairline frame, or lifted for cards over other content."
+      "description": "surface sits a hair below the canvas in a hairline frame; outline is the frame alone; raised is the elevated surface with the lift."
     },
     {
       "name": "media",
@@ -90,18 +90,25 @@
   ],
   "tokens": [
     "surface",
-    "canvas",
+    "raised",
+    "elevated",
     "rule",
-    "faint",
+    "edge",
+    "lift",
     "ink",
     "muted",
+    "serif",
+    "sans",
+    "size-heading",
     "size-small",
-    "space-1",
-    "space-4"
+    "size-label",
+    "space-4",
+    "space-5"
   ],
   "rules": [
-    "Flat: no shadow.",
-    "A linked card has one link; buttons in its footer sit above it."
+    "Flat: no shadow, except raised cards over other content.",
+    "A linked card has one link; buttons in its footer sit above it.",
+    "Square corners; one weight."
   ],
   "accessibility": [
     "An article; with href, the title link covers the card so it reads as one link."

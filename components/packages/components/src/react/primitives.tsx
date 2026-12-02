@@ -64,7 +64,7 @@ export type ExampleProps = {
 export function Example({ title, children, code, more = [], fill, defaultView = "preview", className }: ExampleProps) {
   const [view, setView] = useState<string>(defaultView);
   const stage = (
-    <div className="dsc-example-stage" data-fill={fill ? "" : undefined}>
+    <div className="dsc-example-stage" data-fill={fill ? "" : undefined} tabIndex={fill ? 0 : undefined}>
       {children}
     </div>
   );

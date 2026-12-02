@@ -75,7 +75,7 @@ export function Carousel({ label, children, perView = 1, className }: CarouselPr
 /* ─── Message ────────────────────────────────────────────────────────── */
 
 export type MessageProps = {
-  /** in is from someone else, on the surface; out is from the reader, in ink. */
+  /** in is from someone else, in a hairline frame; out is from the reader, on the raised grey. */
   direction?: "in" | "out";
   children: ReactNode;
   /** Who sent it, shown above the first message of a run. */
@@ -87,7 +87,7 @@ export type MessageProps = {
   className?: string;
 };
 
-/** One message in a conversation, as a bubble. Stack them in a MessageList. */
+/** One message in a conversation, in a square box. Stack them in a MessageList. */
 export function Message({ direction = "in", children, author, avatar, meta, className }: MessageProps) {
   return (
     <div className={cx("dsc-message", className)} data-direction={direction}>
@@ -306,7 +306,7 @@ export type ActionBarProps = {
   className?: string;
 };
 
-/** A floating bar of actions for the current selection, at the bottom of the view. */
+/** A floating square bar of actions for the current selection, at the bottom of the view. */
 export function ActionBar({ count, noun = ["item", "items"], children, onClear, className }: ActionBarProps) {
   if (count <= 0) return null;
   return (

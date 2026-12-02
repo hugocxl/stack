@@ -4,15 +4,16 @@
   "group": "actions",
   "summary": "Takes people somewhere. Inline in a sentence, or standalone in navigation.",
   "use": ["inline inside running text.", "standalone in mastheads, footers and lists of destinations."],
-  "anatomy": ["Optional leading icon", "Words", "A 1px underline at 40% of the text color (inline only)"],
+  "anatomy": ["Optional leading icon", "Words in ink", "A 1px muted underline 4px below the words (inline only), ink on hover", "Optional text arrow “→” for a go-link", "A muted “↗” after the words when it opens a new tab"],
   "options": [
     { "name": "variant", "values": ["inline", "standalone"], "default": "inline", "description": "standalone has no underline until hover and a 44pt target." },
     { "name": "icon", "values": ["any icon from @hugocxl/icons"], "default": null, "description": "Goes before the words." },
-    { "name": "external", "values": [true, false], "default": false, "description": "Opens in a new tab on the web and in the browser in apps." }
+    { "name": "external", "values": [true, false], "default": false, "description": "Opens in a new tab on the web and in the browser in apps, with a muted “↗” after the words." },
+    { "name": "arrow", "values": ["boolean"], "default": false, "description": "A text “→” after the words, for a go-link." }
   ],
   "states": ["default", "hover", "focus"],
-  "tokens": ["ink", "target"],
-  "rules": ["Links keep the text color; the accent never colors a link."],
+  "tokens": ["ink", "muted", "target", "ease"],
+  "rules": ["Links are ink; the yellow signal never colors a link.", "The underline is 1px, muted, 4px below the words, and turns ink on hover.", "Arrows that mean “go” are text (→), not icons."],
   "accessibility": ["The words describe the destination on their own."],
   "platforms": { "react": "Link", "swift": "DSLink" }
 }

@@ -34,8 +34,9 @@
     "working"
   ],
   "tokens": [
-    "rule",
-    "ink"
+    "edge",
+    "ink",
+    "radius-pill"
   ],
   "rules": [
     "Ink, never the accent."

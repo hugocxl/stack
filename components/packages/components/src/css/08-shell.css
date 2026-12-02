@@ -1,0 +1,100 @@
+/* ─── Shell: local nav, section head, stats, numbered rows, closer ───── */
+/* The same pieces as the design system's .ds-subnav, .ds-section-head, .ds-stats, .ds-links
+   and .ds-closer, so React pages and static pages read as one site. */
+
+/* Subnav: a second bar under the masthead, on the blurred material, with a bottom hairline.
+   The product's name in serif ink, its pages in muted sans. */
+.dsc-subnav {
+  position: sticky; top: var(--ds-bar); z-index: 9;
+  display: flex; align-items: center; gap: 0 var(--ds-space-5);
+  min-height: var(--ds-bar);
+  margin-inline: calc(-1 * var(--dsc-gutter, 0px));
+  padding-inline: max(var(--dsc-gutter, var(--ds-space-4)), calc((100% + 2 * var(--dsc-gutter, 0px) - var(--ds-showcase)) / 2));
+  border-bottom: 1px solid var(--ds-rule);
+  background: var(--ds-material);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  font: 400 var(--ds-size-nav)/var(--ds-leading-ui) var(--ds-sans);
+  overflow-x: auto; scrollbar-width: none;
+}
+.dsc-subnav::-webkit-scrollbar { display: none }
+.dsc-subnav a { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-muted); text-decoration: none; white-space: nowrap; transition: color var(--ds-ease) }
+.dsc-subnav a:hover, .dsc-subnav a[aria-current] { color: var(--ds-ink) }
+.dsc-subnav > :first-child { margin-right: auto; color: var(--ds-ink); font: 400 var(--ds-size-reading)/1 var(--ds-serif); letter-spacing: 0 }
+.dsc-subnav a[aria-current]:not(:first-child) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px }
+.dsc-subnav ~ main .dsc-docs-sidebar { top: calc(2 * var(--ds-bar) + var(--ds-space-6)) }
+
+/* Section head: two columns, a mono index in the --ds-index column, then the serif title and a
+   muted serif lead whose key phrase is in ink. One column under 820px. */
+.dsc-section-head {
+  display: grid;
+  grid-template-columns: var(--ds-index) minmax(0, 1fr);
+  gap: var(--ds-space-3) 0;
+  align-items: baseline;
+  margin-bottom: var(--ds-space-8);
+}
+.dsc-section-head :is(h2, h3) { max-width: 16em; margin: 0; color: var(--ds-ink); font: 400 var(--ds-size-title)/var(--ds-leading-title) var(--ds-serif); letter-spacing: var(--ds-tracking-title); text-wrap: balance }
+.dsc-section-head p:not(.dsc-section-index) { max-width: 30em; margin-top: var(--ds-space-7); color: var(--ds-muted); font: 400 var(--ds-size-lead)/var(--ds-leading-lead) var(--ds-serif); text-wrap: pretty }
+.dsc-section-head p:not(.dsc-section-index) :where(strong, b, em) { color: var(--ds-ink); font-weight: inherit; font-style: normal }
+.dsc-section-index { display: inline-flex; align-items: center; gap: var(--ds-space-2); margin: 0; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums slashed-zero }
+@media (max-width: 820px) {
+  .dsc-section-head { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-4) }
+  .dsc-section-head p:not(.dsc-section-index) { margin-top: var(--ds-space-5) }
+}
+
+/* Stats: cells that share their hairlines, a serif number over one muted line. */
+.dsc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--ds-rule);
+  border-left: 1px solid var(--ds-rule);
+}
+.dsc-stats > li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-3); padding: var(--ds-space-5); border-right: 1px solid var(--ds-rule); border-bottom: 1px solid var(--ds-rule) }
+.dsc-stats strong { color: var(--ds-ink); font: 400 var(--ds-size-title)/1 var(--ds-serif); letter-spacing: var(--ds-tracking-title); font-variant-numeric: tabular-nums }
+.dsc-stats > li > span:not(.dsc-status) { max-width: 18em; color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+
+/* Numbered rows: [mono number] [serif name →] [muted description] [dot + tag], hairlines between. */
+.dsc-links { width: 100%; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ds-rule) }
+.dsc-links > li { border-top: 1px solid var(--ds-rule) }
+.dsc-links a {
+  display: grid;
+  grid-template-columns: var(--ds-space-8) minmax(0, 1fr) minmax(0, 1.25fr) minmax(var(--ds-space-9), auto);
+  align-items: baseline;
+  gap: var(--ds-space-2) var(--ds-space-6);
+  padding-block: var(--ds-space-5);
+  color: var(--ds-ink);
+  text-decoration: none;
+}
+.dsc-links-label { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-links strong { display: inline-flex; align-items: baseline; gap: var(--ds-space-2); color: var(--ds-ink); font: 400 var(--ds-size-heading)/1.33 var(--ds-serif); letter-spacing: 0 }
+.dsc-links-arrow { color: var(--ds-muted); font: 400 var(--ds-size-small)/1 var(--ds-sans); transition: translate var(--ds-ease), color var(--ds-ease) }
+.dsc-links a:hover .dsc-links-arrow { color: var(--ds-ink); translate: var(--ds-space-1) 0 }
+.dsc-links small { display: block; max-width: 34em; color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-links-tag { display: inline-flex; align-items: center; gap: var(--ds-space-2); justify-self: end; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans); white-space: nowrap }
+.dsc-links-dot { flex: none; width: var(--dsc-dot); height: var(--dsc-dot); border-radius: var(--ds-radius-pill); background: var(--dsc-status, var(--ds-muted)) }
+.dsc-links-tag[data-tone=ink] .dsc-links-dot { background: var(--ds-ink) }
+.dsc-links-tag[data-tone=accent] .dsc-links-dot { background: var(--ds-accent) }
+.dsc-links[data-size=compact] a { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; padding-block: var(--ds-space-4) }
+.dsc-links[data-size=compact] strong { font-size: var(--ds-size-quote) }
+@media (max-width: 820px) {
+  .dsc-links a, .dsc-links[data-size=compact] a { grid-template-columns: var(--ds-space-7) minmax(0, 1fr) auto }
+  .dsc-links[data-size=compact] a { grid-template-columns: minmax(0, 1fr) auto }
+  .dsc-links small { grid-column: 2 / -1; grid-row: 2 }
+  .dsc-links[data-size=compact] small { grid-column: 1 / -1 }
+  .dsc-links-tag { grid-column: -2; grid-row: 1 }
+}
+
+/* Closer: the last band before the footer. A huge serif line with a blinking block caret, then
+   a muted serif quote at the start and the credit at the end. */
+.dsc-closer { display: grid; gap: var(--ds-space-6); padding-block: var(--ds-space-9) var(--ds-space-7) }
+.dsc-closer-title { max-width: 14em; margin: 0; color: var(--ds-ink); font: 400 clamp(var(--ds-space-7), 8vw, var(--ds-size-display))/var(--ds-leading-display) var(--ds-serif); letter-spacing: var(--ds-tracking-display); text-wrap: balance }
+.dsc-closer-caret { display: inline-block; width: .09em; height: .78em; margin-left: .06em; vertical-align: -.04em; background: var(--ds-ink) }
+@media (prefers-reduced-motion: no-preference) { .dsc-closer-caret { animation: dsc-blink var(--dsc-blink, 1s steps(1, end) infinite) } }
+.dsc-closer-body { display: grid; gap: var(--ds-space-5); max-width: 30em }
+.dsc-closer-lead { color: var(--ds-muted); font: 400 var(--ds-size-lead)/var(--ds-leading-lead) var(--ds-serif); text-wrap: pretty }
+.dsc-closer-lead :where(strong, b, em) { color: var(--ds-ink); font-weight: inherit; font-style: normal }
+.dsc-closer-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--ds-space-3) var(--ds-space-6); margin-top: var(--ds-space-5) }
+.dsc-closer-quote { color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-serif) }
+.dsc-closer-credit { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-closer-credit :where(a, strong) { color: var(--ds-ink); text-decoration: none }
+.dsc-closer-credit a:hover { text-decoration: underline; text-underline-offset: 4px }

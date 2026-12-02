@@ -1,14 +1,13 @@
 import { forwardRef, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode } from "react";
-import { ArrowUpRightIcon } from "@hugocxl/icons/react/arrow-up-right";
-import { cx, flag, renderIcon } from "./utils.js";
+import { arrow as goArrow, cx, flag, renderIcon } from "./utils.js";
 
 /**
- * primary: the one filled action of a view. secondary: a quiet fill. outline: a hairline.
- * tinted: the action color at low strength. ghost: no frame until hover. plain: text only.
- * destructive: deletes or ends something. link: an inline action that reads as a link.
+ * primary: the one white (Paper: black) square of a view. secondary and outline: a 1px edge on the
+ * canvas. tinted: the quiet grey fill. ghost: no frame until hover. plain: text only.
+ * destructive: words in the error role on a 1px edge. link: ink words underlined 4px below.
  */
 export type ButtonVariant = "primary" | "secondary" | "outline" | "tinted" | "ghost" | "plain" | "destructive" | "link";
-/** xs 28px, sm 32px, md 40px (the default), lg 44px (beside fields), xl 52px. */
+/** xs 28px, sm 32px, md 36px (the default), lg 40px (beside fields), xl 48px. */
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 type ButtonOwnProps = {
@@ -16,8 +15,10 @@ type ButtonOwnProps = {
   size?: ButtonSize;
   /** An icon from @hugocxl/icons/react, shown before the label. */
   icon?: ReactNode;
-  /** An icon after the label, such as an arrow or a chevron. */
+  /** An icon after the label, such as a chevron. */
   iconEnd?: ReactNode;
+  /** A text "→" after the label, for an action that goes somewhere. */
+  arrow?: boolean;
   /** Shows a spinner in place of the icon, keeps the width and blocks presses. */
   loading?: boolean;
   fullWidth?: boolean;
@@ -32,9 +33,9 @@ export type ButtonProps = ButtonOwnProps &
     rel?: string;
   };
 
-/** Starts an action. One primary button per view. */
+/** Starts an action. Square; one primary button per view. */
 export const Button = forwardRef<HTMLButtonElement & HTMLAnchorElement, ButtonProps>(function Button(
-  { variant = "primary", size = "md", icon, iconEnd, loading, fullWidth, className, children, href, target, rel, type = "button", disabled, ...props },
+  { variant = "primary", size = "md", icon, iconEnd, arrow, loading, fullWidth, className, children, href, target, rel, type = "button", disabled, ...props },
   ref,
 ) {
   const shared = {
@@ -61,6 +62,7 @@ export const Button = forwardRef<HTMLButtonElement & HTMLAnchorElement, ButtonPr
         {lead}
         {children}
         {renderIcon(iconEnd)}
+        {arrow && goArrow()}
       </a>
     );
   }
@@ -69,6 +71,7 @@ export const Button = forwardRef<HTMLButtonElement & HTMLAnchorElement, ButtonPr
       {lead}
       {children}
       {renderIcon(iconEnd)}
+      {arrow && goArrow()}
     </button>
   );
 });
@@ -90,11 +93,11 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "chi
   /** Required: read by assistive technology and shown as a tooltip. */
   label: string;
   variant?: "outline" | "ghost" | "secondary" | "primary";
-  /** xs 28px, sm 32px, md 40px (the default), lg 44px. */
+  /** xs 28px, sm 32px, md 36px (the default), lg 40px. */
   size?: Exclude<ButtonSize, "xl">;
 };
 
-/** An action shown only as an icon, in a circle. */
+/** An action shown only as an icon, in a square. */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
   { icon, label, variant = "outline", size = "md", className, type = "button", title, ...props },
   ref,
@@ -109,13 +112,15 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: "inline" | "standalone";
   icon?: ReactNode;
-  /** Open in a new tab, with an arrow after the words. */
+  /** Open in a new tab, with a muted "↗" after the words. */
   external?: boolean;
+  /** A text "→" after the words, for a go-link. */
+  arrow?: boolean;
 };
 
 /** Takes people somewhere, inline in a sentence or standalone in navigation. */
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  { variant = "inline", icon, external, className, children, target, rel, ...props },
+  { variant = "inline", icon, external, arrow, className, children, target, rel, ...props },
   ref,
 ) {
   return (
@@ -129,10 +134,12 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
     >
       {renderIcon(icon)}
       {children}
+      {arrow && goArrow()}
       {external && (
         <>
-          {" "}
-          <ArrowUpRightIcon className="dsc-icon" style={{ fontSize: ".75em", verticalAlign: "0" }} />
+          <span className="dsc-link-external" aria-hidden="true">
+            ↗
+          </span>
           <span className="dsc-visually-hidden">(opens in a new tab)</span>
         </>
       )}
@@ -155,7 +162,7 @@ export type ToggleProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "childre
   size?: "sm" | "md" | "lg";
 };
 
-/** A button that stays pressed: bold, a filter, mute. aria-pressed tells assistive technology. */
+/** A square button that stays pressed: a filter, mute, a view. aria-pressed tells assistive technology. */
 export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
   { pressed, defaultPressed = false, onPressedChange, icon, children, label, variant = "ghost", size = "md", className, onClick, type = "button", ...props },
   ref,

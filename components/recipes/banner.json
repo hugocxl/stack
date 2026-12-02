@@ -9,7 +9,7 @@
   ],
   "anatomy": [
     "Full-width strip on the surface, hairline below",
-    "Status icon or dot",
+    "Status dot",
     "One sentence",
     "Optional link and dismiss button"
   ],
@@ -35,10 +35,13 @@
     "surface",
     "rule",
     "ink",
-    "accent",
+    "muted",
     "info",
+    "success",
     "warning",
-    "error"
+    "error",
+    "neutral",
+    "radius-pill"
   ],
   "rules": [
     "One banner at a time, above the masthead.",

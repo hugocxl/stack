@@ -1,0 +1,51 @@
+/* ─── Charts ─────────────────────────────────────────────────────────── */
+/* Monochrome: series step from ink down the greys (lines past the second also dash); the one
+   series a chart is about takes --dsc-series-highlight, the yellow signal. Hairline grid and
+   baseline, mono tick labels, square bars. */
+.dsc-chart, .dsc-sparkline {
+  --dsc-chart-1: var(--dsc-series-1, var(--ds-ink));
+  --dsc-chart-2: var(--ds-muted);
+  --dsc-chart-3: var(--ds-faint);
+  --dsc-chart-4: color-mix(in srgb, var(--ds-faint) 55%, var(--ds-canvas));
+}
+.dsc-chart { width: 100%; min-width: 0; margin: 0 }
+.dsc-chart-head { margin-bottom: var(--ds-space-5) }
+.dsc-chart-title { color: var(--ds-ink); font: 400 var(--ds-size-quote)/1.375 var(--ds-serif) }
+.dsc-chart-description { margin-top: var(--ds-space-1); color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-chart-plot { position: relative; width: 100%; font-variant-numeric: tabular-nums }
+.dsc-chart-plot svg { display: block; overflow: visible }
+.dsc-chart-grid { stroke: var(--ds-rule); stroke-width: 1; shape-rendering: crispEdges }
+.dsc-chart-baseline { stroke: var(--ds-edge); stroke-width: 1; shape-rendering: crispEdges }
+.dsc-chart-axis { fill: var(--ds-muted); font: 400 var(--ds-size-label) var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-chart-value { fill: var(--ds-ink); font: 400 var(--ds-size-label) var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-chart-line { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: butt }
+.dsc-chart-line[data-highlight] { stroke-width: 2 }
+.dsc-chart-area { fill-opacity: .08; stroke: none }
+.dsc-chart-dot { stroke: var(--ds-canvas); stroke-width: 2 }
+.dsc-chart-crosshair { stroke: var(--ds-edge); stroke-width: 1; stroke-dasharray: 2 3 }
+.dsc-chart-bars[data-dim] path, .dsc-pie path[data-dim] { opacity: .3 }
+@media (prefers-reduced-motion: no-preference) { .dsc-chart-bars path, .dsc-pie path { transition: opacity var(--ds-ease) } }
+.dsc-chart-tooltip { position: absolute; z-index: 5; translate: -50% calc(-100% - var(--ds-space-2)); min-width: calc(var(--ds-space-9) + var(--ds-space-5)); padding: var(--ds-space-2) var(--ds-space-3); border: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-ink); background: var(--ds-elevated); box-shadow: var(--ds-lift); font: 400 var(--ds-size-label)/1.33 var(--ds-sans); pointer-events: none; white-space: nowrap }
+.dsc-chart-tooltip-title { margin-bottom: var(--ds-space-1); color: var(--ds-muted); font-family: var(--ds-mono) }
+.dsc-chart-tooltip-row { display: flex; align-items: center; gap: var(--ds-space-2) }
+.dsc-chart-tooltip-row strong { margin-left: auto; padding-left: var(--ds-space-4); color: var(--ds-ink); font: 400 1em/1.33 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-chart-legend { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-5); margin: var(--ds-space-4) 0 0; padding: 0; list-style: none; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-chart-legend li { display: inline-flex; align-items: center; gap: var(--ds-space-2) }
+.dsc-chart-legend[data-layout=column] { flex: 1; flex-direction: column; flex-wrap: nowrap; gap: 0; min-width: calc(var(--ds-space-10) + var(--ds-space-6)); margin: 0; border-top: 1px solid var(--ds-rule) }
+.dsc-chart-legend[data-layout=column] li { display: grid; grid-template-columns: auto 1fr auto var(--ds-space-7); gap: var(--ds-space-3); min-height: var(--ds-target); border-bottom: 1px solid var(--ds-rule); color: var(--ds-ink); font-size: var(--ds-size-small) }
+.dsc-chart-legend-value, .dsc-chart-legend-share { font-family: var(--ds-mono); font-size: var(--ds-size-label); text-align: right; font-variant-numeric: tabular-nums slashed-zero }
+.dsc-chart-legend-share { color: var(--ds-muted) }
+.dsc-chart-swatch { flex: none; width: var(--ds-space-2); height: var(--ds-space-2); border-radius: 0 }
+.dsc-pie-body { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-6) }
+.dsc-pie-ring { position: relative; flex: none }
+.dsc-pie-ring svg { display: block }
+.dsc-pie-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none }
+.dsc-pie-center strong { color: var(--ds-ink); font: 400 var(--ds-size-heading)/1.1 var(--ds-serif); font-variant-numeric: tabular-nums }
+.dsc-pie-center span { max-width: 60%; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-radial-track { stroke: var(--ds-rule) }
+@media (prefers-reduced-motion: no-preference) { .dsc-radial-value { transition: stroke-dasharray 600ms var(--ds-ease-out) } }
+.dsc-radar { margin-inline: auto }
+.dsc-sparkline { display: inline-block; overflow: visible; color: var(--dsc-chart-1); vertical-align: middle }
+.dsc-sparkline .dsc-chart-line { stroke: currentColor; stroke-width: 1.5 }
+.dsc-sparkline .dsc-chart-area { fill: currentColor }
+.dsc-sparkline .dsc-chart-dot { fill: var(--dsc-series-highlight, var(--ds-accent)); stroke-width: 1.5 }

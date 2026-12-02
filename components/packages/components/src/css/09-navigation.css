@@ -1,0 +1,80 @@
+/* ─── Navigation ─────────────────────────────────────────────────────── */
+/* Breadcrumb: muted sans links between faint mono slashes; the page itself in ink. */
+.dsc-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-2); margin: 0; padding: 0; list-style: none; font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-breadcrumb li { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-muted) }
+.dsc-breadcrumb a { color: var(--ds-muted); text-decoration: none; transition: color var(--ds-ease) }
+.dsc-breadcrumb a:hover { color: var(--ds-ink) }
+.dsc-breadcrumb [aria-current] { color: var(--ds-ink) }
+.dsc-breadcrumb-sep { color: var(--ds-muted); font: 400 var(--ds-size-label)/1 var(--ds-mono) }
+
+/* Pagination: square mono cells; the current page in ink on a 1px edge. */
+.dsc-pagination { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 }
+.dsc-pagination button { display: inline-grid; place-items: center; min-width: var(--ds-target); height: var(--ds-target); padding: 0 var(--ds-space-2); border: 1px solid transparent; border-radius: 0; color: var(--ds-muted); background: transparent; font: 400 var(--ds-size-small)/1 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; cursor: pointer; transition: color var(--ds-ease), background-color var(--ds-ease) }
+.dsc-pagination button:hover { color: var(--ds-ink); background: var(--ds-hover) }
+.dsc-pagination button[aria-current] { color: var(--ds-ink); border-color: var(--ds-edge); background: var(--ds-raised) }
+.dsc-pagination button:disabled { opacity: var(--dsc-disabled); cursor: not-allowed; background: transparent }
+.dsc-pagination-gap { min-width: var(--ds-target); color: var(--ds-muted); font-family: var(--ds-mono); text-align: center }
+
+/* Tabs. line: muted sans tabs on a hairline, the current one in ink over a 1px ink underline.
+   pill: square bordered cells that share their edges, the current cell raised in ink.
+   box: the cells and the panel framed in one hairline box, as in a terminal window. */
+.dsc-tabs { width: 100% }
+.dsc-tabs-list { display: flex; gap: var(--ds-space-5); overflow-x: auto; border-bottom: 1px solid var(--ds-rule); scrollbar-width: none }
+.dsc-tabs-list::-webkit-scrollbar { display: none }
+.dsc-tabs-list button { position: relative; display: inline-flex; align-items: center; gap: var(--ds-space-2); min-height: var(--dsc-h-lg); padding: 0; border: 0; border-radius: 0; color: var(--ds-muted); background: none; font: 400 var(--ds-size-control)/1 var(--ds-sans); white-space: nowrap; cursor: pointer; transition: color var(--ds-ease), background-color var(--ds-ease) }
+.dsc-tabs-list button:hover, .dsc-tabs-list button[aria-selected=true] { color: var(--ds-ink) }
+.dsc-tabs-list button[aria-selected=true]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ds-ink) }
+.dsc-tabs-list button:disabled { opacity: var(--dsc-disabled); cursor: not-allowed }
+.dsc-tabs-panel { padding-top: var(--ds-space-5) }
+.dsc-tabs-panel:focus-visible { outline-offset: var(--ds-space-2) }
+
+.dsc-tabs:is([data-variant=pill], [data-variant=box]) .dsc-tabs-list { gap: 0 }
+.dsc-tabs:is([data-variant=pill], [data-variant=box]) .dsc-tabs-list button { padding: 0 var(--ds-space-4); border-right: 1px solid var(--ds-rule) }
+.dsc-tabs:is([data-variant=pill], [data-variant=box]) .dsc-tabs-list button:hover { background: var(--ds-hover) }
+.dsc-tabs:is([data-variant=pill], [data-variant=box]) .dsc-tabs-list button[aria-selected=true] { background: var(--ds-raised) }
+.dsc-tabs:is([data-variant=pill], [data-variant=box]) .dsc-tabs-list button[aria-selected=true]::after { content: none }
+.dsc-tabs[data-variant=pill] .dsc-tabs-list { display: inline-flex; max-width: 100%; border: 1px solid var(--ds-rule) }
+.dsc-tabs[data-variant=pill] .dsc-tabs-list button { min-height: var(--dsc-h-md) }
+.dsc-tabs[data-variant=pill] .dsc-tabs-list button:last-child { border-right: 0 }
+.dsc-tabs[data-variant=box] { border: 1px solid var(--ds-rule); background: var(--ds-surface) }
+.dsc-tabs[data-variant=box] .dsc-tabs-panel { padding: var(--ds-space-5) }
+
+.dsc-tabs[data-orientation=vertical] { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ds-space-6) }
+.dsc-tabs[data-orientation=vertical] .dsc-tabs-list { flex-direction: column; align-items: stretch; gap: 0; border: 0; border-left: 1px solid var(--ds-rule) }
+.dsc-tabs[data-orientation=vertical] .dsc-tabs-list button { justify-content: flex-start; min-height: var(--dsc-h-md); padding: 0 var(--ds-space-4); border-right: 0 }
+.dsc-tabs[data-orientation=vertical] .dsc-tabs-list button[aria-selected=true]::after { content: ""; left: -1px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: var(--ds-ink) }
+.dsc-tabs[data-orientation=vertical]:is([data-variant=pill], [data-variant=box]) .dsc-tabs-list { border: 1px solid var(--ds-rule) }
+.dsc-tabs[data-orientation=vertical]:is([data-variant=pill], [data-variant=box]) .dsc-tabs-list button { border-bottom: 1px solid var(--ds-rule) }
+.dsc-tabs[data-orientation=vertical]:is([data-variant=pill], [data-variant=box]) .dsc-tabs-list button:last-child { border-bottom: 0 }
+.dsc-tabs[data-orientation=vertical][data-variant=box] { gap: 0 }
+.dsc-tabs[data-orientation=vertical][data-variant=box] .dsc-tabs-list { border: 0; border-right: 1px solid var(--ds-rule) }
+.dsc-tabs[data-orientation=vertical] .dsc-tabs-panel { padding-top: 0 }
+.dsc-tabs[data-orientation=vertical][data-variant=box] .dsc-tabs-panel { padding: var(--ds-space-5) }
+
+/* Popover: the square elevated panel menus, the command menu and select-like lists open on. */
+.dsc-menu-root { position: relative; display: inline-block }
+.dsc-menu-chevron { font-size: .875em; color: var(--ds-muted); transition: rotate var(--ds-ease) }
+.dsc-menu-root[data-open] .dsc-menu-chevron { rotate: 180deg }
+.dsc-popover { position: absolute; top: calc(100% + var(--ds-space-1)); left: 0; z-index: 20; display: grid; gap: 0; min-width: calc(var(--ds-space-10) + var(--ds-space-6)); padding: var(--ds-space-1); border: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-ink); background: var(--ds-elevated); box-shadow: var(--ds-lift) }
+.dsc-popover[data-align=end] { left: auto; right: 0 }
+.dsc-popover-item { display: flex; align-items: center; gap: var(--ds-space-3); width: 100%; min-height: var(--dsc-h-md); padding: 0 var(--ds-space-3); border: 0; border-radius: 0; color: var(--ds-ink); background: none; font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans); text-align: left; text-decoration: none; cursor: pointer }
+.dsc-popover-item > span { flex: 1; min-width: 0 }
+.dsc-popover-item > .dsc-icon { color: var(--ds-muted); font-size: var(--ds-size-reading) }
+.dsc-popover-item:is(:hover, :focus-visible, [data-active]) { background: var(--ds-hover); outline: none }
+.dsc-popover-item:is(:hover, :focus-visible, [data-active]) > .dsc-icon { color: var(--ds-ink) }
+.dsc-popover-item[data-destructive], .dsc-popover-item[data-destructive] > .dsc-icon { color: var(--ds-error) }
+.dsc-popover-item[aria-disabled=true] { opacity: var(--dsc-disabled); cursor: not-allowed }
+/* Shortcuts read in mono, quiet, without a key cap. */
+.dsc-popover-item > :is(.dsc-kbd, .dsc-command-hint) { flex: none; min-width: 0; height: auto; padding: 0; border: 0; color: var(--ds-muted); background: none; font: 400 var(--ds-size-label)/1 var(--ds-mono) }
+.dsc-popover-separator { height: 1px; margin: var(--ds-space-1) calc(-1 * var(--ds-space-1)); background: var(--ds-rule) }
+
+/* Command menu: a square elevated dialog with a search line over grouped results. */
+.dsc-command-menu { width: min(calc(var(--ds-showcase) / 2), calc(100vw - 2 * var(--ds-space-5))); margin-top: 12vh; padding: 0; overflow: hidden; border: 1px solid var(--ds-edge); border-radius: 0; background: var(--ds-elevated); box-shadow: var(--ds-lift) }
+.dsc-command-field { display: flex; align-items: center; gap: var(--ds-space-3); padding: 0 var(--ds-space-4); border-bottom: 1px solid var(--ds-rule) }
+.dsc-command-field > .dsc-icon { color: var(--ds-muted); font-size: var(--ds-size-reading) }
+.dsc-command-field input { flex: 1; min-width: 0; min-height: var(--ds-space-8); border: 0; outline: none; color: var(--ds-ink); background: transparent; font: 400 var(--ds-size-reading)/1 var(--ds-sans) }
+.dsc-command-field input::placeholder { color: var(--ds-muted) }
+.dsc-command-list { max-height: 60vh; overflow-y: auto; padding: var(--ds-space-1) }
+.dsc-command-group { margin: var(--ds-space-3) var(--ds-space-3) var(--ds-space-1); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono) }
+.dsc-command-enter { color: var(--ds-muted) }
+.dsc-command-empty { padding: var(--ds-space-6) var(--ds-space-3); color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans); text-align: center }

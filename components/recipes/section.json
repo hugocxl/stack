@@ -2,16 +2,16 @@
   "name": "section",
   "title": "Section",
   "group": "content",
-  "summary": "A muted heading followed by paragraphs, lists, code or a table.",
+  "summary": "A serif heading followed by muted reading text, lists, code or a table.",
   "use": ["To group content under a heading. The first one after the title has no heading and acts as the lead."],
-  "anatomy": ["Optional heading (muted)", "Content"],
+  "anatomy": ["Optional heading (serif 1.5rem, ink)", "Content: reading text in sans 1rem/1.6, muted, with ink emphasis and links"],
   "options": [
     { "name": "heading", "values": ["text"], "default": null, "description": "Leave empty for the lead." },
     { "name": "id", "values": ["slug"], "default": null, "description": "When something links to it." }
   ],
   "states": [],
-  "tokens": ["muted", "space-4", "space-5", "space-7"],
-  "rules": ["Supporting sentences follow the main one in the same paragraph, in muted."],
+  "tokens": ["serif", "sans", "size-heading", "size-reading", "leading-reading", "ink", "muted", "space-4", "space-5", "space-8"],
+  "rules": ["Supporting sentences follow the main one in the same paragraph, in muted; the phrase that matters is ink.", "Links are ink with a muted underline 4px below."],
   "accessibility": ["The heading is a second level heading."],
   "platforms": { "react": "Section", "swift": "DSSection" }
 }

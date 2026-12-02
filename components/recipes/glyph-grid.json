@@ -7,9 +7,9 @@
     "Use for icon browsers, specimens and character sets."
   ],
   "anatomy": [
-    "Square cells on a fluid grid",
+    "Square cells with shared hairlines",
     "The glyph at its size",
-    "The name, and an optional second line"
+    "The name in mono, and an optional second line"
   ],
   "options": [
     {
@@ -49,7 +49,10 @@
     "ink",
     "muted",
     "faint",
-    "radius-control"
+    "rule",
+    "raised",
+    "mono",
+    "size-label"
   ],
   "rules": [
     "Names are the icon's real name, not a description."

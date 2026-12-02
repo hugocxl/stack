@@ -2,16 +2,16 @@
   "name": "message",
   "title": "Message",
   "group": "content",
-  "summary": "One message in a conversation, as a bubble.",
+  "summary": "One message in a conversation, in a square box.",
   "use": [
     "Use for chat, comments and assistant replies; stack them in MessageList.",
     "Incoming messages sit on the surface at the start, the reader's own in ink at the end."
   ],
   "anatomy": [
     "Optional avatar beside incoming messages",
-    "Optional author",
-    "Bubble with a tighter corner towards the sender",
-    "Optional time or delivery state"
+    "Optional author in muted sans",
+    "Square box: incoming on the surface in a hairline frame, outgoing on the quiet grey with the edge",
+    "Optional time or delivery state in faint mono"
   ],
   "options": [
     {
@@ -21,7 +21,7 @@
         "out"
       ],
       "default": "in",
-      "description": "Who sent it."
+      "description": "in is from someone else, in a hairline frame; out is from the reader, on the quiet grey."
     }
   ],
   "states": [
@@ -30,13 +30,20 @@
   ],
   "tokens": [
     "surface",
+    "secondary",
+    "rule",
+    "edge",
     "ink",
-    "canvas",
     "muted",
+    "faint",
+    "sans",
+    "mono",
+    "size-small",
     "size-label"
   ],
   "rules": [
-    "One run per sender: show the author and avatar once per run."
+    "One run per sender: show the author and avatar once per run.",
+    "Square boxes, no bubbles; monochrome, no accent fill."
   ],
   "accessibility": [
     "MessageList is role=log with aria-live=polite, so new messages are announced."

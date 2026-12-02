@@ -37,24 +37,25 @@ extension DSInstrumentHeader where Reading == DSInstrumentReading {
     }
 }
 
-/// The value of an instrument, in tabular figures.
+/// The value of an instrument, in mono.
 struct DSInstrumentReading: View {
     let text: String?
     @Environment(\.dsDensity) private var density
 
     var body: some View {
         if let text {
-            Text(text).font(DSFont.of(.label, density)).monospacedDigit().foregroundColor(DSColor.ink)
+            Text(text).font(DSFont.of(.index, density)).foregroundColor(DSColor.ink)
         }
     }
 }
 
 // MARK: - Meter
 
-/// Thin vertical bars, or dots.
+/// Thin square bars, or round dots.
 public enum DSMeterVariant: String, CaseIterable, Sendable { case bars, dots }
 
-/// A level read at a glance: segments that light up to the value.
+/// A level read at a glance: segments in ink up to the value (or a status hue), the rest in the
+/// edge role. No box around them.
 public struct DSMeter: View {
     let value: Double
     let label: String?
@@ -66,13 +67,13 @@ public struct DSMeter: View {
 
     /// `value` goes from 0 to 1. The reading defaults to a percentage. Vertical meters stand
     /// beside a fader and fill from the bottom.
-    public init(value: Double, label: String? = nil, segments: Int = 24, variant: DSMeterVariant = .bars, tone: DSTone = .accent, orientation: DSOrientation = .horizontal, format: ((Double) -> String)? = nil) {
+    public init(value: Double, label: String? = nil, segments: Int = 24, variant: DSMeterVariant = .bars, tone: DSTone = .ink, orientation: DSOrientation = .horizontal, format: ((Double) -> String)? = nil) {
         self.orientation = orientation
         self.value = min(1, max(0, value))
         self.label = label
         self.segments = max(1, segments)
         self.variant = variant
-        self.tone = tone == .neutral ? .accent : tone
+        self.tone = tone
         self.format = format
     }
 
@@ -89,24 +90,18 @@ public struct DSMeter: View {
                         if index > 0 { Spacer(minLength: 1) }
                     }
                 }
-                .frame(width: variant == .bars ? 6 : 6)
-                .padding(.vertical, DSSpace.s1)
-                .padding(.horizontal, 3)
-                .dsInset(RoundedRectangle(cornerRadius: DSSpace.s1))
+                .frame(width: 6)
             } else {
                 VStack(alignment: .leading, spacing: DSSpace.s3) {
                     if label != nil { DSInstrumentHeader(label: label, reading: reading) }
-                    // LED segments in an inset strip; lit ones glow faintly.
+                    // Square segments, no box: lit ones in ink (or the status hue).
                     HStack(spacing: 0) {
                         ForEach(0..<segments, id: \.self) { index in
                             if index > 0 { Spacer(minLength: 1) }
                             segment(lit: index < lit)
                         }
                     }
-                    .frame(height: variant == .bars ? 16 : 8)
-                    .padding(.horizontal, DSSpace.s2)
-                    .padding(.vertical, DSSpace.s1)
-                    .dsInset(RoundedRectangle(cornerRadius: DSSpace.s1))
+                    .frame(height: variant == .bars ? 16 : 6)
                 }
             }
         }
@@ -116,10 +111,12 @@ public struct DSMeter: View {
     }
 
     @ViewBuilder private func segment(lit: Bool, vertical: Bool = false) -> some View {
-        let color = lit ? tone.color : DSColor.rule
+        // Ink by default; accent for a live level; a status hue when the level has a meaning.
+        let on = tone == .neutral ? DSColor.ink : tone.color
+        let color = lit ? on : DSColor.edge
         switch variant {
-        case .bars where vertical: RoundedRectangle(cornerRadius: 1).fill(color).frame(height: 2)
-        case .bars: RoundedRectangle(cornerRadius: 1).fill(color).frame(width: 2)
+        case .bars where vertical: Rectangle().fill(color).frame(height: 2)
+        case .bars: Rectangle().fill(color).frame(width: 2)
         case .dots: Circle().fill(color).frame(width: 6, height: 6)
         }
     }
@@ -155,9 +152,9 @@ public enum DSKnobSize: String, CaseIterable, Sendable {
 
 /// How a knob shows its value around the disc.
 public enum DSKnobStyle: String, CaseIterable, Sendable {
-    /// A ring of ticks that fills in ink up to the value, with an accent dot on the disc.
+    /// A ring of ticks that fills in ink up to the value, with an ink dot on the disc.
     case ticks
-    /// A segmented accent arc that sweeps to the value, like a lit ring, with an ink pointer.
+    /// A 1px arc that sweeps in ink to the value, with an ink pointer.
     case arc
 }
 
@@ -183,8 +180,8 @@ struct DSKnobFace: View {
                     let major = index % 4 == 0 || index == size.ticks - 1
                     let origin = centered ? 0.0 : -135
                     let lit = tickAngle >= min(origin, angle) - 0.01 && tickAngle <= max(origin, angle) + 0.01
-                    Capsule()
-                        .fill(lit ? DSColor.ink : DSColor.rule)
+                    Rectangle()
+                        .fill(lit ? DSColor.ink : DSColor.edge)
                         .frame(width: 1.25, height: major ? gap / 2 : gap / 3.5)
                         .offset(y: -(disc / 2 + gap / 2.8 + (major ? gap / 4 : gap / 7)))
                         .rotationEffect(.degrees(tickAngle))
@@ -194,31 +191,30 @@ struct DSKnobFace: View {
                 let width: CGFloat = density == .regular ? 2 : 1.5
                 // A hairline track, drawn over in ink up to the value.
                 Circle().trim(from: 0, to: 0.75)
-                    .stroke(DSColor.rule, style: StrokeStyle(lineWidth: width, lineCap: .round))
+                    .stroke(DSColor.edge, style: StrokeStyle(lineWidth: width, lineCap: .butt))
                     .rotationEffect(.degrees(135))
                     .frame(width: ring, height: ring)
                 let start = centered ? 0.375 : 0
                 let end = fraction * 0.75
                 Circle().trim(from: min(start, end), to: max(start, end))
-                    .stroke(DSColor.ink, style: StrokeStyle(lineWidth: width, lineCap: .round))
+                    .stroke(DSColor.ink, style: StrokeStyle(lineWidth: width, lineCap: .butt))
                     .rotationEffect(.degrees(135))
                     .frame(width: ring, height: ring)
             }
-            // A raised cap with a faint inner ring.
-            Color.clear
+            // A flat disc: the surface in a 1px edge, raised while it turns.
+            Circle().fill(active ? DSColor.raised : DSColor.surface)
+                .overlay(Circle().strokeBorder(DSColor.edge, lineWidth: 1))
                 .frame(width: disc, height: disc)
-                .dsRaised(Circle(), pressed: false)
-            Circle().strokeBorder(DSColor.rule, lineWidth: 1)
-                .frame(width: disc * 0.72, height: disc * 0.72)
-                .opacity(active ? 1 : 0.7)
+            // The pointer is ink, and yellow only while it is being turned.
+            let pointer = active ? DSColor.accent : DSColor.ink
             if style == .ticks {
-                Circle().fill(DSColor.ink)
+                Circle().fill(pointer)
                     .frame(width: disc < 40 ? 4 : 6, height: disc < 40 ? 4 : 6)
                     .offset(y: -(disc / 2 - disc * 0.17))
                     .rotationEffect(.degrees(angle))
             } else {
-                Circle().fill(DSColor.ink)
-                    .frame(width: disc < 40 ? 4 : 5, height: disc < 40 ? 4 : 5)
+                Rectangle().fill(pointer)
+                    .frame(width: 1.5, height: disc * 0.22)
                     .offset(y: -(disc / 2 - disc * 0.17))
                     .rotationEffect(.degrees(angle))
             }
@@ -252,7 +248,7 @@ public struct DSKnob: View {
     @Environment(\.dsDensity) private var density
 
     /// - Parameters:
-    ///   - style: ticks, or an accent arc like a lit ring.
+    ///   - style: ticks, or a 1px ink arc.
     ///   - centered: the value grows both ways from twelve o'clock, for values around zero.
     public init(
         _ label: LocalizedStringKey? = nil, value: Binding<Double>, in range: ClosedRange<Double> = 0...100,
@@ -388,7 +384,7 @@ public struct DSKnob: View {
     }
 
     @ViewBuilder private var readingView: some View {
-        let font = DSFont.code(density)
+        let font = DSTextVariant.index.font(density)
         if typing {
             TextField("", text: $input)
                 .textFieldStyle(.plain)
@@ -417,7 +413,8 @@ public struct DSKnob: View {
 
 // MARK: - Slider
 
-/// A fader on a ruler: a hairline track filled in ink up to an accent pointer.
+/// A fader on a ruler: a hairline track drawn over in ink up to a square ink pointer that turns
+/// yellow only while dragged, with the value in mono.
 public struct DSSlider: View {
     let label: String?
     @Binding var value: Double
@@ -547,16 +544,16 @@ public struct DSSlider: View {
         GeometryReader { proxy in
             let width = proxy.size.width
             let line: CGFloat = 2
-            let thumb: CGFloat = compact ? 12 : 16
+            let thumb: CGFloat = compact ? 10 : 14
             ZStack(alignment: .leading) {
-                // A hairline track drawn over in ink up to a small round thumb.
-                Capsule().fill(DSColor.rule).frame(height: line)
-                Capsule().fill(DSColor.ink)
+                // A square track in the edge role, drawn over in ink up to a square thumb.
+                Rectangle().fill(DSColor.edge).frame(height: line)
+                Rectangle().fill(DSColor.ink)
                     .frame(width: max(0, width * abs(at - origin)), height: line)
                     .offset(x: width * min(at, origin))
-                Color.clear
+                // The pointer is ink, and yellow only while dragged.
+                Rectangle().fill(dragging ? DSColor.accent : DSColor.ink)
                     .frame(width: thumb, height: thumb)
-                    .dsRaised(Circle(), pressed: dragging)
                     .offset(x: min(max(width * at - thumb / 2, -thumb / 2), width - thumb / 2))
             }
             .frame(maxHeight: .infinity)
@@ -576,7 +573,7 @@ public struct DSSlider: View {
                     let position = Double(index) / Double(ticks - 1)
                     let major = index % majorEvery == 0 || index == ticks - 1
                     Rectangle()
-                        .fill(major ? DSColor.ink.opacity(0.4) : DSColor.rule)
+                        .fill(major ? DSColor.muted : DSColor.edge)
                         .frame(width: 1, height: major ? (compact ? 5 : 9) : (compact ? 3 : 5))
                         .offset(x: proxy.size.width * position - 0.5)
                 }
@@ -590,8 +587,7 @@ public struct DSSlider: View {
         if typing {
             TextField("", text: $input)
                 .textFieldStyle(.plain)
-                .font(DSFont.of(.label, density))
-                .monospacedDigit()
+                .font(DSFont.of(.index, density))
                 .multilineTextAlignment(.trailing)
                 .frame(maxWidth: 96)
                 .focused($inputFocused)
@@ -665,8 +661,8 @@ struct DSSliderGestures: ViewModifier {
 
 // MARK: - Fader
 
-/// An upright fader, as on a console: an inset groove filled with ink from the bottom, a raised
-/// cap with the accent line, a ruler beside it and an optional level meter.
+/// An upright fader, as on a console: a square groove filled with ink from the bottom, a ruler
+/// beside it, the value in mono and an optional level meter.
 public struct DSFader: View {
     let label: Text?
     @Binding var value: Double
@@ -730,7 +726,7 @@ public struct DSFader: View {
         let cap = CGSize(width: compact ? 22 : 30, height: compact ? 10 : 14)
         let at = fraction(value, range)
         VStack(spacing: DSSpace.s2) {
-            Text(reading).font(DSFont.of(.label, density)).monospacedDigit().foregroundColor(DSColor.ink).lineLimit(1)
+            Text(reading).font(DSFont.of(.index, density)).foregroundColor(DSColor.ink).lineLimit(1)
             HStack(alignment: .center, spacing: DSSpace.s2) {
                 if let level {
                     DSMeter(value: level, segments: compact ? 20 : 28, orientation: .vertical)
@@ -740,8 +736,8 @@ public struct DSFader: View {
                     let h = proxy.size.height
                     // A well filled with ink from the bottom: the bar is the value.
                     ZStack(alignment: .bottom) {
-                        Color.clear.frame(width: groove).dsInset(Capsule())
-                        Capsule().fill(DSColor.ink).frame(width: groove, height: max(groove, h * at))
+                        Color.clear.frame(width: groove).dsInset(Rectangle())
+                        Rectangle().fill(DSColor.ink).frame(width: groove, height: max(1, h * at))
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(Rectangle())
@@ -755,7 +751,7 @@ public struct DSFader: View {
                     VStack(spacing: 0) {
                         ForEach(0..<ticks, id: \.self) { index in
                             let major = index % majorEvery == 0 || index == ticks - 1
-                            Rectangle().fill(major ? DSColor.ink.opacity(0.4) : DSColor.rule)
+                            Rectangle().fill(major ? DSColor.muted : DSColor.edge)
                                 .frame(width: major ? (compact ? 6 : 9) : (compact ? 3 : 5), height: 1)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             if index < ticks - 1 { Spacer(minLength: 0) }
@@ -810,7 +806,7 @@ public struct DSSlideSwitch<Value: Hashable>: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: DSSpace.s3) {
-            if let label { DSText(label, variant: .label, tone: .ink) }
+            if let label { DSText(label, variant: .label) }
             if orientation == .vertical { vertical } else { horizontal }
         }
         .opacity(isEnabled ? 1 : 0.4)
@@ -821,7 +817,7 @@ public struct DSSlideSwitch<Value: Hashable>: View {
 
     private var thumb: some View {
         ZStack {
-            Color.clear.dsRaised(RoundedRectangle(cornerRadius: 3))
+            Rectangle().fill(DSColor.raised).overlay(Rectangle().strokeBorder(DSColor.ink, lineWidth: 1))
             Rectangle().fill(DSColor.ink).frame(width: orientation == .vertical ? 12 : 1, height: orientation == .vertical ? 1 : 12)
         }
         .frame(width: orientation == .vertical ? 24 : 14, height: orientation == .vertical ? 14 : 24)
@@ -850,7 +846,7 @@ public struct DSSlideSwitch<Value: Hashable>: View {
     /// The stop's mark, in a fixed box so a picked stop's label never moves.
     private func dash(_ selected: Bool) -> some View {
         Rectangle()
-            .fill(selected ? DSColor.ink : DSColor.rule)
+            .fill(selected ? DSColor.ink : DSColor.edge)
             .frame(width: orientation == .vertical ? 8 : (selected ? 2 : 1), height: orientation == .vertical ? (selected ? 2 : 1) : (selected ? 8 : 6))
             .frame(width: orientation == .vertical ? 8 : 2, height: orientation == .vertical ? 2 : 8, alignment: .top)
     }
@@ -861,7 +857,7 @@ public struct DSSlideSwitch<Value: Hashable>: View {
     }
 
     private func stopLabel(_ text: Text, _ selected: Bool) -> some View {
-        DSText(text, variant: .label, tone: selected ? .ink : .muted)
+        DSText(text, variant: .small, tone: selected ? .ink : .muted)
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
     }
@@ -869,7 +865,7 @@ public struct DSSlideSwitch<Value: Hashable>: View {
     private var vertical: some View {
         return ZStack(alignment: .topLeading) {
             Color.clear.frame(width: 4, height: pitch * CGFloat(options.count - 1) + 4)
-                .dsInset(Capsule())
+                .dsInset(Rectangle())
                 .offset(x: 10, y: pitch / 2 - 2)
             thumb.offset(x: 0, y: pitch / 2 + pitch * CGFloat(index) - 7)
             VStack(alignment: .leading, spacing: 0) {
@@ -881,7 +877,7 @@ public struct DSSlideSwitch<Value: Hashable>: View {
     private var horizontal: some View {
         return ZStack(alignment: .topLeading) {
             Color.clear.frame(width: pitch * CGFloat(options.count - 1) + 4, height: 4)
-                .dsInset(Capsule())
+                .dsInset(Rectangle())
                 .offset(x: pitch / 2 - 2, y: 10)
             thumb.offset(x: pitch / 2 + pitch * CGFloat(index) - 7, y: 0)
             HStack(spacing: 0) {
@@ -903,7 +899,8 @@ extension EnvironmentValues {
     }
 }
 
-/// One setting read at a distance: a label over a large value in tabular figures.
+/// One setting read at a distance: a muted sans label over a large value in mono. Live, a
+/// signal dot follows the label; picked in a grid, a signal tick runs under the cell.
 public struct DSReadout: View {
     let label: String
     let value: String
@@ -941,18 +938,16 @@ public struct DSReadout: View {
         VStack(alignment: .leading, spacing: DSSpace.s1) {
             HStack(spacing: DSSpace.s2) {
                 DSText(label, variant: .label)
-                if live { Circle().fill(DSColor.accent).frame(width: 6, height: 6).accessibilityLabel(Text("live")) }
+                if live { Circle().fill(DSColor.accent).frame(width: density.metrics.dot, height: density.metrics.dot).accessibilityLabel(Text("live")) }
             }
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(value)
                     .font(DSFont.figure(density))
-                    .tracking(DSTextVariant.title.tracking(density))
-                    .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .foregroundColor(dim ? DSColor.faint : DSColor.ink)
                 if let unit {
-                    DSText(unit, variant: .label).alignmentGuide(.firstTextBaseline) { $0[.firstTextBaseline] + 8 }
+                    DSText(unit, variant: .index)
                 }
             }
         }
@@ -960,7 +955,7 @@ public struct DSReadout: View {
         .padding(.vertical, inGrid ? density.metrics.unit : 0)
         .padding(.horizontal, inGrid ? density.metrics.unit : 0)
         .overlay(alignment: .bottom) {
-            if inGrid && selected { Rectangle().fill(DSColor.accent).frame(height: 2) }
+            if inGrid && selected { Rectangle().fill(DSColor.accent).frame(height: 1).padding(.bottom, 1) }
         }
         .overlay {
             if inGrid {
@@ -979,7 +974,7 @@ public struct DSReadout: View {
     }
 }
 
-/// Readouts in hairline cells, like an instrument panel.
+/// Readouts in a cell grid with shared 1px borders, like an instrument panel.
 public struct DSReadoutGrid<Content: View>: View {
     let columns: Int
     let content: Content

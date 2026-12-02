@@ -3,7 +3,7 @@ import SwiftUI
 import XCTest
 @testable import Components
 
-/// Renders every gallery specimen to PNG, light and dark, for the website.
+/// Renders every gallery specimen to PNG, Paper (-light) and Night (-dark), for the website.
 /// Runs only when COMPONENTS_SNAPSHOTS names the output folder (pnpm run snapshots).
 final class SnapshotTests: XCTestCase {
     @MainActor

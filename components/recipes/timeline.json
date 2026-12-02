@@ -8,9 +8,9 @@
     "Use Steps for a task in progress."
   ],
   "anatomy": [
-    "Date column in muted label type",
-    "Dot on a vertical hairline; status tone optional",
-    "Title in 600 and one muted line"
+    "Date column in muted mono",
+    "A 6px dot on a vertical hairline: ink, or a status tone",
+    "Title in serif and one muted sans line"
   ],
   "options": [
     {
@@ -30,10 +30,15 @@
     "ink",
     "muted",
     "canvas",
+    "serif",
+    "sans",
+    "mono",
     "size-label",
+    "size-quote",
     "size-small",
     "space-4",
-    "space-6"
+    "space-6",
+    "space-9"
   ],
   "rules": [
     "Newest first.",

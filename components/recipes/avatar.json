@@ -8,8 +8,8 @@
     "Use AvatarGroup for a few people at once."
   ],
   "anatomy": [
-    "Circle on the surface with a hairline",
-    "Photo, or up to two initials in 600",
+    "Circle on the raised fill with a hairline ring (avatars stay round)",
+    "Photo, or up to two initials in mono, one weight",
     "Optional status dot on the corner"
   ],
   "options": [
@@ -60,11 +60,14 @@
     "with status"
   ],
   "tokens": [
-    "surface",
-    "rule",
+    "raised",
+    "edge",
     "ink",
     "muted",
     "canvas",
+    "mono",
+    "serif",
+    "radius-pill",
     "size-label"
   ],
   "rules": [

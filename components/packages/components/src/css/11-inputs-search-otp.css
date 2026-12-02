@@ -1,0 +1,25 @@
+/* ─── Inputs: search and one-time code ───────────────────────────────── */
+/* Search: a square field on the surface with the icon, the words, and a clear button or a key hint. */
+.dsc-search { width: 100%; max-width: 24em }
+.dsc-search-control { display: flex; align-items: center; gap: var(--ds-space-2); min-height: var(--dsc-field-md); padding: 0 var(--ds-space-1) 0 var(--ds-space-3); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-field); color: var(--ds-ink); background: var(--ds-surface); font: 400 var(--ds-size-control)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-search .dsc-field-label + .dsc-search-control { margin-top: var(--ds-space-2) }
+.dsc-search-control:hover { border-color: var(--ds-faint) }
+.dsc-search-control:focus-within { border-color: var(--ds-ink) }
+.dsc-search-control:has(:focus-visible) { outline: var(--dsc-ring-width) solid var(--dsc-ring); outline-offset: var(--dsc-ring-offset) }
+.dsc-search-control > .dsc-icon { color: var(--ds-muted); font-size: var(--ds-size-reading) }
+.dsc-search-control input { flex: 1; min-width: 0; min-height: calc(var(--dsc-field-md) - 2px); border: 0; outline: none; color: inherit; background: transparent; font: inherit; appearance: none }
+.dsc-search-control input::-webkit-search-cancel-button { display: none }
+.dsc-search-control input::placeholder { color: var(--ds-muted) }
+.dsc-search-control > .dsc-kbd { margin-right: var(--ds-space-2) }
+.dsc-search-clear { display: inline-grid; place-items: center; flex: none; width: var(--dsc-h-sm); height: var(--dsc-h-sm); padding: 0; border: 0; border-radius: 0; color: var(--ds-muted); background: none; cursor: pointer }
+.dsc-search-clear:hover { color: var(--ds-ink); background: var(--ds-hover) }
+
+/* One-time code: square boxes on the surface, one mono character each. */
+.dsc-otp { max-width: none; margin: 0; padding: 0 }
+.dsc-otp > legend { margin-bottom: var(--ds-space-2); padding: 0 }
+.dsc-otp-boxes { display: flex; gap: var(--ds-space-2) }
+.dsc-otp-boxes input { width: var(--dsc-field-md); height: var(--dsc-field-lg); padding: 0; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-field); color: var(--ds-ink); background: var(--ds-surface); font: 400 var(--ds-size-quote)/1 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; text-align: center; caret-color: var(--ds-ink) }
+.dsc-otp-boxes input:hover { border-color: var(--ds-faint) }
+.dsc-otp-boxes input:focus { border-color: var(--ds-ink); outline: var(--dsc-ring-width) solid var(--dsc-ring); outline-offset: var(--dsc-ring-offset) }
+.dsc-otp[data-invalid] .dsc-otp-boxes input { border-color: var(--ds-error) }
+.dsc-otp[data-disabled] { opacity: var(--dsc-disabled) }

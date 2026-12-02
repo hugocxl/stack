@@ -8,10 +8,11 @@
     "Use BarChart for amounts across categories."
   ],
   "anatomy": [
-    "Hairline grid and muted axis labels",
-    "2px lines with round joins",
-    "Crosshair and dots on hover",
-    "Tooltip",
+    "Hairline grid and baseline, mono tick labels",
+    "1.5px lines in ink and greys; the third and fourth series dashed",
+    "The highlighted series 2px in the yellow signal",
+    "Dashed crosshair and dots on hover",
+    "Square elevated tooltip",
     "Legend for two or more series"
   ],
   "options": [
@@ -30,6 +31,14 @@
       ],
       "default": "240",
       "description": "Plot height."
+    },
+    {
+      "name": "highlight",
+      "values": [
+        "string"
+      ],
+      "default": "none",
+      "description": "The series (or slice) the chart is about: drawn in the yellow signal, the rest in greys."
     }
   ],
   "states": [
@@ -39,17 +48,24 @@
   "tokens": [
     "ink",
     "muted",
-    "blue",
-    "orange",
-    "purple",
-    "green",
+    "faint",
+    "rule",
+    "edge",
+    "accent",
+    "canvas",
     "elevated",
-    "lift"
+    "lift",
+    "serif",
+    "sans",
+    "mono",
+    "size-label",
+    "size-quote"
   ],
   "rules": [
-    "Series take --dsc-series-1 to 4 in order: blue, orange, purple, green, checked for colour-blind separation in both themes. Fold a fifth series into Other.",
+    "Series are monochrome: ink, then muted, faint and a dim grey (lines past the second also dash). The one series the chart is about can be highlighted in the yellow signal (--dsc-series-highlight); never more than one. Fold a fifth series into Other.",
     "One axis only; no dual axes.",
-    "A legend for two or more series; text stays in ink and muted, never the series color."
+    "A legend for two or more series; text stays in ink and muted, never the series colour.",
+    "Hairline grid and baseline, tick labels in mono; square marks, no rounded bars or caps."
   ],
   "accessibility": [
     "The figure is labelled; a visually hidden table holds every value.",

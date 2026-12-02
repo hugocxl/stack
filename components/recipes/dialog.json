@@ -2,15 +2,15 @@
   "name": "dialog",
   "title": "Dialog",
   "group": "feedback",
-  "summary": "Asks for a decision or a few values before going on, above a veil of the canvas.",
+  "summary": "Asks for a decision or a few values before going on: a square panel with a serif title, above a veil of the canvas.",
   "use": [
     "To confirm something that cannot be undone, or for a short task that must finish first."
   ],
   "anatomy": [
-    "Veil (canvas at 84%)",
-    "Panel on canvas with a hairline and the media radius",
-    "Title",
-    "Optional description",
+    "Veil (the canvas at 72%, slightly blurred)",
+    "Square panel on the elevated surface with the lift (a 1px edge ring and a deep soft shadow)",
+    "Title in serif",
+    "Optional description (muted)",
     "Content",
     "Actions: secondary then primary, at the end"
   ],
@@ -65,16 +65,21 @@
   ],
   "tokens": [
     "canvas",
-    "rule",
-    "radius-media",
+    "elevated",
+    "lift",
+    "ink",
     "muted",
+    "serif",
+    "size-heading",
+    "radius-media",
+    "ease-out",
     "space-5",
     "space-6"
   ],
   "rules": [
-    "No shadows: the veil and the hairline separate the panel.",
+    "Overlays are the only things with a shadow: the lift.",
     "Escape and the cancel action close it.",
-    "The panel is lifted: canvas, a hairline and the lift shadow.",
+    "It rises 8px and fades in over 200 ms; no zoom.",
     "Focus returns to the control that opened it.",
     "On a phone the actions stack, primary on top."
   ],

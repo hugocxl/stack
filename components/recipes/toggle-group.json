@@ -8,9 +8,9 @@
     "type single allows one at a time, like alignment; multiple allows any, like bold and italic."
   ],
   "anatomy": [
-    "Hairline frame",
-    "Toggles side by side",
-    "Pressed toggles on a quiet fill"
+    "One 1px edge frame",
+    "Square toggles side by side with hairlines between them",
+    "Pressed toggles: ink on the raised fill"
   ],
   "options": [
     {
@@ -49,7 +49,9 @@
     "disabled"
   ],
   "tokens": [
+    "edge",
     "rule",
+    "raised",
     "ink",
     "muted",
     "radius-control"

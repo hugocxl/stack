@@ -2,7 +2,7 @@
   "name": "footer",
   "title": "Footer",
   "group": "layout",
-  "summary": "A hairline, then small muted words at both ends, at the end of every web page.",
+  "summary": "One hairline, then small muted words at both ends, at the end of every web page.",
   "use": [
     "Last thing on every web page and site-like screen.",
     "On @hugocxl's own sites: “© 2026 Hugo Corta” at the start, GitHub and npm at the end."
@@ -37,6 +37,7 @@
     "muted",
     "ink",
     "rule",
+    "showcase",
     "space-2",
     "space-5",
     "space-7",

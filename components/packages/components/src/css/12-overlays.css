@@ -1,0 +1,56 @@
+/* ─── Overlays ───────────────────────────────────────────────────────── */
+/* Every overlay is square, on --ds-elevated, inside a 1px --ds-edge ring with the --ds-lift
+   shadow. Nothing else in the system casts a shadow. */
+
+/* Tooltip: a small square elevated label in 0.75rem sans. */
+.dsc-tooltip { position: relative; display: inline-flex }
+.dsc-tooltip-content { position: absolute; bottom: calc(100% + var(--ds-space-2)); left: 50%; z-index: 30; translate: -50% 0; width: max-content; max-width: calc(var(--ds-space-10) + var(--ds-space-6)); padding: var(--ds-space-1) var(--ds-space-2); border: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-ink); background: var(--ds-elevated); box-shadow: var(--ds-lift); font: 400 var(--ds-size-label)/1.33 var(--ds-sans); pointer-events: none; opacity: 0; visibility: hidden }
+.dsc-tooltip-content :is(kbd, code) { color: var(--ds-muted); font-family: var(--ds-mono) }
+.dsc-tooltip[data-side=bottom] .dsc-tooltip-content { top: calc(100% + var(--ds-space-2)); bottom: auto }
+.dsc-tooltip:is([data-side=start], [data-side=end]) .dsc-tooltip-content { top: 50%; bottom: auto; translate: 0 -50% }
+.dsc-tooltip[data-side=start] .dsc-tooltip-content { left: auto; right: calc(100% + var(--ds-space-2)) }
+.dsc-tooltip[data-side=end] .dsc-tooltip-content { left: calc(100% + var(--ds-space-2)) }
+.dsc-tooltip:is(:hover, :focus-within):not([data-hidden]) .dsc-tooltip-content { opacity: 1; visibility: visible; transition-delay: var(--dsc-tooltip-delay, 300ms) }
+@media (prefers-reduced-motion: no-preference) { .dsc-tooltip-content { transition: opacity var(--ds-ease), visibility var(--ds-ease) } }
+
+/* Toast: a square elevated panel at the bottom of the window. */
+.dsc-toast-region { position: fixed; right: var(--ds-space-5); bottom: var(--ds-space-5); z-index: 40; display: flex; flex-direction: column; gap: var(--ds-space-2); width: min(calc(var(--ds-space-10) * 2.4), calc(100vw - 2 * var(--ds-space-5))) }
+.dsc-toast-region[data-position=center] { right: 50%; translate: 50% 0 }
+@media (max-width: 30rem) { .dsc-toast-region { right: 50%; translate: 50% 0 } }
+.dsc-toast { display: flex; align-items: flex-start; gap: var(--ds-space-3); padding: var(--ds-space-4); border: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-ink); background: var(--ds-elevated); box-shadow: var(--ds-lift); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-toast > .dsc-icon { margin-top: calc((var(--ds-leading-ui) * 1em - 1rem) / 2); font-size: var(--ds-size-reading); color: var(--dsc-status) }
+.dsc-toast > .dsc-spinner { margin-top: calc((var(--ds-leading-ui) * 1em - 1rem) / 2) }
+.dsc-toast[data-tone=neutral] > .dsc-icon { color: var(--ds-muted) }
+.dsc-toast-body { flex: 1; min-width: 0 }
+.dsc-toast-title { color: var(--ds-ink) }
+.dsc-toast-text { margin-top: 2px; color: var(--ds-muted) }
+.dsc-toast-action { align-self: center }
+.dsc-toast > .dsc-icon-button { width: var(--dsc-h-sm); height: var(--dsc-h-sm); margin: calc(-1 * var(--ds-space-2)) calc(-1 * var(--ds-space-2)) 0 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .dsc-toast-region > .dsc-toast { animation: dsc-toast-rise 200ms var(--ds-ease-out) }
+  @keyframes dsc-toast-rise { from { opacity: 0; translate: 0 var(--ds-space-2) } }
+}
+
+/* Sheet: a square elevated panel from an edge, a hairline where it meets the page. */
+.dsc-sheet { position: fixed; inset: 0 0 0 auto; display: none; flex-direction: column; width: min(calc(var(--ds-space-10) * 2.6), 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-ink); background: var(--ds-elevated); box-shadow: var(--ds-lift); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-sheet[open] { display: flex }
+.dsc-sheet[data-side=start] { inset: 0 auto 0 0; border-left: 0; border-right: 1px solid var(--ds-edge) }
+.dsc-sheet[data-side=top] { inset: 0 0 auto; width: 100vw; height: auto; max-height: 85dvh; border-left: 0; border-bottom: 1px solid var(--ds-edge) }
+.dsc-sheet[data-side=bottom] { inset: auto 0 0; width: 100vw; height: auto; max-height: 85dvh; border-left: 0; border-top: 1px solid var(--ds-edge) }
+.dsc-sheet-handle { align-self: center; width: var(--ds-target); height: 3px; margin-top: var(--ds-space-2); border-radius: 0; background: var(--ds-edge) }
+.dsc-sheet::backdrop { background: color-mix(in srgb, var(--ds-canvas) 72%, transparent) }
+.dsc-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-4); padding: var(--ds-space-5) var(--ds-space-4) var(--ds-space-4) var(--ds-space-5); border-bottom: 1px solid var(--ds-rule) }
+.dsc-sheet-head .dsc-dialog-title { color: var(--ds-ink); font: 400 var(--ds-size-heading)/1.33 var(--ds-serif) }
+.dsc-sheet-head .dsc-dialog-description { margin-top: var(--ds-space-1); color: var(--ds-muted) }
+.dsc-sheet-body { flex: 1; overflow-y: auto; padding: var(--ds-space-5) }
+.dsc-sheet-actions { padding: var(--ds-space-4) var(--ds-space-5); border-top: 1px solid var(--ds-rule) }
+@media (prefers-reduced-motion: no-preference) {
+  .dsc-sheet[open] { animation: dsc-slide 240ms var(--ds-ease-out) }
+  .dsc-sheet[data-side=bottom][open] { animation-name: dsc-slide-up }
+  .dsc-sheet[data-side=start][open] { animation-name: dsc-slide-start }
+  .dsc-sheet[data-side=top][open] { animation-name: dsc-slide-down }
+  @keyframes dsc-slide-start { from { translate: -100% 0 } }
+  @keyframes dsc-slide-down { from { translate: 0 -100% } }
+  @keyframes dsc-slide { from { translate: 100% 0 } }
+  @keyframes dsc-slide-up { from { translate: 0 100% } }
+}

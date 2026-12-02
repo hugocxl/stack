@@ -2,17 +2,18 @@
   "name": "sidebar",
   "title": "Sidebar",
   "group": "navigation",
-  "summary": "An app's main navigation in a column: sections, nested groups and counts.",
+  "summary": "An app's main navigation in a column: mono section titles, destinations, nested groups and counts; the current item in ink with a yellow tick.",
   "use": [
     "Use for apps with more destinations than a masthead holds.",
     "Use DocsShell's sidebar for documentation."
   ],
   "anatomy": [
-    "Optional header with the product or workspace",
-    "Sections with muted titles",
-    "Items with an icon, a label and an optional count",
-    "Nested items under a chevron",
-    "Optional footer with the account"
+    "Optional header with the product in serif",
+    "Sections titled in faint mono",
+    "Square items in muted sans with an icon, a label and a mono count",
+    "Nested items under a chevron, on a hairline",
+    "The current item in ink on the raised fill with a 1px yellow tick at its start",
+    "Optional footer with the account, above a hairline"
   ],
   "options": [
     {
@@ -35,14 +36,20 @@
     "ink",
     "muted",
     "faint",
-    "surface",
+    "raised",
+    "hover",
     "rule",
-    "radius-control",
-    "size-small"
+    "accent",
+    "serif",
+    "sans",
+    "mono",
+    "size-small",
+    "size-label"
   ],
   "rules": [
-    "One current item, marked in ink on a quiet fill.",
-    "Counts are muted numbers, never colored badges."
+    "One current item, in ink on a quiet fill with the yellow tick.",
+    "Counts are faint mono numbers, never coloured badges.",
+    "Square items: no radius."
   ],
   "accessibility": [
     "A nav landmark with a label; the current item has aria-current=page.",

@@ -1,0 +1,100 @@
+/* ─── Instruments ────────────────────────────────────────────────────── */
+/* Precise monochrome hardware: hairlines, ink indicators and mono readouts. The yellow signal
+   marks only what is live or being moved right now. */
+.dsc-instrument-header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ds-space-4); margin-bottom: var(--ds-space-3); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-instrument-reading { color: var(--ds-ink); font-family: var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+
+/* Meter: thin ticks in the rule; the lit ones in the tone (ink by default). */
+.dsc-meter { display: block; width: 100% }
+.dsc-meter-segments { display: flex; justify-content: space-between; align-items: center; height: var(--ds-space-4) }
+.dsc-meter-segments > span { flex: none; width: var(--dsc-tick); height: 100%; border-radius: 0; background: var(--ds-edge) }
+.dsc-meter[data-variant=dots] .dsc-meter-segments { height: var(--dsc-dot) }
+.dsc-meter[data-variant=dots] .dsc-meter-segments > span { width: var(--dsc-dot); height: var(--dsc-dot); border-radius: var(--ds-radius-pill) }
+.dsc-meter-segments > span[data-lit] { background: var(--dsc-status, var(--ds-ink)) }
+
+/* Knob: a disc with a 1px edge, hairline ticks around it (lit ones in ink) and an ink pointer that
+   turns yellow while it is dragged. */
+.dsc-knob { display: inline-flex; flex-direction: column; align-items: center; gap: var(--ds-space-1); user-select: none; -webkit-user-select: none }
+.dsc-knob-dial { display: block; border-radius: var(--ds-radius-pill); cursor: ns-resize; touch-action: none }
+.dsc-knob-dial svg { display: block }
+.dsc-knob-tick { stroke: var(--ds-edge); stroke-width: 1; stroke-linecap: butt }
+.dsc-knob-tick[data-lit] { stroke: var(--ds-ink) }
+.dsc-knob-disc { fill: var(--ds-surface); stroke: var(--ds-edge); stroke-width: 1 }
+.dsc-knob-dial:hover .dsc-knob-disc, .dsc-knob[data-dragging] .dsc-knob-disc { stroke: var(--ds-faint) }
+.dsc-knob-dot { fill: var(--ds-ink) }
+.dsc-knob[data-dragging] .dsc-knob-dot { fill: var(--ds-accent) }
+.dsc-knob-reading { margin-top: calc(-1 * var(--ds-space-2)); color: var(--ds-ink); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-knob-label { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-knob[data-disabled] { opacity: var(--dsc-disabled) }
+.dsc-knob[data-disabled] .dsc-knob-dial { cursor: not-allowed }
+
+/* Slider: a hairline rail, an ink fill, a thin ink pointer (yellow while dragged) and a ruler of
+   hairline ticks with mono marks. */
+.dsc-slider { display: block; width: 100%; user-select: none; -webkit-user-select: none }
+.dsc-slider-track { position: relative; height: var(--ds-target); cursor: pointer; touch-action: none; border-radius: 0 }
+.dsc-slider-rail, .dsc-slider-fill { position: absolute; top: 50%; height: 1px; margin-top: -1px; border-radius: 0 }
+.dsc-slider-rail { left: 0; right: 0; background: var(--ds-edge) }
+.dsc-slider-fill { height: var(--dsc-tick); background: var(--ds-ink) }
+.dsc-slider-pointer { position: absolute; top: 50%; width: var(--dsc-tick); height: var(--ds-space-5); margin: calc(-1 * var(--ds-space-5) / 2) 0 0 calc(-1 * var(--dsc-tick) / 2); border-radius: 0; background: var(--ds-ink) }
+.dsc-slider-pointer::after { content: ""; position: absolute; inset: calc(-1 * var(--ds-space-2)) calc(-1 * var(--ds-space-3)) }
+.dsc-slider-track:hover .dsc-slider-pointer, .dsc-slider[data-dragging] .dsc-slider-pointer { height: var(--ds-space-6); margin-top: calc(-1 * var(--ds-space-6) / 2) }
+.dsc-slider[data-dragging] .dsc-slider-pointer { background: var(--ds-accent) }
+.dsc-slider-ruler { position: relative; height: var(--ds-space-6); margin-top: calc(-1 * var(--ds-space-2)) }
+.dsc-slider-tick { position: absolute; top: 0; width: 1px; height: var(--ds-space-1); margin-left: -.5px; background: var(--ds-edge) }
+.dsc-slider-tick[data-major] { height: var(--ds-space-2); background: var(--ds-faint) }
+.dsc-slider-mark { position: absolute; top: var(--ds-space-3); transform: translateX(-50%); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.2 var(--ds-mono); white-space: nowrap; font-variant-numeric: tabular-nums slashed-zero }
+.dsc-slider[data-disabled] { opacity: var(--dsc-disabled) }
+.dsc-slider[data-disabled] .dsc-slider-track { cursor: not-allowed }
+@media (prefers-reduced-motion: no-preference) {
+  .dsc-slider-pointer { transition: height var(--ds-ease), margin var(--ds-ease), background-color var(--ds-ease) }
+  .dsc-slide-switch-thumb { transition: transform 160ms var(--ds-ease-out) }
+}
+
+/* Slide switch: a hairline track, a square thumb with a center line, and stops whose current dash
+   is the yellow tick. */
+.dsc-slide-switch { display: inline-flex; flex-direction: column; gap: var(--ds-space-3); --dsc-stop: var(--ds-target) }
+.dsc-slide-switch-label { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-slide-switch-body { position: relative; display: flex; flex-direction: column }
+.dsc-slide-switch-track { position: absolute; left: var(--ds-space-3); top: calc(var(--dsc-stop) / 2); bottom: calc(var(--dsc-stop) / 2); width: 1px; border-radius: 0; background: var(--ds-faint); pointer-events: none }
+.dsc-slide-switch-thumb {
+  position: absolute; left: 50%; top: 0; width: var(--ds-space-5); height: var(--ds-space-4);
+  border: 1px solid var(--ds-ink); border-radius: 0; background: var(--ds-canvas);
+  transform: translate(-50%, calc(var(--dsc-index) * var(--dsc-stop) - 50%));
+}
+.dsc-slide-switch-thumb::after { content: ""; position: absolute; left: 25%; right: 25%; top: 50%; height: 1px; background: var(--ds-ink) }
+.dsc-slide-switch-stop {
+  display: flex; align-items: center; gap: var(--ds-space-2);
+  min-height: var(--dsc-stop); padding: 0 0 0 calc(var(--ds-space-5) + var(--ds-space-3)); margin: 0;
+  border: 0; background: none; color: var(--ds-muted); cursor: pointer; text-align: left;
+  font: 400 var(--ds-size-label)/1 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero;
+}
+.dsc-slide-switch-dash { width: var(--ds-space-2); height: 1px; background: var(--ds-edge) }
+.dsc-slide-switch-stop:hover { color: var(--ds-ink) }
+.dsc-slide-switch-stop[aria-checked=true] { color: var(--ds-ink) }
+.dsc-slide-switch-stop[aria-checked=true] .dsc-slide-switch-dash { height: var(--dsc-tick); background: var(--ds-accent) }
+.dsc-slide-switch[data-orientation=horizontal] { --dsc-stop: 4.5rem }
+.dsc-slide-switch[data-orientation=horizontal] .dsc-slide-switch-body { flex-direction: row; padding-top: var(--ds-space-5) }
+.dsc-slide-switch[data-orientation=horizontal] .dsc-slide-switch-track { left: calc(var(--dsc-stop) / 2); right: calc(var(--dsc-stop) / 2); top: var(--ds-space-3); bottom: auto; width: auto; height: 1px }
+.dsc-slide-switch[data-orientation=horizontal] .dsc-slide-switch-thumb { left: 0; top: 50%; width: var(--ds-space-4); height: var(--ds-space-5); transform: translate(calc(var(--dsc-index) * var(--dsc-stop) - 50%), -50%) }
+.dsc-slide-switch[data-orientation=horizontal] .dsc-slide-switch-thumb::after { left: 50%; right: auto; top: 25%; bottom: 25%; width: 1px; height: auto }
+.dsc-slide-switch[data-orientation=horizontal] .dsc-slide-switch-stop { flex-direction: column; justify-content: flex-start; width: var(--dsc-stop); min-height: var(--ds-target); padding: var(--ds-space-2) 0 0; text-align: center }
+.dsc-slide-switch[data-orientation=horizontal] .dsc-slide-switch-dash { width: 1px; height: var(--dsc-dot) }
+.dsc-slide-switch[data-orientation=horizontal] .dsc-slide-switch-stop[aria-checked=true] .dsc-slide-switch-dash { width: var(--dsc-tick); height: var(--ds-space-2) }
+.dsc-slide-switch[data-disabled] { opacity: var(--dsc-disabled) }
+
+/* Readout: a small muted label (with the yellow live dot), the value in mono and a mono unit. */
+.dsc-readout { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-2); margin: 0; padding: 0; border: 0; background: none; color: var(--ds-ink); text-align: left; font: inherit }
+button.dsc-readout { cursor: pointer }
+.dsc-readout-label { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-readout-live { width: var(--dsc-dot); height: var(--dsc-dot); border-radius: var(--ds-radius-pill); background: var(--ds-accent) }
+.dsc-readout-value { display: inline-flex; align-items: baseline; gap: .3em; font: 400 var(--ds-size-heading)/1 var(--ds-mono); letter-spacing: -.01em; font-variant-numeric: tabular-nums slashed-zero }
+.dsc-readout-unit { color: var(--ds-muted); font: 400 var(--ds-size-label)/1 var(--ds-mono); letter-spacing: 0 }
+.dsc-readout[data-dim] .dsc-readout-value { color: var(--ds-muted) }
+button.dsc-readout:hover .dsc-readout-value { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ds-muted); text-underline-offset: 4px }
+
+/* Readout grid: cells with shared hairlines; the selected one has the yellow tick under it. */
+.dsc-readout-grid { display: grid; grid-template-columns: repeat(var(--dsc-cols, 3), minmax(0, 1fr)); border-top: 1px solid var(--ds-rule); border-left: 1px solid var(--ds-rule) }
+.dsc-readout-grid > * { min-width: 0; padding: var(--ds-space-4) var(--ds-space-5); border-right: 1px solid var(--ds-rule); border-bottom: 1px solid var(--ds-rule) }
+.dsc-readout-grid > button.dsc-readout:hover { background: var(--ds-raised) }
+.dsc-readout-grid > .dsc-readout[data-selected] { background: var(--ds-raised); box-shadow: inset 0 calc(-1 * var(--dsc-tick)) 0 var(--ds-accent) }
+@media (max-width: 480px) { .dsc-readout-grid > * { padding: var(--ds-space-3) } }

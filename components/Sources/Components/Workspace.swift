@@ -1,8 +1,8 @@
 import SwiftUI
 
 // Components for product interfaces: tools people work in, made of panes on one canvas. They
-// follow the same rules as pages: flat, hairlines instead of boxes, labels in Allo, ink as the only
-// emphasis. Set `.dsDensity(.compact)` at the root of a desktop tool.
+// follow the same rules as pages: square, flat, 1px rules instead of boxes, labels in the sans
+// and numbers in mono, ink as the only emphasis and the yellow signal only for what is live. Set `.dsDensity(.compact)` at the root of a desktop tool.
 
 // MARK: - Pane
 
@@ -399,8 +399,8 @@ extension LabeledContentStyle where Self == DSLabeledContentStyle {
 
 // MARK: - Selectable row
 
-/// A row people pick in a sidebar, a browser or a menu-like list: the surface under the pointer
-/// and under the selection. Selection never uses the accent.
+/// A row people pick in a sidebar, a browser or a menu-like list: square, the hover wash under the
+/// pointer and the raised role with a 1px ink tick under the selection. Never the accent.
 public struct DSRowStyle: ViewModifier {
     let isSelected: Bool
     @State private var hovered = false
@@ -412,11 +412,9 @@ public struct DSRowStyle: ViewModifier {
         content
             .padding(.horizontal, density.metrics.unit)
             .frame(minHeight: density.metrics.control)
-            .background(
-                RoundedRectangle(cornerRadius: DSRadius.control)
-                    .fill(isSelected ? DSColor.surface : (hovered ? DSColor.surface.opacity(0.6) : .clear))
-            )
-            .contentShape(RoundedRectangle(cornerRadius: DSRadius.control))
+            .background(Rectangle().fill(isSelected ? DSColor.raised : (hovered ? DSColor.hover : .clear)))
+            .overlay(alignment: .leading) { if isSelected { Rectangle().fill(DSColor.ink).frame(width: 1) } }
+            .contentShape(Rectangle())
             .onHover { hovered = $0 }
             .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
@@ -480,7 +478,7 @@ public struct DSMenu<Content: View>: View {
             DSIconImage(icon: icon)
                 .foregroundColor(DSColor.muted)
                 .frame(width: metrics.control, height: metrics.control)
-                .contentShape(Circle())
+                .contentShape(Rectangle())
         case .text:
             HStack(spacing: DSSpace.s1) {
                 Text(label).font(DSFont.of(.control, density)).foregroundColor(DSColor.ink)
@@ -521,8 +519,8 @@ public struct DSSearchField: View {
 
 // MARK: - Empty state
 
-/// What a pane shows when it has nothing yet: a vector, a title, one sentence and the action that
-/// fills it.
+/// What a pane shows when it has nothing yet: a vector, a serif title, one muted sentence and
+/// the action that fills it.
 public struct DSEmptyState<Action: View>: View {
     let vector: (any VectorResource)?
     let title: Text
@@ -576,7 +574,8 @@ extension DSEmptyState where Action == EmptyView {
 
 // MARK: - Data marks
 
-/// The eleven hues, for marks that name a kind of thing.
+/// The eleven hues, for marks that name a kind of thing. Marks only: the interface itself stays
+/// monochrome.
 public enum DSHue: String, CaseIterable, Sendable {
     case red, orange, yellow, green, teal, sky, blue, violet, purple, pink, brown
 
@@ -599,8 +598,8 @@ public enum DSHue: String, CaseIterable, Sendable {
     public var color: Color { token.color }
 }
 
-/// A data mark: an item in a timeline, a track or a chart that a hue names the kind of. The fill
-/// is the hue at 16% on the surface with a 1px hue edge; selected, the edge turns ink and 2px.
+/// A data mark: an item in a timeline, a track or a chart that a hue names the kind of. Square:
+/// the hue at 16% on the surface with a 1px hue edge; selected, the edge turns ink and 2px.
 /// Its words stay ink, and they always say what the color means.
 public struct DSDataMark: ViewModifier {
     let hue: DSHue?
@@ -614,15 +613,8 @@ public struct DSDataMark: ViewModifier {
     public func body(content: Content) -> some View {
         let tint = hue?.color ?? DSColor.muted
         content
-            .background(
-                RoundedRectangle(cornerRadius: DSSpace.s1)
-                    .fill(DSColor.surface)
-                    .overlay(RoundedRectangle(cornerRadius: DSSpace.s1).fill(tint.opacity(0.16)))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: DSSpace.s1)
-                    .strokeBorder(isSelected ? DSColor.ink : tint.opacity(0.7), lineWidth: isSelected ? 2 : 1)
-            )
+            .background(Rectangle().fill(DSColor.surface).overlay(Rectangle().fill(tint.opacity(0.16))))
+            .overlay(Rectangle().strokeBorder(isSelected ? DSColor.ink : tint.opacity(0.7), lineWidth: isSelected ? 2 : 1))
             .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
@@ -636,8 +628,8 @@ extension View {
 
 // MARK: - Rack
 
-/// A bay of instruments, as on a hardware rack or a plugin: an inset well that holds a group of
-/// knobs, faders or meters, with its name on a raised tab across the top edge. With pages, the
+/// A bay of instruments, as on a hardware rack or a plugin: a square 1px frame that holds a group
+/// of knobs, faders or meters, with its name in a notch cut into the top edge. With pages, the
 /// tab steps through them and dots show where you are.
 public struct DSRack<Content: View>: View {
     let title: Text
@@ -678,7 +670,7 @@ public struct DSRack<Content: View>: View {
                     ForEach(0..<pages, id: \.self) { index in
                         Circle()
                             .fill(index == page.wrappedValue ? DSColor.ink : .clear)
-                            .overlay(Circle().strokeBorder(DSColor.ruleStrong, lineWidth: 1))
+                            .overlay(Circle().strokeBorder(DSColor.muted, lineWidth: 1))
                             .frame(width: 6, height: 6)
                     }
                 }
@@ -690,13 +682,13 @@ public struct DSRack<Content: View>: View {
         .padding(.top, tab / 2 + metrics.stack)
         .padding(.bottom, metrics.stack)
         // A hairline frame; the name sits in a notch cut into its top edge.
-        .overlay(RoundedRectangle(cornerRadius: DSRadius.media).strokeBorder(DSColor.rule, lineWidth: 1))
+        .overlay(Rectangle().strokeBorder(DSColor.edge, lineWidth: 1))
         .overlay(alignment: .top) {
             HStack(spacing: DSSpace.s1) {
                 if paged {
                     pageButton(StrokeIcon.chevronLeft, "Previous page", -1)
                 }
-                DSText(title, variant: .label, tone: .ink).lineLimit(1)
+                DSText(title, variant: .index, tone: .ink).lineLimit(1)
                     .accessibilityAddTraits(.isHeader)
                 if paged {
                     pageButton(StrokeIcon.chevronRight, "Next page", 1)
@@ -871,8 +863,8 @@ struct DSCellChrome: ViewModifier {
     }
 }
 
-/// The header cell of a section: its title in ink and its tools at the trailing end, the whole
-/// width of the grid.
+/// The header cell of a section: its title in mono ink and its tools at the trailing end, the
+/// whole width of the grid.
 public struct DSGridHeader<Accessories: View>: View {
     let title: Text
     let accessories: Accessories
@@ -889,7 +881,7 @@ public struct DSGridHeader<Accessories: View>: View {
 
     public var body: some View {
         HStack(spacing: density.metrics.unit) {
-            DSText(title, variant: .label, tone: .ink)
+            DSText(title, variant: .index, tone: .ink)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)

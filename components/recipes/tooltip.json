@@ -2,14 +2,15 @@
   "name": "tooltip",
   "title": "Tooltip",
   "group": "feedback",
-  "summary": "Names what a control does on hover and focus, in a small ink label.",
+  "summary": "Names what a control does on hover and focus, in a small square elevated label.",
   "use": [
     "Use to name icon buttons and to show their shortcut.",
     "Never put anything people need only in a tooltip."
   ],
   "anatomy": [
     "Trigger",
-    "Ink label above or below, after a short delay"
+    "Square label on --ds-elevated with a 1px edge and the lift, above or beside it, after a short delay",
+    "Shortcuts inside in muted mono"
   ],
   "options": [
     {
@@ -46,8 +47,13 @@
     "visible on focus"
   ],
   "tokens": [
+    "elevated",
+    "edge",
+    "lift",
     "ink",
-    "canvas",
+    "muted",
+    "sans",
+    "mono",
     "size-label",
     "space-1",
     "space-2",

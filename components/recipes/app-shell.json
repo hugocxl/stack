@@ -8,8 +8,9 @@
     "Use Page with a Masthead for websites."
   ],
   "anatomy": [
-    "Sidebar on the surface",
-    "Header bar with a sidebar toggle",
+    "Square frame with a 1px rule",
+    "Sidebar on the surface behind a hairline",
+    "Header bar with a sidebar toggle above a hairline",
     "Scrolling content"
   ],
   "options": [
@@ -31,7 +32,10 @@
     "rule",
     "surface",
     "canvas",
-    "radius-media"
+    "lift",
+    "index",
+    "space-5",
+    "space-7"
   ],
   "rules": [
     "On a phone the sidebar becomes a drawer over the content.",

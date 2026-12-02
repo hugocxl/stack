@@ -21,7 +21,8 @@ public struct DSPage<Content: View>: View {
                 .frame(maxWidth: .infinity)
         }
         .background(DSColor.canvas.ignoresSafeArea())
-        .dsTheme()
+        // Type and ink only: the app's root chooses the appearance (Night unless it says otherwise).
+        .modifier(DSTypeRoot())
     }
 }
 
@@ -75,9 +76,10 @@ public struct DSNavMenu {
     }
 }
 
-/// The nav bar of a site-like screen, after Luma's: the wordmark, up to three items with an icon
-/// before their words, an optional menu for more, one page link in ink and the sound and theme
-/// switches, on the material. `scrolled` shows the hairline once content scrolls under it.
+/// The nav bar of a site-like screen: the wordmark in the serif, up to three muted sans items, an
+/// optional menu for more, the page link as a small square primary button (`Label →`) and the
+/// sound and theme switches. Transparent at the top; `scrolled` puts it on the material with a
+/// bottom hairline once content scrolls under it.
 /// Apps with the platform's own navigation leave it out.
 public struct DSMasthead: View {
     let wordmark: String
@@ -109,7 +111,7 @@ public struct DSMasthead: View {
         let metrics = density.metrics
         HStack(spacing: DSSpace.s5) {
             Button { home?() } label: {
-                Text(wordmark).font(DSFont.wordmark).tracking(DSTextVariant.reading.size * -0.03).foregroundColor(DSColor.ink).lineLimit(1)
+                Text(wordmark).font(DSFont.wordmark).foregroundColor(DSColor.ink).lineLimit(1)
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(.isHeader)
@@ -121,8 +123,9 @@ public struct DSMasthead: View {
             if let menu { menuView(menu) }
             Spacer(minLength: 0)
             if let pageLink {
-                Button { pageLink.activate(openURL) } label: { itemLabel(pageLink.title, icon: pageLink.icon, current: true) }
-                    .buttonStyle(.plain)
+                Button { pageLink.activate(openURL) } label: { Text(pageLink.title) + Text(verbatim: " →") }
+                    .buttonStyle(.ds(.primary))
+                    .dsDensity(.compact)
             }
             if let sound {
                 DSIconButton(sound.wrappedValue ? StrokeIcon.volume : StrokeIcon.volumeOff, label: "Sound", variant: .ghost) {
@@ -136,17 +139,18 @@ public struct DSMasthead: View {
             }
         }
         .padding(.horizontal, metrics.unit)
-        .frame(minHeight: metrics.bar)
-        .background(DSColor.material)
+        .frame(minHeight: density == .regular ? DSLayout.bar : metrics.bar)
+        .background(scrolled ? DSColor.material : .clear)
         .overlay(alignment: .bottom) {
             Rectangle().fill(scrolled ? DSColor.rule : .clear).frame(height: 1)
         }
+        .animation(.easeOut(duration: DSMotion.ease), value: scrolled)
     }
 
     private func itemLabel(_ title: String, icon: (any IconResource)?, current: Bool) -> some View {
         HStack(spacing: DSSpace.s2) {
             if let icon { DSIconImage(icon: icon) }
-            Text(title).font(DSFont.of(.control, density)).lineLimit(1)
+            Text(title).font(DSTextVariant.control.font(density)).lineLimit(1)
         }
         .foregroundColor(current ? DSColor.ink : DSColor.muted)
         .frame(minHeight: density.metrics.control)
@@ -196,8 +200,8 @@ public struct DSFooterItem: Identifiable {
     }
 }
 
-/// The end of a site-like screen, after Luma's: a hairline, then small muted words at both ends,
-/// such as the copyright at the start and GitHub and npm at the end. Never a list of pages.
+/// The end of a site-like screen: one hairline, then 12pt muted sans words at both ends, such as
+/// `© 2026 Hugo Corta` at the start and GitHub and npm at the end. Never a list of pages.
 public struct DSFooter: View {
     let leading: [DSFooterItem]
     let trailing: [DSFooterItem]

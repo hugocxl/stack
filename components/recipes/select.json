@@ -2,13 +2,13 @@
   "name": "select",
   "title": "Select",
   "group": "inputs",
-  "summary": "Picks one option from a list too long to show at once, on the same hairline as a text field.",
+  "summary": "Picks one option from a list too long to show at once, in the same square field as a text field.",
   "use": [
     "For seven or more options, or when space is short."
   ],
   "anatomy": [
-    "Label",
-    "Current value on a hairline",
+    "Label (0.75rem, muted)",
+    "Current value in a square field on the surface",
     "Chevron-down icon",
     "Help or error line"
   ],
@@ -53,7 +53,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "36, 44 or 52 px."
+      "description": "32, 40 or 48 px."
     },
     {
       "name": "variant",
@@ -72,14 +72,18 @@
     "disabled"
   ],
   "tokens": [
-    "rule",
+    "surface",
+    "edge",
+    "faint",
     "ink",
     "muted",
+    "ring",
+    "radius-field",
     "target"
   ],
   "rules": [
     "Use the platform's own menu, so it works with every input method.",
-    "The trigger is a raised cap with a chevron."
+    "The trigger is the same square field as a text field, with a muted chevron."
   ],
   "accessibility": [
     "Native control on every platform."

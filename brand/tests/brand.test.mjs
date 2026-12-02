@@ -8,6 +8,7 @@ const brand = read('BRAND.md');
 const skill = read('skills/brand/SKILL.md');
 // The brand page lives in the stack website, built from @hugocxl/components.
 const site = read('../website/src/pages/brand/index.astro');
+const siteContent = read('../website/src/content/brand.tsx');
 const pkg = JSON.parse(read('package.json'));
 const sections = [...brand.matchAll(/^## (.+)$/gm)].map(match => match[1]);
 const pillars = [...brand.matchAll(/^\| (\d\d) \| ([A-Z][a-z]+) \|/gm)].map(match => match[2]);
@@ -21,7 +22,10 @@ test('the pillars are the same in BRAND.md, its front matter, the skill and the 
   const front = brand.split('---')[1].match(/^pillars: \[(.+)\]$/m)[1].split(', ');
   assert.deepEqual(front, pillars.map(pillar => pillar.toLowerCase()));
   assert.match(skill, new RegExp(pillars.map(pillar => pillar.toLowerCase()).join(', ')));
-  for (const [index, pillar] of pillars.entries()) assert.match(site, new RegExp(`0${index + 1} ${pillar}`));
+  // The page lists the pillars as numbered rows, in BRAND.md's order, from its content module.
+  assert.match(site, /<LinkList items=\{pillars\} \/>/);
+  const rows = [...siteContent.matchAll(/\{ title: "([^"]+)", description:/g)].map(match => match[1]);
+  assert.deepEqual(rows.filter(title => pillars.includes(title)), pillars);
 });
 
 test('the brand points to the design system instead of repeating its tokens', () => {
@@ -32,6 +36,15 @@ test('the brand points to the design system instead of repeating its tokens', ()
   for (const library of ['@hugocxl/design-system', '@hugocxl/icons', '@hugocxl/vectors', '@hugocxl/sounds']) {
     assert.ok(brand.includes(library), `BRAND.md names ${library}`);
     assert.ok(skill.includes(library), `SKILL.md names ${library}`);
+  }
+});
+
+test('the brand describes the current look, Night, and agrees with the skill on the wordmark', () => {
+  for (const face of ['Hedvig Letters Serif', 'Hedvig Letters Sans', 'JetBrains Mono']) assert.ok(brand.includes(face), `BRAND.md names ${face}`);
+  for (const [name, text] of [['BRAND.md', brand], ['SKILL.md', skill]]) {
+    assert.match(text, /wordmark[\s\S]{0,120}Hedvig Letters\s+Serif/, `${name} sets the wordmark in Hedvig Letters Serif`);
+    assert.match(text, /one (yellow )?signal|yellow signal/i, `${name} keeps one signal`);
+    assert.doesNotMatch(text, /\bAllo\b|orange accent|cranberry|\bpill\b/i, `${name} still describes the old look`);
   }
 });
 

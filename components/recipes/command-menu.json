@@ -8,9 +8,9 @@
     "Keep a visible way to every action too; the command menu is a shortcut."
   ],
   "anatomy": [
-    "Dialog on the elevated surface",
-    "Search field with Esc hint",
-    "Grouped results; the active one on the hover wash with corner-down-left"
+    "Square dialog on the elevated surface with a 1px edge and the lift",
+    "Search line with a search icon and an Esc key",
+    "Groups titled in faint mono; results in sans, the active one on the hover wash with corner-down-left; hints in mono"
   ],
   "options": [
     {
@@ -46,14 +46,18 @@
   ],
   "tokens": [
     "elevated",
+    "edge",
     "rule",
+    "lift",
     "ink",
     "muted",
     "faint",
-    "lift",
-    "radius-media",
-    "size-lead",
-    "size-small"
+    "hover",
+    "sans",
+    "mono",
+    "size-reading",
+    "size-small",
+    "size-label"
   ],
   "rules": [
     "Results match every word typed, in the label, group or keywords.",

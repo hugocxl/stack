@@ -1,39 +1,35 @@
 ---
 import Stack from "../../layouts/Stack.astro";
-import { BentoGrid, BentoTile, Closer, Hero, HeroGrid, Meta, PageSection, Showcase, Stats } from "@hugocxl/components/react";
+import { BentoGrid, BentoTile, Closer, CodeBlock, Hero, HeroGrid, PageSection, Showcase, Stack as Column, Stats } from "@hugocxl/components/react";
 import { VectorFigures } from "../../sections/vectors/VectorFigures";
-import { facts, features, homeFigures, meta, states, titles } from "../../content/vectors";
-import { url } from "../../lib/site";
+import { credit, facts, features, homeFigures, leads, states } from "../../content/vectors";
 import { subnav } from "./_subnav";
 ---
 <Stack title="@hugocxl/vectors" path="vectors/" section="vectors" subnav={subnav("home")} description={`${facts.count} isometric line illustrations for websites and apps, for SVG, JavaScript, React, React Native and Swift.`}>
   <HeroGrid client:visible preset="lattice" seed={40}>
-    <Hero eyebrow="@hugocxl/vectors" accent="explain itself." subhead={`A library of ${facts.count} isometric drawings for websites and apps. Each one shows a specific moment, from a product launch to an empty inbox, in thin lines that take the color of your text.`}
-      primary={{ label: `Browse all ${facts.count} vectors`, href: url("vectors/browse.html") }} secondary={{ label: "Read the guide", href: url("vectors/docs.html") }}>Line illustrations for the moments your product needs to</Hero>
-    <Meta items={meta} />
+    <Hero eyebrow="@hugocxl/vectors" period subhead={`${facts.count} isometric drawings for websites and apps. Each one shows a specific moment, from a product launch to an empty inbox, in thin lines that take the color of your text.`} command="pnpm add @hugocxl/vectors">Pictures for the moments that need one</Hero>
   </HeroGrid>
   <Showcase>
-    <PageSection id="moments" index="(01) Moments" title={titles.moments} description="Every vector has a place on a site in mind: a launch page, a failed payment, a booking that went through.">
+    <PageSection id="moments" index="01 · Moments" title="Drawn for real moments." description={leads.moments}>
       <VectorFigures client:visible figures={homeFigures} />
     </PageSection>
-    <PageSection id="states" index="(02) States" title={titles.states}>
+    <PageSection id="states" index="02 · States" title="Empty, failed, done." description={leads.states}>
       <BentoGrid>{states.map((tile) => <BentoTile {...tile} />)}</BentoGrid>
     </PageSection>
-    <PageSection id="features" index="(03) Features" title={titles.features}>
+    <PageSection id="features" index="03 · Features" title="Your colors, any size." description={leads.features}>
       <BentoGrid>{features.map((tile) => <BentoTile {...tile} />)}</BentoGrid>
     </PageSection>
-    <PageSection id="numbers" index="(04) Coverage" title={titles.coverage}>
+    <PageSection id="numbers" index="04 · Coverage" title="Every kind of product." description={leads.coverage}>
+      <Column gap={7}>
       <Stats items={[
         { value: facts.count, label: "Isometric line illustrations" },
         { value: facts.categories, label: "Categories, from commerce to climate" },
         { value: "4:3", label: "One frame for every drawing" },
         { value: "1", label: "Color: the text around it" },
       ]} />
+      <CodeBlock client:visible label="React" code={'import { EmptyInboxVector } from "@hugocxl/vectors/react/empty-inbox";\n\n<EmptyInboxVector />'} />
+      </Column>
     </PageSection>
-    <Closer index="(05) Next" title="Show what you mean." description="A vector explains an idea or a state. To label an action, reach for an icon." links={[
-      { title: "Browse the vectors", description: "Search by name, category and use", href: url("vectors/browse.html") },
-      { title: "Read the guide", description: "Add them to your project", href: url("vectors/docs.html") },
-      { title: "Icons", description: "Symbols in the same rounded line", href: url("icons/") },
-    ]} />
+    <Closer title="Show what you mean" quote="“To label an action, reach for an icon.”" credit={credit} />
   </Showcase>
 </Stack>

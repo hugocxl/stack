@@ -2,17 +2,18 @@
   "name": "status",
   "title": "Status",
   "group": "feedback",
-  "summary": "Names a state with words and a mark in the state's color.",
+  "summary": "Names a state, or tags a row, with a 6px dot and words: the tag of the system.",
   "use": ["In meta lines, list labels, table cells and next to anything that has a state."],
-  "anatomy": ["Mark: a dot or the status icon", "Words"],
+  "anatomy": ["Mark: a 6px round dot (or the status icon)", "Words: 0.75rem muted sans (or mono)"],
   "options": [
-    { "name": "tone", "values": ["accent", "success", "warning", "error", "info", "neutral"], "default": "accent", "description": "accent only for the page's own status, such as Beta or New." },
+    { "name": "tone", "values": ["ink", "accent", "success", "warning", "error", "info", "neutral"], "default": "accent", "description": "ink for a plain tag; accent (the yellow signal) for what is live; success, warning, error and info for states; neutral muted." },
     { "name": "mark", "values": ["dot", "icon"], "default": "dot", "description": "icon uses circle-check, triangle-alert, circle-x and circle-info." },
-    { "name": "appearance", "values": ["label", "text"], "default": "label", "description": "label is a muted label in sentence case; text follows the surrounding type." }
+    { "name": "appearance", "values": ["label", "mono", "text"], "default": "label", "description": "label: the 0.75rem muted sans tag. mono: the same in mono, for versions and codes. text: follows the surrounding type." },
+    { "name": "pulse", "values": ["boolean"], "default": false, "description": "The dot breathes slowly, for something live right now; still under reduced motion." }
   ],
   "states": [],
-  "tokens": ["accent", "success", "warning", "error", "info", "neutral", "size-label"],
-  "rules": ["Color never carries a state alone; the words always name it.", "One mark per status, before the words.", "The words stay ink or muted; only the mark takes the color."],
+  "tokens": ["ink", "accent", "success", "warning", "error", "info", "neutral", "muted", "sans", "mono", "size-label", "radius-pill"],
+  "rules": ["Color never carries a state alone; the words always name it.", "One 6px dot per status, before the words.", "The words stay muted (or ink); only the dot takes a color.", "The yellow dot means live: at most one or two per view."],
   "accessibility": ["The mark is hidden from assistive technology; the words carry the meaning."],
   "platforms": { "react": "Status", "swift": "DSStatus" }
 }

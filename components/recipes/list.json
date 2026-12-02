@@ -4,13 +4,13 @@
   "group": "content",
   "summary": "Rows between hairlines, each with an optional label, a title, a sentence and a trailing detail.",
   "use": ["For changelogs, plans, settings, search results and anything people scan."],
-  "anatomy": ["Hairlines", "Optional label column (muted)", "Title", "Optional sentence (muted)", "Optional trailing detail or chevron"],
+  "anatomy": ["Hairlines", "Optional label column in mono (muted)", "Title in ink", "Optional sentence (muted)", "Optional trailing detail, or a text arrow “→” for a row that goes somewhere"],
   "options": [
     { "name": "items", "values": ["label, title, description, trailing, href"], "default": null, "description": "A row with an href or an action is one target." }
   ],
   "states": ["default", "hover (rows with an action)", "focus"],
-  "tokens": ["rule", "muted", "size-label", "space-2", "space-5"],
-  "rules": ["Labels are dates, versions or short kinds, never sentences."],
+  "tokens": ["rule", "ink", "muted", "sans", "mono", "size-label", "size-small", "size-reading", "space-2", "space-5"],
+  "rules": ["Labels are dates, versions or short kinds, never sentences.", "A row that goes somewhere ends in a text arrow, not an icon."],
   "accessibility": ["A list; a row with an action is a single link or button."],
   "platforms": { "react": "List", "swift": "DSList" }
 }

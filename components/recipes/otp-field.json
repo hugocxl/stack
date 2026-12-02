@@ -7,8 +7,8 @@
     "Use for verification codes of four to eight characters."
   ],
   "anatomy": [
-    "Visible label",
-    "One box per character on the surface",
+    "Visible label (0.75rem, muted)",
+    "One square box per character on the surface, the character in mono",
     "Help or an error below"
   ],
   "options": [
@@ -48,12 +48,14 @@
   ],
   "tokens": [
     "surface",
-    "rule",
+    "edge",
     "faint",
     "ink",
-    "accent",
+    "ring",
     "error",
-    "size-heading",
+    "mono",
+    "size-quote",
+    "radius-field",
     "space-2"
   ],
   "rules": [

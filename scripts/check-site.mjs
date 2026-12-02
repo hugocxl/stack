@@ -5,6 +5,8 @@
 // 3. Every page has the stack bar with all six libraries and its own section current, and the
 //    footer; at most one filled button and one accent phrase.
 // 4. No page links to the old per-library sites or repositories, which no longer exist.
+// 5. Night is the only default: no file sets the retired Allo typeface or styles a
+//    [data-theme=dark] that no longer exists (Paper is [data-theme=light]).
 //
 // Usage: node scripts/check-site.mjs (after scripts/build-site.mjs)
 import assert from "node:assert/strict";
@@ -114,6 +116,15 @@ for (const path of files.filter((path) => /\.(html|js|css|json|md|txt|svg)$/.tes
 }
 assert.deepEqual(stale, [], `Old site or repository addresses:\n${stale.join("\n")}`);
 
+// ─── 5. The Night look only ─────────────────────────────────────────────
+const retired = [];
+for (const path of files.filter((path) => /\.(html|css|js)$/.test(path) && !path.startsWith("design-system/system/") && !path.startsWith("design-system/dist/"))) {
+  const text = readFileSync(join(site, path), "utf8");
+  const match = text.match(/font-family:\s*["']?Allo\b|data-theme=["']?dark\b/);
+  if (match) retired.push(`${path}: ${match[0]}`);
+}
+assert.deepEqual(retired, [], `The retired look:\n${retired.join("\n")}`);
+
 console.log(
-  `Stack site verified: ${pages.length} pages, ${links} local links and ${assets} assets resolve, ${navigated} pages built from the components with the stack bar, no old addresses.`,
+  `Stack site verified: ${pages.length} pages, ${links} local links and ${assets} assets resolve, ${navigated} pages built from the components with the stack bar, no old addresses, Night only.`,
 );

@@ -2,15 +2,15 @@
   "name": "subnav",
   "title": "Subnav",
   "group": "layout",
-  "summary": "A product's own pages on a second bar under the masthead: its name in ink, then its pages at the end.",
+  "summary": "A product's own pages on a second bar under the masthead: its name in serif ink, then its pages in muted sans.",
   "use": [
     "Use on a site with two or more pages of its own inside a larger site, right after the masthead.",
     "Leave it out on a single page; the masthead is enough."
   ],
   "anatomy": [
-    "Sticky bar on the material, under the masthead",
-    "Name in ink at reading size, linking home",
-    "Page links in muted at the end, the current one in ink and underlined"
+    "Sticky bar on the blurred material, a bottom hairline",
+    "Name in serif ink at reading size, linking home",
+    "Page links in muted sans 0.875rem at the end; the current one in ink, underlined 4px below"
   ],
   "options": [
     {
@@ -49,6 +49,8 @@
     "rule",
     "ink",
     "muted",
+    "serif",
+    "sans",
     "bar",
     "size-nav",
     "size-reading",
@@ -57,7 +59,8 @@
   ],
   "rules": [
     "Items line up with the showcase edge, like the masthead.",
-    "Never more than five page links; never icons."
+    "Never more than five page links; never icons.",
+    "One weight: the name is serif, never bold."
   ],
   "accessibility": [
     "A nav landmark named after the product.",

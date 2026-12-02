@@ -1,0 +1,24 @@
+/* ─── Showcase, page sections, bento heads, swatches ─────────────────── */
+/* The 70rem frame; each section a 7.5rem band, full-bleed hairlines between them (the rule is
+   a border image pushed out to the viewport's edges: ink overflow, so it never scrolls). */
+.dsc-showcase { max-width: var(--ds-showcase); margin-inline: auto }
+.dsc-page-section { padding-block: var(--ds-space-9); scroll-margin-top: calc(2 * var(--ds-bar)) }
+.dsc-page-section + .dsc-page-section, .dsc-showcase > .dsc-closer:not(:first-child) {
+  border-top: 1px solid var(--ds-rule);
+  border-image: linear-gradient(var(--ds-rule) 0 0) 1 / 1px 0 0 / 0 100vw;
+}
+.dsc-page-section > .dsc-code + .dsc-code { margin-top: var(--ds-space-3) }
+/* Bento cell head: a tiny sans label at the start, a tag (dot + label) at the end. */
+.dsc-bento-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ds-space-3); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans); font-variant-numeric: tabular-nums }
+.dsc-bento-tag { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-muted); white-space: nowrap }
+.dsc-bento-dot { flex: none; width: var(--dsc-dot); height: var(--dsc-dot); border-radius: var(--ds-radius-pill); background: var(--dsc-status, var(--ds-muted)) }
+.dsc-bento-tag[data-tone=ink] .dsc-bento-dot { background: var(--ds-ink) }
+.dsc-bento-tag[data-tone=accent] .dsc-bento-dot { background: var(--ds-accent) }
+.dsc-bento-icon { display: block; color: var(--ds-ink); font-size: var(--ds-size-quote) }
+.dsc-bento-tile > .dsc-code { margin-top: 0 }
+.dsc-bento-tile[data-link] .dsc-bento-copy h3 a::after { content: ""; position: absolute; inset: 0 }
+
+/* Swatch: a square chip on a hairline, its value in mono. */
+.dsc-swatch { display: inline-flex; align-items: center; gap: var(--ds-space-2); white-space: nowrap }
+.dsc-swatch-chip { flex: none; width: var(--ds-space-4); height: var(--ds-space-4); border-radius: 0; box-shadow: inset 0 0 0 1px var(--ds-edge) }
+.dsc-swatch code { color: var(--ds-ink); font: 400 var(--ds-size-label)/1 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }

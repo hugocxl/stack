@@ -9,8 +9,8 @@
   ],
   "anatomy": [
     "A focusable area",
-    "Elevated menu at the pointer",
-    "Items with icons and shortcuts, separators, a destructive item last"
+    "Square elevated menu at the pointer, 1px edge, the lift",
+    "Items with icons and faint mono shortcuts, separators, a destructive item last"
   ],
   "options": [
     {
@@ -30,10 +30,15 @@
   ],
   "tokens": [
     "elevated",
+    "edge",
     "lift",
     "rule",
     "error",
-    "radius-media"
+    "faint",
+    "mono",
+    "sans",
+    "size-small",
+    "size-label"
   ],
   "rules": [
     "It stays inside the window.",

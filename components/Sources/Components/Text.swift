@@ -2,18 +2,21 @@ import SwiftUI
 
 /// The tone of a piece of text.
 public enum DSTextTone: String, CaseIterable, Sendable {
-    case ink, muted, accent
+    /// Ink, the default; muted, for everything quiet; faint, for decoration and meta; accent,
+    /// the one signal (a speaker's name, a live label), tiny and rare.
+    case ink, muted, faint, accent
 
     var color: Color {
         switch self {
         case .ink: return DSColor.ink
         case .muted: return DSColor.muted
+        case .faint: return DSColor.faint
         case .accent: return DSColor.accentText
         }
     }
 }
 
-/// Copy in one of the system's type styles.
+/// Copy in one of the system's type styles: serif speaks, sans explains, mono labels.
 public struct DSText: View {
     let content: Text
     let variant: DSTextVariant
@@ -45,7 +48,7 @@ public struct DSText: View {
             .font(variant.font(density))
             .tracking(variant.tracking(density))
             .lineSpacing(variant.lineSpacing(density))
-            .foregroundColor((tone ?? (variant == .label ? .muted : .ink)).color)
+            .foregroundColor((tone ?? variant.defaultTone).color)
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -55,6 +58,6 @@ extension Text {
     public func ds(_ variant: DSTextVariant, tone: DSTextTone? = nil, density: DSDensity = .regular) -> Text {
         self.font(variant.font(density))
             .tracking(variant.tracking(density))
-            .foregroundColor((tone ?? (variant == .label ? .muted : .ink)).color)
+            .foregroundColor((tone ?? variant.defaultTone).color)
     }
 }

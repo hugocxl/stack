@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type MouseEventHandler, type ReactNode } from "react";
+import { type ComponentPropsWithoutRef, type MouseEventHandler, type ReactNode } from "react";
 import { ArrowLeftIcon } from "@hugocxl/icons/react/arrow-left";
 import { ArrowRightIcon } from "@hugocxl/icons/react/arrow-right";
-import { ChevronRightIcon } from "@hugocxl/icons/react/chevron-right";
+import { CopyIcon } from "@hugocxl/icons/react/copy";
+import { CopyCheckIcon } from "@hugocxl/icons/react/copy-check";
 import { Button, IconButton } from "./actions.js";
-import { cx, flag } from "./utils.js";
+import { arrow, cx, flag, useCopy } from "./utils.js";
 
 export type TitleProps = Omit<ComponentPropsWithoutRef<"hgroup">, "children"> & {
   children: ReactNode;
   byline?: ReactNode;
 };
 
-/** The name of the page in ink, with an optional muted byline. */
+/** The name of the page in serif ink, with an optional byline as the muted serif lead. */
 export function Title({ children, byline, className, ...props }: TitleProps) {
   return (
     <hgroup {...props} className={cx("dsc-title", className)}>
@@ -24,21 +25,25 @@ export function Title({ children, byline, className, ...props }: TitleProps) {
 export type HeroAction = { label: ReactNode; href?: string; onClick?: MouseEventHandler<HTMLElement> };
 
 export type HeroProps = Omit<ComponentPropsWithoutRef<"section">, "children"> & {
-  /** The product name, muted, above the headline. */
+  /** A small mono index or product name above the headline, such as "01 · Stack". */
   eyebrow?: ReactNode;
-  /** One headline sentence at display size. */
+  /** One headline sentence at display size, in serif. */
   children: ReactNode;
-  /** The last two or three words of the headline, in the accent. */
+  /** The last words of the headline, in muted grey. */
   accent?: ReactNode;
-  /** One muted subhead sentence. */
+  /** End the headline with a muted period. */
+  period?: boolean;
+  /** One muted sans sentence under the hairline, on the left. Emphasis in it shows in ink. */
   subhead?: ReactNode;
-  /** The primary button. */
+  /** A command chip on the right of the row, such as "pnpm add @hugocxl/components". */
+  command?: string | CommandProps;
+  /** The primary button, with a trailing "→". */
   primary?: HeroAction;
-  /** The secondary button, with an arrow after its words. */
+  /** The secondary go-link, underlined with a trailing "→". */
   secondary?: HeroAction;
 };
 
-function Headline({ children, accent, className, ...props }: ComponentPropsWithoutRef<"h1"> & { accent?: ReactNode }) {
+function Headline({ children, accent, period, className, ...props }: ComponentPropsWithoutRef<"h1"> & { accent?: ReactNode; period?: boolean }) {
   return (
     <h1 {...props} className={cx("dsc-hero-headline", className)}>
       {children}
@@ -48,40 +53,51 @@ function Headline({ children, accent, className, ...props }: ComponentPropsWitho
           <span className="dsc-accent">{accent}</span>
         </>
       )}
+      {period && <span className="dsc-hero-period">.</span>}
     </h1>
   );
 }
 
 /**
- * Opens a home page, on the column's left edge: the product name as a muted eyebrow, one
- * headline at display size, one muted subhead, then the primary and the secondary button.
+ * Opens a home page: an optional mono eyebrow, a huge serif headline (with an optional muted
+ * period), a full-width hairline, then a row with the muted subhead on the left and the command
+ * chip and the actions on the right.
  */
-export function Hero({ eyebrow, children, accent, subhead, primary, secondary, className, ...props }: HeroProps) {
+export function Hero({ eyebrow, children, accent, period, subhead, command, primary, secondary, className, ...props }: HeroProps) {
+  const chip = command === undefined ? null : typeof command === "string" ? <Command command={command} /> : <Command {...command} />;
+  const actions = chip || primary || secondary;
   return (
     <section {...props} className={cx("dsc-hero", className)}>
       {eyebrow && <p className="dsc-eyebrow">{eyebrow}</p>}
-      <Headline accent={accent}>{children}</Headline>
-      {subhead && <p className="dsc-hero-subhead">{subhead}</p>}
-      {(primary || secondary) && (
-        <p className="dsc-actions">
-          {primary && (
-            <Button href={primary.href} onClick={primary.onClick}>
-              {primary.label}
-            </Button>
+      <Headline accent={accent} period={period}>
+        {children}
+      </Headline>
+      {(subhead || actions) && (
+        <div className="dsc-hero-foot">
+          {subhead && <p className="dsc-hero-subhead">{subhead}</p>}
+          {actions && (
+            <div className="dsc-actions">
+              {chip}
+              {primary && (
+                <Button href={primary.href} onClick={primary.onClick} arrow>
+                  {primary.label}
+                </Button>
+              )}
+              {secondary &&
+                (secondary.href !== undefined ? (
+                  <a className="dsc-more" href={secondary.href} onClick={secondary.onClick}>
+                    {secondary.label}
+                    {arrow()}
+                  </a>
+                ) : (
+                  <button type="button" className="dsc-more" onClick={secondary.onClick}>
+                    {secondary.label}
+                    {arrow()}
+                  </button>
+                ))}
+            </div>
           )}
-          {secondary &&
-            (secondary.href !== undefined ? (
-              <a className="dsc-more" href={secondary.href} onClick={secondary.onClick}>
-                {secondary.label}
-                <ArrowRightIcon className="dsc-icon" />
-              </a>
-            ) : (
-              <button type="button" className="dsc-more" onClick={secondary.onClick}>
-                {secondary.label}
-                <ArrowRightIcon className="dsc-icon" />
-              </button>
-            ))}
-        </p>
+        </div>
       )}
     </section>
   );
@@ -89,7 +105,7 @@ export function Hero({ eyebrow, children, accent, subhead, primary, secondary, c
 
 /** @deprecated Use `Hero`. */
 export type StatementProps = ComponentPropsWithoutRef<"h1"> & {
-  /** The last two or three words, in the accent. */
+  /** The last two or three words, in muted grey. */
   accent?: ReactNode;
 };
 
@@ -103,7 +119,7 @@ export type MetaProps = Omit<ComponentPropsWithoutRef<"ul">, "children"> & {
   items: ReactNode[];
 };
 
-/** One to three muted labels under the title. */
+/** One to three small muted mono labels under the title, separated by middle dots. */
 export function Meta({ items, className, ...props }: MetaProps) {
   return (
     <ul {...props} className={cx("dsc-meta", className)}>
@@ -119,7 +135,7 @@ export type SectionProps = ComponentPropsWithoutRef<"section"> & {
   heading?: ReactNode;
 };
 
-/** A muted heading followed by paragraphs, lists, code or a table. */
+/** A serif heading followed by muted reading text, lists, code or a table. */
 export function Section({ heading, className, children, ...props }: SectionProps) {
   return (
     <section {...props} className={cx("dsc-section", className)}>
@@ -137,37 +153,87 @@ export function Divider({ className, ...props }: ComponentPropsWithoutRef<"hr">)
 export type CodeBlockProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   /** The exact text that is shown and copied. */
   code: string;
-  /** A file name or language. */
+  /** A file name or language, in mono above the code. */
   label?: ReactNode;
   /** Hide the copy button. */
   copyable?: boolean;
+  /** The copy button's words, such as "Copy the command". Defaults to "Copy". */
+  copyLabel?: string;
+  /** Start every line with a faint prompt, such as "$", for shell commands. The prompt is not copied. */
+  prompt?: string | boolean;
 };
 
-/** Code or commands on the surface, in Allo with tabular figures, with a copy button. */
-export function CodeBlock({ code, label, copyable = true, className, ...props }: CodeBlockProps) {
-  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(code);
-      setState("copied");
-    } catch {
-      setState("failed");
-    }
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setState("idle"), 1600);
-  }
+/** Code or commands on a square surface, in mono, with a mono "Copy" text button and its icon. */
+export function CodeBlock({ code, label, copyable = true, copyLabel = "Copy", prompt, className, ...props }: CodeBlockProps) {
+  const [state, copy] = useCopy(code);
+  const sign = prompt === true ? "$" : prompt || "";
   return (
     <div {...props} className={cx("dsc-code", className)}>
       {label && <span className="dsc-code-label">{label}</span>}
       <pre tabIndex={0}>
-        <code>{code}</code>
+        <code>
+          {sign
+            ? code.split("\n").map((line, index) => (
+                <span key={index}>
+                  {index > 0 && "\n"}
+                  <span className="dsc-code-prompt" aria-hidden="true">
+                    {sign}{" "}
+                  </span>
+                  {line}
+                </span>
+              ))
+            : code}
+        </code>
       </pre>
       {copyable && (
-        <button type="button" className="dsc-code-copy" onClick={copy} aria-live="polite">
-          {state === "copied" ? "Copied" : state === "failed" ? "Select to copy" : "Copy"}
+        <button type="button" className="dsc-code-copy" onClick={copy} data-copied={flag(state === "copied")} aria-live="polite">
+          {state === "copied" ? <CopyCheckIcon className="dsc-icon" /> : <CopyIcon className="dsc-icon" />}
+          {state === "copied" ? "Copied" : state === "failed" ? "Select to copy" : copyLabel}
         </button>
+      )}
+    </div>
+  );
+}
+
+export type CommandProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
+  /** The exact command that is shown and copied. */
+  command: string;
+  /** The faint sign before the command. Defaults to "$"; false hides it. */
+  prompt?: string | false;
+  /** The blinking block caret after the command. Defaults to true; still under reduced motion. */
+  caret?: boolean;
+  /** Show the icon-only copy button. Defaults to true. */
+  copyable?: boolean;
+  /** The copy button's accessible name. */
+  copyLabel?: string;
+  /** md 40px (the default), sm 32px. */
+  size?: "sm" | "md";
+};
+
+/**
+ * One shell command in a square chip with a 1px edge: the faint "$", the command in mono ink, a
+ * blinking block caret and an icon button that copies it.
+ */
+export function Command({ command, prompt = "$", caret = true, copyable = true, copyLabel = "Copy the command", size = "md", className, ...props }: CommandProps) {
+  const [state, copy] = useCopy(command);
+  return (
+    <div {...props} className={cx("dsc-command", className)} data-size={size === "md" ? undefined : size}>
+      {prompt !== false && (
+        <span className="dsc-command-prompt" aria-hidden="true">
+          {prompt}
+        </span>
+      )}
+      <code className="dsc-command-text">{command}</code>
+      {caret && <span className="dsc-command-caret" aria-hidden="true" />}
+      {copyable && (
+        <button type="button" className="dsc-command-copy" onClick={copy} data-copied={flag(state === "copied")} aria-label={state === "copied" ? "Copied" : copyLabel} title={copyLabel}>
+          {state === "copied" ? <CopyCheckIcon className="dsc-icon" /> : <CopyIcon className="dsc-icon" />}
+        </button>
+      )}
+      {copyable && (
+        <span className="dsc-visually-hidden" aria-live="polite">
+          {state === "copied" ? "Copied" : state === "failed" ? "Select the command to copy it" : ""}
+        </span>
       )}
     </div>
   );
@@ -192,7 +258,7 @@ export type ListProps = Omit<ComponentPropsWithoutRef<"ul">, "children"> & {
   density?: "regular" | "compact";
 };
 
-/** Rows between hairlines that people scan. */
+/** Rows between hairlines that people scan: a mono label, the title in ink, a muted line and a "→" when the row goes somewhere. */
 export function List({ items, density = "regular", className, ...props }: ListProps) {
   const labels = items.some((item) => item.label !== undefined);
   return (
@@ -209,7 +275,7 @@ export function List({ items, density = "regular", className, ...props }: ListPr
             {(item.trailing || action) && (
               <span className="dsc-list-trailing">
                 {item.trailing}
-                {action && <ChevronRightIcon className="dsc-icon" />}
+                {action && arrow()}
               </span>
             )}
           </div>
@@ -244,7 +310,7 @@ export type TableProps = Omit<ComponentPropsWithoutRef<"table">, "children"> & {
   caption?: ReactNode;
 };
 
-/** Rows and columns of data on hairlines. */
+/** Rows and columns of data on hairlines, with mono numbers in end-aligned columns. */
 export function Table({ columns, rows, caption, className, ...props }: TableProps) {
   return (
     <div className="dsc-table-scroll">
@@ -284,7 +350,7 @@ export function Table({ columns, rows, caption, className, ...props }: TableProp
 export type FigureProps = Omit<ComponentPropsWithoutRef<"figure">, "children"> & {
   /** A vector from @hugocxl/vectors/react, or an <img> with alt text. */
   children: ReactNode;
-  /** Written “Fig. 01 / Name”. */
+  /** Written “Fig. 01 / Name”, in small mono. */
   caption?: ReactNode;
   /** Extend past the reading column. */
   wide?: boolean;
@@ -292,7 +358,7 @@ export type FigureProps = Omit<ComponentPropsWithoutRef<"figure">, "children"> &
   pager?: { onPrevious: () => void; onNext: () => void };
 };
 
-/** One vector or screenshot on the surface at 3:2, with a caption. */
+/** One vector or screenshot on a square surface at 3:2 with a 1px rule, and a mono caption. */
 export function Figure({ children, caption, wide = true, pager, className, ...props }: FigureProps) {
   return (
     <figure {...props} className={cx("dsc-figure", wide && "dsc-wide", className)}>
@@ -320,7 +386,7 @@ export type FigureGridProps = Omit<ComponentPropsWithoutRef<"ul">, "children"> &
   wide?: boolean;
 };
 
-/** Two to four vectors side by side between hairlines. */
+/** Two to four vectors side by side in cells with shared hairlines: a mono label, the figure, a serif name and a muted line. */
 export function FigureGrid({ items, wide = true, className, style, ...props }: FigureGridProps) {
   return (
     <ul {...props} className={cx("dsc-grid", wide && "dsc-wide", className)} style={{ ["--dsc-cols" as string]: items.length, ...style }}>

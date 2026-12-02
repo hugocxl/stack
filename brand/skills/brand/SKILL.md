@@ -26,14 +26,18 @@ choosing imagery or sound. It ships in the package:
 2. **Voice by surface.** First person singular ("I") on personal surfaces; "you" inside a
    product; never "we" or "the user".
 3. **Pillars decide trade-offs**, in order: engineering, craft, growth, minimalism, openness.
-4. **The wordmark is type**: the name in the design system's `wordmark` style, in ink. Never
-   the accent, a gradient, a symbol or an emoji.
-5. **The stack is central**: every page has a figure from `@hugocxl/vectors`, every labelled
+4. **The wordmark is type**: the name in the design system's `wordmark` style, Hedvig Letters
+   Serif in its one weight (400), in ink, with no logo symbol. Never bold, the signal color, a
+   gradient, a symbol or an emoji.
+5. **The look is the design system's Night**: three faces in one weight, monochrome and square,
+   with one yellow signal for what is live. Never describe it with colors or sizes of your own;
+   point to `@hugocxl/design-system`.
+6. **The stack is central**: every page has a figure from `@hugocxl/vectors`, every labelled
    action its icon from `@hugocxl/icons`, every control its sound from `@hugocxl/sounds`
    (with a way to turn sound off). Never stock, AI-generated or third-party imagery.
-6. **Never repeat design tokens.** Colors, type and sizes come from
+7. **Never repeat design tokens.** Colors, type and sizes come from
    `@hugocxl/design-system`; follow its skill for anything visual.
-7. **Never invent facts**: no made-up numbers, quotes, customers or roadmap dates.
+8. **Never invent facts**: no made-up numbers, quotes, customers or roadmap dates.
 
 ## Before you ship
 

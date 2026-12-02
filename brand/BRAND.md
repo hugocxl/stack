@@ -19,7 +19,7 @@ The brand decides **what** to say and **why**. The rest of the stack decides how
 | Layer | Package | Decides |
 | --- | --- | --- |
 | Brand | `@hugocxl/brand` (this file) | Positioning, pillars, voice, naming, wordmark, imagery and sound principles |
-| Look | [`@hugocxl/design-system`](https://hugocxl.github.io/stack/design-system/) | Type (Allo), color, space, layout, components |
+| Look | [`@hugocxl/design-system`](https://hugocxl.github.io/stack/design-system/) | Type (Hedvig Letters Serif, Sans, JetBrains Mono), color, space, layout, components |
 | Labels | [`@hugocxl/icons`](https://hugocxl.github.io/stack/icons/) | What people can do |
 | Figures | [`@hugocxl/vectors`](https://hugocxl.github.io/stack/vectors/) | What an idea looks like |
 | Feedback | [`@hugocxl/sounds`](https://hugocxl.github.io/stack/sounds/) | What a press feels like |
@@ -41,9 +41,9 @@ Five pillars decide every trade-off. When two conflict, the earlier one wins.
 | # | Pillar | Means | Shows up as |
 | --- | --- | --- | --- |
 | 01 | Engineering | Show the work. Correct before clever, measured before claimed. | Numbers, specs, diagrams, source links, tests that prove the rules |
-| 02 | Craft | The last 10% is the product. Details people feel before they notice. | Real recorded sounds, optical type, 44 px targets, no layout shift |
+| 02 | Craft | The last 10% is the product. Details people feel before they notice. | Real recorded sounds, optical-size serif type, hairlines that line up, 44 px targets, no layout shift |
 | 03 | Growth | Learn in public and compound. Every project leaves a reusable piece behind. | Changelogs, write-ups, open packages extracted from apps |
-| 04 | Minimalism | Remove until it breaks, then put one thing back. | One accent, one filled button, a closed set of components |
+| 04 | Minimalism | Remove until it breaks, then put one thing back. | One weight, one signal, one filled button, square corners, a closed set of components |
 | 05 | Openness | Default to open source and plain explanations. | MIT licenses, public repos, agent skills shipped with every package |
 
 ## Voice
@@ -79,20 +79,20 @@ Hype and filler: *revolutionary, game-changing, blazing, seamless, magical, effo
 
 The wordmark is the name set in type; there is no logo symbol.
 
-- **Set** the handle (`@hugocxl`) or a product name with the design system's `wordmark` style: Allo 700, tight tracking, in `ink`.
+- **Set** the handle (`@hugocxl`) or a product name with the design system's `wordmark` style: Hedvig Letters Serif, its one weight (400), in `ink`. No logo symbol stands beside it.
 - **Package** wordmarks keep the full name: `@hugocxl/design-system`.
-- **Never** color it with the accent or a hue, outline it, add a gradient or shadow, put it on a photo, or pair it with an emoji or a symbol.
+- **Never** set it bold, in the sans or the mono, in the signal or a hue; never outline it, add a gradient or shadow, put it on a photo, or pair it with an emoji, a symbol or a mark.
 - **Clear space** around it is at least the height of its capitals.
 - **Footer:** the same generic footer on every site: `© <year> Hugo Corta` at the start, `GitHub` and `npm` at the end. It never lists projects or pages; navigation belongs in the masthead.
 - An app icon, where a platform requires one, is drawn from `@hugocxl/vectors` line work in `ink` on `canvas`, not from a separate logo.
 
 ## Visual identity
 
-The look is the design system; in brand terms it is three ideas:
+The look is the design system, called Night; in brand terms it is three ideas:
 
-1. **Type leads.** Allo, an Inter-derived face set at roundness 25, carries every word, code included; there is no monospace. Crisp Apple proportions, semibold titles.
-2. **Apple / suiss.app/ui surfaces, and one orange.** True white and true black canvases, quiet borderless surfaces for bento tiles and cards, pill controls, and one warm orange accent that points at things. The values live in the design system.
-3. **The stack does the explaining.** Icons label, vectors illustrate inside Bento grids, procedural geometric grids frame jumbo headers, and sounds confirm every press. They are central, never decoration.
+1. **Type leads, in one weight.** Three faces with three jobs: Hedvig Letters Serif speaks (headlines, titles, leads, names), Hedvig Letters Sans explains (body and interface) and JetBrains Mono labels (code, indices, numbers). Every word is set in one weight; hierarchy comes from the face, the size and ink against grey, like a well-set printed page.
+2. **Night, and one signal.** A near-black, monochrome page with Paper as its light inverse. Square corners, hairline rules and cells that share their borders instead of floating cards. One yellow signal marks what is live or speaking, small and rare. The values live in the design system.
+3. **The stack does the explaining.** Icons label, vectors illustrate inside cell grids, a quiet field of mono glyphs sits behind each hero, and sounds confirm every press. They are central, never decoration.
 
 ## Imagery
 
@@ -125,7 +125,7 @@ Sound is part of the identity, the way a keyboard's feel is part of a laptop.
 Before anything ships under the brand:
 
 - [ ] It says one thing, in plain words, with a number where a claim is made.
-- [ ] It uses the design system unchanged, with Allo and the orange accent only where it points at something.
+- [ ] It uses the design system unchanged: its three faces in one weight, square and monochrome, with the one yellow signal only where something is live.
 - [ ] Every figure is a vector, every labelled action has its icon, every control has its sound and sound can be turned off.
 - [ ] No hype words, exclamation marks, emoji, stock or generated imagery.
 - [ ] The source, license and limits are a click away.

@@ -1,4 +1,4 @@
-import { Muted, Status, type BentoTileProps } from "@hugocxl/components/react";
+import type { BentoTileProps } from "@hugocxl/components/react";
 import { CodeIcon } from "@hugocxl/icons/react/code";
 import { DownloadIcon } from "@hugocxl/icons/react/download";
 import { LayersIcon } from "@hugocxl/icons/react/layers";
@@ -16,17 +16,38 @@ export const facts = {
   version: versions.icons,
 };
 
-export const meta = [<Status key="v">Version {facts.version}</Status>, `${facts.count} icons`, `${facts.styles} styles`, "MIT license"];
-export const titles = {
-  styles: <>Three styles. <Muted>One family.</Muted></>,
-  features: <>Drawn once. <Muted>Used everywhere.</Muted></>,
-  coverage: <>One set of shapes. <Muted>Every corner of a product.</Muted></>,
+export const leads = {
+  styles: (
+    <>
+      Duotone adds a quiet second tone, Solid brings emphasis and Stroke keeps things light. <strong>{facts.full} icons come in all three</strong>; the {facts.brands} brand marks keep their own look.
+    </>
+  ),
+  features: (
+    <>
+      Search them by name, switch styles without moving a pixel, and <strong>import one at a time</strong>, so a page ships only the icons it draws.
+    </>
+  ),
+  coverage: (
+    <>
+      From navigation and files to weather, money and fitness: <strong>{facts.categories} categories on one grid</strong>.
+    </>
+  ),
+  install: (
+    <>
+      One import per icon in React and React Native, <strong>plain SVG for everything else</strong>, and a Swift package for Apple platforms. The docs cover each.
+    </>
+  ),
 };
+export const credit = (
+  <>
+    Built by <a href="https://github.com/hugocxl">@hugocxl</a>
+  </>
+);
 export const features: BentoTileProps[] = [
-  { span: 3, icon: <SearchIcon />, title: "Find the one you need", description: `Search by name or look through ${facts.categories} categories, from navigation and files to weather, money and fitness.` },
-  { span: 3, icon: <LayersIcon />, title: "Three matching styles", description: "Switch between Duotone, Solid and Stroke without changing a single shape or size." },
-  { span: 3, icon: <CodeIcon />, title: "Works where you build", description: "Plain SVG, JavaScript and React, React Native and Expo, or Swift on Apple platforms." },
-  { span: 3, icon: <DownloadIcon />, title: "Free to use", description: "The original artwork is MIT licensed. Adapted artwork and brand marks keep their own licenses." },
+  { span: 3, icon: <SearchIcon />, label: "Search", title: "Find the one you need.", description: `Search by name or look through ${facts.categories} categories, from navigation and files to weather, money and fitness.` },
+  { span: 3, icon: <LayersIcon />, label: "Styles", title: "Three matching styles.", description: "Switch between Duotone, Solid and Stroke without changing a single shape or size." },
+  { span: 3, icon: <CodeIcon />, label: "Platforms", title: "Works where you build.", description: "Plain SVG, JavaScript and React, React Native and Expo, or Swift on Apple platforms." },
+  { span: 3, icon: <DownloadIcon />, label: "License", meta: "MIT", metaTone: "ink", title: "Free to use.", description: "The original artwork is MIT licensed. Adapted artwork and brand marks keep their own licenses." },
 ];
 
 const specimenNames = ["home", "search", "heart", "star", "bell", "calendar", "camera", "music", "cloud", "folder", "mail", "message-circle", "settings", "globe", "map-pin", "sun", "moon", "zap", "coffee", "gift", "bookmark", "clock", "compass", "sparkles"];

@@ -1,67 +1,47 @@
 ---
 import Stack from "../../layouts/Stack.astro";
-import { Button, Closer, CodeBlock, DocsShell, Figure, Hero, HeroGrid, Meta, Muted, Section, Showcase, Table } from "@hugocxl/components/react";
+import { Closer, CodeBlock, Figure, Hero, HeroGrid, LinkList, PageSection, Showcase, Table } from "@hugocxl/components/react";
 import { BrandPhilosophyVector } from "@hugocxl/vectors/react/brand-philosophy";
 import { BrandToneGuideVector } from "@hugocxl/vectors/react/brand-tone-guide";
+import { Cells } from "../../sections/Cells";
 import { url } from "../../lib/site";
-import { meta } from "../../content/brand";
+import { credit, identity, leads, pillars } from "../../content/brand";
 ---
 <Stack title="Brand · @hugocxl" path="brand/" section="brand" description="The @hugocxl brand: positioning, five pillars, voice, naming and the visual rules every library follows."
-  subnav={{ name: "Brand", href: url("brand/"), current: true, links: [{ label: "Voice", href: "#voice" }, { label: "Naming", href: "#naming" }, { label: "BRAND.md", href: url("brand/BRAND.md") }] }}>
+  pageLink={{ label: "BRAND.md", href: url("brand/BRAND.md") }}
+  subnav={{ name: "Brand", href: url("brand/"), current: true, links: [{ label: "Pillars", href: "#pillars" }, { label: "Voice", href: "#voice" }, { label: "Naming", href: "#naming" }, { label: "Identity", href: "#identity" }] }}>
   <HeroGrid client:visible preset="contour" seed={19}>
-    <Hero eyebrow="@hugocxl/brand" accent="every detail." subhead="The brand behind everything I ship: who the work is for, what it stands for, how it speaks and how it is put together." secondary={{ label: "Download BRAND.md", href: url("brand/BRAND.md") }}>Engineering first, in</Hero>
-    <Meta items={meta} />
+    <Hero eyebrow="@hugocxl/brand" period subhead="I build precise, native software and write down what I learn doing it. This is who the work is for, what it stands for, how it speaks and how it is put together." command="pnpm add @hugocxl/brand">Engineering first, in every detail</Hero>
   </HeroGrid>
-  <DocsShell className="dsc-opening" sidebar={[
-    { title: "Identity", items: [{ label: "Positioning", href: "#positioning", active: true }, { label: "Pillars", href: "#pillars" }, { label: "Voice", href: "#voice" }, { label: "Naming & wordmark", href: "#naming" }] },
-    { title: "System", items: [{ label: "Icons, vectors & sounds", href: "#stack" }, { label: "Use it", href: "#use" }] },
-  ]}>
-    <Section>
-      <p>I build precise, native software and write down what I learn doing it. <Muted>This page is who the work is for, what it stands for, how it speaks and how it is put together. The <a href={url("design-system/")}>design system</a> is how it looks; <a href={url("components/")}>components</a>, <a href={url("icons/")}>icons</a>, <a href={url("vectors/")}>vectors</a> and <a href={url("sounds/")}>sounds</a> are how it is built.</Muted></p>
-    </Section>
-    <Figure caption="Fig. 01 / Brand philosophy"><BrandPhilosophyVector /></Figure>
-    <Section id="positioning" heading="Positioning">
-      <p>For people who build things: engineers, designers who code, founders, and the agents working beside them. <Muted>About software engineering, native apps, developer tools, design systems and AI agents, and the personal growth it takes to keep getting better at them.</Muted></p>
-      <p>Like Apple: hardware-grade craft, nothing ornamental, every detail on purpose. <Muted>Engineering is the subject, not a costume.</Muted></p>
-    </Section>
-    <Section id="pillars" heading="Pillars">
-      <p>Five pillars decide every trade-off. <Muted>When two conflict, the earlier one wins.</Muted></p>
-      <Table caption="The five pillars" columns={[{ label: "Pillar" }, { label: "Means" }, { label: "Shows up as" }]} rows={[
-        ["01 Engineering", "Show the work. Correct before clever, measured before claimed.", "Numbers, specs, diagrams, source links"],
-        ["02 Craft", "The last 10% is the product.", "Recorded sounds, optical type, 44 px targets"],
-        ["03 Growth", "Learn in public and compound.", "Changelogs, write-ups, packages extracted from apps"],
-        ["04 Minimalism", "Remove until it breaks, then put one thing back.", "One accent, one filled button, closed components"],
-        ["05 Openness", "Default to open source and plain explanations.", "MIT licenses, public repos, agent skills"],
-      ]} />
-    </Section>
-    <Section id="voice" heading="Voice">
-      <p>Calm, plain and exact, like good documentation written by someone who cares. <Muted>Short sentences, sentence case, a number wherever a claim is made. First person on personal surfaces, “you” inside a product, never “we” or “the user”.</Muted></p>
+  <Showcase>
+    <PageSection id="positioning" index="01 · Positioning" title="For people who build things." description={leads.positioning}>
+      <Figure caption="Fig. 01 / Brand philosophy"><BrandPhilosophyVector /></Figure>
+    </PageSection>
+    <PageSection id="pillars" index="02 · Pillars" title="Five pillars, in order." description={leads.pillars}>
+      <LinkList items={pillars} />
+    </PageSection>
+    <PageSection id="voice" index="03 · Voice" title="Calm, plain, exact." description={leads.voice}>
       <Table caption="Write, not" columns={[{ label: "Write" }, { label: "Not" }]} rows={[
         ["Sessions survive restarts and reconnect where you left them.", "Never lose your work again with our revolutionary session tech!"],
         ["55 recorded sounds, 4 to 8 samples each.", "Tons of amazing sounds."],
         ["This doesn’t support Windows yet.", "Windows support coming soon!"],
       ]} />
-      <p><Muted>Never: revolutionary, game-changing, blazing, seamless, magical, effortless, supercharge, unleash, cutting-edge, thrilled. No exclamation marks, no emoji.</Muted></p>
-    </Section>
-    <Figure caption="Fig. 02 / Brand tone guide"><BrandToneGuideVector /></Figure>
-    <Section id="naming" heading="Naming and wordmark">
-      <p><code>@hugocxl</code> everywhere: GitHub, npm and social. <Muted>Products take one short word for what they do or feel like, lowercase as a repository and capitalised as a product. Libraries are <code>@hugocxl/&lt;plain-noun&gt;</code>.</Muted></p>
-      <p>The wordmark is type, not a symbol: the name in the design system’s wordmark style, in ink. <Muted>Never the accent, a gradient, an outline, a photo behind it or an emoji beside it.</Muted></p>
-    </Section>
-    <Section id="stack" heading="Icons, vectors and sounds">
-      <p>The stack does the explaining, and it is never decoration. <Muted>Every page has a figure from @hugocxl/vectors, every labelled action its icon from @hugocxl/icons, and every control its recorded sound from @hugocxl/sounds, with a way to turn sound off. No stock photography, generated images, mascots or borrowed illustrations.</Muted></p>
-      <p><Button>Press to hear the brand</Button></p>
-    </Section>
-    <Section id="use" heading="Use it">
-      <p>Agents read <a href={url("brand/BRAND.md")} download>BRAND.md</a> through the skill in the package. <Muted>Install it beside the rest of the stack.</Muted></p>
-      <CodeBlock client:visible code="npm install @hugocxl/brand @hugocxl/design-system @hugocxl/icons @hugocxl/vectors @hugocxl/sounds" />
-    </Section>
-  </DocsShell>
-  <Showcase>
-    <Closer index="Next" title="See the brand at work." description="The libraries put these rules into type, color, icons, vectors and sound." links={[
-      { title: "Design system", description: "How it looks", href: url("design-system/") },
-      { title: "Components", description: "How it builds", href: url("components/") },
-      { title: "Sounds", description: "How it feels", href: url("sounds/") },
-    ]} />
+      <Figure caption="Fig. 02 / Brand tone guide"><BrandToneGuideVector /></Figure>
+    </PageSection>
+    <PageSection id="naming" index="04 · Naming" title="One handle, plain nouns." description={leads.naming}>
+      <Table caption="Names" columns={[{ label: "Kind" }, { label: "Form" }, { label: "Example" }]} rows={[
+        ["Handle", "@hugocxl on GitHub, npm and social", "@hugocxl"],
+        ["Product", "One short word, lowercase as a repository", "tab / Tab"],
+        ["Library", "@hugocxl/<plain-noun>", "@hugocxl/sounds"],
+        ["Release", "<package>-v<version>", "icons-v0.4.0"],
+      ]} />
+    </PageSection>
+    <PageSection id="identity" index="05 · Identity" title="Three ideas, one look." description={leads.identity}>
+      <Cells client:visible tiles={identity} />
+    </PageSection>
+    <PageSection id="use" index="06 · Use it" title="Hand it to an agent." description={leads.use}>
+      <CodeBlock client:visible prompt label="Terminal" copyLabel="Copy the command" code="pnpm add @hugocxl/brand @hugocxl/design-system @hugocxl/icons @hugocxl/vectors @hugocxl/sounds" />
+    </PageSection>
+    <Closer title="Say one thing, plainly" quote="“Remove until it breaks, then put one thing back.”" credit={credit} />
   </Showcase>
 </Stack>

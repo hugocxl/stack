@@ -1,5 +1,4 @@
 import { useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from "react";
-import { ArrowUpRightIcon } from "@hugocxl/icons/react/arrow-up-right";
 import { CheckIcon } from "@hugocxl/icons/react/check";
 import { CloseIcon } from "@hugocxl/icons/react/close";
 import type { StatusTone } from "./feedback.js";
@@ -15,13 +14,13 @@ export type BadgeProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
   /** Shows a remove button, for filter chips. */
   onRemove?: () => void;
   removeLabel?: string;
-  /** outline is a hairline pill; secondary is a quiet fill; solid is ink, for a count that must be seen; plain has no frame. */
+  /** outline is a square hairline box; secondary is a quiet fill; solid is ink, for a count that must be seen; plain is a dot tag with no frame. */
   variant?: "outline" | "secondary" | "solid" | "plain";
   /** sm 20px, md 24px (the default). */
   size?: "sm" | "md";
 };
 
-/** A short label on a pill: a kind, a count, a filter. Color only ever on its dot. */
+/** A short label in a square hairline box, or a dot tag: a kind, a count, a filter. Color only ever on its dot. */
 export function Badge({ children, tone, icon, onRemove, removeLabel, variant = "outline", size = "md", className, ...props }: BadgeProps) {
   return (
     <span {...props} className={cx("dsc-badge", className)} data-tone={tone} data-variant={variant === "outline" ? undefined : variant} data-size={size === "md" ? undefined : size}>
@@ -44,7 +43,7 @@ export type KbdProps = Omit<ComponentPropsWithoutRef<"kbd">, "children"> & {
   keys: string | string[];
 };
 
-/** A key or a shortcut, each key a small hairline cap. */
+/** A key or a shortcut, each key a small square mono cap. */
 export function Kbd({ keys, className, ...props }: KbdProps) {
   const list = Array.isArray(keys) ? keys : [keys];
   if (list.length === 1) {
@@ -115,7 +114,7 @@ export function AvatarGroup({ people, max = 4, size = "md", className, ...props 
         <Avatar key={index} name={person.name} src={person.src} size={size} />
       ))}
       {rest > 0 && (
-        <span className="dsc-avatar" data-size={avatarSize(size)} data-more="" aria-label={`${rest} more`}>
+        <span className="dsc-avatar" data-size={avatarSize(size)} data-more="" role="img" aria-label={`${rest} more`}>
           <span aria-hidden="true">+{rest}</span>
         </span>
       )}
@@ -136,7 +135,7 @@ export type CardProps = Omit<ComponentPropsWithoutRef<"article">, "title"> & {
   href?: string;
   /** Buttons or links at the bottom. */
   footer?: ReactNode;
-  /** surface is the borderless bento tile; outline is a hairline frame on the canvas; raised lifts it off the canvas, for cards over other content. */
+  /** surface sits a hair below the canvas in a hairline frame; outline is the frame alone; raised is the elevated surface, for cards over other content. */
   variant?: "surface" | "outline" | "raised";
   /** An image or vector that runs edge to edge across the top. */
   media?: ReactNode;
@@ -146,7 +145,7 @@ export type CardProps = Omit<ComponentPropsWithoutRef<"article">, "title"> & {
   size?: "sm" | "md";
 };
 
-/** A self-contained group on a borderless surface: a label, content, a title and one muted line. */
+/** A self-contained group in a hairline frame: a tiny label, content, a serif name and one muted line. */
 export function Card({ label, meta, title, description, href, footer, variant = "surface", media, action, size = "md", className, children, ...props }: CardProps) {
   return (
     <article {...props} className={cx("dsc-card", className)} data-variant={variant} data-link={flag(href)} data-size={size === "md" ? undefined : size}>
@@ -176,7 +175,7 @@ export type StatItem = { value: ReactNode; label: ReactNode; trend?: { tone: Sta
 
 export type StatsProps = Omit<ComponentPropsWithoutRef<"ul">, "children"> & { items: StatItem[] };
 
-/** Figures people check at a glance: a number at title size over one muted line, between hairlines. */
+/** Figures people check at a glance: a serif number over one muted line, in cells between hairlines. */
 export function Stats({ items, className, ...props }: StatsProps) {
   return (
     <ul {...props} className={cx("dsc-stats", className)}>
@@ -330,16 +329,17 @@ export function EmptyState({ vector, title, description, action, align = "start"
 /* ─── Section head, link list and closer ─────────────────────────────── */
 
 export type SectionHeadProps = Omit<ComponentPropsWithoutRef<"div">, "title"> & {
-  /** The index, such as "(01) Approach". */
+  /** The index, such as "01 · Approach", in mono in the index column. */
   index?: ReactNode;
-  /** The headline. Its second sentence reads well muted: wrap it in <Muted>. */
+  /** The serif headline. */
   title: ReactNode;
+  /** The serif lead under it, muted; wrap the phrase that matters in <strong> to set it in ink. */
   description?: ReactNode;
   /** The heading level. Defaults to h2. */
   as?: "h2" | "h3";
 };
 
-/** Opens a section on two columns: a numbered index, then a large headline and one muted line. */
+/** Opens a section on two columns: a mono index, then a serif headline and a muted serif lead. */
 export function SectionHead({ index, title, description, as: Heading = "h2", className, ...props }: SectionHeadProps) {
   return (
     <div {...props} className={cx("dsc-section-head", className)}>
@@ -352,56 +352,97 @@ export function SectionHead({ index, title, description, as: Heading = "h2", cla
   );
 }
 
-export type LinkListItem = { title: ReactNode; description?: ReactNode; href: string; label?: ReactNode };
+export type LinkListItem = {
+  title: ReactNode;
+  description?: ReactNode;
+  href: string;
+  /** The number at the start, such as "3.1". Defaults to 01, 02… */
+  label?: ReactNode;
+  /** A short tag at the end, after a dot, such as "Always on". */
+  tag?: ReactNode;
+  /** The tag's dot: muted by default, ink, the yellow signal, or a status tone. */
+  tone?: "ink" | "accent" | StatusTone;
+};
 
 export type LinkListProps = Omit<ComponentPropsWithoutRef<"ol">, "children"> & {
   items: LinkListItem[];
   /** Number the rows 01, 02… when items carry no label. */
   numbered?: boolean;
+  /** Number the rows as a section's points: "3" gives 3.1, 3.2… */
+  prefix?: string;
   size?: "regular" | "compact";
 };
 
-/** Where to go next: rows between hairlines with a label, a large name, one muted line and an arrow. */
-export function LinkList({ items, numbered = true, size = "regular", className, ...props }: LinkListProps) {
+/** Numbered rows between hairlines: a mono number, a serif name and arrow, one muted line and a tag. */
+export function LinkList({ items, numbered = true, prefix, size = "regular", className, ...props }: LinkListProps) {
   return (
     <ol {...props} className={cx("dsc-links", className)} data-size={size}>
-      {items.map((item, index) => (
-        <li key={index}>
-          <a href={item.href}>
-            {size === "regular" && <span className="dsc-links-label">{item.label ?? (numbered ? String(index + 1).padStart(2, "0") : null)}</span>}
-            <span>
-              <strong>{item.title}</strong>
-              {item.description && <small>{item.description}</small>}
-            </span>
-            <ArrowUpRightIcon className="dsc-icon" />
-          </a>
-        </li>
-      ))}
+      {items.map((item, index) => {
+        const number = item.label ?? (prefix ? `${prefix}.${index + 1}` : numbered ? String(index + 1).padStart(2, "0") : null);
+        return (
+          <li key={index}>
+            <a href={item.href}>
+              {size === "regular" && <span className="dsc-links-label">{number}</span>}
+              <strong>
+                {item.title}
+                <span className="dsc-links-arrow" aria-hidden="true">
+                  →
+                </span>
+              </strong>
+              {item.description ? <small>{item.description}</small> : <span />}
+              {item.tag ? (
+                <span className="dsc-links-tag" data-tone={item.tone}>
+                  <span className="dsc-links-dot" aria-hidden="true" />
+                  {item.tag}
+                </span>
+              ) : null}
+            </a>
+          </li>
+        );
+      })}
     </ol>
   );
 }
 
 export type CloserProps = Omit<ComponentPropsWithoutRef<"section">, "title"> & {
   index?: ReactNode;
+  /** The last line, set huge in serif, with a blinking block caret after it. */
   title: ReactNode;
   description?: ReactNode;
-  /** Two to four next steps. */
-  links: LinkListItem[];
+  /** Two to four next steps, as compact rows. */
+  links?: LinkListItem[];
   /** Buttons under the description. Never the page's filled button if it already has one. */
   actions?: ReactNode;
+  /** A short muted serif line at the bottom start, such as a quote. */
+  quote?: ReactNode;
+  /** The credit at the bottom end, such as "Built by @hugocxl". */
+  credit?: ReactNode;
+  /** The blinking caret after the title. Defaults to true; it holds still under reduced motion. */
+  caret?: boolean;
 };
 
-/** A page's last word before the footer: a surface band with the next step and a few links. */
-export function Closer({ index, title, description, links, actions, className, ...props }: CloserProps) {
+/** A page's last word before the footer: a huge serif line with a caret, then a quote and a credit. */
+export function Closer({ index, title, description, links, actions, quote, credit, caret = true, className, ...props }: CloserProps) {
   return (
     <section {...props} className={cx("dsc-closer", className)}>
-      <div>
-        {index && <p className="dsc-section-index">{index}</p>}
-        <h2>{title}</h2>
-        {description && <p>{description}</p>}
-        {actions && <div className="dsc-actions">{actions}</div>}
-      </div>
-      <LinkList items={links} size="compact" />
+      {index && <p className="dsc-section-index">{index}</p>}
+      <h2 className="dsc-closer-title">
+        {title}
+        {caret && <span className="dsc-caret dsc-closer-caret" aria-hidden="true" />}
+      </h2>
+      {(description || actions) && (
+        <div className="dsc-closer-body">
+          {description && <p className="dsc-closer-lead">{description}</p>}
+          {actions && <div className="dsc-actions">{actions}</div>}
+        </div>
+      )}
+      {links && links.length > 0 && <LinkList items={links} size="compact" />}
+      {(quote || credit) && (
+        <div className="dsc-closer-foot">
+          {quote ? <p className="dsc-closer-quote">{quote}</p> : <span />}
+          {credit && <p className="dsc-closer-credit">{credit}</p>}
+        </div>
+      )}
     </section>
   );
 }
@@ -409,13 +450,13 @@ export function Closer({ index, title, description, links, actions, className, .
 /* ─── Swatch ─────────────────────────────────────────────────────────── */
 
 export type SwatchProps = Omit<ComponentPropsWithoutRef<"span">, "color"> & {
-  /** Any CSS color, such as a token value "#1d1d1f" or "var(--ds-ink)". */
+  /** Any CSS color, such as a token value "#fafafa" or "var(--ds-ink)". */
   color: string;
   /** The words after the chip: the value or the token's name. Defaults to the color. */
   label?: ReactNode;
 };
 
-/** A color chip with its value, for documenting tokens and palettes. */
+/** A square color chip with its value in mono, for documenting tokens and palettes. */
 export function Swatch({ color, label, className, ...props }: SwatchProps) {
   return (
     <span {...props} className={cx("dsc-swatch", className)}>

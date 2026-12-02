@@ -8,9 +8,10 @@
   ],
   "anatomy": [
     "Rows between hairlines",
-    "Grip handle",
+    "Faint grip handle, square",
     "Label and optional description",
-    "Position number"
+    "Position number in mono",
+    "The grabbed row lifts onto the elevated surface"
   ],
   "options": [
     {
@@ -29,11 +30,17 @@
   ],
   "tokens": [
     "rule",
+    "edge",
     "canvas",
+    "elevated",
     "lift",
     "faint",
     "ink",
-    "muted"
+    "muted",
+    "hover",
+    "mono",
+    "size-small",
+    "size-label"
   ],
   "rules": [
     "Order changes as soon as a row moves; there is no separate save."

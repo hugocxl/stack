@@ -9,7 +9,7 @@
   ],
   "anatomy": [
     "Previous and next icon buttons",
-    "Page numbers as pill buttons; the current one on a hairline",
+    "Page numbers in mono in square cells; the current one in ink on a 1px edge and the raised fill",
     "An ellipsis for skipped ranges"
   ],
   "options": [
@@ -49,14 +49,16 @@
     "ink",
     "muted",
     "faint",
-    "rule",
-    "canvas",
+    "edge",
+    "raised",
+    "hover",
+    "mono",
     "target",
-    "radius-pill",
     "size-small"
   ],
   "rules": [
-    "Always show the first and last page."
+    "Always show the first and last page.",
+    "Square cells: no pills, no radius."
   ],
   "accessibility": [
     "A nav named Pagination; each number is a button labelled Page N.",

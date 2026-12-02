@@ -15,9 +15,7 @@ import {
   IconButton,
   Inline,
   Kbd,
-  Meta,
   Meter,
-  Muted,
   PageSection,
   Pagination,
   SearchField,
@@ -28,7 +26,6 @@ import {
   SpecList,
   Stack,
   Stats,
-  Status,
   Steps,
   Switch,
   ThemeToggle,
@@ -124,7 +121,7 @@ function Live() {
           </Stack>
         }
       />
-      <BentoTile span={4} label="theme.tsx" title="Light and dark." description="Every token has a dark twin. This switches the whole page.">
+      <BentoTile span={4} label="theme.tsx" title="Night and Paper." description="Every token has a Paper twin. This switches the whole page.">
         <ThemeToggle />
       </BentoTile>
     </BentoGrid>
@@ -133,13 +130,13 @@ function Live() {
 
 function Catalog({ base }: { base: string }) {
   return (
-    <>
-      {groups.map((group) => {
+    <Stack gap={8}>
+      {groups.filter((group) => ordered.some((recipe) => recipe.group === group.id)).map((group, number) => {
         const items = ordered.filter((recipe) => recipe.group === group.id);
         if (!items.length) return null;
         return (
-          <section key={group.id} id={`group-${group.id}`} className="dsc-page-section">
-            <SectionHead as="h3" index={String(items.length).padStart(2, "0")} title={group.title} description={group.text} />
+          <Stack key={group.id} id={`group-${group.id}`} gap={6}>
+            <SectionHead as="h3" index={`2.${number + 1} · ${items.length}`} title={group.title} description={group.text} />
             <BentoGrid>
               {items.map((recipe) => {
                 const entry = examples[recipe.name];
@@ -157,37 +154,34 @@ function Catalog({ base }: { base: string }) {
                 );
               })}
             </BentoGrid>
-          </section>
+          </Stack>
         );
       })}
-    </>
+    </Stack>
   );
 }
 
 export function ComponentsHome({ base }: { base: string }) {
-  const first = ordered[0]?.name ?? "button";
   return (
     <ToastProvider>
       <HeroGrid preset="current" seed={2147}>
         <Hero
           eyebrow="@hugocxl/components"
-          accent="every product."
+          period
           subhead={`${ordered.length} typed React components on @hugocxl/design-system: inputs, navigation, feedback, charts and page blocks, each written as a recipe first.`}
-          primary={{ label: "Browse components", href: page(base, first) }}
-          secondary={{ label: "Install", href: "#install" }}
+          command="pnpm add @hugocxl/components"
         >
-          One component library for
+          Components that read as one
         </Hero>
-        <Meta items={[<Status key="s">Web</Status>, `${ordered.length} components`, `${groups.length} groups`, "MIT license"]} />
       </HeroGrid>
       <Showcase>
-        <PageSection id="live" index="(01) Interface" title={<>Every piece is live. <Muted>Try them.</Muted></>} description="No screenshots: these are the components themselves, running on this page.">
+        <PageSection id="live" index="01 · Live" title="Every piece is live." description={<>No screenshots: <strong>these are the components themselves</strong>, running on this page. Press, drag and type.</>}>
           <Live />
         </PageSection>
-        <PageSection id="catalog" index="(02) Library" title={<>{groups.length} groups. <Muted>One design language.</Muted></>} description="Open any tile for its states, options, tokens and the code to copy.">
+        <PageSection id="catalog" index="02 · Library" title={`${groups.length} groups, one language.`} description={<>Open any cell for its states, options and tokens, <strong>with the React and Swift code to copy</strong>.</>}>
           <Catalog base={base} />
         </PageSection>
-        <PageSection id="coverage" index="(03) Coverage" title={<>Written once. <Muted>Built twice.</Muted></>} description="Every component starts as a platform-neutral recipe: its anatomy, states, tokens, rules and accessibility.">
+        <PageSection id="coverage" index="03 · Recipes" title="Written once, built twice." description={<>Every component starts as a platform-neutral recipe: <strong>its anatomy, states, tokens, rules and accessibility</strong>. React and SwiftUI build from it.</>}>
           <Stats
             items={[
               { value: String(ordered.length), label: "React components with live examples" },
@@ -197,11 +191,11 @@ export function ComponentsHome({ base }: { base: string }) {
             ]}
           />
         </PageSection>
-        <PageSection id="install" index="(04) Install" title="One package. One stylesheet." description="The stylesheet brings Allo, every token and every component style. These pages are built with it, rendered by Astro.">
-          <CodeBlock code="pnpm add @hugocxl/components @hugocxl/icons" />
-          <CodeBlock code={`import "@hugocxl/components/styles.css";\nimport { Button, Tabs, Toast } from "@hugocxl/components/react";`} />
+        <PageSection id="install" index="04 · Install" title="One package, one stylesheet." description={<>The stylesheet brings <strong>Hedvig Letters, JetBrains Mono, every token and every component style</strong>. These pages are built with it, rendered by Astro.</>}>
+          <CodeBlock prompt label="Terminal" copyLabel="Copy the command" code="pnpm add @hugocxl/components @hugocxl/icons" />
+          <CodeBlock label="main.tsx" code={`import "@hugocxl/components/styles.css";\nimport { Button, Tabs, Toast } from "@hugocxl/components/react";`} />
         </PageSection>
-        <PageSection id="faq" index="(05) Questions" title={<>Questions, <Muted>answered.</Muted></>}>
+        <PageSection id="faq" index="05 · Questions" title="Questions, answered.">
           <Accordion
             items={[
               { question: "Does it need Tailwind CSS?", answer: "No. Import @hugocxl/components/styles.css once. Tailwind v4 projects can also import @hugocxl/design-system/tailwind for the same tokens as utilities." },
@@ -211,14 +205,13 @@ export function ComponentsHome({ base }: { base: string }) {
           />
         </PageSection>
         <Closer
-          index="(06) Start"
-          title="Start building."
-          description="Read a recipe, copy the code, and every page stays in one language."
-          links={[
-            { title: "Browse components", description: `${ordered.length} components, live`, href: page(base, first) },
-            { title: "Design system", description: "Tokens and page recipes", href: `${base}/design-system/` },
-            { title: "Icons", description: "Label every action", href: `${base}/icons/` },
-          ]}
+          title="Read a recipe, then build"
+          quote="“Written once, built twice.”"
+          credit={
+            <>
+              Built by <a href="https://github.com/hugocxl">@hugocxl</a>
+            </>
+          }
         />
       </Showcase>
     </ToastProvider>

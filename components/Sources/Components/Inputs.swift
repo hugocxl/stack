@@ -49,7 +49,8 @@ struct DSFieldHelp: View {
     }
 }
 
-/// A field's well: inset, its edge darkening on focus and turning to the error role when invalid.
+/// A field's box: square, the surface inside a 1px edge. Focused, the border turns to ink with
+/// a 2px ring 2pt outside it; invalid, the border turns to the error role.
 struct DSFieldWell: ViewModifier {
     let focused: Bool
     let invalid: Bool
@@ -57,34 +58,34 @@ struct DSFieldWell: ViewModifier {
     @Environment(\.dsDensity) private var density
 
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: DSRadius.control)
         let control = density.metrics.control
         content
-            .padding(.horizontal, density.metrics.unit)
+            .padding(.horizontal, density.metrics.inset)
             // One line is exactly the control height; a multiline field grows from it.
             .frame(minHeight: control, maxHeight: multiline ? nil : control)
-            .dsInset(shape)
+            .background(Rectangle().fill(DSColor.surface))
+            .overlay(Rectangle().strokeBorder(invalid ? DSColor.error : (focused ? DSColor.ink : DSColor.edge), lineWidth: 1))
             .overlay {
-                if invalid || focused {
-                    shape.strokeBorder(invalid ? DSColor.error : DSColor.ruleStrong, lineWidth: 1)
-                }
+                if focused { Rectangle().stroke(DSColor.ring, lineWidth: 2).padding(-3).allowsHitTesting(false) }
             }
+            .animation(.easeOut(duration: DSMotion.ease), value: focused)
     }
 }
 
-/// A hairline under a field that darkens on focus and turns red on error.
+/// A hairline under a field that turns to ink on focus and red on error.
 struct DSFieldLine: View {
     let focused: Bool
     let invalid: Bool
 
     var body: some View {
         Rectangle()
-            .fill(invalid ? DSColor.error : (focused ? DSColor.ruleStrong : DSColor.rule))
+            .fill(invalid ? DSColor.error : (focused ? DSColor.ink : DSColor.edge))
             .frame(height: 1)
     }
 }
 
-/// Lets people type a value, on a hairline, with its label above and help or an error below.
+/// Lets people type a value in a square field, with its label above (sans, muted) and help or
+/// an error below.
 public struct DSTextField<Action: View>: View {
     let label: Text
     @Binding var text: String
@@ -123,15 +124,14 @@ public struct DSTextField<Action: View>: View {
 
     public var body: some View {
         let metrics = density.metrics
-        VStack(alignment: .leading, spacing: metrics.labelGap) {
+        VStack(alignment: .leading, spacing: DSSpace.s2) {
             if labelPlacement == .top {
-                DSText(label, variant: density == .regular ? .reading : .small, tone: density == .regular ? nil : .muted)
-                    .accessibilityHidden(true)
+                DSText(label, variant: .label).accessibilityHidden(true)
             }
             HStack(spacing: DSSpace.s2) {
                 if let icon { DSIconImage(icon: icon).foregroundColor(DSColor.muted) }
                 field
-                    .font(DSFont.of(.reading, density))
+                    .font(DSFont.of(.control, density))
                     .foregroundColor(DSColor.ink)
                     .focused($focused)
                     .accessibilityLabel(label)
@@ -177,7 +177,7 @@ extension DSTextField where Action == EmptyView {
 }
 
 /// The text field recipe as a TextFieldStyle, for any SwiftUI TextField or SecureField whose
-/// label is already on screen: reading type on a hairline that darkens on focus.
+/// label is already on screen: a square field that turns to ink on focus.
 public struct DSTextFieldStyle: TextFieldStyle {
     public init() {}
 
@@ -186,7 +186,7 @@ public struct DSTextFieldStyle: TextFieldStyle {
     }
 }
 
-/// Reading type on a hairline that darkens on focus.
+/// A square field that turns to ink on focus.
 struct DSFieldChrome: ViewModifier {
     @FocusState private var focused: Bool
     @Environment(\.dsDensity) private var density
@@ -195,7 +195,7 @@ struct DSFieldChrome: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .font(DSFont.of(.reading, density))
+            .font(DSFont.of(.control, density))
             .foregroundColor(DSColor.ink)
             .focused($focused)
             .modifier(DSFieldWell(focused: focused, invalid: false))
@@ -222,18 +222,15 @@ public struct DSCheckboxToggleStyle: ToggleStyle {
         @Environment(\.dsDensity) private var density
 
         var body: some View {
-            let side: CGFloat = density == .regular ? 20 : 14
-            let radius = density == .regular ? DSRadius.control : DSSpace.s1
+            let side: CGFloat = density == .regular ? 18 : 14
             DSChoiceRow(isOn: configuration.$isOn, description: description, trailing: false) {
                 ZStack {
-                    // Off, a well; on, a raised cap in the action role.
+                    // A square: off, the surface in a 1px edge; on, filled with the action role.
                     if configuration.isOn {
-                        Color.clear.dsRaised(RoundedRectangle(cornerRadius: radius), fill: DSColor.action)
+                        Rectangle().fill(DSColor.action)
+                        DSIconImage(icon: StrokeIcon.check, size: side - 4).foregroundColor(DSColor.onAction)
                     } else {
-                        Color.clear.dsInset(RoundedRectangle(cornerRadius: radius))
-                    }
-                    if configuration.isOn {
-                        DSIconImage(icon: StrokeIcon.check, size: side - 6).foregroundColor(DSColor.onAction)
+                        Color.clear.dsInset(Rectangle())
                     }
                 }
                 .frame(width: side, height: side)
@@ -262,15 +259,16 @@ public struct DSSwitchToggleStyle: ToggleStyle {
             let compact = density == .compact
             DSChoiceRow(isOn: configuration.$isOn, description: description, trailing: true) {
                 ZStack(alignment: configuration.isOn ? .trailing : .leading) {
-                    // An inset track, filled with ink when on, and a raised knob.
-                    Color.clear.dsInset(Capsule(), fill: configuration.isOn ? DSColor.ink : nil)
-                    Color.clear
-                        .frame(width: compact ? 12 : 18, height: compact ? 12 : 18)
-                        .dsRaised(Circle())
-                        .padding(compact ? 2 : 3)
+                    // One of the few round parts. Off: an ink thumb on the grey track; on: the
+                    // track turns ink and the thumb the canvas color.
+                    Capsule().fill(configuration.isOn ? DSColor.ink : DSColor.secondary)
+                    Circle()
+                        .fill(configuration.isOn ? DSColor.canvas : DSColor.ink)
+                        .frame(width: compact ? 12 : 16, height: compact ? 12 : 16)
+                        .padding(2)
                 }
-                .frame(width: compact ? 28 : 40, height: compact ? 16 : 24)
-                .animation(.easeOut(duration: 0.12), value: configuration.isOn)
+                .frame(width: compact ? 32 : 36, height: compact ? 16 : 20)
+                .animation(.easeOut(duration: DSMotion.ease), value: configuration.isOn)
             } label: {
                 configuration.label
             }
@@ -316,7 +314,7 @@ struct DSChoiceRow<Control: View, Label: View>: View {
             HStack(alignment: description == nil ? .center : .top, spacing: trailing ? metrics.stack : metrics.gap) {
                 if !trailing { control.padding(.top, description == nil ? 0 : 1) }
                 VStack(alignment: .leading, spacing: DSSpace.s1) {
-                    label.font(DSFont.of(.reading, density)).foregroundColor(DSColor.ink)
+                    label.font(DSFont.of(.control, density)).foregroundColor(DSColor.ink)
                     if let description { DSText(description, variant: .small, tone: .muted) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -413,10 +411,10 @@ public struct DSRadioGroup<Value: Hashable>: View {
 
     public var body: some View {
         let metrics = density.metrics
-        let side: CGFloat = density == .regular ? 20 : 14
+        let side: CGFloat = density == .regular ? 18 : 14
         VStack(alignment: .leading, spacing: 0) {
             if labelPlacement == .top {
-                DSText(label, variant: density == .regular ? .reading : .small, tone: density == .regular ? nil : .muted)
+                DSText(label, variant: .label)
                     .padding(.bottom, DSSpace.s2).accessibilityAddTraits(.isHeader)
             }
             ForEach(options) { option in
@@ -427,16 +425,17 @@ public struct DSRadioGroup<Value: Hashable>: View {
                 } label: {
                     HStack(alignment: option.description == nil ? .center : .top, spacing: metrics.gap) {
                         ZStack {
-                            Color.clear.dsInset(Circle())
+                            // Radio dots stay round.
+                            Circle().fill(DSColor.surface)
+                                .overlay(Circle().strokeBorder(selected ? DSColor.ink : DSColor.edge, lineWidth: 1))
                             if selected {
-                                Color.clear.frame(width: side / 2, height: side / 2)
-                                    .dsRaised(Circle(), fill: DSColor.ink)
+                                Circle().fill(DSColor.ink).frame(width: side / 2 - 1, height: side / 2 - 1)
                             }
                         }
                         .frame(width: side, height: side)
                             .padding(.top, option.description == nil ? 0 : 1)
                         VStack(alignment: .leading, spacing: DSSpace.s1) {
-                            DSText(option.title)
+                            DSText(option.title, variant: .control)
                             if let description = option.description { DSText(description, variant: .small, tone: .muted) }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -486,15 +485,14 @@ public struct DSSelect<Value: Hashable>: View {
 
     public var body: some View {
         let metrics = density.metrics
-        VStack(alignment: .leading, spacing: metrics.labelGap) {
+        VStack(alignment: .leading, spacing: DSSpace.s2) {
             if labelPlacement == .top {
-                DSText(label, variant: density == .regular ? .reading : .small, tone: density == .regular ? nil : .muted)
-                    .accessibilityHidden(true)
+                DSText(label, variant: .label).accessibilityHidden(true)
             }
             menu
-                .padding(.horizontal, density.metrics.unit)
+                .padding(.horizontal, metrics.inset)
                 .frame(height: metrics.control)
-                .dsRaised(RoundedRectangle(cornerRadius: DSRadius.control))
+                .dsInset(Rectangle())
                 .accessibilityLabel(label)
             DSFieldHelp(help: help, error: nil)
         }
@@ -505,7 +503,7 @@ public struct DSSelect<Value: Hashable>: View {
         let picked = options.first { $0.value == selection }
         return HStack(spacing: DSSpace.s2) {
             if let icon = picked?.icon { DSIconImage(icon: icon) }
-            DSText(picked?.title ?? Text(verbatim: "")).lineLimit(1).fixedSize(horizontal: true, vertical: false)
+            DSText(picked?.title ?? Text(verbatim: ""), variant: .control).lineLimit(1).fixedSize(horizontal: true, vertical: false)
             Spacer(minLength: DSSpace.s1)
             DSIconImage(icon: StrokeIcon.chevronDown).foregroundColor(DSColor.muted)
         }
@@ -536,14 +534,15 @@ public struct DSSelect<Value: Hashable>: View {
     }
 }
 
-/// What marks the picked segment besides its raised cap.
+/// What marks the picked segment besides its raised cell.
 public enum DSSegmentIndicator: String, CaseIterable, Sendable {
     case none
-    /// An LED under each position, lit under the picked one, as on a hardware selector.
+    /// A dot under each position; the picked one carries the signal, as the current item's tick.
     case leds
 }
 
-/// Switches between two to five views or modes, in a hairline pill.
+/// Switches between two to five views or modes: square cells in a 1px edge, the picked one
+/// raised with ink words, the rest muted.
 public struct DSSegmentedControl<Value: Hashable>: View {
     let label: Text
     @Binding var selection: Value
@@ -577,8 +576,8 @@ public struct DSSegmentedControl<Value: Hashable>: View {
 
     public var body: some View {
         let metrics = density.metrics
-        // Segments fill the track: with its 2pt inset, the control is exactly the control height.
-        let inner = metrics.control - 4
+        // Segments fill the box: inside its 1pt edge, the control is exactly the control height.
+        let inner = metrics.control - 2
         HStack(spacing: 0) {
             ForEach(options) { option in
                 let selected = option.value == selection
@@ -598,17 +597,18 @@ public struct DSSegmentedControl<Value: Hashable>: View {
                     .frame(minWidth: iconOnly ? inner : metrics.control)
                     .frame(height: inner)
                     .frame(maxWidth: fullWidth ? .infinity : nil)
-                    .background { if selected { Color.clear.dsRaised(Capsule()) } }
-                    .contentShape(Capsule())
+                    .background { if selected { Rectangle().fill(DSColor.raised) } }
+                    .overlay(alignment: .bottom) { if selected { Rectangle().fill(DSColor.ink).frame(height: 1) } }
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .overlay(alignment: .bottom) {
-                    // An LED under each position; the picked one is lit.
+                    // A dot under each position; the picked one carries the signal.
                     if indicator == .leds {
                         Circle()
-                            .fill(selected ? DSColor.accent : DSColor.rule)
-                            .frame(width: 5, height: 5)
-                            .offset(y: 2 + DSSpace.s2 + 2.5)
+                            .fill(selected ? DSColor.accent : DSColor.edge)
+                            .frame(width: density.metrics.dot, height: density.metrics.dot)
+                            .offset(y: 1 + DSSpace.s2 + density.metrics.dot / 2)
                     }
                 }
                 .help(option.title)
@@ -616,8 +616,8 @@ public struct DSSegmentedControl<Value: Hashable>: View {
                 .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
             }
         }
-        .padding(2)
-        .dsInset(Capsule())
+        .padding(1)
+        .overlay(Rectangle().strokeBorder(DSColor.edge, lineWidth: 1))
         .padding(.bottom, indicator == .leds ? DSSpace.s3 : 0)
         .opacity(isEnabled ? 1 : 0.4)
         .animation(.easeOut(duration: 0.12), value: selection)

@@ -1,60 +1,42 @@
 ---
 import Stack from "../layouts/Stack.astro";
-import { Accordion, BentoGrid, BentoTile, Closer, CodeBlock, Hero, HeroGrid, PageSection, Showcase, Stats } from "@hugocxl/components/react";
-import { libraries, titles } from "../content/home";
+import { BentoGrid, BentoTile, Closer, Hero, HeroGrid, LinkList, PageSection, Showcase } from "@hugocxl/components/react";
+import { HomeComponents, HomeInstall } from "../sections/home/Home";
+import { Cells } from "../sections/Cells";
+import { IconSpecimen } from "../sections/icons/IconSpecimen";
+import { credit, hero, iconCells, pillars, sections, sounds, systemCells } from "../content/home";
+import { specimen } from "../content/icons";
+import { states } from "../content/vectors";
 import { counts, format, url } from "../lib/site";
+const base = url("").replace(/\/$/, "");
 ---
-<Stack title="@hugocxl/stack" path="" section="home" description="The @hugocxl stack: an Apple-grade design system, web components, icons, vectors, sounds and brand designed to work as one.">
+<Stack title="@hugocxl/stack" path="" section="home" description="The @hugocxl stack: a brand, a design system, React components, icons, vectors and sounds, written once and used together.">
   <HeroGrid client:visible preset="current" seed={74}>
-    <Hero
-      eyebrow="@hugocxl/stack"
-      accent="the same way."
-      subhead="A design system, React components, icons, isometric vectors, recorded sounds and brand guidelines, made to work as one for people and AI agents."
-      primary={{ label: "Explore the design system", href: url("design-system/") }}
-      secondary={{ label: "Browse components", href: url("components/") }}
-    >One stack. Every product built</Hero>
+    <Hero period subhead={hero.lead} command={hero.command}>{hero.headline}</Hero>
   </HeroGrid>
   <Showcase>
-    <PageSection id="stack" index="(01) The stack" title={titles.stack} description="Every token, component, icon, vector and sound is drawn from the same rules, so they compose without adjustment.">
-      <BentoGrid>
-        {libraries.map((tile) => <BentoTile {...tile} />)}
-      </BentoGrid>
+    <PageSection id="brand" index={sections.brand.index} title={sections.brand.title} description={sections.brand.lead}>
+      <LinkList items={pillars} />
     </PageSection>
-    <PageSection id="coverage" index="(02) Coverage" title={titles.coverage} description="Every page builds from these libraries alone: no other icon set, illustration, font, palette or interface sound.">
-      <Stats items={[
-        { value: format(counts.components), label: "React components, each from a written recipe" },
-        { value: format(counts.icons), label: "Icons in Duotone, Solid and Stroke" },
-        { value: format(counts.vectors), label: "Isometric line illustrations" },
-        { value: format(counts.sounds), label: "Recorded, multi-sampled sounds" },
-      ]} />
+    <PageSection id="design-system" index={sections.system.index} title={sections.system.title} description={sections.system.lead}>
+      <Cells client:visible tiles={systemCells} />
     </PageSection>
-    <PageSection id="agents" index="(03) Agent tooling" title={titles.agents} description="Every package ships its own agent skill and automated hygiene checks.">
-      <BentoGrid>
-        <BentoTile span={6} label="Install & sync" title="Ship skills with every package" description="@hugocxl/ai init writes managed sections into AGENTS.md and CLAUDE.md and syncs each library’s skill.">
-          <CodeBlock client:visible code={"pnpm add @hugocxl/design-system @hugocxl/components @hugocxl/icons @hugocxl/vectors @hugocxl/sounds\nnpx @hugocxl/ai init"} />
-        </BentoTile>
-        <BentoTile span={6} label="Verify & Claude Code" title="Check every icon, vector and token" description="Run npx @hugocxl/ai check in CI to catch raw colors, missing icons or drift, or install the Claude plugin globally.">
-          <CodeBlock client:visible code={"npx @hugocxl/ai check\nclaude plugin marketplace add hugocxl/stack"} />
-        </BentoTile>
-      </BentoGrid>
+    <PageSection id="components" index={sections.components.index} title={sections.components.title} description={sections.components.lead}>
+      <HomeComponents client:visible base={base} count={format(counts.components)} />
     </PageSection>
-    <PageSection id="faq" index="(04) Questions" title={titles.faq}>
-      <Accordion items={[
-        { question: "Is the @hugocxl stack free and open source?", answer: "Yes. Every library lives in one MIT-licensed repository, github.com/hugocxl/stack, and publishes independently to npm with provenance." },
-        { question: "Is every page built with the components?", answer: "Yes. These pages are rendered to static HTML with Astro from @hugocxl/components, and only the interactive parts load JavaScript." },
-        { question: "Can I use the design system with Tailwind CSS v4?", answer: "Yes. Import @hugocxl/design-system/tailwind after Tailwind to expose every color, spacing, type and radius token." },
-        { question: "How do the moving hero headers work?", answer: "HeroGrid draws layers of dots, bars, triangles and glyphs that drift through a noise field. Pick one of eight presets or pass your own layers." },
-      ]} />
+    <PageSection id="icons" index={sections.icons.index} title={sections.icons.title} description={sections.icons.lead}>
+      <IconSpecimen client:visible styles={specimen} />
+      <Cells client:visible tiles={iconCells} />
     </PageSection>
-    <Closer
-      index="(05) Start"
-      title="Start building."
-      description="Read the system once, then build every page from the same parts."
-      links={[
-        { title: "Read the design system", description: "Tokens, components and page recipes", href: url("design-system/") },
-        { title: "Browse components", description: "Live, with code for every state", href: url("components/") },
-        { title: "Meet the brand", description: "Voice, naming and the rules", href: url("brand/") },
-      ]}
-    />
+    <PageSection id="vectors" index={sections.vectors.index} title={sections.vectors.title} description={sections.vectors.lead}>
+      <BentoGrid>{states.map((tile) => <BentoTile {...tile} />)}</BentoGrid>
+    </PageSection>
+    <PageSection id="sounds" index={sections.sounds.index} title={sections.sounds.title} description={sections.sounds.lead}>
+      <LinkList items={sounds} />
+    </PageSection>
+    <PageSection id="agents" index={sections.agents.index} title={sections.agents.title} description={sections.agents.lead}>
+      <HomeInstall client:visible />
+    </PageSection>
+    <Closer title="Build it once" quote="“Calm, plain, exact.”" credit={credit} />
   </Showcase>
 </Stack>

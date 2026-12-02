@@ -7,9 +7,9 @@
     "For opt-ins and for picking several options from a list."
   ],
   "anatomy": [
-    "Box (the action role when checked, with a check icon)",
+    "Square box with a 1px faint edge; checked, filled ink with a canvas check",
     "Label",
-    "Optional description"
+    "Optional description (0.75rem, muted)"
   ],
   "options": [
     {
@@ -54,18 +54,20 @@
     "disabled"
   ],
   "tokens": [
-    "action",
-    "on-action",
     "ink",
+    "canvas",
+    "faint",
     "muted",
+    "surface",
+    "ring",
     "radius-control",
     "target",
     "space-3"
   ],
   "rules": [
     "Use a switch instead when the change applies at once.",
-    "Off, an inset well; on, a raised cap in the action role with the check.",
-    "The box is a rounded square (5px), never a circle: circles are for radios."
+    "Off, a square with a 1px faint edge on the surface; on, filled ink with the check in the canvas color.",
+    "The box is square, never a circle: circles are for radios."
   ],
   "accessibility": [
     "The whole row is the target and toggles with Space."

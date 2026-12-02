@@ -8,9 +8,9 @@
   ],
   "anatomy": [
     "Full-screen layer on the canvas",
-    "Count and close button",
-    "The image, contained",
-    "Caption",
+    "Bar with the count in mono and a close button, above a hairline",
+    "The image, contained, square",
+    "Caption in muted serif",
     "Previous and next buttons"
   ],
   "options": [
@@ -38,9 +38,13 @@
   ],
   "tokens": [
     "canvas",
+    "rule",
     "ink",
     "muted",
-    "radius-media"
+    "mono",
+    "serif",
+    "size-label",
+    "size-small"
   ],
   "rules": [
     "Every image keeps real alt text.",

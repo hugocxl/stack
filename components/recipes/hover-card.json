@@ -9,7 +9,7 @@
   ],
   "anatomy": [
     "The link",
-    "Elevated card after a short delay"
+    "Square elevated panel with a 1px edge and the lift, after a short delay; muted text, names in ink"
   ],
   "options": [
     {
@@ -36,10 +36,13 @@
   ],
   "tokens": [
     "elevated",
+    "edge",
     "lift",
-    "rule",
-    "radius-media",
-    "size-small"
+    "ink",
+    "muted",
+    "sans",
+    "size-small",
+    "space-4"
   ],
   "rules": [
     "Nothing in it is interactive; it is a preview, not a menu."

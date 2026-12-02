@@ -1,0 +1,16 @@
+/* ─── Overlays: popover, hover card, context menu ────────────────────── */
+/* They share .dsc-popover (09-navigation): square, --ds-elevated, a 1px --ds-edge, --ds-lift. */
+.dsc-popover-root, .dsc-hover-card { position: relative; display: inline-flex }
+.dsc-popover-panel { gap: var(--ds-space-3); min-width: calc(var(--ds-space-10) + var(--ds-space-6)); max-width: min(calc(var(--ds-space-10) * 2.2), calc(100vw - 2 * var(--ds-space-4))); padding: var(--ds-space-4); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-popover-panel[data-side=top], .dsc-hover-card-panel[data-side=top] { top: auto; bottom: calc(100% + var(--ds-space-1)) }
+.dsc-popover-panel[data-align=end] { left: auto; right: 0 }
+.dsc-popover-panel[data-align=center] { left: 50%; translate: -50% 0 }
+.dsc-hover-card-panel { display: block; width: calc(var(--ds-space-10) + var(--ds-space-7) + var(--ds-space-6)); padding: var(--ds-space-4); color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans); white-space: normal }
+.dsc-hover-card-panel :where(strong, b, h3, h4) { color: var(--ds-ink); font-weight: inherit }
+.dsc-context-area { border-radius: 0 }
+.dsc-context-menu { position: fixed; width: calc(var(--ds-space-10) + 2 * var(--ds-space-6)); z-index: 50 }
+.dsc-context-menu:focus { outline: none }
+@media (prefers-reduced-motion: no-preference) {
+  .dsc-popover { animation: dsc-pop 140ms var(--ds-ease-out) }
+  @keyframes dsc-pop { from { opacity: 0 } }
+}

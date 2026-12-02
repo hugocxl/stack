@@ -2,16 +2,16 @@
   "name": "text",
   "title": "Text",
   "group": "foundations",
-  "summary": "Every piece of copy, set in one of the system's type styles.",
+  "summary": "Every piece of copy, set in one of the system's type styles: serif speaks, sans explains, mono labels.",
   "use": ["Use it for any text that is not part of another component."],
   "anatomy": ["The words"],
   "options": [
-    { "name": "variant", "values": ["reading", "heading", "title", "small", "label", "code"], "default": "reading", "description": "reading for body copy, heading for item titles, title for the page name, small for supporting text, label for muted labels (dates, versions, captions), code for code in Allo with tabular, slashed figures. mono is the old name of code and still works." },
-    { "name": "tone", "values": ["ink", "muted", "accent"], "default": "ink", "description": "accent only at title size, for one phrase of two or three words." }
+    { "name": "variant", "values": ["display", "title", "lead", "heading", "reading", "small", "label", "eyebrow", "code"], "default": "reading", "description": "display (serif, the hero only), title (serif, the page or section name), lead (serif, muted, ink emphasis), heading (serif 1.5rem, item names), reading (sans 1rem/1.6, docs body), small (sans 0.875rem/1.43, interface text), label (sans 0.75rem, muted), eyebrow (mono 0.75rem, muted: indices like “01 · Listen”), code (mono). mono is the old name of code and still works." },
+    { "name": "tone", "values": ["ink", "muted", "accent"], "default": "ink", "description": "accent is the yellow signal, for one tiny live label; inside a title it turns muted." }
   ],
   "states": [],
-  "tokens": ["ink", "muted", "accent-text", "size-reading", "size-title", "size-small", "size-label", "size-code", "sans"],
-  "rules": ["Nothing is larger than title.", "Every word is Allo; there is no monospace face. Code and figures that line up use tabular figures.", "Three weights: 400 reading, labels and code, 500 controls, 600 titles and headings (700 only for the wordmark).", "Sentence case everywhere, labels included."],
+  "tokens": ["ink", "muted", "accent-text", "serif", "sans", "mono", "size-display", "size-title", "size-lead", "size-heading", "size-reading", "size-small", "size-label", "size-code", "leading-display", "leading-title", "leading-lead", "leading-reading", "leading-ui", "tracking-display", "tracking-title"],
+  "rules": ["Nothing is larger than display, and display is for the hero only.", "One weight: 400 everywhere; mono may use 500 for code and the command chip. Hierarchy is serif against sans, size, and ink against muted against faint.", "Emphasis inside muted text is the phrase in ink, never bold or italic.", "Mono for code, indices, numbers that line up, keys and timestamps.", "Sentence case everywhere, labels included."],
   "accessibility": ["Sizes scale with the reader's text size (rem on the web, Dynamic Type in Swift)."],
   "platforms": { "react": "Text", "swift": "DSText" }
 }

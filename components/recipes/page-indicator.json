@@ -2,14 +2,14 @@
   "name": "page-indicator",
   "title": "Page indicator",
   "group": "navigation",
-  "summary": "Dots for the pages of a carousel or onboarding, the current one long.",
+  "summary": "Dots for the pages of a carousel or onboarding, the current one a short ink bar.",
   "use": [
     "Use under a carousel or a paged view of up to about ten pages.",
     "Use Pagination for lists and results."
   ],
   "anatomy": [
-    "Row of small dots",
-    "The current dot stretched into a pill in ink"
+    "Row of small round dots in the edge grey",
+    "The current dot stretched into a short square ink bar"
   ],
   "options": [
     {
@@ -35,6 +35,8 @@
   ],
   "tokens": [
     "ink",
+    "edge",
+    "muted",
     "radius-pill",
     "ease"
   ],

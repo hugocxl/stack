@@ -1,0 +1,122 @@
+/* ─── Display ────────────────────────────────────────────────────────── */
+/* Badge: a square hairline box in 0.75rem sans, or (plain) a dot tag with no frame. Colour only
+   ever on the dot. */
+.dsc-badge { display: inline-flex; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-space-5); padding: 0 var(--ds-space-2); border: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-ink); background: transparent; font: 400 var(--ds-size-label)/1 var(--ds-sans); font-variant-numeric: tabular-nums; white-space: nowrap }
+.dsc-badge > .dsc-status-dot { width: var(--dsc-dot); height: var(--dsc-dot); border-radius: var(--ds-radius-pill) }
+.dsc-badge > .dsc-icon { color: var(--ds-muted) }
+.dsc-badge:has(.dsc-badge-remove) { padding-right: 0 }
+.dsc-badge-remove { display: inline-grid; place-items: center; align-self: stretch; width: var(--ds-space-5); padding: 0; border: 0; border-left: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-muted); background: none; cursor: pointer }
+.dsc-badge-remove:hover { color: var(--ds-ink); background: var(--ds-hover) }
+.dsc-badge[data-variant=secondary] { border-color: transparent; background: var(--ds-secondary) }
+.dsc-badge[data-variant=solid] { border-color: transparent; color: var(--ds-on-action); background: var(--ds-action) }
+.dsc-badge[data-variant=solid] > .dsc-icon { color: inherit }
+.dsc-badge[data-variant=plain] { min-height: 0; padding: 0; border: 0; color: var(--ds-muted); background: none }
+.dsc-badge[data-size=sm] { min-height: calc(var(--ds-space-4) + var(--ds-space-1)); padding: 0 var(--ds-space-1); font: 400 var(--ds-size-label)/1 var(--ds-mono) }
+
+/* Kbd: a small square mono cap on a hairline. */
+.dsc-kbd { display: inline-grid; place-items: center; min-width: var(--ds-space-5); height: var(--ds-space-5); padding: 0 var(--ds-space-1); border: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-muted); background: var(--ds-surface); font: 400 var(--ds-size-label)/1 var(--ds-mono) }
+.dsc-kbd-group { display: inline-flex; gap: var(--ds-space-1); font: inherit }
+
+/* Avatar: round, on the surface, with a hairline ring. */
+.dsc-avatar { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--ds-target); height: var(--ds-target); border-radius: var(--ds-radius-pill); color: var(--ds-ink); background: var(--ds-raised); box-shadow: inset 0 0 0 1px var(--ds-edge); font: 400 var(--ds-size-label)/1 var(--ds-mono); letter-spacing: 0; user-select: none }
+.dsc-avatar[data-size=xs] { width: var(--ds-space-5); height: var(--ds-space-5); font-size: calc(var(--ds-size-label) - 2px) }
+.dsc-avatar[data-size=sm] { width: calc(var(--ds-space-6) - var(--ds-space-1)); height: calc(var(--ds-space-6) - var(--ds-space-1)); font-size: calc(var(--ds-size-label) - 1px) }
+.dsc-avatar[data-size=lg] { width: calc(var(--ds-space-7) + var(--ds-space-2)); height: calc(var(--ds-space-7) + var(--ds-space-2)); font-size: var(--ds-size-small) }
+.dsc-avatar[data-size=xl] { width: var(--ds-space-8); height: var(--ds-space-8); font: 400 var(--ds-size-heading)/1 var(--ds-serif) }
+.dsc-avatar > img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover }
+.dsc-avatar[data-more] { color: var(--ds-muted) }
+.dsc-avatar-status { position: absolute; right: 0; bottom: 0; width: 28%; height: 28%; border-radius: var(--ds-radius-pill); background: var(--dsc-status); box-shadow: 0 0 0 2px var(--ds-canvas) }
+.dsc-avatar-group { display: inline-flex; align-items: center }
+.dsc-avatar-group > .dsc-avatar { box-shadow: inset 0 0 0 1px var(--ds-edge), 0 0 0 2px var(--ds-canvas) }
+.dsc-avatar-group > .dsc-avatar + .dsc-avatar { margin-left: calc(-1 * var(--ds-space-2)) }
+.dsc-avatar-group > .dsc-avatar[data-size=xl] + .dsc-avatar { margin-left: calc(-1 * var(--ds-space-4)) }
+
+/* Card: a hair below the canvas in a 1px rule frame; hover raises the fill and the edge. A tiny
+   sans label, a serif name, muted sans body, ink links. */
+.dsc-card { position: relative; display: flex; flex-direction: column; gap: var(--ds-space-4); min-width: 0; padding: var(--ds-space-5); border: 1px solid var(--ds-rule); border-radius: 0; background: var(--ds-surface); transition: background-color var(--ds-ease), border-color var(--ds-ease) }
+.dsc-card[data-variant=outline] { background: transparent }
+.dsc-card[data-variant=raised] { border-color: var(--ds-edge); background: var(--ds-elevated); box-shadow: var(--ds-lift) }
+.dsc-card[data-size=sm] { gap: var(--ds-space-3); padding: var(--ds-space-4) }
+.dsc-card-media { margin: calc(-1 * var(--ds-space-5)) calc(-1 * var(--ds-space-5)) 0; overflow: hidden; border-bottom: 1px solid var(--ds-rule); background: var(--ds-canvas) }
+.dsc-card[data-size=sm] .dsc-card-media { margin: calc(-1 * var(--ds-space-4)) calc(-1 * var(--ds-space-4)) 0 }
+.dsc-card-media > :is(img, svg) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover }
+.dsc-card-media > svg { padding: var(--ds-space-5); object-fit: contain; color: var(--ds-ink) }
+.dsc-card-action { position: absolute; top: var(--ds-space-3); right: var(--ds-space-3); z-index: 2 }
+.dsc-card:has(> .dsc-card-action) > .dsc-card-head { padding-right: var(--ds-space-7) }
+.dsc-card-media + .dsc-card-action .dsc-icon-button, .dsc-card-action:has(+ .dsc-card-media) .dsc-icon-button { background: var(--ds-material); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px) }
+.dsc-card[data-link]:hover { border-color: var(--ds-edge); background: var(--ds-raised) }
+.dsc-card[data-variant=outline][data-link]:hover { background: var(--ds-hover) }
+.dsc-card-head { display: flex; justify-content: space-between; gap: var(--ds-space-3); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans); font-variant-numeric: tabular-nums }
+.dsc-card-body { flex: 1; min-width: 0 }
+.dsc-card-copy { display: grid; gap: var(--ds-space-2) }
+.dsc-card-copy h3 { color: var(--ds-ink); font: 400 var(--ds-size-heading)/1.33 var(--ds-serif); letter-spacing: 0; text-wrap: balance }
+.dsc-card[data-size=sm] .dsc-card-copy h3 { font-size: var(--ds-size-quote); line-height: 1.375 }
+.dsc-card .dsc-card-copy h3 a { color: inherit; text-decoration: none }
+.dsc-card-copy h3 a::after { content: ""; position: absolute; inset: 0 }
+.dsc-card-copy p { color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-card-footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-top: auto }
+
+/* Spec list: muted label and value between hairlines, numbers in mono. */
+.dsc-spec-list { width: 100%; margin: 0; border-bottom: 1px solid var(--ds-rule) }
+.dsc-spec-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ds-space-5); min-height: var(--ds-target); padding-block: var(--ds-space-3); border-top: 1px solid var(--ds-rule) }
+.dsc-spec-list dt { color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-spec-list dd { margin: 0; color: var(--ds-ink); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-mono); text-align: right; font-variant-numeric: tabular-nums slashed-zero }
+
+/* Timeline: a mono date, a dot on a hairline, a serif title and one muted line. */
+.dsc-timeline { margin: 0; padding: 0; list-style: none }
+.dsc-timeline > li { position: relative; display: grid; grid-template-columns: var(--ds-space-9) var(--ds-space-4) minmax(0, 1fr); gap: 0 var(--ds-space-4); padding-bottom: var(--ds-space-6) }
+.dsc-timeline > li:not(:last-child)::before { content: ""; position: absolute; top: var(--ds-space-5); bottom: 0; left: calc(var(--ds-space-9) + var(--ds-space-4) + var(--ds-space-2) - .5px); width: 1px; background: var(--ds-rule) }
+.dsc-timeline-date { padding-top: .2em; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-timeline-mark { justify-self: center; width: var(--dsc-dot); height: var(--dsc-dot); margin-top: .55em; border-radius: var(--ds-radius-pill); background: var(--dsc-status, var(--ds-muted)); box-shadow: 0 0 0 3px var(--ds-canvas) }
+.dsc-timeline > li[data-tone=neutral] .dsc-timeline-mark { background: var(--ds-ink) }
+.dsc-timeline-title { color: var(--ds-ink); font: 400 var(--ds-size-quote)/1.375 var(--ds-serif) }
+.dsc-timeline-text { margin-top: var(--ds-space-1); color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+@container (max-width: 30rem) {
+  .dsc-timeline > li { grid-template-columns: var(--ds-space-4) minmax(0, 1fr) }
+  .dsc-timeline-date { grid-column: 2; grid-row: 1 }
+  .dsc-timeline-mark { grid-column: 1; grid-row: 1 / span 2 }
+  .dsc-timeline > li:not(:last-child)::before { left: calc(var(--ds-space-2) - .5px) }
+}
+
+/* Steps: a 1px rule above each step, ink up to the current one; square mono numbers. */
+.dsc-steps { display: flex; gap: var(--ds-space-4); margin: 0; padding: 0; list-style: none }
+.dsc-steps > li { display: flex; flex: 1; align-items: flex-start; gap: var(--ds-space-3); min-width: 0; padding-top: var(--ds-space-3); border-top: 1px solid var(--ds-rule) }
+.dsc-steps > li[data-state=done], .dsc-steps > li[data-state=current] { border-top-color: var(--ds-ink) }
+.dsc-steps-mark { display: inline-grid; place-items: center; flex: none; width: var(--ds-space-5); height: var(--ds-space-5); border: 1px solid var(--ds-edge); border-radius: 0; color: var(--ds-muted); font: 400 var(--ds-size-label)/1 var(--ds-mono); font-variant-numeric: tabular-nums }
+.dsc-steps > li[data-state=current] .dsc-steps-mark { border-color: var(--ds-ink); color: var(--ds-ink) }
+.dsc-steps > li[data-state=done] .dsc-steps-mark { border-color: var(--ds-ink); color: var(--ds-canvas); background: var(--ds-ink) }
+.dsc-steps-text { display: flex; flex-direction: column; min-width: 0 }
+.dsc-steps-label { color: var(--ds-ink); font: 400 var(--ds-size-small)/var(--ds-space-5) var(--ds-sans) }
+.dsc-steps > li[data-state=todo] .dsc-steps-label { color: var(--ds-muted) }
+.dsc-steps-description { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-steps[data-orientation=vertical] { flex-direction: column; gap: 0 }
+.dsc-steps[data-orientation=vertical] > li { padding: 0 0 var(--ds-space-5) var(--ds-space-4); border-top: 0; border-left: 1px solid var(--ds-rule) }
+.dsc-steps[data-orientation=vertical] > li:is([data-state=done], [data-state=current]) { border-left-color: var(--ds-ink) }
+@container (max-width: 30rem) { .dsc-steps:not([data-orientation=vertical]) .dsc-steps-description { display: none } }
+
+/* Skeleton: square blocks on the hover tint; a soft pulse unless motion is reduced. */
+.dsc-skeleton { display: block; height: 1em; border-radius: 0; background: var(--ds-raised) }
+.dsc-skeleton[data-shape=text] { height: .75em; margin-block: .375em }
+.dsc-skeleton[data-shape=block] { height: var(--ds-space-10) }
+.dsc-skeleton[data-shape=circle] { width: var(--ds-target); height: var(--ds-target); border-radius: var(--ds-radius-pill) }
+.dsc-skeleton-lines { display: block }
+.dsc-skeleton-lines > .dsc-skeleton:last-child:not(:first-child) { width: 62% }
+@media (prefers-reduced-motion: no-preference) {
+  .dsc-skeleton { animation: dsc-pulse 1.6s ease-in-out infinite }
+  @keyframes dsc-pulse { 50% { opacity: .5 } }
+}
+
+/* Spinner: a hairline ring with an ink arc. */
+.dsc-spinner { display: inline-block; flex: none; width: calc(var(--ds-space-4) + var(--ds-space-1)); height: calc(var(--ds-space-4) + var(--ds-space-1)); border: 1.5px solid var(--ds-edge); border-top-color: var(--ds-ink); border-radius: var(--ds-radius-pill); animation: dsc-spin .8s linear infinite }
+.dsc-spinner[data-size=small] { width: var(--ds-space-4); height: var(--ds-space-4); border-width: 1px }
+@keyframes dsc-spin { to { rotate: 360deg } }
+@media (prefers-reduced-motion: reduce) { .dsc-spinner { animation-duration: 2.4s } }
+
+/* Empty state: a vector, a serif title, one muted line and the action that fills it. */
+.dsc-empty { display: flex; flex-direction: column; align-items: flex-start; max-width: var(--ds-measure) }
+.dsc-empty[data-align=center] { align-items: center; margin-inline: auto; text-align: center }
+.dsc-empty-vector { width: min(100%, calc(var(--ds-space-10) + var(--ds-space-7))); margin-bottom: var(--ds-space-5); color: var(--ds-ink) }
+.dsc-empty-vector > svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3 }
+.dsc-empty-title { color: var(--ds-ink); font: 400 var(--ds-size-heading)/1.33 var(--ds-serif); letter-spacing: 0 }
+.dsc-empty .dsc-empty-text { margin-top: var(--ds-space-2); max-width: 28em; color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-empty-action { margin-top: var(--ds-space-5) }

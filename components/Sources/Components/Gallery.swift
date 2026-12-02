@@ -10,11 +10,11 @@ public enum DSGallery {
         "text-field", "search-field", "checkbox", "switch", "radio-group", "select", "segmented-control", "drum", "property-row",
         "meter", "knob", "slider", "fader", "slide-switch", "readout", "rack",
         "status", "notice", "dialog", "progress", "empty-state", "screen",
-        "title", "hero", "meta", "section", "divider", "code-block", "list", "data-table", "spec-list", "row", "disclosure", "data-mark", "figure", "figure-grid",
+        "title", "hero", "meta", "section", "divider", "code-block", "command", "list", "data-table", "spec-list", "row", "disclosure", "data-mark", "figure", "figure-grid",
         "page", "masthead", "footer", "pane", "toolbar", "grid",
     ]
 
-    /// The specimen for one recipe, on the canvas.
+    /// The specimen for one recipe, on the canvas, in Night unless the environment says otherwise.
     @MainActor @ViewBuilder
     public static func specimen(_ recipe: String) -> some View {
         VStack(alignment: .leading, spacing: DSSpace.s5) {
@@ -32,14 +32,16 @@ public enum DSGallery {
         case "theme":
             HStack(spacing: DSSpace.s3) {
                 DSIconButton(StrokeIcon.contrast, label: "Switch theme") {}
-                DSText("Light, dark or the system’s.", tone: .muted)
+                DSText("Night by default; Paper on request.", variant: .small, tone: .muted)
             }
         case "text":
-            DSText("Title, the largest text", variant: .title)
-            DSText("Reading type carries every screen.")
+            DSText("01 · Type", variant: .index)
+            DSText("Serif speaks.", variant: .title)
+            DSText(Text("Sans explains and mono labels. ") + Text("One weight, three faces").foregroundColor(DSColor.ink) + Text(", hierarchy from size and ink."), variant: .lead)
+            DSText("Reading type carries every screen: Hedvig Letters Sans at 16pt.")
             DSText("Small supporting text, in muted.", variant: .small, tone: .muted)
             DSText("Label · 5 October 2026", variant: .label)
-            DSText("npm install @hugocxl/components", variant: .code)
+            DSText("pnpm add @hugocxl/components", variant: .code)
         case "density":
             HStack(alignment: .top, spacing: DSSpace.s6) {
                 VStack(alignment: .leading, spacing: DSSpace.s3) {
@@ -56,11 +58,11 @@ public enum DSGallery {
             }
         case "button":
             HStack(spacing: DSSpace.s3) {
-                DSButton("Get started", icon: StrokeIcon.arrowRight) {}
+                DSButton("Get started", arrow: true) {}
                 DSButton("Read the docs", variant: .secondary) {}
             }
-            HStack(spacing: DSSpace.s3) {
-                DSButton("Edit", icon: StrokeIcon.pencil, variant: .ghost) {}
+            HStack(spacing: DSSpace.s5) {
+                DSButton("View the changelog", variant: .ghost) {}
                 DSButton("Disabled") {}.disabled(true)
             }
             HStack(spacing: DSSpace.s3) {
@@ -230,7 +232,7 @@ public enum DSGallery {
             }
         case "status":
             HStack(spacing: DSSpace.s5) {
-                DSStatus("Beta")
+                DSStatus("Beta", tone: .ink)
                 DSStatus("Operational", tone: .success)
                 DSStatus("Degraded", tone: .warning)
             }
@@ -240,9 +242,14 @@ public enum DSGallery {
                 DSStatus("Draft", tone: .neutral)
             }
             DSStatus("All systems operational", tone: .success, mark: .icon, appearance: .text)
+            HStack(spacing: DSSpace.s5) {
+                DSStatus("Always on", tone: .ink)
+                DSStatus("Live", pulse: true)
+                DSStatus("v0.4.0", tone: .ink, appearance: .mono)
+            }
         case "notice":
             DSNotice("Your changes are live.", message: "It can take a minute to reach every region.", tone: .success, onDismiss: {})
-            DSNotice("The import failed.", message: "Three rows have no email. Fix them and try again.", tone: .error) {
+            DSNotice("The import failed.", message: "Three rows have no email. Fix them and try again.", tone: .error, mark: .icon, variant: .outline) {
                 DSButton("Download the rows", variant: .ghost) {}
             }
         case "dialog":
@@ -257,30 +264,32 @@ public enum DSGallery {
             DSTitle("Public testing is beginning", byline: "Fieldwork team")
         case "hero":
             DSHero(
-                "Field notes for teams that ship",
-                accent: "every day.",
-                eyebrow: "Fieldwork",
-                subhead: "Every deploy becomes a note your team reads in a minute.",
-                primary: DSHeroAction("Download") {},
-                secondary: DSHeroAction("View the docs") {}
+                "Every screen, one system.",
+                eyebrow: "01 · Components",
+                subhead: "One recipe per component, built for React and SwiftUI from the same tokens.",
+                primary: DSHeroAction("Read the docs") {},
+                command: "pnpm add @hugocxl/components"
             )
         case "meta":
-            DSMeta([.status("Beta", .accent), .text("Version 0.4"), .text("5 October 2026")])
+            DSMeta([.status("Beta", .ink), .text("Version 0.4"), .text("5 October 2026")])
         case "section":
-            DSSection("What is available") {
-                DSText(Text("Testing is limited to the macOS app. ") + Text("Linux and Windows follow once the first wave is stable.").foregroundColor(DSColor.muted))
+            DSSection("What is available", index: "02 · Scope", lead: Text("Testing is limited to the macOS app. ") + Text("Linux and Windows follow").foregroundColor(DSColor.ink) + Text(" once the first wave is stable.")) {
+                DSText("Builds ship every Tuesday.", variant: .small, tone: .muted)
             }
         case "divider":
             DSText("Above the hairline")
             DSDivider()
             DSText("Below the hairline")
         case "code-block":
-            DSCodeBlock("npm install @hugocxl/components\nimport \"@hugocxl/components/styles.css\"", label: "Terminal")
+            DSCodeBlock("pnpm add @hugocxl/components\nimport \"@hugocxl/components/styles.css\"", label: "Terminal")
+        case "command":
+            DSCommand("pnpm add @hugocxl/components")
+            DSCommand("swift build", caret: false).dsDensity(.compact)
         case "list":
             DSList([
-                DSListItem("Components", label: "0.1.0", description: "Buttons, fields and feedback for React and Swift."),
-                DSListItem("Notifications", label: "Settings", trailing: "On") {},
-                DSListItem("Billing", label: "Settings", trailing: "Team") {},
+                DSListItem("Icons", label: "3.1", description: "Stroke and solid icons for every platform.", trailing: "Swift") {},
+                DSListItem("Vectors", label: "3.2", description: "Isometric figures for heroes and empty states.", trailing: "React") {},
+                DSListItem("Sounds", label: "3.3", description: "Tactile interface sounds and haptics.", trailing: "Web") {},
             ])
         case "figure":
             DSFigure(Vector.howItWorks, caption: "Fig. 01 / How it works", title: "How it works")
@@ -291,27 +300,27 @@ public enum DSGallery {
             ])
         case "page":
             VStack(alignment: .leading, spacing: 0) {
-                DSHero("Field notes for teams that ship", accent: "every day.", eyebrow: "Fieldwork")
-                DSMeta([.status("Beta", .accent), .text("5 October 2026")])
+                DSHero("Field notes.", eyebrow: "Fieldwork")
+                DSMeta([.status("Beta", .ink), .text("5 October 2026")])
                 DSSection {
-                    DSText("A screen is the canvas, a 20pt gutter and the reading column.")
+                    DSText("A screen is the canvas, a 24pt gutter and the reading column.")
                 }
-                DSButton("Get started", fullWidth: true) {}.padding(.top, DSSpace.s7)
+                DSButton("Get started", fullWidth: true, arrow: true) {}.padding(.top, DSSpace.s7)
             }
         case "masthead":
             DSMasthead(
                 "Fieldwork",
-                items: [DSNavItem("Docs", icon: StrokeIcon.bookOpen, current: true) {}],
-                menu: DSNavMenu("More", icon: StrokeIcon.blocks, items: [
-                    DSNavItem("Changelog", icon: StrokeIcon.calendar, detail: "What shipped, newest first") {},
+                items: [DSNavItem("Docs", current: true) {}],
+                menu: DSNavMenu("More", items: [
+                    DSNavItem("Changelog", detail: "What shipped, newest first") {},
                 ]),
-                appearance: .constant(.system),
+                pageLink: DSNavItem("Open") {},
                 scrolled: true
             )
             .padding(.horizontal, -DSSpace.s6)
         case "footer":
             DSFooter(
-                [DSFooterItem("© 2026 Fieldwork")],
+                [DSFooterItem("© 2026 Hugo Corta")],
                 trailing: [DSFooterItem("GitHub", destination: URL(string: "https://github.com")!), DSFooterItem("npm", destination: URL(string: "https://www.npmjs.com")!)]
             )
         case "pane":

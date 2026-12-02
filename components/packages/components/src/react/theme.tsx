@@ -2,39 +2,34 @@ import { useCallback, useSyncExternalStore } from "react";
 import { ContrastIcon } from "@hugocxl/icons/react/contrast";
 import { IconButton, type IconButtonProps } from "./actions.js";
 
+/** dark is Night, the default; light is Paper, its exact inverse. */
 export type Appearance = "light" | "dark";
 const STORAGE_KEY = "ds-theme";
 
 /**
- * A script for the document head that applies the saved or system appearance before the
- * first paint. It matches the design system's theme.js, so both share the stored choice.
+ * A script for the document head that applies the stored appearance before the first paint.
+ * Night is the default: only a stored choice of "light" turns the page to Paper; the system
+ * appearance never switches it. It shares the "ds-theme" key with the design system's theme.js.
  */
-export const themeScript = `(()=>{try{var s=localStorage.getItem("${STORAGE_KEY}");var m=matchMedia("(prefers-color-scheme: dark)");var a=function(){document.documentElement.dataset.theme=localStorage.getItem("${STORAGE_KEY}")||(m.matches?"dark":"light")};a();m.addEventListener("change",a)}catch(e){}})();`;
-
-function systemAppearance(): Appearance {
-  return typeof matchMedia !== "undefined" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+export const themeScript = `(()=>{try{if(localStorage.getItem("${STORAGE_KEY}")==="light")document.documentElement.dataset.theme="light"}catch(e){}})();`;
 
 function readAppearance(): Appearance {
-  if (typeof document === "undefined") return "light";
-  const current = document.documentElement.dataset.theme;
-  return current === "dark" || current === "light" ? current : systemAppearance();
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 function subscribe(onChange: () => void): () => void {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  const media = matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", onChange);
-  return () => {
-    observer.disconnect();
-    media.removeEventListener("change", onChange);
-  };
+  return () => observer.disconnect();
 }
 
-/** The current appearance and a setter that remembers the choice. */
+/**
+ * The current appearance and a setter that remembers the choice. "system" forgets the choice and
+ * returns to the default, Night.
+ */
 export function useTheme(): [Appearance, (appearance: Appearance | "system") => void] {
-  const appearance = useSyncExternalStore(subscribe, readAppearance, () => "light" as Appearance);
+  const appearance = useSyncExternalStore(subscribe, readAppearance, () => "dark" as Appearance);
   const setAppearance = useCallback((next: Appearance | "system") => {
     try {
       if (next === "system") localStorage.removeItem(STORAGE_KEY);
@@ -42,14 +37,16 @@ export function useTheme(): [Appearance, (appearance: Appearance | "system") => 
     } catch {
       // Storage can be unavailable; the choice then lasts for this page only.
     }
-    document.documentElement.dataset.theme = next === "system" ? systemAppearance() : next;
+    // Night carries no attribute; only Paper sets data-theme="light".
+    if (next === "light") document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
   }, []);
   return [appearance, setAppearance];
 }
 
 export type ThemeToggleProps = Omit<IconButtonProps, "icon" | "label"> & { label?: string };
 
-/** Switches between light and dark. Always the contrast icon. */
+/** Switches between Night and Paper. Always the contrast icon. */
 export function ThemeToggle({ label = "Switch theme", onClick, ...props }: ThemeToggleProps) {
   const [appearance, setAppearance] = useTheme();
   return (

@@ -9,8 +9,8 @@
   "anatomy": [
     "Label",
     "Optional description",
-    "Track (ink when on)",
-    "Thumb"
+    "Round track: secondary with a 1px edge, ink when on",
+    "Round thumb: ink, the canvas color when on"
   ],
   "options": [
     {
@@ -45,7 +45,7 @@
         "md"
       ],
       "default": "md",
-      "description": "Track 36 by 22 or 44 by 26 px."
+      "description": "Track 32 by 16 or 36 by 20 px."
     }
   ],
   "states": [
@@ -58,16 +58,20 @@
   "tokens": [
     "ink",
     "canvas",
-    "surface",
-    "rule",
+    "secondary",
+    "edge",
+    "faint",
     "muted",
     "radius-pill",
-    "target"
+    "target",
+    "ring",
+    "ease"
   ],
   "rules": [
     "The label goes before the switch; the switch sits at the end of the row.",
-    "An inset track, filled with ink when on, under a raised knob.",
-    "The thumb is white in both themes, a hair above the track, and stretches while pressed."
+    "One of the few round parts: the track and the thumb are pills.",
+    "Off: an ink thumb on the grey track. On: the track turns ink and the thumb the canvas color.",
+    "The thumb slides over 150 ms on the standard curve, with no bounce or stretch."
   ],
   "accessibility": [
     "Exposed as a switch with its on or off state."

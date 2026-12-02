@@ -2,15 +2,15 @@
   "name": "title",
   "title": "Title",
   "group": "content",
-  "summary": "The name of the page or screen in ink, with an optional muted byline.",
+  "summary": "The name of the page or screen in serif ink, with an optional byline as the muted serif lead.",
   "use": ["Once, at the top of every page except a home page (which uses a hero)."],
-  "anatomy": ["Heading", "Optional byline"],
+  "anatomy": ["Heading in serif at title size", "Optional byline: the lead, muted serif"],
   "options": [
     { "name": "byline", "values": ["text"], "default": null, "description": "Who or what it is from." }
   ],
   "states": [],
-  "tokens": ["size-title", "ink", "muted"],
-  "rules": ["The heading fits on one line."],
+  "tokens": ["serif", "size-title", "leading-title", "tracking-title", "size-lead", "leading-lead", "ink", "muted"],
+  "rules": ["The heading fits on one or two lines.", "One weight: the title is never bold."],
   "accessibility": ["The heading is the page's first level heading."],
   "platforms": { "react": "Title", "swift": "DSTitle" }
 }

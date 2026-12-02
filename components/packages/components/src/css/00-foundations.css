@@ -1,0 +1,94 @@
+/* @hugocxl/components: Night. A near-black, monochrome, editorial interface: Hedvig Letters Serif
+   speaks (titles, leads, big numbers), Hedvig Letters Sans explains (body, controls), JetBrains
+   Mono labels (code, indices, readouts). One weight, square corners, hairline rules and one yellow
+   signal. The --ds-* tokens come from @hugocxl/design-system (tokens.css); Night is the default on
+   :root and Paper is :root[data-theme=light]. This file adds only the component tokens. */
+
+:root {
+  /* Control heights: buttons, icon buttons, toggles, segmented items. */
+  --dsc-h-xs: 1.75rem;
+  --dsc-h-sm: 2rem;
+  --dsc-h-md: 2.25rem;
+  --dsc-h-lg: 2.5rem;
+  --dsc-h-xl: 3rem;
+  /* Field heights: text fields, selects, pickers. md sits beside an lg button. */
+  --dsc-field-sm: 2rem;
+  --dsc-field-md: 2.5rem;
+  --dsc-field-lg: 3rem;
+  /* Square geometry: every box is 0; only dots, switches, radios and avatars are round. */
+  --dsc-radius-sm: 0px;
+  --dsc-radius-box: 0px;
+  /* Small fixed parts: status dots, check boxes, switch tracks, instrument ticks. */
+  --dsc-dot: .375rem;
+  --dsc-box: 1rem;
+  --dsc-track-w: 2.25rem;
+  --dsc-track-h: 1.25rem;
+  --dsc-tick: 2px;
+  /* Focus: a 2px ring in --ds-ring, 2px away from the control. */
+  --dsc-ring: var(--ds-ring);
+  --dsc-ring-width: 2px;
+  --dsc-ring-offset: 2px;
+  --dsc-disabled: .4;
+  /* Press: a quiet 98% on the standard curve, no spring. */
+  --dsc-press: 150ms cubic-bezier(.4, 0, .2, 1);
+  --dsc-press-scale: .98;
+  /* Switch: an ink thumb on a grey track; on, the track turns ink and the thumb the canvas. */
+  --dsc-track: var(--ds-secondary);
+  --dsc-track-on: var(--ds-ink);
+  --dsc-thumb: var(--ds-ink);
+  --dsc-thumb-on: var(--ds-canvas);
+  --dsc-thumb-shadow: none;
+  /* Chart series: ink, the yellow signal for the one series that matters, then two greys.
+     --dsc-series-highlight is the focus of a chart. */
+  --dsc-series-1: var(--ds-ink);
+  --dsc-series-2: var(--ds-accent);
+  --dsc-series-3: var(--ds-muted);
+  --dsc-series-4: var(--ds-faint);
+  --dsc-series-highlight: var(--ds-accent);
+  /* The caret that blinks in the command chip and the closer. */
+  --dsc-blink: 1s steps(1, end) infinite;
+}
+
+/* ─── Foundations ────────────────────────────────────────────────────── */
+.dsc-root, .dsc-page {
+  color: var(--ds-ink);
+  background: var(--ds-canvas);
+  font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans);
+  letter-spacing: 0;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  accent-color: var(--ds-ink);
+}
+:where(.dsc-root, .dsc-page) *, :where(.dsc-root, .dsc-page) *::before, :where(.dsc-root, .dsc-page) *::after { box-sizing: border-box }
+:where(.dsc-root, .dsc-page) :where(h1, h2, h3, h4, p, ol, ul, figure, pre, table, fieldset, legend) { margin: 0; padding: 0 }
+:where(.dsc-root, .dsc-page) :where(h1, h2, h3, h4) { font-weight: 400 }
+/* One weight: emphasis is the phrase in ink, never bold or a faux italic. */
+:where(.dsc-root, .dsc-page) :where(strong, b, em) { color: var(--ds-ink); font-weight: inherit; font-style: normal }
+:where(.dsc-root, .dsc-page) :where(code, kbd, samp) { font: 400 .9em/inherit var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; letter-spacing: 0 }
+:where(.dsc-root, .dsc-page) :where(p + p) { margin-top: var(--ds-space-4) }
+:where(.dsc-root, .dsc-page) :focus-visible, :where([class^="dsc-"], [class*=" dsc-"]):focus-visible { outline: var(--dsc-ring-width) solid var(--dsc-ring); outline-offset: var(--dsc-ring-offset) }
+.dsc-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
+
+.dsc-icon { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.125em }
+/* A "go" arrow is text, after the words. */
+.dsc-arrow { display: inline-block; font-family: var(--ds-sans) }
+
+/* Text: serif speaks, sans explains, mono labels. */
+.dsc-text { margin: 0 }
+.dsc-text[data-variant=display] { font: 400 var(--ds-size-display)/var(--ds-leading-display) var(--ds-serif); letter-spacing: var(--ds-tracking-display); text-wrap: balance }
+.dsc-text[data-variant=title] { font: 400 var(--ds-size-title)/var(--ds-leading-title) var(--ds-serif); letter-spacing: var(--ds-tracking-title); text-wrap: balance }
+.dsc-text[data-variant=lead] { max-width: 30em; font: 400 var(--ds-size-lead)/var(--ds-leading-lead) var(--ds-serif); letter-spacing: 0; color: var(--ds-muted); text-wrap: pretty }
+.dsc-text[data-variant=lead] :where(strong, b, em) { color: var(--ds-ink); font-weight: inherit; font-style: normal }
+.dsc-text[data-variant=heading] { font: 400 var(--ds-size-heading)/1.33 var(--ds-serif); letter-spacing: 0 }
+.dsc-text[data-variant=reading] { font: 400 var(--ds-size-reading)/var(--ds-leading-reading) var(--ds-sans); letter-spacing: 0 }
+.dsc-text[data-variant=small] { font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans); letter-spacing: 0 }
+.dsc-text[data-variant=label] { font: 400 var(--ds-size-label)/1.33 var(--ds-sans); letter-spacing: 0; font-variant-numeric: tabular-nums }
+.dsc-text[data-variant=eyebrow] { font: 400 var(--ds-size-label)/1.33 var(--ds-mono); letter-spacing: 0; color: var(--ds-muted) }
+.dsc-text:is([data-variant=code], [data-variant=mono]) { font: 400 var(--ds-size-code)/1.65 var(--ds-mono); letter-spacing: 0; font-variant-numeric: tabular-nums slashed-zero }
+.dsc-text[data-tone=ink] { color: var(--ds-ink) }
+.dsc-text[data-tone=muted], .dsc-text[data-variant=label]:not([data-tone]) { color: var(--ds-muted) }
+.dsc-text[data-tone=accent], .dsc-accent { color: var(--ds-accent-text) }
+/* At title sizes the accent phrase goes quiet: the signal is never a large area. */
+:is(.dsc-title, .dsc-hero-headline, .dsc-text:is([data-variant=display], [data-variant=title])) .dsc-accent { color: var(--ds-muted) }
+.dsc-muted { color: var(--ds-muted) }

@@ -1,0 +1,131 @@
+/* ─── Content ────────────────────────────────────────────────────────── */
+/* The page title in serif; a byline under it as the muted serif lead. */
+.dsc-title { margin: 0; font: 400 var(--ds-size-title)/var(--ds-leading-title) var(--ds-serif); letter-spacing: var(--ds-tracking-title); text-wrap: balance }
+.dsc-title > * { display: block; margin: 0; font: inherit }
+.dsc-title > :not(:first-child) { max-width: 30em; margin-top: var(--ds-space-5); color: var(--ds-muted); font-size: var(--ds-size-lead); line-height: var(--ds-leading-lead); letter-spacing: 0; text-wrap: pretty }
+
+/* Eyebrows and indices are small muted mono: "01 · Listen". */
+.dsc-eyebrow { margin: 0; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); letter-spacing: 0 }
+
+/* The hero: a huge serif headline with an optional muted period, a full-width hairline, then a row
+   with the muted lead on the left and the command chip or actions on the right. */
+.dsc-hero { display: block }
+.dsc-hero-headline { max-width: 12em; margin: 0; font: 400 var(--ds-size-display)/var(--ds-leading-display) var(--ds-serif); letter-spacing: var(--ds-tracking-display); text-wrap: balance }
+.dsc-hero-period { color: var(--ds-muted) }
+.dsc-eyebrow + .dsc-hero-headline { margin-top: var(--ds-space-5) }
+.dsc-hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--ds-space-5) var(--ds-space-7); margin-top: var(--ds-space-7); padding-top: var(--ds-space-6); border-top: 1px solid var(--ds-rule) }
+.dsc-hero-subhead { max-width: 34ch; margin: 0; color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans); text-wrap: pretty }
+.dsc-hero-subhead :where(strong, b, em) { color: var(--ds-ink); font-weight: inherit; font-style: normal }
+.dsc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) var(--ds-space-5); margin: 0 }
+.dsc-hero-foot > .dsc-actions:only-child { margin-left: auto }
+.dsc-hero + * { margin-top: var(--ds-space-8) }
+/* The go-link: ink words, a muted underline 4px below and a text arrow. */
+.dsc-more { display: inline-flex; align-items: center; gap: .35em; min-height: var(--ds-target); padding: 0; border: 0; color: var(--ds-ink); background: none; font: 400 var(--ds-size-control)/1 var(--ds-sans); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ds-muted); text-underline-offset: 4px; cursor: pointer }
+.dsc-more:hover { text-decoration-color: var(--ds-ink) }
+.dsc-more > .dsc-icon { width: .9em; height: .9em }
+
+/* The command chip: a 1px edge, "$" faint, the command in mono ink, a blinking block caret and an
+   icon-only copy button. */
+.dsc-command {
+  display: inline-flex; align-items: center; gap: var(--ds-space-3); max-width: 100%;
+  min-height: var(--dsc-h-lg); padding: 0 var(--ds-space-1) 0 var(--ds-space-4);
+  border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-control);
+  color: var(--ds-ink); background: var(--ds-surface);
+  font: 400 var(--ds-size-code)/1 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero;
+}
+.dsc-command[data-size=sm] { min-height: var(--dsc-h-sm); gap: var(--ds-space-2); padding-left: var(--ds-space-3); font-size: var(--ds-size-label) }
+.dsc-command:not(:has(.dsc-command-copy)) { padding-right: var(--ds-space-4) }
+.dsc-command-prompt { flex: none; color: var(--ds-muted); user-select: none }
+.dsc-command-text { min-width: 0; overflow: hidden; font: 500 1em/1 var(--ds-mono); text-overflow: ellipsis; white-space: nowrap }
+.dsc-command-caret { flex: none; width: .55em; height: 1.15em; margin-left: calc(-1 * var(--ds-space-2)); background: var(--ds-muted) }
+.dsc-command-copy { display: inline-grid; place-items: center; flex: none; width: var(--dsc-h-sm); height: var(--dsc-h-sm); padding: 0; border: 0; border-radius: 0; color: var(--ds-muted); background: none; font-size: var(--ds-size-reading); cursor: pointer }
+.dsc-command[data-size=sm] .dsc-command-copy { width: calc(var(--dsc-h-sm) - var(--ds-space-2)); height: calc(var(--dsc-h-sm) - var(--ds-space-2)); font-size: var(--ds-size-small) }
+.dsc-command-copy:hover, .dsc-command-copy[data-copied] { color: var(--ds-ink); background: var(--ds-hover) }
+@media (prefers-reduced-motion: no-preference) {
+  .dsc-command-caret, .dsc-caret { animation: dsc-blink var(--dsc-blink) }
+  @keyframes dsc-blink { 50% { opacity: 0 } }
+}
+
+.dsc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-4); margin: var(--ds-space-5) 0 0; padding: 0; list-style: none; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-meta > li + li::before { content: "·"; margin-right: var(--ds-space-4); color: var(--ds-muted) }
+
+/* A docs section: a serif heading, then muted reading text with ink emphasis and links. */
+.dsc-section { margin-top: var(--ds-space-8); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
+.dsc-section > h2 { margin-bottom: var(--ds-space-5); color: var(--ds-ink); font: 400 var(--ds-size-heading)/1.33 var(--ds-serif); letter-spacing: 0 }
+.dsc-section h3 { color: var(--ds-ink); font: 400 var(--ds-size-quote)/1.375 var(--ds-serif) }
+.dsc-section > :where(p, ul:not([class]), ol:not([class])) { color: var(--ds-muted); font: 400 var(--ds-size-reading)/var(--ds-leading-reading) var(--ds-sans) }
+.dsc-section :where(ul:not([class]), ol:not([class])) { padding-left: 1.2em }
+.dsc-section :where(ul:not([class]), ol:not([class])) > li + li { margin-top: var(--ds-space-2) }
+.dsc-section :where(ol:not([class])) > li::marker { font-family: var(--ds-mono); font-size: .85em }
+.dsc-section > :where(p, ul, ol, .dsc-code, .dsc-table-scroll, .dsc-notice, .dsc-list, .dsc-button-group) + :where(p, ul, ol, .dsc-code, .dsc-table-scroll, .dsc-notice, .dsc-list, .dsc-button-group) { margin-top: var(--ds-space-4) }
+.dsc-meta + :where(.dsc-section, *) { margin-top: var(--ds-space-7) }
+.dsc-section a:not([class]) { color: var(--ds-ink); text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ds-muted); text-underline-offset: 4px }
+.dsc-section a:not([class]):hover { text-decoration-color: var(--ds-ink) }
+
+.dsc-divider { height: 0; margin: var(--ds-space-5) 0; border: 0; border-top: 1px solid var(--ds-rule) }
+
+/* Code: a square surface with a 1px rule, mono at 1.65, and a mono "Copy" text button with its
+   icon at the top right, muted until hover. */
+.dsc-code { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.dsc-code-label { grid-column: 1 / -1; display: block; padding: var(--ds-space-3) var(--ds-space-5); border-bottom: 1px solid var(--ds-rule); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono) }
+.dsc-code pre { grid-column: 1; margin: 0; padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; color: var(--ds-ink); font: 400 var(--ds-size-code)/1.65 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; letter-spacing: 0; white-space: pre; tab-size: 2 }
+.dsc-code pre code { font: inherit }
+.dsc-code-prompt { color: var(--ds-muted); user-select: none }
+.dsc-code-copy { grid-column: 2; display: inline-flex; align-items: center; gap: var(--ds-space-2); min-height: var(--dsc-h-sm); margin: var(--ds-space-3) var(--ds-space-3) 0 0; padding: 0 var(--ds-space-2); border: 0; border-radius: 0; color: var(--ds-muted); background: none; font: 400 var(--ds-size-label)/1 var(--ds-mono); white-space: nowrap; cursor: pointer }
+.dsc-code-copy > .dsc-icon { font-size: var(--ds-size-small) }
+.dsc-code-copy:hover, .dsc-code-copy[data-copied] { color: var(--ds-ink) }
+
+/* List: rows between hairlines. A mono label, the title in ink, a muted line, and a text arrow
+   when the row goes somewhere. */
+.dsc-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ds-rule) }
+.dsc-list > li { border-top: 1px solid var(--ds-rule) }
+.dsc-list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--ds-space-2) var(--ds-space-5); padding-block: var(--ds-space-5) }
+.dsc-list[data-labels] .dsc-list-row { grid-template-columns: 7.5rem minmax(0, 1fr) auto }
+.dsc-list-label { padding-top: .2em; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-list-title { color: var(--ds-ink); font: 400 var(--ds-size-reading)/1.43 var(--ds-sans) }
+.dsc-list-description { margin-top: var(--ds-space-1); color: var(--ds-muted); font-size: var(--ds-size-small); line-height: var(--ds-leading-ui) }
+.dsc-list-trailing { display: flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-small) }
+.dsc-list-trailing > .dsc-icon { font-size: var(--ds-size-reading) }
+.dsc-list-action { display: block; width: 100%; margin: 0; padding: 0; border: 0; color: inherit; background: none; font: inherit; letter-spacing: inherit; text-align: inherit; text-decoration: none; cursor: pointer }
+.dsc-list-action:hover .dsc-list-title { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ds-muted); text-underline-offset: 4px }
+.dsc-list-action:hover .dsc-list-trailing { color: var(--ds-ink) }
+.dsc-list[data-density=compact] .dsc-list-row { padding-block: var(--ds-space-3) }
+@container (max-width: 30rem) { .dsc-list[data-labels] .dsc-list-row { grid-template-columns: minmax(0, 1fr) auto } .dsc-list[data-labels] .dsc-list-label { grid-column: 1 / -1 } }
+
+/* Table: hairline rows, muted sans headers, mono numbers in end-aligned columns. */
+.dsc-table-scroll { overflow-x: auto }
+.dsc-table { width: 100%; border-collapse: collapse; color: var(--ds-ink); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans); font-variant-numeric: tabular-nums }
+.dsc-table th { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans); text-align: left }
+.dsc-table :where(th, td) { padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-3) 0; border-bottom: 1px solid var(--ds-rule); vertical-align: top }
+.dsc-table thead th { border-bottom-color: var(--ds-edge) }
+.dsc-table tbody th { font: inherit; color: var(--ds-ink) }
+.dsc-table [data-align=end] { text-align: right }
+.dsc-table td[data-align=end] { font-family: var(--ds-mono); font-size: var(--ds-size-label); font-variant-numeric: tabular-nums slashed-zero }
+
+/* Figure: a square surface at 3:2 with a 1px rule, and a mono caption. */
+.dsc-figure { margin: 0 }
+.dsc-media { display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-media); background: var(--ds-surface); color: var(--ds-ink) }
+.dsc-media > img { width: 100%; height: 100%; object-fit: cover }
+.dsc-media > .dsc-glyph-grid { justify-self: stretch; align-self: stretch }
+.dsc-media > svg { display: block; width: auto; height: 82%; max-width: 92%; aspect-ratio: 4 / 3 }
+.dsc-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); min-height: var(--ds-target); margin-top: var(--ds-space-2); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-pager { display: inline-flex; border: 1px solid var(--ds-edge) }
+.dsc-pager > .dsc-icon-button { --dsc-h: var(--dsc-h-sm); border: 0 }
+.dsc-pager > .dsc-icon-button + .dsc-icon-button { border-left: 1px solid var(--ds-rule) }
+
+/* Figure grid: two to four figures in cells with shared hairlines. */
+.dsc-grid { display: grid; grid-template-columns: repeat(var(--dsc-cols, 3), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--ds-rule) }
+.dsc-grid > li { display: flex; flex-direction: column; padding: var(--ds-space-5) var(--ds-space-5) var(--ds-space-6) }
+.dsc-grid > li:first-child { padding-left: 0 }
+.dsc-grid > li:last-child { padding-right: 0 }
+.dsc-grid > li + li { border-left: 1px solid var(--ds-rule) }
+.dsc-grid-label { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.dsc-grid-media { color: var(--ds-ink); margin-block: var(--ds-space-5) }
+.dsc-grid-media > svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3 }
+.dsc-grid h3 { margin-top: auto; color: var(--ds-ink); font: 400 var(--ds-size-quote)/1.375 var(--ds-serif) }
+.dsc-grid p { margin-top: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-small); line-height: var(--ds-leading-ui) }
+@container (max-width: 34rem) {
+  .dsc-grid { grid-template-columns: minmax(0, 1fr) }
+  .dsc-grid > li { padding: var(--ds-space-5) 0 }
+  .dsc-grid > li + li { border-left: 0; border-top: 1px solid var(--ds-rule) }
+}

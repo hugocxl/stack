@@ -1,0 +1,25 @@
+/* ─── Pickers: combobox, calendar, date picker ───────────────────────── */
+.dsc-listbox { top: calc(100% + var(--ds-space-1)); left: 0; right: 0; max-height: min(18rem, 50vh); overflow-y: auto }
+.dsc-field-help + .dsc-listbox, .dsc-combobox > .dsc-listbox { top: auto; margin-top: var(--ds-space-1) }
+.dsc-combobox > .dsc-listbox, .dsc-date-picker > .dsc-popover { position: absolute; top: calc(var(--dsc-fh) + 1.75rem + var(--ds-space-1)) }
+.dsc-listbox-description { display: block; color: var(--ds-muted); font-size: var(--ds-size-label) }
+.dsc-listbox .dsc-popover-item { min-height: var(--dsc-field-md) }
+.dsc-listbox-check { color: var(--ds-ink) !important }
+.dsc-popover-item[aria-selected=true] { color: var(--ds-ink) }
+
+/* Calendar: a sans month name, mono weekdays and days in square cells; today has the yellow tick,
+   the chosen day is the white fill and a range is the grey fill. */
+.dsc-calendar { display: inline-block; font-variant-numeric: tabular-nums slashed-zero; user-select: none }
+.dsc-calendar-head { display: flex; align-items: center; gap: var(--ds-space-1); margin-bottom: var(--ds-space-2); padding-left: var(--ds-space-2) }
+.dsc-calendar-month { flex: 1; color: var(--ds-ink); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-calendar-row { display: grid; grid-template-columns: repeat(7, var(--dsc-h-md)) }
+.dsc-calendar-weekday { display: grid; place-items: center; height: var(--dsc-h-sm); color: var(--ds-muted); font: 400 var(--ds-size-label)/1 var(--ds-mono) }
+.dsc-calendar-row > [role=gridcell] { display: grid; place-items: center; padding: 1px 0 }
+.dsc-calendar-day { position: relative; width: var(--dsc-h-md); height: var(--dsc-h-md); padding: 0; border: 0; border-radius: 0; color: var(--ds-ink); background: none; font: 400 var(--ds-size-label)/1 var(--ds-mono); cursor: pointer }
+.dsc-calendar-day:hover { background: var(--ds-hover) }
+.dsc-calendar-day[data-outside] { color: var(--ds-muted) }
+.dsc-calendar-day[aria-current=date]::after { content: ""; position: absolute; left: 50%; bottom: var(--ds-space-1); width: var(--dsc-dot); height: var(--dsc-tick); margin-left: calc(-1 * var(--dsc-dot) / 2); background: var(--ds-accent) }
+.dsc-calendar-day[data-in-range] { background: var(--ds-secondary) }
+.dsc-calendar-day[data-selected] { color: var(--ds-on-action); background: var(--ds-action) }
+.dsc-calendar-day:disabled { color: var(--ds-muted); text-decoration: line-through; opacity: var(--dsc-disabled); cursor: not-allowed; background: none }
+.dsc-date-picker-panel { padding: var(--ds-space-3); min-width: 0 }

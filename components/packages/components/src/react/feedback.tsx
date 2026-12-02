@@ -7,7 +7,18 @@ import { TriangleAlertIcon } from "@hugocxl/icons/react/triangle-alert";
 import { Button, IconButton } from "./actions.js";
 import { cx, flag, renderIcon } from "./utils.js";
 
-export type StatusTone = "accent" | "success" | "warning" | "error" | "info" | "neutral";
+/** ink: plain. accent: the yellow signal, for what is live. The rest are status hues. */
+export type StatusTone = "ink" | "accent" | "success" | "warning" | "error" | "info" | "neutral";
+
+const toneWords: Record<StatusTone, string> = {
+  ink: "Note",
+  accent: "Live",
+  success: "Done",
+  warning: "Warning",
+  error: "Error",
+  info: "Note",
+  neutral: "Note",
+};
 
 const statusIcons = {
   success: CircleCheckIcon,
@@ -23,16 +34,21 @@ function StatusIcon({ tone }: { tone: StatusTone }) {
 
 export type StatusProps = ComponentPropsWithoutRef<"span"> & {
   tone?: StatusTone;
-  /** A dot, or the status icon (success, warning, error and info only). */
+  /** A 6px dot, or the status icon (success, warning, error and info only). */
   mark?: "dot" | "icon";
-  /** label is a muted label in sentence case; text follows the surrounding type. */
-  appearance?: "label" | "text";
+  /** label: the 0.75rem muted sans label (the tag). mono: the same in mono, for versions and codes. text: follows the surrounding type. */
+  appearance?: "label" | "mono" | "text";
+  /** The dot breathes slowly, for something live right now. Still under reduced motion. */
+  pulse?: boolean;
 };
 
-/** Names a state with words and a mark in the state's color. */
-export function Status({ tone = "accent", mark = "dot", appearance = "label", className, children, ...props }: StatusProps) {
+/**
+ * Names a state, or tags a row, with a 6px dot and words: "● Live", "● On device". The dot is ink,
+ * the yellow signal (accent, for live) or a status hue; the words carry the meaning.
+ */
+export function Status({ tone = "accent", mark = "dot", appearance = "label", pulse, className, children, ...props }: StatusProps) {
   return (
-    <span {...props} className={cx("dsc-status", className)} data-tone={tone} data-appearance={appearance}>
+    <span {...props} className={cx("dsc-status", className)} data-tone={tone} data-appearance={appearance} data-pulse={flag(pulse)}>
       {mark === "icon" ? <StatusIcon tone={tone} /> : <span className="dsc-status-dot" aria-hidden="true" />}
       {children}
     </span>
@@ -40,24 +56,38 @@ export function Status({ tone = "accent", mark = "dot", appearance = "label", cl
 }
 
 export type NoticeProps = Omit<ComponentPropsWithoutRef<"div">, "title"> & {
-  tone?: Exclude<StatusTone, "accent">;
+  tone?: Exclude<StatusTone, "accent" | "ink">;
   /** Required. One short sentence. */
   title: ReactNode;
   /** One ghost button. */
   action?: ReactNode;
   /** Shows a close button that calls this. */
   onDismiss?: () => void;
-  /** filled sits on the surface, like a callout; outline is a hairline frame on the canvas. */
+  /** filled sits on the surface, like a callout; outline is a 1px edge frame on the canvas. */
   variant?: "filled" | "outline";
+  /** dot (the default): a status dot and the state's name above the title. icon: the status icon beside it. */
+  mark?: "dot" | "icon";
+  /** The state's name next to the dot. Defaults to Note, Done, Warning or Error; false hides it. */
+  label?: ReactNode | false;
 };
 
-/** A short message about the page or a task, with a status icon. It stays until the task changes. */
-export function Notice({ tone = "info", title, action, onDismiss, variant = "filled", className, children, ...props }: NoticeProps) {
+/**
+ * A short message about the page or a task in a square 1px frame: a status dot and the state's
+ * name, the title in ink and a muted line. It stays until the task changes.
+ */
+export function Notice({ tone = "info", title, action, onDismiss, variant = "filled", mark = "dot", label, className, children, ...props }: NoticeProps) {
   const urgent = tone === "error" || tone === "warning";
+  const name = label === undefined ? toneWords[tone] : label;
   return (
-    <div {...props} className={cx("dsc-notice", className)} data-tone={tone} data-variant={variant} role={urgent ? "alert" : "status"}>
-      {tone === "neutral" ? <CircleInfoIcon className="dsc-icon" /> : <StatusIcon tone={tone} />}
+    <div {...props} className={cx("dsc-notice", className)} data-tone={tone} data-variant={variant} data-mark={mark} role={urgent ? "alert" : "status"}>
+      {mark === "icon" && (tone === "neutral" ? <CircleInfoIcon className="dsc-icon" /> : <StatusIcon tone={tone} />)}
       <div className="dsc-notice-body">
+        {mark === "dot" && name !== false && (
+          <p className="dsc-notice-label">
+            <span className="dsc-status-dot" aria-hidden="true" />
+            {name}
+          </p>
+        )}
         <p className="dsc-notice-title">{title}</p>
         {children && <div className="dsc-notice-text">{children}</div>}
         {action && <div className="dsc-notice-action">{action}</div>}
@@ -99,7 +129,7 @@ function useModal(open: boolean) {
   return ref;
 }
 
-/** Asks for a decision or a few values before going on, above a veil of the canvas. */
+/** Asks for a decision or a few values before going on: a square panel with a serif title, above a veil of the canvas. */
 export function Dialog({ open, onClose, title, description, actions, size = "md", children, className }: DialogProps) {
   const ref = useModal(open);
   const titleId = useId();
@@ -142,7 +172,7 @@ export type ProgressProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & 
   showValue?: boolean;
 };
 
-/** Shows how far a task has come, or that it is working, on a thin rounded track. */
+/** Shows how far a task has come, or that it is working, on a square hairline track with the value in mono. */
 export function Progress({ value, label, showValue = true, size = "md", className, ...props }: ProgressProps & { size?: "sm" | "md" | "lg" }) {
   const indeterminate = value === undefined;
   const clamped = indeterminate ? 0 : Math.min(1, Math.max(0, value));
@@ -162,7 +192,7 @@ export function Progress({ value, label, showValue = true, size = "md", classNam
       {label && (
         <div className="dsc-progress-header">
           <span>{label}</span>
-          {showValue && !indeterminate && <span>{percent}%</span>}
+          {showValue && !indeterminate && <span className="dsc-progress-value">{percent}%</span>}
         </div>
       )}
       <div className="dsc-progress-track">
@@ -240,7 +270,7 @@ export function AlertDialog({ open, onCancel, onConfirm, title, description, con
 /* ─── Banner ─────────────────────────────────────────────────────────── */
 
 export type BannerProps = Omit<ComponentPropsWithoutRef<"div">, "title"> & {
-  tone?: Exclude<StatusTone, "accent">;
+  tone?: Exclude<StatusTone, "accent" | "ink">;
   children: ReactNode;
   /** One link or ghost button, such as "Update now". */
   action?: ReactNode;
@@ -252,7 +282,7 @@ export function Banner({ tone = "neutral", children, action, onDismiss, classNam
   return (
     <div {...props} className={cx("dsc-banner", className)} data-tone={tone} role={tone === "error" || tone === "warning" ? "alert" : "status"}>
       <div className="dsc-banner-inner">
-        {tone === "neutral" ? <span className="dsc-status-dot" aria-hidden="true" /> : <StatusIcon tone={tone} />}
+        <span className="dsc-status-dot" aria-hidden="true" />
         <p className="dsc-banner-text">{children}</p>
         {action && <div className="dsc-banner-action">{action}</div>}
         {onDismiss && <IconButton variant="ghost" size="sm" label="Dismiss" icon={<CloseIcon />} onClick={onDismiss} />}

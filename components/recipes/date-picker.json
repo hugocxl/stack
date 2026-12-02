@@ -9,8 +9,8 @@
   ],
   "anatomy": [
     "Label",
-    "Field-shaped button with the date and a calendar icon",
-    "Popover with the Calendar",
+    "Square field-shaped button with the date and a calendar icon",
+    "Square popover with the Calendar",
     "Help or error"
   ],
   "options": [
@@ -40,13 +40,14 @@
     "disabled"
   ],
   "tokens": [
-    "rule",
+    "surface",
+    "edge",
     "elevated",
     "lift",
     "ink",
     "muted",
     "faint",
-    "radius-media"
+    "radius-field"
   ],
   "rules": [
     "The popover closes when the choice is complete and focus returns to the field."

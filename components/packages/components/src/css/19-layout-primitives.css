@@ -1,0 +1,59 @@
+/* ─── Layout primitives and examples ─────────────────────────────────── */
+.dsc-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dsc-gap, var(--ds-space-3)) var(--dsc-gap, var(--ds-space-5)) }
+.dsc-inline[data-align=start] { align-items: flex-start }
+.dsc-inline[data-align=end] { align-items: flex-end }
+.dsc-inline[data-align=baseline] { align-items: baseline }
+.dsc-inline[data-align=stretch] { align-items: stretch }
+.dsc-inline[data-justify=center] { justify-content: center }
+.dsc-inline[data-justify=end] { justify-content: flex-end }
+.dsc-inline[data-justify=between] { justify-content: space-between }
+.dsc-inline[data-nowrap] { flex-wrap: nowrap }
+.dsc-stack-layout { display: flex; flex-direction: column; gap: var(--dsc-gap, var(--ds-space-5)); width: 100% }
+.dsc-stack-layout[data-align=start] { align-items: flex-start }
+.dsc-stack-layout[data-align=center] { align-items: center }
+.dsc-stack-layout[data-align=end] { align-items: flex-end }
+.dsc-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--dsc-min)), 1fr)); gap: var(--dsc-gap, var(--ds-space-5)); width: 100%; align-items: start }
+
+/* Example: a serif title, then the specimen on a square stage with a 1px rule, its code one tab
+   away. */
+.dsc-example { margin-top: var(--ds-space-7) }
+.dsc-example-title { margin-bottom: var(--ds-space-4); color: var(--ds-ink); font: 400 var(--ds-size-quote)/1.375 var(--ds-serif); letter-spacing: 0 }
+.dsc-example-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-space-5); min-height: 10rem; padding: var(--ds-space-6); border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-media); background: var(--ds-surface); overflow: auto }
+.dsc-example-stage[data-fill] { align-items: stretch }
+.dsc-example .dsc-tabs-panel { padding-top: var(--ds-space-4) }
+
+/* Glyph grid: square cells with shared hairlines, the name in small mono. */
+.dsc-glyph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--dsc-glyph) + 4.5rem), 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ds-rule); border-left: 1px solid var(--ds-rule) }
+.dsc-glyph-grid:not([data-names]) { grid-template-columns: repeat(auto-fill, minmax(calc(var(--dsc-glyph) + 2rem), 1fr)) }
+.dsc-glyph-grid > li { border-right: 1px solid var(--ds-rule); border-bottom: 1px solid var(--ds-rule) }
+.dsc-glyph-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-space-2); width: 100%; aspect-ratio: 1; padding: var(--ds-space-3) var(--ds-space-2); border: 0; border-radius: 0; color: var(--ds-ink); background: none; font: inherit; text-align: center }
+button.dsc-glyph-cell { cursor: pointer }
+button.dsc-glyph-cell:hover { background: var(--ds-raised) }
+.dsc-glyph { display: grid; place-items: center; width: var(--dsc-glyph); height: var(--dsc-glyph) }
+.dsc-glyph > * { display: block; width: 100%; height: 100% }
+.dsc-glyph svg { display: block; width: 100%; height: 100% }
+.dsc-glyph-name { max-width: 100%; overflow: hidden; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); text-overflow: ellipsis; white-space: nowrap }
+.dsc-glyph-meta { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-glyph-grid:not([data-names]) .dsc-glyph-cell { padding: var(--ds-space-2) }
+
+/* Prose: reading text in sans at 1rem/1.6, muted, with ink emphasis and links; serif h3; mono
+   inline code on the surface. */
+.dsc-prose { color: var(--ds-muted); font: 400 var(--ds-size-reading)/var(--ds-leading-reading) var(--ds-sans) }
+.dsc-prose > * + *, .dsc-section > .dsc-prose + *, .dsc-section > * + .dsc-prose { margin-top: var(--ds-space-4) }
+.dsc-prose :where(p, ul, ol, blockquote) { margin: 0 }
+.dsc-prose :where(p, ul, ol, blockquote) + :where(p, ul, ol, blockquote) { margin-top: var(--ds-space-4) }
+.dsc-prose :where(ul, ol) { padding-left: 1.2em }
+.dsc-prose li + li { margin-top: var(--ds-space-2) }
+.dsc-prose :where(strong, b, em) { color: var(--ds-ink); font-weight: inherit; font-style: normal }
+.dsc-prose a { color: var(--ds-ink); text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ds-muted); text-underline-offset: 4px }
+.dsc-prose a:hover { text-decoration-color: var(--ds-ink) }
+.dsc-prose :not(pre) > code, .dsc-section :where(p, li, td) > code { padding: .1em .35em; border: 1px solid var(--ds-rule); border-radius: 0; color: var(--ds-ink); background: var(--ds-surface); font-family: var(--ds-mono); font-size: .85em }
+.dsc-prose blockquote { padding-left: var(--ds-space-4); border-left: 1px solid var(--ds-edge); color: var(--ds-muted); font: 400 var(--ds-size-quote)/1.375 var(--ds-serif) }
+.dsc-section > * + * { margin-top: var(--ds-space-4) }
+.dsc-prose :where(h3) { margin-top: var(--ds-space-6); color: var(--ds-ink); font: 400 var(--ds-size-quote)/1.375 var(--ds-serif); letter-spacing: 0 }
+.dsc-prose :where(h3):first-child { margin-top: 0 }
+.dsc-section .dsc-masthead a, .dsc-section .dsc-subnav a, .dsc-section .dsc-footer a, .dsc-section .dsc-links a { text-decoration: none }
+.dsc-prose h3 code { padding: 0; border: 0; background: none; font-size: inherit }
+/* A page with a local nav has two bars to clear. */
+.dsc-page:has(.dsc-subnav) .dsc-docs-sidebar { top: calc(2 * var(--ds-bar) + 2rem); max-height: calc(100vh - 2 * var(--ds-bar) - 3rem) }
+.dsc-page:has(.dsc-subnav) :is(.dsc-section, .dsc-page-section, [id]) { scroll-margin-top: calc(2 * var(--ds-bar) + var(--ds-space-5)) }

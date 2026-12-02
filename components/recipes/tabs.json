@@ -2,14 +2,16 @@
   "name": "tabs",
   "title": "Tabs",
   "group": "navigation",
-  "summary": "Switches between views of the same thing on a hairline, the current tab underlined in ink.",
+  "summary": "Switches between views of the same thing: muted tabs on a hairline with the current one in ink, or square bordered cells, or cells and panel framed in one box.",
   "use": [
     "Use for two to six peer views of one subject, such as Preview, Code and Props.",
     "Use a SegmentedControl to change a setting, and links to change pages."
   ],
   "anatomy": [
     "Tab list on a hairline",
-    "Tabs in muted, the selected one in ink with a 2px ink underline",
+    "line: tabs in muted sans, the selected one in ink over a 1px ink underline",
+    "pill: square cells that share 1px borders, the selected one in ink on the raised fill",
+    "box: the cells and the panel inside one hairline box, as in a terminal window",
     "Panel below"
   ],
   "options": [
@@ -49,10 +51,11 @@
       "name": "variant",
       "values": [
         "line",
-        "pill"
+        "pill",
+        "box"
       ],
       "default": "line",
-      "description": "Underline on a hairline, or a raised pill in a rounded track."
+      "description": "line underlines the current tab; pill sets the tabs in square bordered cells; box frames the cells and the panel in one hairline box."
     },
     {
       "name": "orientation",
@@ -75,13 +78,18 @@
     "rule",
     "ink",
     "muted",
-    "target",
+    "raised",
+    "hover",
+    "surface",
+    "sans",
     "size-control",
+    "space-4",
     "space-5"
   ],
   "rules": [
     "The underline is ink, never the accent.",
-    "Tabs never navigate to another page."
+    "Tabs never navigate to another page.",
+    "Square: no rounded tracks or pills."
   ],
   "accessibility": [
     "WAI-ARIA tabs: tablist, tab and tabpanel with aria-controls.",

@@ -2,14 +2,14 @@
   "name": "action-bar",
   "title": "Action bar",
   "group": "layout",
-  "summary": "A floating bar of actions for the current selection, at the bottom of the view.",
+  "summary": "A floating square bar of actions for the current selection, at the bottom of the view.",
   "use": [
     "Use when people select rows or files and then act on all of them at once."
   ],
   "anatomy": [
-    "Ink pill with the lift",
-    "How many are selected",
-    "Ghost actions",
+    "Square bar on --ds-elevated with a 1px edge and the lift",
+    "How many are selected, in muted mono",
+    "Ghost actions after a hairline",
     "Clear button"
   ],
   "options": [
@@ -35,11 +35,17 @@
     "shown"
   ],
   "tokens": [
-    "ink",
-    "canvas",
+    "elevated",
+    "edge",
+    "rule",
     "lift",
-    "radius-pill",
-    "red"
+    "ink",
+    "muted",
+    "error",
+    "mono",
+    "sans",
+    "size-small",
+    "size-label"
   ],
   "rules": [
     "Three or four actions at most; put the rest in a More menu.",

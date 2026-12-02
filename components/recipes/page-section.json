@@ -2,14 +2,15 @@
   "name": "page-section",
   "title": "Page section",
   "group": "blocks",
-  "summary": "A numbered section of a home page: a section head, then its content.",
+  "summary": "A numbered section of a home page: a section head, then its content, in a 7.5rem band with a full-bleed hairline above.",
   "use": [
     "Use for each numbered section of a library or product home."
   ],
   "anatomy": [
-    "SectionHead with index, title and description",
+    "Full-bleed hairline above every section after the first",
+    "SectionHead: mono index, serif title, serif lead",
     "Content",
-    "The section rhythm above it"
+    "7.5rem block padding"
   ],
   "options": [
     {
@@ -18,7 +19,7 @@
         "ReactNode"
       ],
       "default": "none",
-      "description": "\"(01) Styles\"."
+      "description": "'01 · Styles', in mono in the index column."
     },
     {
       "name": "title",
@@ -42,10 +43,12 @@
   ],
   "tokens": [
     "space-9",
-    "muted"
+    "rule",
+    "bar"
   ],
   "rules": [
-    "Number sections in order; end the page with a Closer."
+    "Number sections in order, '01 · Name'; end the page with a Closer.",
+    "The hairline is drawn as a border image pushed to the viewport's edges, so it never adds a scrollbar."
   ],
   "accessibility": [
     "The title is an h2; give the section an id for links."

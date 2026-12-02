@@ -8,8 +8,8 @@
     "Leave it out where the masthead and subnav already say where you are."
   ],
   "anatomy": [
-    "Muted parent links",
-    "chevron-right separators in faint",
+    "Muted sans parent links",
+    "Faint mono slashes between them",
     "The current page in ink, not a link"
   ],
   "options": [
@@ -31,7 +31,10 @@
     "ink",
     "muted",
     "faint",
+    "sans",
+    "mono",
     "size-small",
+    "size-label",
     "space-1",
     "space-2"
   ],

@@ -7,9 +7,9 @@
     "Use for picking several items from a list to act on them, often with an ActionBar."
   ],
   "anatomy": [
-    "Optional select-all row with a count",
-    "Rows with a checkbox, an optional icon, a label, a description and a trailing meta",
-    "Selected rows on a quiet fill"
+    "Optional select-all row with a mono count",
+    "Rows with a checkbox, an optional icon, a label, a description and a trailing mono meta",
+    "Selected rows on the raised fill"
   ],
   "options": [
     {
@@ -30,10 +30,14 @@
   ],
   "tokens": [
     "rule",
-    "action",
-    "on-action",
+    "raised",
+    "hover",
     "ink",
-    "muted"
+    "muted",
+    "mono",
+    "sans",
+    "size-small",
+    "size-label"
   ],
   "rules": [
     "The select-all box shows a dash when some, not all, are selected."

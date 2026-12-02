@@ -2,16 +2,18 @@
   "name": "code-block",
   "title": "Code block",
   "group": "content",
-  "summary": "Code or commands on the surface, in Allo with tabular, slashed figures, with a copy button.",
+  "summary": "Code or commands on a square surface in mono, with a mono “Copy” text button and its icon.",
   "use": ["For anything people paste: install commands, snippets, configuration."],
-  "anatomy": ["Surface", "Optional file name label", "Code", "Copy button"],
+  "anatomy": ["Square surface with a 1px rule", "Optional file name or language label in mono, above a hairline", "Code in mono at 1.65", "Optional faint prompt before each line", "Copy text button with the copy icon, muted until hover"],
   "options": [
     { "name": "code", "values": ["text"], "default": null, "description": "The exact text that is copied." },
-    { "name": "label", "values": ["text"], "default": null, "description": "A file name or language." }
+    { "name": "label", "values": ["text"], "default": null, "description": "A file name or language, in mono." },
+    { "name": "copyLabel", "values": ["text"], "default": "Copy", "description": "The copy button's words, such as “Copy the command”." },
+    { "name": "prompt", "values": ["string", "boolean"], "default": false, "description": "A faint prompt such as “$” before every line, for shell commands; it is not copied." }
   ],
   "states": ["default", "copied"],
-  "tokens": ["surface", "edge", "radius-media", "sans", "size-code", "size-small", "space-4", "space-5"],
-  "rules": ["No syntax colors."],
+  "tokens": ["surface", "rule", "ink", "muted", "faint", "mono", "size-code", "size-label", "radius-media", "space-3", "space-4", "space-5"],
+  "rules": ["No syntax colors.", "Square, monochrome: the code in ink, the label and the copy button muted.", "The copy button says Copied for a moment after a press."],
   "accessibility": ["The code scrolls sideways and is focusable; the copy result is announced."],
   "platforms": { "react": "CodeBlock", "swift": "DSCodeBlock" }
 }

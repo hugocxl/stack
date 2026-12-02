@@ -2,16 +2,16 @@
   "name": "badge",
   "title": "Badge",
   "group": "content",
-  "summary": "A short label on a hairline pill: a kind, a count or a filter, with an optional status dot or remove button.",
+  "summary": "A short label in a square hairline box, or a dot tag with no frame: a kind, a count or a filter.",
   "use": [
     "Use for short metadata beside a title, counts, and removable filter chips.",
     "Use Status for a state that stands on its own."
   ],
   "anatomy": [
-    "Hairline pill on the canvas",
-    "Optional status dot or icon",
-    "Label, 13px medium",
-    "Optional remove button"
+    "Square box with a 1px edge, or (plain) no frame",
+    "Optional status dot (6px, round) or icon",
+    "Label in sans 0.75rem, one weight",
+    "Optional remove button behind a hairline"
   ],
   "options": [
     {
@@ -70,18 +70,22 @@
     "hover"
   ],
   "tokens": [
-    "rule",
-    "canvas",
+    "edge",
     "ink",
     "muted",
-    "radius-pill",
+    "secondary",
+    "action",
+    "on-action",
+    "hover",
+    "sans",
+    "mono",
     "size-label",
-    "space-2",
-    "space-3"
+    "space-2"
   ],
   "rules": [
     "Color only ever on the dot; the words say what it means.",
-    "One or two words."
+    "One or two words.",
+    "Square: never a pill; never bold."
   ],
   "accessibility": [
     "The remove button is labelled Remove and the badge's words."

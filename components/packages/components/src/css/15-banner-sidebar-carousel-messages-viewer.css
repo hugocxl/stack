@@ -1,0 +1,84 @@
+/* ─── Banner ─────────────────────────────────────────────────────────── */
+/* A full-width line of news on the surface, a hairline under it; the dot carries the tone. */
+.dsc-banner { border-bottom: 1px solid var(--ds-rule); color: var(--ds-ink); background: var(--ds-surface); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-banner-inner { display: flex; align-items: center; gap: var(--ds-space-3); max-width: var(--ds-showcase); min-height: var(--ds-target); margin-inline: auto; padding: var(--ds-space-1) var(--dsc-gutter, var(--ds-space-4)) }
+.dsc-banner-inner > .dsc-icon { flex: none; color: var(--dsc-status); font-size: var(--ds-size-reading) }
+.dsc-banner[data-tone=neutral] .dsc-status-dot { background: var(--ds-accent) }
+.dsc-banner-text { flex: 1; min-width: 0; color: var(--ds-muted) }
+.dsc-banner-text :where(strong, b) { color: var(--ds-ink); font-weight: inherit }
+.dsc-banner-action a { color: var(--ds-ink); text-decoration: underline; text-decoration-color: var(--ds-muted); text-underline-offset: 4px }
+.dsc-banner-action a:hover { text-decoration-color: var(--ds-ink) }
+
+/* ─── Sidebar and page indicator ─────────────────────────────────────── */
+/* Mono section titles; destinations in muted sans; the current one in ink with a yellow tick. */
+.dsc-sidebar { display: flex; flex-direction: column; gap: var(--ds-space-5); width: 100%; height: 100%; padding: var(--ds-space-4) var(--ds-space-3); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans) }
+.dsc-sidebar-header, .dsc-sidebar-footer { padding: var(--ds-space-1) var(--ds-space-3) }
+.dsc-sidebar-header { color: var(--ds-ink); font: 400 var(--ds-size-reading)/1.33 var(--ds-serif) }
+.dsc-sidebar-footer { margin-top: auto; padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-rule) }
+.dsc-sidebar-body { display: grid; gap: var(--ds-space-5); overflow-y: auto }
+.dsc-sidebar-title { margin: 0 0 var(--ds-space-2); padding: 0 var(--ds-space-3); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono) }
+.dsc-sidebar-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none }
+.dsc-sidebar-list[data-depth="1"] { margin: 0 0 var(--ds-space-1) var(--ds-space-5); border-left: 1px solid var(--ds-rule) }
+.dsc-sidebar-item { position: relative; display: flex; align-items: center; gap: var(--ds-space-3); width: 100%; min-height: var(--dsc-h-sm); padding: 0 var(--ds-space-3); border: 0; border-radius: 0; color: var(--ds-muted); background: none; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: color var(--ds-ease), background-color var(--ds-ease) }
+.dsc-sidebar-item > .dsc-icon { flex: none; font-size: var(--ds-size-reading) }
+.dsc-sidebar-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.dsc-sidebar-badge { flex: none; min-width: var(--ds-space-5); color: var(--ds-muted); font: 400 var(--ds-size-label)/1 var(--ds-mono); text-align: right; font-variant-numeric: tabular-nums }
+.dsc-sidebar-item:hover { color: var(--ds-ink); background: var(--ds-hover) }
+.dsc-sidebar-item[aria-current=page] { color: var(--ds-ink); background: var(--ds-raised) }
+.dsc-sidebar-item[aria-current=page]::before { content: ""; position: absolute; left: 0; top: var(--ds-space-2); bottom: var(--ds-space-2); width: 1px; background: var(--ds-accent) }
+.dsc-sidebar-list[data-depth="1"] .dsc-sidebar-item[aria-current=page]::before { left: -1px }
+.dsc-sidebar-chevron { color: var(--ds-muted); font-size: var(--ds-size-label) !important; transition: rotate var(--ds-ease) }
+.dsc-sidebar-item[aria-expanded=true] .dsc-sidebar-chevron { rotate: 180deg }
+.dsc-sidebar[data-collapsed] { width: auto; align-items: center }
+.dsc-sidebar[data-collapsed] :is(.dsc-sidebar-label, .dsc-sidebar-badge, .dsc-sidebar-chevron) { display: none }
+.dsc-sidebar[data-collapsed] .dsc-sidebar-item { justify-content: center; width: var(--ds-target); padding: 0 }
+
+/* Page indicator: small round dots; the current one a short ink bar. */
+.dsc-page-indicator { display: inline-flex; align-items: center; gap: var(--ds-space-2) }
+.dsc-page-dot { width: var(--dsc-dot); height: var(--dsc-dot); padding: 0; border: 0; border-radius: var(--ds-radius-pill); background: var(--ds-edge) }
+.dsc-page-dot[data-current] { width: var(--ds-space-5); border-radius: 0; background: var(--ds-ink) }
+/* A dot people press is a 24px target with the dot drawn inside it. */
+.dsc-page-indicator:has(button.dsc-page-dot) { gap: 0 }
+button.dsc-page-dot, button.dsc-page-dot[data-current] { display: grid; place-items: center; width: var(--ds-space-5); height: var(--ds-space-5); border-radius: 0; background: transparent; cursor: pointer }
+button.dsc-page-dot::before { content: ""; width: var(--dsc-dot); height: var(--dsc-dot); border-radius: var(--ds-radius-pill); background: var(--ds-edge) }
+button.dsc-page-dot:hover::before { background: var(--ds-muted) }
+button.dsc-page-dot[data-current]::before { width: var(--ds-space-4); border-radius: 0; background: var(--ds-ink) }
+@media (prefers-reduced-motion: no-preference) { .dsc-page-dot, .dsc-page-dot::before { transition: width var(--ds-ease), background-color var(--ds-ease) } }
+
+/* ─── Carousel ───────────────────────────────────────────────────────── */
+.dsc-carousel { min-width: 0 }
+.dsc-carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--dsc-per-view) - 1) * var(--ds-space-4)) / var(--dsc-per-view)); gap: var(--ds-space-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 0 }
+.dsc-carousel-track::-webkit-scrollbar { display: none }
+.dsc-carousel-slide { min-width: 0; scroll-snap-align: start }
+.dsc-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); margin-top: var(--ds-space-4); padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-rule) }
+.dsc-carousel-arrows { display: inline-flex; gap: 0 }
+.dsc-carousel-arrows > * + * { margin-left: -1px }
+@container (max-width: 34rem) { .dsc-carousel-track { grid-auto-columns: 86% } }
+
+/* ─── Messages ───────────────────────────────────────────────────────── */
+/* Square boxes: incoming in a hairline frame, outgoing on the raised grey; mono times. */
+.dsc-message-list { display: flex; flex-direction: column; gap: var(--ds-space-2) }
+.dsc-message { display: flex; align-items: flex-end; gap: var(--ds-space-2); max-width: min(calc(var(--ds-showcase) / 2), 85%) }
+.dsc-message[data-direction=out] { align-self: flex-end; flex-direction: row-reverse }
+.dsc-message-avatar { flex: none; width: calc(var(--ds-space-6) - var(--ds-space-1)) }
+.dsc-message-avatar:empty { visibility: hidden }
+.dsc-message-body { display: flex; flex-direction: column; min-width: 0 }
+.dsc-message[data-direction=out] .dsc-message-body { align-items: flex-end }
+.dsc-message-author { margin: 0 0 var(--ds-space-1); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-sans) }
+.dsc-message-bubble { padding: var(--ds-space-2) var(--ds-space-3); border: 1px solid var(--ds-rule); border-radius: 0; color: var(--ds-ink); background: var(--ds-surface); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-sans); overflow-wrap: anywhere }
+.dsc-message[data-direction=out] .dsc-message-bubble { border-color: var(--ds-edge); background: var(--ds-secondary) }
+.dsc-message-meta { margin: var(--ds-space-1) 0 0; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums }
+
+/* ─── Image viewer ───────────────────────────────────────────────────── */
+.dsc-image-viewer { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ds-ink); background: color-mix(in srgb, var(--ds-canvas) 96%, transparent); touch-action: pan-y }
+.dsc-image-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) }
+.dsc-image-viewer::backdrop { background: transparent }
+.dsc-image-viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-2) var(--ds-space-5); border-bottom: 1px solid var(--ds-rule) }
+.dsc-image-viewer-count { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.33 var(--ds-mono); font-variant-numeric: tabular-nums }
+.dsc-image-viewer-figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: var(--ds-space-3); margin: 0; padding: var(--ds-space-5) var(--ds-space-9) var(--ds-space-6) }
+.dsc-image-viewer-figure img { max-width: 100%; max-height: 100%; border-radius: 0; object-fit: contain; user-select: none }
+.dsc-image-viewer-figure figcaption { color: var(--ds-muted); font: 400 var(--ds-size-small)/var(--ds-leading-ui) var(--ds-serif); text-align: center }
+.dsc-image-viewer :is(.dsc-image-viewer-prev, .dsc-image-viewer-next) { position: absolute; top: 50% }
+.dsc-image-viewer-prev { left: var(--ds-space-4) }
+.dsc-image-viewer-next { right: var(--ds-space-4) }
+@media (max-width: 30rem) { .dsc-image-viewer-figure { padding-inline: var(--ds-space-3) } .dsc-image-viewer :is(.dsc-image-viewer-prev, .dsc-image-viewer-next) { top: auto; bottom: var(--ds-space-4) } }

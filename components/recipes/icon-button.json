@@ -2,12 +2,12 @@
   "name": "icon-button",
   "title": "Icon button",
   "group": "actions",
-  "summary": "An action shown only as an icon, in a circle the size of the target.",
+  "summary": "An action shown only as an icon, in a square the size of the target.",
   "use": [
     "For actions everyone recognizes by their icon: close, more, previous, next, theme."
   ],
   "anatomy": [
-    "Circle",
+    "Square",
     "Icon"
   ],
   "options": [
@@ -26,7 +26,7 @@
         false
       ],
       "default": false,
-      "description": "A toggle's on state, or the open pane a toolbar button stands for: ink on surface."
+      "description": "A toggle's on state, or the open pane a toolbar button stands for: ink on raised."
     },
     {
       "name": "variant",
@@ -37,7 +37,7 @@
         "primary"
       ],
       "default": "outline",
-      "description": "Frame and fill."
+      "description": "outline: a 1px edge. ghost: muted, nothing until hover. secondary: the grey fill. primary: the white fill."
     },
     {
       "name": "size",
@@ -48,7 +48,7 @@
         "lg"
       ],
       "default": "md",
-      "description": "28, 32, 40 or 44 px."
+      "description": "28, 32, 36 or 40 px."
     }
   ],
   "states": [
@@ -60,22 +60,28 @@
     "on"
   ],
   "tokens": [
-    "rule",
-    "surface",
+    "edge",
+    "raised",
+    "hover",
+    "secondary",
+    "action",
+    "on-action",
     "ink",
     "muted",
-    "radius-pill",
-    "target"
+    "radius-control",
+    "target",
+    "ring"
   ],
   "rules": [
     "Never use an icon button for an action whose icon needs explaining; use a button with a label.",
-    "An on state is surface and ink; never the accent.",
-    "outline is a round raised cap; ghost is flat. Pressed or on, both sit pressed into a well."
+    "Square, like every control; only dots and switches are round.",
+    "An on state is raised and ink; never the yellow signal."
   ],
   "accessibility": [
     "The label is mandatory.",
     "A target of 44 × 44pt, or 28 × 28pt at compact density.",
-    "An on button has the selected trait."
+    "An on button has the selected trait.",
+    "Focus shows a 2px ring outline."
   ],
   "platforms": {
     "react": "IconButton",

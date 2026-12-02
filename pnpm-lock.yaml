@@ -386,6 +386,9 @@ importers:
       '@hugocxl/components':
         specifier: workspace:*
         version: link:../components/packages/components
+      '@hugocxl/design-system':
+        specifier: workspace:*
+        version: link:../design-system
       '@hugocxl/icons':
         specifier: workspace:*
         version: link:../icons/packages/icons

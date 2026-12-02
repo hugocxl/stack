@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// How tightly a screen is set. `regular` is the page and touch scale: 17pt reading and 44pt
+/// How tightly a screen is set. `regular` is the page and touch scale: 16pt reading and 44pt
 /// targets. `compact` is for desktop tools people work in for hours, such as editors and
 /// consoles: 13pt reading, 28pt targets and the same tokens, roles and rules.
 public enum DSDensity: String, CaseIterable, Sendable {
@@ -18,7 +18,7 @@ public struct DSMetrics: Sendable, Hashable {
     /// The one height of every single-line control: buttons, icon buttons, selects, fields,
     /// search fields, menu triggers, segmented controls, slider tracks and the rows of switches,
     /// checkboxes and radios. 44pt, the regular target of the design system's density table
-    /// (web pages use the 40px `DSLayout.target`), or 28pt on a pointer-driven desktop tool. Controls are exactly
+    /// (web pages draw 36px, `DSLayout.target`), or 28pt on a pointer-driven desktop tool. Controls are exactly
     /// this tall, never taller, so a row of mixed controls lines up.
     public var control: CGFloat { density == .regular ? 44 : 28 }
     /// The smallest interactive target: the control height.
@@ -41,8 +41,8 @@ public struct DSMetrics: Sendable, Hashable {
     public var stack: CGFloat { unit }
     /// Between groups: the unit.
     public var section: CGFloat { unit }
-    /// The size of a status dot.
-    public var dot: CGFloat { density == .regular ? 8 : 6 }
+    /// The size of a status dot: 6pt, round, the one round mark besides switches and avatars.
+    public var dot: CGFloat { 6 }
     /// The height of a pane header and of a toolbar row.
     public var bar: CGFloat { density == .regular ? 56 : 36 }
 }

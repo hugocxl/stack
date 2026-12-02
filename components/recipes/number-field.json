@@ -8,9 +8,9 @@
     "Use Slider when the position on a range matters more than the exact figure."
   ],
   "anatomy": [
-    "Label above",
-    "Rounded frame with minus, the value and plus",
-    "Optional unit inside the frame",
+    "Label above (0.75rem, muted)",
+    "Square field with minus, the value in mono and plus, hairlines between them",
+    "Optional unit inside the field, in mono",
     "Help or error below"
   ],
   "options": [
@@ -65,11 +65,14 @@
     "disabled"
   ],
   "tokens": [
+    "surface",
+    "edge",
     "rule",
     "ink",
     "muted",
-    "accent",
     "error",
+    "mono",
+    "ring",
     "target"
   ],
   "rules": [

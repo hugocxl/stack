@@ -26,7 +26,7 @@ export { Combobox, Calendar, DatePicker } from "./pickers.js";
 export type { ComboboxProps, ComboboxOption, CalendarProps, DateRange, DatePickerProps } from "./pickers.js";
 export { Status, Notice, Dialog, Progress, AlertDialog, Banner } from "./feedback.js";
 export type { StatusProps, StatusTone, NoticeProps, DialogProps, ProgressProps, AlertDialogProps, BannerProps } from "./feedback.js";
-export { Title, Hero, Statement, Meta, Section, Divider, CodeBlock, List, Table, Figure, FigureGrid } from "./content.js";
+export { Title, Hero, Statement, Meta, Section, Divider, CodeBlock, Command, List, Table, Figure, FigureGrid } from "./content.js";
 export type {
   TitleProps,
   HeroProps,
@@ -35,6 +35,7 @@ export type {
   MetaProps,
   SectionProps,
   CodeBlockProps,
+  CommandProps,
   ListProps,
   ListItem,
   TableProps,
@@ -50,7 +51,7 @@ export { Meter, Knob, Slider, SlideSwitch, Readout, ReadoutGrid } from "./instru
 export type { MeterProps, KnobProps, SliderProps, SliderMark, SlideSwitchProps, SlideSwitchOption, ReadoutProps, ReadoutGridProps } from "./instruments.js";
 export { HeroGrid, BentoGrid, BentoTile, DocsShell, Accordion, Showcase, PageSection } from "./blocks.js";
 export { mountGrid, gridPresets } from "./grid.js";
-export type { GridLayer, GridPreset, GridShape, GridMode, GridZone, GridTone, MountGridOptions } from "./grid.js";
+export type { GlyphField, GlyphBlob, GridLayer, GridPreset, GridLegacyPreset, MountGridOptions } from "./grid.js";
 export type {
   HeroGridProps,
   HeroGridPreset,

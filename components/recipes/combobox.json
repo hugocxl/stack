@@ -9,9 +9,9 @@
   ],
   "anatomy": [
     "Label",
-    "Rounded field with the typed query or the chosen option",
+    "Square field with the typed query or the chosen option",
     "Chevron button",
-    "Popover list of options, the chosen one checked",
+    "Square popover list of options, the chosen one in ink and checked",
     "Help or error"
   ],
   "options": [
@@ -51,13 +51,14 @@
     "disabled"
   ],
   "tokens": [
-    "rule",
+    "surface",
+    "edge",
     "elevated",
     "lift",
     "ink",
     "muted",
-    "accent",
-    "radius-media"
+    "ring",
+    "radius-field"
   ],
   "rules": [
     "Typing filters by label and description.",

@@ -8,7 +8,7 @@
   ],
   "anatomy": [
     "Start pane",
-    "Hairline divider with a wide grab area",
+    "Hairline divider with a wide grab area; ink while dragged or focused",
     "End pane"
   ],
   "options": [
@@ -54,8 +54,8 @@
   ],
   "tokens": [
     "rule",
-    "accent",
-    "radius-media"
+    "ink",
+    "space-5"
   ],
   "rules": [
     "A double click on the divider restores the default size."

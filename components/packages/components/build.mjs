@@ -9,8 +9,14 @@ const dist = join(here, "dist");
 rmSync(dist, { recursive: true, force: true });
 execFileSync(join(here, "node_modules/.bin/tsc"), ["-p", here], { stdio: "inherit" });
 
-// components.css is the components alone; styles.css adds the design-system fonts and tokens.
-const css = readFileSync(join(here, "src/components.css"), "utf8");
+// components.css is the components alone, joined from src/css/ in file order (the order is the
+// cascade); styles.css adds the design-system fonts and tokens.
+const cssDir = join(here, "src/css");
+const css = readdirSync(cssDir)
+  .filter((file) => file.endsWith(".css"))
+  .sort()
+  .map((file) => readFileSync(join(cssDir, file), "utf8"))
+  .join("");
 writeFileSync(join(dist, "components.css"), css);
 writeFileSync(
   join(dist, "styles.css"),
