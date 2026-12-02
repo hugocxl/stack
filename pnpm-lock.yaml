@@ -219,8 +219,8 @@ importers:
   components/packages/components:
     dependencies:
       '@hugocxl/design-system':
-        specifier: ^0.3.20
-        version: 0.3.20(@hugocxl/sounds@0.1.14)
+        specifier: ^0.4.0
+        version: 0.4.25(@hugocxl/sounds@0.1.14)
       '@hugocxl/icons':
         specifier: ^0.2.41
         version: 0.2.41(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)
@@ -1003,6 +1003,14 @@ packages:
 
   '@hugocxl/design-system@0.3.23':
     resolution: {integrity: sha512-3Tabde4Wkzj40aYQ3KUXCm9rkIBIgLJS0Eh8GEF1krShw1g5Bk7vrGzy+wtuIwU2qSFFUjPyxG+06kURVTnQNw==}
+    peerDependencies:
+      '@hugocxl/sounds': ^0.1.14
+    peerDependenciesMeta:
+      '@hugocxl/sounds':
+        optional: true
+
+  '@hugocxl/design-system@0.4.25':
+    resolution: {integrity: sha512-ll6+vjJxJtj8VODP8z25Q+hBdBeuurifehJlUbHgz+utv890mg0Pki7381bOdOxyv9hfVjCRRddE3Kr8k6lj0g==}
     peerDependencies:
       '@hugocxl/sounds': ^0.1.14
     peerDependenciesMeta:
@@ -4205,6 +4213,10 @@ snapshots:
   '@hugocxl/design-system@0.3.23(@hugocxl/sounds@0.1.18)':
     optionalDependencies:
       '@hugocxl/sounds': 0.1.18
+
+  '@hugocxl/design-system@0.4.25(@hugocxl/sounds@0.1.14)':
+    optionalDependencies:
+      '@hugocxl/sounds': 0.1.14
 
   '@hugocxl/icons@0.2.41(react-native-svg@15.16.1(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1))(react-native@0.82.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)':
     optionalDependencies:
