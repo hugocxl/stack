@@ -1,15 +1,22 @@
 from math import exp
 
-from geometry import BOLD, EDGE
-from scenes.redraws._w2 import chart_line, ground_plot
+from geometry import BOLD, DETAIL, EDGE
+from scenes.redraws._s2 import front, line, slab
 
-DESCRIPTION = "A smooth density curve rises above a row of sample ticks clustered along its baseline."
+DESCRIPTION = "A smooth density ridge stands on a board above a row of sample pegs clustered along its baseline."
+
+SAMPLES = (14, 26, 33, 38, 41, 44, 47, 49, 52, 55, 58, 63, 70, 84, 97)
+
+
+def density(u):
+    return 6 + 52*exp(-((u - 48)/16)**2) + 14*exp(-((u - 88)/9)**2)
 
 
 def draw(s):
-    p = ground_plot(s, 120, 78)
-    for x in (8, 15, 29, 33, 39, 44, 48, 53, 57, 63, 68, 72, 82, 94, 112):
-        s.line([p(x, 5), p(x, 14)], EDGE)
-    points = [(x, 18 + 52*exp(-((x - 48)/24)**2) + 16*exp(-((x - 83)/21)**2))
-              for x in range(3, 119)]
-    chart_line(s, p, points, BOLD)
+    s.box(-6, -10, 0, 122, 48, 5, 3)
+    outline = [(u, density(u)) for u in range(0, 111, 3)] + [(110, 0), (0, 0)]
+    ridge = front(0, 8, 5)
+    slab(s, ridge, outline, 6, EDGE)
+    line(s, ridge, [(u, density(u)) for u in range(0, 111, 3)], BOLD)
+    for u in SAMPLES:
+        s.disk(u, 24, 5, 1.6, 1.6, 6, DETAIL)

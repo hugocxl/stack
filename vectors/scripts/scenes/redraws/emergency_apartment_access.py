@@ -15,9 +15,9 @@ def draw(s):
     s.tube([(15, 3, 35), (15, 24, 35)], 1.55, EDGE)
 
     def bow(u, v):
-        return 8 + u*.72, 26 - u*.28, 35 + v
+        return 15, 30 - u, 35 + v
 
     rim = [bow(u, v) for u, v in oval(0, 0, 9.5, 6.7)]
-    hole = [bow(u, v) for u, v in oval(-2.5, 0, 3.7, 3.3)]
+    hole = [bow(u, v) for u, v in oval(2.5, 0, 3.7, 3.3)]
     s.face(rim, EDGE, openings=(hole,))
     warning(s, 24, 6, 57, 27)

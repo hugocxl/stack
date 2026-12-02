@@ -1,18 +1,19 @@
-from math import sqrt
-
-from geometry import EDGE
+from geometry import BOLD, DETAIL, EDGE
 from scenes.redraws._kit import arrow
-from scenes.redraws._w2 import database, document_node, level_face
+from scenes.redraws._s2 import drum, ground, rows
 
-DESCRIPTION = "Two directed branches connect a root database cylinder to its derived data records."
+DESCRIPTION = "Two ground arrows lead from a root database drum to two derived stacks of data records."
+
+
+def records(s, x, y, ink=EDGE):
+    for i in range(3):
+        s.box(x, y, i*5, 34, 26, 4, 2, ink if i == 2 else EDGE)
+    rows(s, ground(x, y + 26, 14), 6, 20, (20, 14, 17), 5)
 
 
 def draw(s):
-    bottom, radius = 75, 25
-    database(s, bottom, radius, 38)
-    p = level_face
-    front = radius / sqrt(2)
-    s.line([(front, front, bottom), p(0, 45)], EDGE)
-    for x in (-48, 48):
-        arrow(s, [p(0, 45), p(x, 45), p(x, 29)], EDGE, head=6)
-        document_node(s, x - 14, 0, width=28, height=29)
+    drum(s, 0, 0, 0, 22, 14)
+    arrow(s, [(26, 0, 0), (56, 0, 0)], BOLD, head=8)
+    arrow(s, [(0, 26, 0), (0, 50, 0)], BOLD, head=8)
+    records(s, 74, -13)
+    records(s, -17, 68)

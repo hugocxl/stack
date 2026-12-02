@@ -1,14 +1,16 @@
-from geometry import DETAIL, EDGE
+from geometry import BOLD, DETAIL, EDGE, GUIDE
 from scenes.redraws._kit import badge
-from scenes.redraws._w2 import chart_line, draft_notebook, rule
+from scenes.redraws._s2 import desk_pad, line, rows
 
-DESCRIPTION = "A minus badge sits beside a short retained paragraph beneath four faded lines in a notebook."
+DESCRIPTION = "Four faded lines sit struck out above a short retained paragraph on a spiral desk pad, beside a minus badge."
 
 
 def draw(s):
-    point = draft_notebook(s)
-    for z, width in ((70, 58), (61, 53), (52, 60), (43, 47)):
-        chart_line(s, point, [(12, z), (12 + width, z)], DETAIL, dash=(5, 4))
-    for z, width in ((27, 51), (17, 37)):
-        rule(s, point, 12, z, width, EDGE)
-    badge(s, "minus", *point(83, 36), 13)
+    page = desk_pad(s)
+    for i, w in enumerate((64, 58, 66, 44)):
+        v = 76 - i*8
+        line(s, page, [(10, v), (10 + w, v)], GUIDE, dashed=True)
+    rows(s, page, 10, 36, (60, 38), 8, EDGE)
+    line(s, page, [(6, 40), (6, 26)], BOLD)
+    p = page.at(84, 50, 2)
+    badge(s, "minus", p[0], p[1], p[2], 12)
