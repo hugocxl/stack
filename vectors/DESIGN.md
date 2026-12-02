@@ -12,6 +12,23 @@ Every figure earns its place by illustrating a specific moment on a website. A u
 
 Mechanical checks catch stale outputs and broken cross-references. Browser review is required to judge the drawing.
 
+## Isometric projection
+
+Every figure is a true isometric drawing, at the bar of [Hairline](https://hairline.lucasmarkes.com/figures).
+`geometry.project` is the 2:1 isometric projection, and every surface lies on one of its three axis planes
+or tilts about a single horizontal axis, like a roof, a ramp or a laptop lid.
+
+- **Nothing turned in plan.** Objects sit square to the axes. A card, map or swatch turned by an angle
+  that is not a quarter turn reads as flat artwork pasted into the scene.
+- **Nothing facing the viewer.** Badges, warning triangles, coins and printed pictograms lie on an
+  isometric face, so circles are ellipses and glyphs follow the face they are printed on.
+- **Thickness along the normal.** A plate's depth runs behind its face, never straight down the screen.
+- **Built, not laid out.** A figure is solids and faces in scene space, not a 2-D picture on the canvas.
+
+The surface helpers snap their planes onto the axes (`geometry.unturn`), and `scripts/isometric.py`
+draws every figure with a tracer that fits the 3-D plane of each outline and rejects any figure with
+a turned, spun or viewer-facing surface. It runs in `pnpm run validate`.
+
 ## Line language
 
 The collection draws like an extension of SF Symbols. `scripts/geometry.py` owns every rule, so a scene
@@ -34,7 +51,7 @@ module never sets a weight, a gap or a dash itself.
 - **Short dashes.** Dashed lines are measured on the canvas, about 5.6 units on and a 12-unit period,
   spread to start and end on a dash.
 - **Glyphs.** State glyphs follow SF construction: right-angled arrowheads and a warning triangle with
-  rounded corners that faces the viewer like a badge. Where the triangle is the subject, it is a thick plate.
+  rounded corners that stands upright on the x-z plane like a badge. Where the triangle is the subject, it is a thick plate.
 - **Volumes.** A subject is built from a few confident solids: plates with visible thickness, turned bodies
   with smooth profiles (`redraws/_sf.py`), never a stack of unrelated props.
 
@@ -43,7 +60,7 @@ module never sets a weight, a gap or a dash itself.
 The library was audited against an SF Symbols bar: at 160 CSS pixels, a viewer who sees only the drawing names its concept. Most figures in the expansion packs paired generic props from a layout recipe and failed. The audit kept 45 figures and redrew the other 1,955, one module each in `scripts/scenes/redraws/`.
 
 - **One subject.** Each figure draws the real-world object that denotes its concept, such as a tooth, a parcel locker or a funnel. It shows at most three objects, without filler trays or platforms.
-- **One state vocabulary.** State is a badge that faces the viewer, so its glyph stays upright: check for done, x for failed, clock for pending, refresh for retry, plus for add, pause, lock and the warning triangle. Sibling states share an object and differ only by badge.
+- **One state vocabulary.** State is a coin badge standing upright on the x-z plane, its glyph printed on its face: check for done, x for failed, clock for pending, refresh for retry, plus for add, pause, lock and the warning triangle. Sibling states share an object and differ only by badge.
 - **Object-only.** The figures contain no people, words or numerals. A single letter appears only when the letter is the concept, as in A/B testing.
 - **Variety.** No single base form, such as a tilted document or a chart easel, carries more than about one figure in five within a group.
 
