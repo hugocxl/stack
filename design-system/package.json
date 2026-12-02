@@ -1,7 +1,7 @@
 {
   "name": "@hugocxl/design-system",
-  "version": "0.3.0",
-  "description": "The personal design system of @hugocxl: Apple / suiss.app/ui foundation with Allo type, procedural hero grids, Vector Bento layouts, and @hugocxl icons, vectors and sounds.",
+  "version": "0.4.0",
+  "description": "The personal design system of @hugocxl: Night, a near-black monochrome editorial system in Hedvig Letters Serif and Sans with JetBrains Mono, square hairline cells, glyph-field heroes, one yellow signal, and @hugocxl icons, vectors and sounds.",
   "type": "module",
   "files": [
     "system/ds.css",
@@ -10,12 +10,10 @@
     "system/theme.js",
     "system/sounds.js",
     "system/plan.schema.json",
-    "system/figures",
     "system/fonts",
     "DESIGN.md",
     "LICENSE",
     "README.md",
-    "system/images",
     "dist",
     "skills"
   ],

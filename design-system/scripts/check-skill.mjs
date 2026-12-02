@@ -1,5 +1,5 @@
 // Checks that the agent skill shipped in skills/design-system matches the package:
-// valid frontmatter, real export paths and the recipes the plan schema allows.
+// valid frontmatter, real export paths, the recipes the plan schema allows and the current look.
 // Usage: node scripts/check-skill.mjs
 import { readFileSync } from 'node:fs';
 
@@ -21,6 +21,18 @@ for (const [, path] of skill.matchAll(/(?:pkg:)?@hugocxl\/design-system\/([a-z.-
 
 const recipes = skill.match(/\*\*Pick a recipe\*\* \(([^)]+)\)/)?.[1].match(/`([a-z]+)`/g)?.map(r => r.slice(1, -1)) ?? [];
 if (recipes.join() !== schema.properties.recipe.enum.join()) errors.push(`SKILL.md recipes (${recipes}) differ from the plan schema (${schema.properties.recipe.enum})`);
+
+// The skill describes the current look: the three faces, one weight, Night by default, and
+// nothing from the look it replaced.
+for (const face of ['Hedvig Letters Serif', 'Hedvig Letters Sans', 'JetBrains Mono']) {
+  if (!skill.includes(face)) errors.push(`SKILL.md must name ${face}`);
+}
+if (!/one weight/i.test(skill)) errors.push('SKILL.md must state the one-weight rule');
+if (!/data-theme="light"/.test(skill)) errors.push('SKILL.md must say Paper is data-theme="light"');
+for (const [pattern, what] of [[/\bAllo\b/, 'Allo'], [/data-theme=["']?dark/, 'a dark data-theme'], [/\bfield\b layout|data-layout/, 'the field layout'], [/cranberry points|orange accent/i, 'the old accent']]) {
+  if (pattern.test(skill)) errors.push(`SKILL.md still mentions ${what}`);
+}
+if (/\bAllo\b/.test(readFileSync(new URL('system/ds.css', root), 'utf8'))) errors.push('system/ds.css still mentions Allo');
 
 if (errors.length) {
   console.error(errors.join('\n'));

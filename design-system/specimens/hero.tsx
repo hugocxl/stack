@@ -1,18 +1,11 @@
-import { Hero, HeroGrid, Meta, Status } from "@hugocxl/components/react";
+import { Hero, HeroGrid } from "@hugocxl/components/react";
 
 export default function Specimen() {
   return (
-    <HeroGrid preset="current" seed={74}>
-      <Hero
-        eyebrow="Fieldwork"
-        accent="every deploy."
-        subhead="Notes, checks and releases in one quiet place."
-        primary={{ label: "Get started", href: "/start" }}
-        secondary={{ label: "Read the docs", href: "/docs" }}
-      >
-        A field journal for
+    <HeroGrid seed={74}>
+      <Hero period subhead="Notes, checks and releases in one quiet place. You write the change; it keeps the record." command="npm create fieldwork">
+        A field journal for every deploy
       </Hero>
-      <Meta items={[<Status key="v">Version 2.4</Status>, "macOS and Linux", "MIT license"]} />
     </HeroGrid>
   );
 }

@@ -51,7 +51,8 @@ document.addEventListener('pointerdown', event => {
 // it turns sound on, after enabling it, so turning sound off is silent.
 document.addEventListener('click', event => {
   if (event.target.closest('[data-ds-theme]')) {
-    play(document.documentElement.dataset.theme === 'dark' ? toggles.on : toggles.off);
+    // Night carries no data-theme; only Paper sets "light". Turning to Night sounds as "on".
+    play(document.documentElement.dataset.theme !== 'light' ? toggles.on : toggles.off);
   }
   if (event.target.closest('[data-ds-sound]')) {
     localStorage.setItem('ds-sound', stored() ? 'off' : 'on');

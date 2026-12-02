@@ -1,6 +1,4 @@
 import { Masthead } from "@hugocxl/components/react";
-import { BookOpenIcon } from "@hugocxl/icons/react/book-open";
-import { CalendarIcon } from "@hugocxl/icons/react/calendar";
 
 export default function Specimen() {
   return (
@@ -8,8 +6,8 @@ export default function Specimen() {
       wordmark="Fieldwork"
       href="/"
       links={[
-        { label: "Changelog", href: "/changelog", icon: <CalendarIcon /> },
-        { label: "Docs", href: "/docs", icon: <BookOpenIcon /> },
+        { label: "Changelog", href: "/changelog" },
+        { label: "Docs", href: "/docs" },
       ]}
       pageLink={{ label: "Download", href: "/download" }}
       sound={{ on: true, onChange: () => {} }}

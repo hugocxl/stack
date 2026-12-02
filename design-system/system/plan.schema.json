@@ -9,15 +9,12 @@
   "properties": {
     "designRevision": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
     "recipe": { "enum": ["home", "article", "docs", "changelog", "pricing", "contact"] },
-    "layout": { "enum": ["field", "plain"] },
+    "layout": { "const": "plain", "description": "Every page uses the plain layout: one centred frame, no side panel." },
     "lang": { "type": "string", "default": "en" },
     "pageTitle": { "type": "string", "maxLength": 70 },
     "description": { "type": "string", "maxLength": 160 },
     "blocks": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/block" } }
   },
-  "allOf": [
-    { "if": { "properties": { "recipe": { "const": "home" } } }, "then": { "properties": { "layout": { "description": "plain by default; field only on a personal home page." } } }, "else": { "properties": { "layout": { "const": "plain" } } } }
-  ],
   "$defs": {
     "text": { "type": "string", "minLength": 1 },
     "link": {
@@ -35,7 +32,7 @@
       "type": "object",
       "required": ["component"],
       "properties": {
-        "component": { "enum": ["masthead", "title", "hero", "meta", "section", "figure-wide", "figure-grid", "index", "table", "button", "form", "code", "footer", "subnav", "stats", "links", "closer"] }
+        "component": { "enum": ["masthead", "title", "hero", "meta", "section", "figure-wide", "figure-grid", "index", "table", "button", "form", "code", "footer", "subnav", "stats", "links", "closer", "page-section", "bento"] }
       },
       "oneOf": [
         { "$ref": "#/$defs/masthead" }, { "$ref": "#/$defs/title" }, { "$ref": "#/$defs/hero" },
@@ -43,7 +40,8 @@
         { "$ref": "#/$defs/figure-grid" }, { "$ref": "#/$defs/index" }, { "$ref": "#/$defs/table" },
         { "$ref": "#/$defs/button" }, { "$ref": "#/$defs/form" }, { "$ref": "#/$defs/code" },
         { "$ref": "#/$defs/footer" }, { "$ref": "#/$defs/subnav" }, { "$ref": "#/$defs/stats" },
-        { "$ref": "#/$defs/links" }, { "$ref": "#/$defs/closer" }
+        { "$ref": "#/$defs/links" }, { "$ref": "#/$defs/closer" }, { "$ref": "#/$defs/page-section" },
+        { "$ref": "#/$defs/bento" }
       ]
     },
     "masthead": {
@@ -52,7 +50,7 @@
         "component": { "const": "masthead" },
         "wordmark": { "$ref": "#/$defs/text" },
         "links": { "type": "array", "maxItems": 6, "items": { "$ref": "#/$defs/link" } },
-        "action": { "$ref": "#/$defs/link", "description": "One page link at the end of the bar, such as GitHub or Download." }
+        "action": { "$ref": "#/$defs/link", "description": "The bar's one small square primary button at the end, such as Download." }
       }
     },
     "title": {
@@ -64,22 +62,22 @@
       }
     },
     "hero": {
-      "type": "object", "required": ["component", "eyebrow", "text", "action"], "additionalProperties": false,
+      "type": "object", "required": ["component", "text"], "additionalProperties": false,
       "properties": {
         "component": { "const": "hero" },
-        "eyebrow": { "type": "string", "minLength": 1, "maxLength": 30, "description": "The product name." },
-        "text": { "type": "string", "minLength": 1, "maxLength": 70, "description": "The headline, one sentence." },
-        "accent": { "type": "string", "maxLength": 30, "description": "Two or three words appended after 'text' in the accent color." },
-        "subhead": { "type": "string", "maxLength": 120 },
-        "action": { "$ref": "#/$defs/link", "description": "The filled button." },
-        "more": { "$ref": "#/$defs/link", "description": "The 'Learn more' link, with a chevron after its words." }
+        "eyebrow": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Optional mono label above the headline, such as the product name." },
+        "text": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The display headline, one short sentence; its closing period is set in muted." },
+        "subhead": { "type": "string", "maxLength": 160, "description": "The muted lead under the hairline, at most 34 characters a line." },
+        "command": { "type": "string", "maxLength": 48, "description": "The command chip beside the lead, without the $ prompt, such as npm i @hugocxl/design-system." },
+        "action": { "$ref": "#/$defs/link", "description": "The white square primary button, when the hero has no command." },
+        "more": { "$ref": "#/$defs/link", "description": "A secondary hairline button with a text arrow after its words." }
       }
     },
     "meta": {
       "type": "object", "required": ["component", "items"], "additionalProperties": false,
       "properties": {
         "component": { "const": "meta" },
-        "status": { "type": "string", "maxLength": 20, "description": "Rendered first, with the accent dot." },
+        "status": { "type": "string", "maxLength": 20, "description": "Rendered first, with the signal dot." },
         "items": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string", "maxLength": 30 } }
       }
     },
@@ -139,7 +137,7 @@
           "items": {
             "type": "object", "required": ["label", "title"], "additionalProperties": false,
             "properties": {
-              "label": { "type": "string", "maxLength": 16, "description": "Number, date or price." },
+              "label": { "type": "string", "maxLength": 16, "description": "Number, date or price, set in mono." },
               "datetime": { "type": "string", "format": "date" },
               "title": { "$ref": "#/$defs/text" },
               "text": { "type": "string" }
@@ -193,7 +191,7 @@
     },
     "row": {
       "type": "object", "required": ["title", "href"], "additionalProperties": false,
-      "properties": { "label": { "type": "string", "maxLength": 16 }, "title": { "$ref": "#/$defs/text" }, "text": { "type": "string" }, "href": { "$ref": "#/$defs/text" } }
+      "properties": { "label": { "type": "string", "maxLength": 16, "description": "The mono row number, such as 3.1." }, "title": { "$ref": "#/$defs/text" }, "text": { "type": "string" }, "href": { "$ref": "#/$defs/text" } }
     },
     "subnav": {
       "type": "object", "required": ["component", "name", "links"], "additionalProperties": false,
@@ -218,13 +216,46 @@
       "properties": { "component": { "const": "links" }, "compact": { "type": "boolean" }, "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/row" } } }
     },
     "closer": {
-      "type": "object", "required": ["component", "index", "heading", "links"], "additionalProperties": false,
+      "type": "object", "required": ["component", "heading"], "additionalProperties": false,
       "properties": {
         "component": { "const": "closer" },
-        "index": { "$ref": "#/$defs/text", "description": "The section index, such as (04) Next." },
-        "heading": { "$ref": "#/$defs/text" },
+        "index": { "$ref": "#/$defs/text", "description": "The section index, such as 05 · Start." },
+        "heading": { "type": "string", "minLength": 1, "maxLength": 40, "description": "One short line at closer size, followed by the blinking caret." },
         "text": { "type": "string" },
         "links": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/$defs/row" } }
+      }
+    },
+    "page-section": {
+      "type": "object", "required": ["component", "index", "heading"], "additionalProperties": false,
+      "description": "Opens a numbered band of a home page; the blocks after it, up to the next page-section or closer, are its content.",
+      "properties": {
+        "component": { "const": "page-section" },
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "index": { "type": "string", "pattern": "^[0-9]{2} · .{1,20}$", "description": "The mono index, such as 02 · Think." },
+        "heading": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The serif section title, one sentence." },
+        "lead": { "type": "string", "maxLength": 320, "description": "The serif lead, in muted; wrap its key phrase in **double asterisks** to set it in ink." }
+      }
+    },
+    "bento": {
+      "type": "object", "required": ["component", "items"], "additionalProperties": false,
+      "properties": {
+        "component": { "const": "bento" },
+        "items": {
+          "type": "array", "minItems": 2, "maxItems": 9,
+          "items": {
+            "type": "object", "required": ["label"], "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "maxLength": 24, "description": "The small label at the top of the cell." },
+              "meta": { "type": "string", "maxLength": 16, "description": "A tag at the top end, such as Live." },
+              "title": { "type": "string", "maxLength": 60 },
+              "text": { "type": "string", "maxLength": 140 },
+              "vector": { "$ref": "#/$defs/vector" },
+              "href": { "$ref": "#/$defs/text" },
+              "span": { "enum": [3, 4, 6, 8, 12], "default": 4 },
+              "rows": { "enum": [1, 2], "default": 1 }
+            }
+          }
+        }
       }
     }
   }

@@ -8,12 +8,13 @@ import { pathToFileURL } from 'node:url';
 // numbers start again from 1.
 export const PREVIOUS_RELEASES = 12;
 
-// The workflow run number is stable across retries and unique across pushes.
+// The workflow run number is stable across retries and unique across pushes. The minor version
+// names the look: 0.4 is Night (Hedvig and JetBrains Mono, dark by default).
 export function releaseVersion(runNumber) {
   if (!/^[1-9]\d*$/.test(String(runNumber)) || !Number.isSafeInteger(Number(runNumber))) {
     throw new Error('A positive, safe GitHub Actions run number is required');
   }
-  return `0.3.${PREVIOUS_RELEASES + Number(runNumber)}`;
+  return `0.4.${PREVIOUS_RELEASES + Number(runNumber)}`;
 }
 
 // Release tags share the monorepo, so each one names its package.

@@ -2,7 +2,10 @@
 
 The design system shared by every @hugocxl project, published as the npm package
 `@hugocxl/design-system`. The `design-system/` folder of the hugocxl/stack monorepo is the package; its reference page is
-hu## Layout
+hugocxl.github.io/stack/design-system/, rendered by the stack website. The look is Night (dark by
+default, Paper with `data-theme="light"`): read `DESIGN.md` before changing anything visual.
+
+## Layout
 
 - `DESIGN.md`: the complete definition agents read, and the reference page: the stack website
   renders it with `@hugocxl/components`. Its component code is copied from `specimens/` by
@@ -27,20 +30,17 @@ pnpm test               # DESIGN.md lint, specimen and export drift, skill check
 The reference page's browser tests (tokens, frame, theme, sound, axe) run on the stack website:
 `pnpm build:site && pnpm test:site` at the repository root.
 
-t               # DESIGN.md lint, sync and export drift, skill check, browser tests
-```
-
 ## The agent skill
 
 `skills/design-system/SKILL.md` is what agents in other projects read; it points them to
 `DESIGN.md` for the full definition. It ships in the npm package and is installed into
 projects by [@hugocxl/stack](https://github.com/hugocxl/stack). When you add a recipe, an
 export path or a rule agents must not break, update the skill in the same commit;
-`scripts/check-skill.mjs` checks its export paths and recipes.
+`scripts/check-skill.mjs` checks its export paths, its recipes and that it describes the current look.
 
 ## Releases
 
 Every push to `main` that changes `design-system/` and passes `.github/workflows/design-system.yml`
-publishes a new npm version and a GitHub release tagged `design-system-v<version>`, then
+publishes a new npm version (`0.4.<n>`, from `scripts/prepare-release.mjs`) and a GitHub release tagged `design-system-v<version>`, then
 rebuilds the stack website and the other sites that use the design system. Work on a branch and merge when it is
 ready. Write commit messages as a short imperative sentence.
