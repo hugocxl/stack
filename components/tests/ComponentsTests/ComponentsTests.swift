@@ -59,6 +59,7 @@ final class ComponentsTests: XCTestCase {
     }
 
     /// Night is the default: `dsTheme()` asks for the dark appearance unless the app says otherwise.
+    @MainActor
     func testNightIsTheDefaultAppearance() {
         XCTAssertEqual(DSTheme().appearance, .dark)
         XCTAssertEqual(DSAppearance.night, .dark)
